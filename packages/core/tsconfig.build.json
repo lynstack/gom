@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "declaration": true,
+    "isolatedDeclarations": true,
+    "rootDir": "src",
+    "outDir": "dist",
+    // The DOM is for what runs on the page, as the announcer does.
+    "lib": ["ES2022", "DOM"],
+    "types": []
+  },
+  "include": ["src"],
+  "exclude": ["src/**/*.test.ts"]
+}

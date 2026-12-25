@@ -1,0 +1,184 @@
+/*
+ * The stylesheet of Gốm. A host imports it after Tailwind, then one theme:
+ *
+ *   @import "tailwindcss";
+ *   @import "@lynstack/gom-core/styles.css";
+ *   @import "@lynstack/gom-core/themes/jade.css";
+ *
+ * It holds no compiled CSS: it names the tokens, and the library's built
+ * files, so that the host's Tailwind writes each utility once.
+ */
+
+/*
+ * The classes of the recipes, as their built modules write them. The
+ * modules alone: a type declaration and a source map hold the sources'
+ * comments, and Tailwind writes a utility for any word of prose that
+ * names one.
+ */
+@source "./dist/**/*.js";
+
+/* For a host that needs `dark:`. A component never writes it: the tokens carry both schemes. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* The color tokens, in shadcn/ui's names with ours added. A theme gives each its value. */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
+  --color-scrim: var(--scrim);
+  --color-identity-1: var(--identity-1);
+  --color-identity-2: var(--identity-2);
+  --color-identity-3: var(--identity-3);
+  --color-identity-4: var(--identity-4);
+  --color-identity-5: var(--identity-5);
+
+  /* The corners, from one base: 4, 6, 8, 10, 12, 16, 20 and 24 px. */
+  --radius-xs: calc(var(--radius) * 0.4);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.2);
+  --radius-2xl: calc(var(--radius) * 1.6);
+  --radius-3xl: calc(var(--radius) * 2);
+  --radius-4xl: calc(var(--radius) * 2.4);
+}
+
+@theme {
+  /* The host loads the typeface. One that sets its own names it here. */
+  --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+
+  /*
+   * How what floats appears and leaves. Each animates a transform or an
+   * opacity alone, and names one end only: it starts from, or ends at,
+   * where the element is, so a sheet that a finger pulled half way down
+   * goes on from there.
+   */
+  --animate-dialog-in: gom-dialog-in 140ms ease-out;
+  --animate-dialog-out: gom-dialog-out 140ms ease-in;
+  --animate-dialog-scrim-in: gom-scrim-in 140ms ease-out;
+  --animate-dialog-scrim-out: gom-scrim-out 140ms ease-in;
+  --animate-menu-in: gom-dialog-in 140ms ease-out;
+  --animate-menu-out: gom-dialog-out 140ms ease-in;
+  --animate-popover-in: gom-dialog-in 140ms ease-out;
+  --animate-popover-out: gom-dialog-out 140ms ease-in;
+  --animate-select-in: gom-dialog-in 140ms ease-out;
+  --animate-select-out: gom-dialog-out 140ms ease-in;
+  --animate-tooltip-in: gom-dialog-in 140ms ease-out;
+  --animate-tooltip-out: gom-dialog-out 140ms ease-in;
+  --animate-sheet-in: gom-sheet-in 280ms cubic-bezier(0.32, 0.72, 0, 1);
+  --animate-sheet-out: gom-sheet-out 200ms ease-in;
+  --animate-sheet-scrim-in: gom-scrim-in 280ms cubic-bezier(0.32, 0.72, 0, 1);
+  --animate-sheet-scrim-out: gom-scrim-out 200ms ease-in;
+
+  /* A status screen fades in where it takes the place of a page's content, as a scrim does. */
+  --animate-status-screen-in: gom-scrim-in 200ms ease-out;
+
+  /*
+   * What moves without end, for work in flight alone: the turn of a
+   * spinner, and the pulse of a skeleton. Each ends when the app takes
+   * its element away.
+   */
+  --animate-spinner: gom-spinner-turn 800ms linear infinite;
+  --animate-skeleton: gom-skeleton-pulse 2s ease-in-out infinite;
+
+  @keyframes gom-dialog-in {
+    from {
+      opacity: 0;
+      scale: 0.97;
+    }
+  }
+  @keyframes gom-dialog-out {
+    to {
+      opacity: 0;
+      scale: 0.97;
+    }
+  }
+  @keyframes gom-scrim-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes gom-scrim-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes gom-sheet-in {
+    from {
+      translate: 0 100%;
+    }
+  }
+  @keyframes gom-sheet-out {
+    to {
+      translate: 0 100%;
+    }
+  }
+  @keyframes gom-spinner-turn {
+    to {
+      rotate: 360deg;
+    }
+  }
+  @keyframes gom-skeleton-pulse {
+    50% {
+      opacity: 0.5;
+    }
+  }
+}
+
+:root {
+  color-scheme: light;
+  --radius: 0.625rem;
+
+  /*
+   * The layer of what floats over the page, and that of the toasts, one
+   * step over it. A host whose own bar has a higher z-index sets both.
+   */
+  --z-overlay: 50;
+  --z-toast: 60;
+}
+
+/* Set on the document by the host, before the first paint. */
+.dark {
+  color-scheme: dark;
+}
+
+@layer base {
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+}
+
+/* Each animation ends at once, and still ends: what waits for it goes on. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    /* Else an endless animation restarts every 0.01 ms and flickers. */
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

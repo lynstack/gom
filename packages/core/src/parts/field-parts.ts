@@ -1,0 +1,56 @@
+/**
+ * The classes of a field: the frame of label, description and error
+ * around a control, as the word is used in Ark UI and in shadcn/ui, and
+ * the box that takes the typing. A text field and a text area wear both,
+ * and a group of choices the words: each adds what its own control
+ * needs. "Field" is the frame, never one control: the control of one
+ * line is a text field.
+ */
+
+/** The column of a field: its words 6 px from its control, at 14 px. */
+const COLUMN = "flex flex-col gap-1.5 text-sm";
+
+/**
+ * The column and its words. The whole dims when its control is disabled.
+ * `label` and `text` are for a label that is shown: one that is hidden
+ * takes other classes, which each recipe gives. A word too long for its
+ * line breaks anywhere, a link or a name of a file with no space in it:
+ * it never makes its column wider than its place.
+ */
+const WORDS: Readonly<
+  Record<"errorText" | "helperText" | "label" | "root" | "text", string>
+> = {
+  errorText: "font-normal wrap-anywhere text-destructive",
+  helperText: "font-normal wrap-anywhere text-muted-foreground",
+  label: "font-medium wrap-anywhere",
+  root: `${COLUMN} has-disabled:opacity-50`,
+  text: "flex flex-col gap-0.5",
+};
+
+/**
+ * A label that only a screen reader meets, and the words around it: the
+ * label leaves the column, and the description stands in it alone, so
+ * that no gap is left where the label was.
+ */
+const HIDDEN_LABEL = {
+  label: "sr-only",
+  text: "contents",
+} as const;
+
+/**
+ * The box that takes typing: its edge, its corner, its padding and its
+ * text. It is as tall as its lines and its padding, and takes no height:
+ * a browser cuts the upper mark of a capital with stacked accents, such
+ * as Ễ, in an input that is taller than its line. On a coarse pointer its
+ * text is 16 px, below which iOS zooms the page in.
+ */
+const BOX =
+  "rounded-lg border border-input bg-card px-3 py-1.75 text-sm/6 font-normal text-foreground [transition:border-color_150ms] placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-ring aria-invalid:border-destructive pointer-coarse:text-base/7";
+
+/**
+ * Half as opaque inside a group that is disabled as a whole, for the
+ * words of the group: a `<fieldset>` dims nothing by itself.
+ */
+const DIMMED = "in-disabled:opacity-50";
+
+export { BOX, COLUMN, DIMMED, HIDDEN_LABEL, WORDS };

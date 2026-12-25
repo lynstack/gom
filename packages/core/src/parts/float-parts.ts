@@ -1,0 +1,68 @@
+/**
+ * The classes that what floats beside a button or a control shares: the
+ * box of a menu and of a popover, the arrow of a popover and of a
+ * tooltip, and the items of a list that floats, a menu's and a select's.
+ * They are written for Ark UI, which places the box and its arrow, and
+ * says which item has the focus.
+ */
+
+/**
+ * The look of a box that floats, whatever places it: on `popover`, with
+ * an edge and a shadow, and a corner of 12 px.
+ */
+const BOX =
+  "rounded-xl border border-border bg-popover text-sm text-popover-foreground shadow-lg";
+
+/**
+ * A box that floats beside the button that opened it. It grows from
+ * `--transform-origin`, where Ark UI says its button is. It takes the
+ * focus when it opens, and the box that appears is the sign of it.
+ */
+const PANEL: string = ["origin-(--transform-origin)", BOX, "outline-none"].join(
+  " ",
+);
+
+/** Where an arrow stands: a square of 8 px, as Ark UI reads its size. */
+const ARROW = "[--arrow-size:--spacing(2)]";
+
+/**
+ * The arrow itself, which Ark UI turns on its corner and fills with
+ * `--arrow-background`: only the half past the box's edge is drawn, with
+ * an edge, whose color is the box's own.
+ */
+const ARROW_TIP = "border [clip-path:polygon(0_0,100%_0,0_100%)]";
+
+/**
+ * An item of a list that floats: 32 px tall at least, and 44 px on a
+ * coarse pointer, with a corner of 8 px, the list's less the room
+ * between them. Ark UI marks the one that has the focus with
+ * `data-highlighted`: the focus ring shows inside its edge, unless the
+ * pointer is over it, since the ring is for the keys, and unless it
+ * holds a list of its own open (`data-state="open"`), where the focus
+ * then is. There its outline is transparent, so that forced colors,
+ * which drops a fill, still draws the item. One that is disabled
+ * (`data-disabled`) is half as opaque.
+ */
+const ITEM =
+  "flex min-h-8 cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 data-disabled:cursor-default data-disabled:opacity-50 data-highlighted:outline-2 data-highlighted:-outline-offset-2 data-highlighted:not-hover:not-data-[state=open]:outline-ring data-highlighted:hover:outline-transparent data-highlighted:data-[state=open]:outline-transparent pointer-coarse:min-h-11";
+
+/** The fill and the text of the item that has the focus: `accent`, with `accent-foreground`. */
+const ITEM_FOCUSED =
+  "data-highlighted:bg-accent data-highlighted:text-accent-foreground";
+
+/** The heading of a group of items: 12 px on an 18 px line, in `muted-foreground`. */
+const ITEM_GROUP_LABEL = "px-2 pt-1.5 pb-1 text-xs/4.5 text-muted-foreground";
+
+/** What stands at the end of an item, 16 px: the check of the one that holds, an arrow. */
+const ITEM_END = "ms-auto size-4 shrink-0";
+
+export {
+  ARROW,
+  ARROW_TIP,
+  BOX,
+  ITEM,
+  ITEM_END,
+  ITEM_FOCUSED,
+  ITEM_GROUP_LABEL,
+  PANEL,
+};

@@ -1,0 +1,180 @@
+{
+  "name": "@lynstack/gom-core",
+  "version": "0.0.0",
+  "description": "The framework-free core of Gốm, the design system of the lynstack apps: tokens, themes, recipes, and the DOM utilities the components share.",
+  "keywords": [
+    "ark-ui",
+    "design-system",
+    "recipes",
+    "tailwind",
+    "tokens"
+  ],
+  "homepage": "https://lynstack.github.io/gom/",
+  "bugs": "https://github.com/lynstack/gom/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lynstack/gom.git",
+    "directory": "packages/core"
+  },
+  "license": "MIT",
+  "author": "Tim Phan",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "imports": {
+    "#src/*": "./src/*"
+  },
+  "exports": {
+    "./announce": {
+      "types": "./dist/announce/announce.d.ts",
+      "default": "./dist/announce/announce.js"
+    },
+    "./avatar": {
+      "types": "./dist/avatar/avatar.d.ts",
+      "default": "./dist/avatar/avatar.js"
+    },
+    "./badge": {
+      "types": "./dist/badge/badge.d.ts",
+      "default": "./dist/badge/badge.js"
+    },
+    "./banner": {
+      "types": "./dist/banner/banner.d.ts",
+      "default": "./dist/banner/banner.js"
+    },
+    "./button": {
+      "types": "./dist/button/button.d.ts",
+      "default": "./dist/button/button.js"
+    },
+    "./card": {
+      "types": "./dist/card/card.d.ts",
+      "default": "./dist/card/card.js"
+    },
+    "./checkbox": {
+      "types": "./dist/checkbox/checkbox.d.ts",
+      "default": "./dist/checkbox/checkbox.js"
+    },
+    "./color": {
+      "types": "./dist/color/color.d.ts",
+      "default": "./dist/color/color.js"
+    },
+    "./dialog": {
+      "types": "./dist/dialog/dialog.d.ts",
+      "default": "./dist/dialog/dialog.js"
+    },
+    "./focus": {
+      "types": "./dist/focus/focus.d.ts",
+      "default": "./dist/focus/focus.js"
+    },
+    "./icon-button": {
+      "types": "./dist/icon-button/icon-button.d.ts",
+      "default": "./dist/icon-button/icon-button.js"
+    },
+    "./menu": {
+      "types": "./dist/menu/menu.d.ts",
+      "default": "./dist/menu/menu.js"
+    },
+    "./popover": {
+      "types": "./dist/popover/popover.d.ts",
+      "default": "./dist/popover/popover.js"
+    },
+    "./radio-group": {
+      "types": "./dist/radio-group/radio-group.d.ts",
+      "default": "./dist/radio-group/radio-group.js"
+    },
+    "./roving-focus": {
+      "types": "./dist/roving-focus/roving-focus.d.ts",
+      "default": "./dist/roving-focus/roving-focus.js"
+    },
+    "./scroll": {
+      "types": "./dist/scroll/scroll.d.ts",
+      "default": "./dist/scroll/scroll.js"
+    },
+    "./segmented-control": {
+      "types": "./dist/segmented-control/segmented-control.d.ts",
+      "default": "./dist/segmented-control/segmented-control.js"
+    },
+    "./select": {
+      "types": "./dist/select/select.d.ts",
+      "default": "./dist/select/select.js"
+    },
+    "./sheet": {
+      "types": "./dist/sheet/sheet.d.ts",
+      "default": "./dist/sheet/sheet.js"
+    },
+    "./skeleton": {
+      "types": "./dist/skeleton/skeleton.d.ts",
+      "default": "./dist/skeleton/skeleton.js"
+    },
+    "./spinner": {
+      "types": "./dist/spinner/spinner.d.ts",
+      "default": "./dist/spinner/spinner.js"
+    },
+    "./status-screen": {
+      "types": "./dist/status-screen/status-screen.d.ts",
+      "default": "./dist/status-screen/status-screen.js"
+    },
+    "./switch": {
+      "types": "./dist/switch/switch.d.ts",
+      "default": "./dist/switch/switch.js"
+    },
+    "./tabs": {
+      "types": "./dist/tabs/tabs.d.ts",
+      "default": "./dist/tabs/tabs.js"
+    },
+    "./text-field": {
+      "types": "./dist/text-field/text-field.d.ts",
+      "default": "./dist/text-field/text-field.js"
+    },
+    "./textarea": {
+      "types": "./dist/textarea/textarea.d.ts",
+      "default": "./dist/textarea/textarea.js"
+    },
+    "./toast": {
+      "types": "./dist/toast/toast.d.ts",
+      "default": "./dist/toast/toast.js"
+    },
+    "./toggle-button": {
+      "types": "./dist/toggle-button/toggle-button.d.ts",
+      "default": "./dist/toggle-button/toggle-button.js"
+    },
+    "./toolbar": {
+      "types": "./dist/toolbar/toolbar.d.ts",
+      "default": "./dist/toolbar/toolbar.js"
+    },
+    "./tooltip": {
+      "types": "./dist/tooltip/tooltip.d.ts",
+      "default": "./dist/tooltip/tooltip.js"
+    },
+    "./styles.css": "./styles.css",
+    "./themes/jade.css": "./themes/jade.css",
+    "./themes/violet.css": "./themes/violet.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "styles.css",
+    "themes",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.build.json --noEmit",
+    "lint": "oxlint",
+    "prepack": "pnpm build"
+  },
+  "dependencies": {
+    "@lynstack/class-recipe": "^2.0.0"
+  },
+  "devDependencies": {
+    "@gom/vitest-config": "workspace:*",
+    "tailwindcss": "catalog:",
+    "vitest": "catalog:"
+  },
+  "peerDependencies": {
+    "tailwindcss": "^4.3.5"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

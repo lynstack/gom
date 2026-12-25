@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "allowImportingTsExtensions": true,
+    // The build reads its entries in `exports` of package.json.
+    "resolveJsonModule": true,
+    // For the tests, which read stylesheets and sources through the test
+    // tooling. The sources themselves are checked as an app loads them,
+    // without Node.js, by tsconfig.build.json.
+    "lib": ["ES2023", "DOM"],
+    "types": ["node"]
+  },
+  "include": ["src", "*.config.ts"]
+}

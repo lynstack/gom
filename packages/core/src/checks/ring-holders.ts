@@ -1,0 +1,36 @@
+import type { Holders } from "./ring-checks.ts";
+
+/**
+ * For each recipe of several parts, each part that draws the focus ring
+ * with the parts that hold it on the page, the nearest first: what the
+ * classes of a recipe cannot say, and the ring's ground depends on. The
+ * recipes' test reads it with the classes (`ring-checks.ts`), and fails
+ * for a ring that is not here, and for a name that is no part.
+ */
+const RING_HOLDERS: Readonly<Record<string, Holders>> = {
+  bannerRecipe: { closeTrigger: ["root"] },
+  checkboxRecipe: { control: ["root"] },
+  dialogRecipe: { body: ["content"], closeTrigger: ["header", "content"] },
+  menuRecipe: { item: ["content"] },
+  popoverRecipe: { body: ["content"] },
+  radioGroupRecipe: {
+    item: ["list", "root"],
+    itemControl: ["item", "list", "root"],
+  },
+  segmentedControlRecipe: { list: ["root"] },
+  selectRecipe: { item: ["content"], trigger: ["root"] },
+  sheetRecipe: { body: ["content"], closeTrigger: ["header", "content"] },
+  statusScreenRecipe: { title: ["root"] },
+  switchRecipe: { control: ["root"] },
+  tabsRecipe: { content: ["root"], trigger: ["list", "root"] },
+  textFieldRecipe: { input: ["root"] },
+  textareaRecipe: { textarea: ["root"] },
+  toastRecipe: {
+    actionTrigger: ["body", "root"],
+    clearTrigger: ["group"],
+    closeTrigger: ["root"],
+    root: ["group"],
+  },
+};
+
+export { RING_HOLDERS };

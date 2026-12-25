@@ -1,0 +1,67 @@
+/**
+ * The classes that a button and an icon button share: what makes an
+ * element a control that is pressed, and the look of each variant that
+ * both have. The measures of a button, those of one that shows an icon
+ * alone and the weight of a button's words are here too, for a recipe
+ * that is a button of another kind, and for a part of another recipe
+ * that is a button and moves as well.
+ */
+
+/**
+ * A control that is pressed, but for what changes over time: its edge,
+ * its focus ring, how it gives under a press and how it shows as
+ * disabled, for the attribute and for `aria-disabled="true"`. It is
+ * 44 px wide at least on a coarse pointer. A part that moves as well
+ * takes it with a transition of its own.
+ */
+const PRESSED =
+  "inline-flex cursor-pointer items-center justify-center border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 motion-safe:not-aria-disabled:active:scale-97 pointer-coarse:min-w-11";
+
+/** A control that is pressed: its colors change over 150 ms, and it gives under a press over 120 ms. */
+const PRESSABLE: string = [
+  PRESSED,
+  "[transition:color_150ms,background-color_150ms,border-color_150ms,scale_120ms_ease-out]",
+].join(" ");
+
+/** The words of a button: in the middle, at weight 500. */
+const WORDS = "text-center font-medium";
+
+/** The measures of a button of each size: 28, 32, 40 or 48 px at least, and 44 px at least on a coarse pointer. */
+const SIZES = {
+  lg: "min-h-12 gap-2 rounded-xl px-5 py-2.5 text-base",
+  md: "min-h-10 gap-2 rounded-lg px-4 py-2 text-sm pointer-coarse:min-h-11",
+  sm: "min-h-8 gap-1.5 rounded-md px-3 py-1 text-sm pointer-coarse:min-h-11",
+  xs: "min-h-7 gap-1 rounded-sm px-2 py-1 text-xs/4.5 pointer-coarse:min-h-11",
+} as const;
+
+/**
+ * The measures of a button that shows an icon alone, of each size: a
+ * square of 28, 32, 40 or 48 px that never stretches, and 44 px at least
+ * each way on a coarse pointer.
+ */
+const SQUARES = {
+  lg: "size-12 shrink-0 rounded-xl",
+  md: "size-10 shrink-0 rounded-lg pointer-coarse:size-11",
+  sm: "size-8 shrink-0 rounded-md pointer-coarse:size-11",
+  xs: "size-7 shrink-0 rounded-sm pointer-coarse:size-11",
+} as const;
+
+/**
+ * The look of each variant, at rest and hovered. Each has an edge,
+ * transparent on all but `outline`, so that forced colors draws every
+ * one as a button.
+ */
+const LOOKS = {
+  destructive:
+    "border-transparent bg-destructive text-destructive-foreground hover:bg-destructive/90",
+  ghost:
+    "border-transparent text-muted-foreground hover:bg-accent hover:text-accent-foreground",
+  outline:
+    "border-input bg-card text-foreground hover:bg-accent hover:text-accent-foreground",
+  primary:
+    "border-transparent bg-primary text-primary-foreground hover:bg-primary/90",
+  secondary:
+    "border-transparent bg-secondary text-secondary-foreground hover:bg-accent hover:text-accent-foreground",
+} as const;
+
+export { LOOKS, PRESSABLE, PRESSED, SIZES, SQUARES, WORDS };
