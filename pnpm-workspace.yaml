@@ -1,0 +1,31 @@
+packages:
+  - packages/*
+  - apps/*
+  - tooling/*
+saveExact: true
+
+# Install only releases at least a day old (docs/conventions.md,
+# "Dependencies"). Set explicitly, it is strict: pnpm refuses a newer
+# release instead of excluding it. The owner's own packages are exempt.
+minimumReleaseAge: 1440
+minimumReleaseAgeExclude:
+  - "@lynstack/*"
+
+# One version of each dependency that several packages share: a package
+# names it as `catalog:`.
+catalog:
+  "@tailwindcss/node": 4.3.5
+  "@tailwindcss/oxide": 4.3.5
+  "@tailwindcss/turbopack": 4.3.5
+  "@tailwindcss/vite": 4.3.5
+  "@testing-library/dom": 10.4.2
+  "@testing-library/jest-dom": 8.0.0
+  "@testing-library/react": 16.3.3
+  "@types/node": 26.6.12
+  "@types/react": 19.3.4
+  "@types/react-dom": 19.3.0
+  react: 19.3.1
+  react-dom: 19.3.1
+  tailwindcss: 4.3.5
+  typescript: 7.1.2
+  vitest: 5.1.2

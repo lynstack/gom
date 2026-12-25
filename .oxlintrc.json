@@ -1,0 +1,164 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["eslint", "typescript", "unicorn", "oxc", "import", "promise"],
+  "options": {
+    "typeAware": true,
+    "reportUnusedDisableDirectives": "error"
+  },
+  // Every stable category. The nursery holds rules still in development.
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error",
+    "pedantic": "error",
+    "perf": "error",
+    "style": "error",
+    "restriction": "error"
+  },
+  "rules": {
+    // A comment wraps at 80 columns: only its first line starts a sentence.
+    "eslint/capitalized-comments": [
+      "error",
+      "always",
+      { "ignoreConsecutiveComments": true }
+    ],
+    "eslint/func-style": [
+      "error",
+      "declaration",
+      { "allowArrowFunctions": true }
+    ],
+    "eslint/no-duplicate-imports": [
+      "error",
+      { "allowSeparateTypeImports": true }
+    ],
+    "eslint/no-magic-numbers": [
+      "error",
+      {
+        "ignore": [0, 1],
+        "ignoreArrayIndexes": true,
+        "ignoreDefaultValues": true,
+        // A type that is a union of numbers has to write them.
+        "ignoreNumericLiteralTypes": true
+      }
+    ],
+    "eslint/no-use-before-define": ["error", { "functions": false }],
+    "eslint/one-var": ["error", "never"],
+    // Imports are grouped, with a blank line between groups: packages
+    // first, then the modules of this repository. Each group is sorted on
+    // its own.
+    "eslint/sort-imports": ["error", { "allowSeparatedGroups": true }],
+    "typescript/no-confusing-void-expression": [
+      "error",
+      { "ignoreArrowShorthand": true }
+    ],
+    "typescript/prefer-readonly-parameter-types": [
+      "error",
+      {
+        // The types that cannot be read-only, each by its name. A
+        // parameter of any other type is.
+        "allow": [
+          // ReadonlyMap is read-only although it has methods.
+          { "from": "lib", "name": ["ReadonlyMap"] },
+          // A promise settles once and holds nothing to write, although
+          // it has methods: what Next.js hands a page for its address.
+          { "from": "lib", "name": ["Promise"] },
+          // React writes none of its own types as read-only: what a
+          // component draws, and the events it is handed.
+          {
+            "from": "package",
+            "package": "react",
+            "name": ["MouseEvent", "ReactNode", "RefObject", "SyntheticEvent"]
+          },
+          // The props of a component are those of its element, which
+          // React declares. Its own are each declared `readonly`.
+          {
+            "from": "file",
+            "name": [
+              "BadgeProps",
+              "ButtonProps",
+              "CardProps",
+              "TextFieldProps",
+              "IconButtonProps",
+              "TextareaProps",
+              "ToggleButtonProps"
+            ]
+          },
+          // What a browser test is handed: the page, by Playwright, and
+          // the page's own elements, by the browser.
+          { "from": "package", "package": "playwright-core", "name": ["Page"] },
+          { "from": "lib", "name": ["DOMRect", "Element"] },
+          // The browser writes none of its events as read-only: the
+          // press of a key that a component hands the app as it is.
+          { "from": "lib", "name": ["KeyboardEvent"] }
+        ]
+      }
+    ],
+
+    // Each rule below contradicts another enabled rule, which wins.
+    // import/no-default-export: a module exports names.
+    "import/no-named-export": "off",
+    "import/prefer-default-export": "off",
+    // unicorn/no-null: TypeScript models absent values as undefined.
+    "eslint/no-undefined": "off",
+    // unicorn/no-useless-undefined: an absent value is left out.
+    "eslint/init-declarations": "off",
+    // unicorn/prefer-ternary: a conditional value stays an expression.
+    "eslint/no-ternary": "off",
+
+    // These forbid syntax that the ES2022 target supports.
+    "oxc/no-async-await": "off",
+    "oxc/no-optional-chaining": "off",
+    "oxc/no-rest-spread-properties": "off"
+  },
+  "overrides": [
+    {
+      // The tools load their configuration from a default export.
+      "files": ["**/*.config.ts"],
+      "rules": { "import/no-default-export": "off" }
+    },
+    {
+      // The scripts and the tooling are Node.js programs that run outside
+      // any published package, so each imports what they share from
+      // scripts/shared or from its own folder.
+      "files": ["scripts/**/*.ts", "tooling/**/*.ts", "vitest.config.ts"],
+      "rules": {
+        "import/no-nodejs-modules": "off",
+        "import/no-relative-parent-imports": "off",
+        // The matchers of Testing Library are added by importing them.
+        "import/no-unassigned-import": [
+          "error",
+          { "allow": ["@testing-library/jest-dom/vitest"] }
+        ]
+      }
+    },
+    {
+      "files": ["**/*.test.ts", "**/*.test.tsx"],
+      "rules": {
+        // A suite is one function that holds every test of its subject,
+        // which no size limit for functions can allow.
+        "eslint/max-lines-per-function": "off",
+        "eslint/max-statements": "off",
+        // A test file holds every test of its module, whatever its length.
+        "eslint/max-lines": "off",
+        // A test's inputs are written in the order that reads best.
+        "eslint/sort-keys": "off",
+        "eslint/no-magic-numbers": "off",
+        // node:test runs a test that is declared at the top of a file, and
+        // reports the one that fails: its promise needs no handler.
+        "typescript/no-floating-promises": [
+          "error",
+          {
+            "allowForKnownSafeCalls": [
+              { "from": "package", "package": "node:test", "name": ["test"] }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  // api holds generated declarations. The fixtures are tests written to
+  // fail, each for breaking one rule.
+  "ignorePatterns": ["dist", "api", "tooling/vitest-config/fixtures"],
+  "env": {
+    "builtin": true
+  }
+}

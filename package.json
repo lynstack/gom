@@ -1,0 +1,54 @@
+{
+  "name": "lynstack-gom",
+  "private": true,
+  "description": "Gốm, the design system of the lynstack apps: tokens, themes, recipes, and components.",
+  "license": "MIT",
+  "author": "Tim Phan",
+  "type": "module",
+  "scripts": {
+    "build": "pnpm --recursive build",
+    "check": "pnpm registry && pnpm build && pnpm api && pnpm directives && pnpm packed && pnpm test && pnpm docs:check && pnpm typecheck && pnpm lint && pnpm format:check",
+    "api": "node scripts/api/main.ts",
+    "directives": "node scripts/directives/main.ts",
+    "packed": "node scripts/packed/main.ts",
+    "registry": "node scripts/registry/main.ts",
+    "test": "vitest run && pnpm test:tools",
+    "test:tools": "node --test \"scripts/**/*.test.ts\" \"tooling/**/*.test.ts\"",
+    "test:watch": "vitest",
+    "test:changed": "vitest run --changed",
+    "docs:check": "node scripts/docs/main.ts",
+    "typecheck": "tsc -p scripts/tsconfig.json && tsc -p tooling/vitest-config/tsconfig.json && pnpm --recursive typecheck",
+    "lint": "oxlint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "site": "pnpm build && pnpm --filter @gom/site start",
+    "test:browser": "pnpm build && pnpm --filter @gom/site test:browser",
+    "changeset": "changeset",
+    "release:version": "changeset version",
+    "release:pack": "node scripts/release/main.ts"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/core": "0.18.5",
+    "@changesets/cli": "3.2.0",
+    "@gom/vitest-config": "workspace:*",
+    "@tailwindcss/node": "catalog:",
+    "@tailwindcss/oxide": "catalog:",
+    "@types/node": "catalog:",
+    "oxlint": "1.98.0",
+    "oxlint-tsgolint": "7.1.2000",
+    "prettier": "3.10.3",
+    "publint": "0.3.25",
+    "tailwindcss": "catalog:",
+    "tsdown": "0.23.11",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "26.15.1",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.30.1"
+}

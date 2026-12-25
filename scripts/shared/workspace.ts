@@ -1,0 +1,35 @@
+import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import path from "node:path";
+import { readdirSync } from "node:fs";
+
+import type { Dirent } from "node:fs";
+
+/** The root of the repository. */
+const root = fileURLToPath(new URL("../../", import.meta.url));
+
+/** The folder that holds the packages that are published. */
+const packagesFolder = path.join(root, "packages");
+
+/** The folder name of each package in `packages`, such as `core`. */
+function packageFolders(): readonly string[] {
+  return readdirSync(packagesFolder, { withFileTypes: true })
+    .filter((entry: Readonly<Dirent>) => entry.isDirectory())
+    .map((entry: Readonly<Dirent>) => entry.name);
+}
+
+/**
+ * The Markdown files of the repository, by their path from the root: those
+ * that git tracks and those it would track once added.
+ */
+function markdownFiles(): readonly string[] {
+  return execFileSync(
+    "git",
+    ["ls-files", "--cached", "--others", "--exclude-standard", "--", "*.md"],
+    { cwd: root, encoding: "utf8" },
+  )
+    .split("\n")
+    .filter((file: string) => file !== "");
+}
+
+export { markdownFiles, packageFolders, packagesFolder, root };

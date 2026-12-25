@@ -1,0 +1,53 @@
+{
+  "$schema": "../../node_modules/oxlint/configuration_schema.json",
+  // The rules for the tests that run on vitest: no test left focused or
+  // skipped, no assertion behind a condition, a title that says what
+  // holds. A package extends this file, and names the vitest plugin among
+  // its plugins.
+  "rules": {
+    "vitest/prefer-expect-assertions": [
+      "error",
+      { "onlyFunctionsWithAsyncKeyword": true }
+    ],
+    "vitest/valid-title": ["error", { "allowArguments": true }],
+    // A snapshot of markup or of classes fails for any change and is
+    // updated without being read: assert what must hold.
+    "vitest/no-restricted-matchers": [
+      "error",
+      {
+        "toMatchInlineSnapshot": "Assert what must hold instead of a snapshot.",
+        "toMatchSnapshot": "Assert what must hold instead of a snapshot."
+      }
+    ],
+    // vitest/prefer-called-once: one call is asserted by its own matcher.
+    "vitest/prefer-called-times": "off",
+    // vitest/prefer-importing-vitest-globals: tests import what they use.
+    "vitest/no-importing-vitest-globals": "off",
+    // vitest/prefer-strict-boolean-matchers: booleans are compared exactly.
+    "vitest/prefer-to-be-falsy": "off",
+    "vitest/prefer-to-be-truthy": "off",
+    // A time limit fails on a busy machine for no fault of the test: the
+    // default stands, and a slow test is reported instead.
+    "vitest/require-test-timeout": "off"
+  },
+  "overrides": [
+    {
+      // A test never waits in real time: it fakes the timers and advances
+      // them, so it takes no longer on a busy machine.
+      "files": ["**/*.test.ts", "**/*.test.tsx"],
+      "rules": {
+        "eslint/no-restricted-globals": [
+          "error",
+          {
+            "name": "setTimeout",
+            "message": "A test does not wait in real time: use vi.useFakeTimers() and advance the clock."
+          },
+          {
+            "name": "setInterval",
+            "message": "A test does not wait in real time: use vi.useFakeTimers() and advance the clock."
+          }
+        ]
+      }
+    }
+  ]
+}

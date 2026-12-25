@@ -1,0 +1,37 @@
+{
+  "$schema": "../../node_modules/oxlint/configuration_schema.json",
+  // The rules for the files that hold JSX. A package or an app extends
+  // this file, and names the react and jsx-a11y plugins among its plugins.
+  "rules": {
+    // JSX is in the TypeScript files.
+    "react/jsx-filename-extension": ["error", { "extensions": [".tsx"] }],
+    // A component passes on what its element takes.
+    "react/jsx-props-no-spreading": ["error", { "html": "ignore" }],
+    // A part of Ark UI is imported by its component, so that an app loads
+    // only the components it imports.
+    "eslint/no-restricted-imports": [
+      "error",
+      {
+        "paths": [
+          {
+            "name": "@ark-ui/react",
+            "message": "Import a part of Ark UI by its component, as @ark-ui/react/dialog."
+          }
+        ]
+      }
+    ],
+
+    // Each rule below contradicts how the components are built.
+    // The automatic runtime imports what JSX needs.
+    "react/react-in-jsx-scope": "off",
+    // An entry exports its recipe beside its component, so that an app
+    // imports both from one path.
+    "react/only-export-components": "off",
+    // A component takes `className`, for the layout that its recipe
+    // leaves to the app.
+    "react/forbid-component-props": "off",
+    // A button's type is a prop, whose type allows the three values and
+    // which is `button` when left out.
+    "react/button-has-type": "off"
+  }
+}

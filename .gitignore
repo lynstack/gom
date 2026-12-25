@@ -1,0 +1,21 @@
+.DS_Store
+.idea/
+.claude/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+*.swp
+
+node_modules/
+dist/
+.next/
+out/
+next-env.d.ts
+coverage/
+*.tgz
+*.log
+*.tsbuildinfo
+
+# What the browser tests leave behind.
+test-results/
+playwright-report/
