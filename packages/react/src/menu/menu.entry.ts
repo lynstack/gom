@@ -1,0 +1,21 @@
+/**
+ * What your app imports as `@lynstack/gom-react/menu`: Menu, a client
+ * component, and its recipe, which a Server Component can call too. This
+ * module has no `"use client"`, which would make the recipe client-only.
+ */
+export { Menu } from "./menu.tsx";
+export type { MenuProps } from "./menu.tsx";
+export { MenuGroup } from "./menu-group.tsx";
+export type { MenuGroupProps } from "./menu-group.tsx";
+export { MenuItem } from "./menu-item.tsx";
+export type { MenuItemProps } from "./menu-item.tsx";
+export { MenuRadioGroup } from "./menu-radio-group.tsx";
+export type { MenuRadioGroupProps } from "./menu-radio-group.tsx";
+export { MenuRadioItem } from "./menu-radio-item.tsx";
+export type { MenuRadioItemProps } from "./menu-radio-item.tsx";
+export { MenuSeparator } from "./menu-separator.tsx";
+export type { MenuSeparatorProps } from "./menu-separator.tsx";
+export { MenuSub } from "./menu-sub.tsx";
+export type { MenuSubProps } from "./menu-sub.tsx";
+export { menuRecipe } from "@lynstack/gom-core/menu";
+export type { MenuItemVariant } from "@lynstack/gom-core/menu";

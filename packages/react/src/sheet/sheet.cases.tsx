@@ -1,0 +1,15 @@
+import { caseOf, exampleOf } from "#src/shared/cases.ts";
+import type { Cases } from "#src/shared/cases.ts";
+import { SheetKeptOpen } from "./examples/kept-open.tsx";
+import { SheetList } from "./examples/list.tsx";
+import { SheetLongBody } from "./examples/long-body.tsx";
+import { SheetLongForm } from "./examples/long-form.tsx";
+
+const cases: Cases = [
+  exampleOf("list", <SheetList />),
+  caseOf("long-body", <SheetLongBody />),
+  exampleOf("long-form", <SheetLongForm />),
+  caseOf("kept-open", <SheetKeptOpen />),
+];
+
+export { cases };
