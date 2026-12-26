@@ -1,0 +1,41 @@
+{
+  "$schema": "../../node_modules/oxlint/configuration_schema.json",
+  "extends": [
+    "../../.oxlintrc.json",
+    "../../tooling/lint/react.json",
+    "../../tooling/vitest-config/oxlint.json"
+  ],
+  "plugins": [
+    "eslint",
+    "typescript",
+    "unicorn",
+    "oxc",
+    "import",
+    "promise",
+    "react",
+    "jsx-a11y",
+    "vitest"
+  ],
+  "rules": {
+    // A component holds no words: each one is a prop.
+    "react/jsx-no-literals": "error"
+  },
+  "overrides": [
+    {
+      // A case, an example and a test draw a component as an app does,
+      // with words.
+      "files": [
+        "src/**/*.cases.tsx",
+        "src/**/*.test.tsx",
+        "src/**/examples/*.tsx"
+      ],
+      "rules": { "react/jsx-no-literals": "off" }
+    },
+    {
+      // The one module of the binding that logs: a warning, in
+      // development, for a component used in a way that shows nothing.
+      "files": ["src/shared/dev-warning.ts"],
+      "rules": { "eslint/no-console": ["error", { "allow": ["warn"] }] }
+    }
+  ]
+}

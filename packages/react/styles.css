@@ -1,0 +1,12 @@
+/*
+ * The stylesheet of Gốm for a React app, which imports it after Tailwind,
+ * then one theme:
+ *
+ *   @import "tailwindcss";
+ *   @import "@lynstack/gom-react/styles.css";
+ *   @import "@lynstack/gom-react/themes/jade.css";
+ */
+@import "@lynstack/gom-core/styles.css";
+
+/* The classes that the components write themselves, in their built modules. */
+@source "./dist/**/*.js";
