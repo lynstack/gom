@@ -1,0 +1,154 @@
+/**
+ * What a Markdown file holds that is written from the sources. A page of
+ * the docs holds the code of an example, in
+ * `<Example name="button/sizes">`, the props of a component, in
+ * `<Props of="ButtonProps">`, and the line that imports a component, in
+ * `<Import of="button">`. A file that GitHub draws, a README, holds the
+ * list of the components, between `<!-- components -->` and
+ * `<!-- /components -->`, and the entries of a package, between
+ * `<!-- entries of="@lynstack/gom-core" -->` and `<!-- /entries -->`: a
+ * comment, which GitHub does not draw. A file holds them as text, so that
+ * it reads whole on its own, and the docs checker keeps each equal to its
+ * source.
+ */
+
+/** Where the text of a region comes from. */
+interface Sources {
+  /** The source of the example `name`, `button/sizes`, or nothing when no file is one. */
+  readonly example: (name: string) => string | undefined;
+  /** The line that imports the components of the entry `name`, `button`, or nothing when the binding has no such entry. */
+  readonly imported: (name: string) => string | undefined;
+  /** The table of the props that the interface `name` declares, or nothing when no source declares it. */
+  readonly props: (name: string) => string | undefined;
+  /** The components, each as a link to its page from the file that holds the list. */
+  readonly components: () => string;
+  /** The table of the entries of the package `name`, `@lynstack/gom-core`, or nothing when the repository has no such package. */
+  readonly entries: (name: string) => string | undefined;
+}
+
+/** Code as a page holds it: the source of an example, or the line of an import. */
+function fenced(source: string): string {
+  return `\`\`\`tsx\n${source.trimEnd()}\n\`\`\``;
+}
+
+/** What a region is written with, by its tag: the attribute that names its source, how its text is read, and what is said when there is none. */
+const REGIONS: Readonly<
+  Record<
+    string,
+    {
+      readonly attribute: string;
+      readonly body: (sources: Sources, named: string) => string | undefined;
+      readonly missing: (named: string) => string;
+    }
+  >
+> = {
+  Example: {
+    attribute: "name",
+    body: (sources: Sources, named: string) =>
+      sources.example(named)?.replace(/[\s\S]*/u, fenced),
+    missing: (named: string) => `no example is named ${named}`,
+  },
+  Import: {
+    attribute: "of",
+    body: (sources: Sources, named: string) =>
+      sources.imported(named)?.replace(/[\s\S]*/u, fenced),
+    missing: (named: string) => `no entry of the binding is named ${named}`,
+  },
+  Props: {
+    attribute: "of",
+    body: (sources: Sources, named: string) => sources.props(named),
+    missing: (named: string) => `no source declares the props ${named}`,
+  },
+};
+
+/** What a list is written with, by its name in the comment that opens it: how its text is read, and what is said when there is none. */
+const LISTS: Readonly<
+  Record<
+    string,
+    {
+      readonly body: (sources: Sources, named: string) => string | undefined;
+      readonly missing: (named: string) => string;
+    }
+  >
+> = {
+  components: {
+    body: (sources: Sources) => sources.components(),
+    missing: () => "the components cannot be listed",
+  },
+  entries: {
+    body: (sources: Sources, named: string) => sources.entries(named),
+    missing: (named: string) => `no package is named ${named}`,
+  },
+};
+
+/** A page with its regions written from the sources, and what could not be written. */
+interface Written {
+  readonly problems: readonly string[];
+  readonly text: string;
+}
+
+const REGION =
+  /<(?<tag>Example|Import|Props) (?:name|of)="(?<named>[^"]+)">\n(?:(?!<\/\k<tag>>)[\s\S])*<\/\k<tag>>/gu;
+
+const LIST =
+  /<!-- (?<tag>components|entries)(?<attribute>(?: of="[^"]+")?) -->\n(?:(?!<!-- \/\k<tag> -->)[\s\S])*<!-- \/\k<tag> -->/gu;
+
+/** `page` with each of its regions written from `sources`, and one line for each whose source is missing. */
+function withRegions(page: string, sources: Sources): Written {
+  const problems: string[] = [];
+  const text = page.replaceAll(
+    REGION,
+    (region: string, tag: string, named: string) => {
+      const kind = REGIONS[tag];
+      const body = kind?.body(sources, named);
+      if (kind === undefined || body === undefined) {
+        problems.push(kind?.missing(named) ?? `no region is a ${tag}`);
+        return region;
+      }
+      return `<${tag} ${kind.attribute}="${named}">\n\n${body}\n\n</${tag}>`;
+    },
+  );
+  return { problems, text };
+}
+
+/** `page` with each of its lists written from `sources`, and one line for each whose source is missing. */
+function withLists(page: string, sources: Sources): Written {
+  const problems: string[] = [];
+  const text = page.replaceAll(
+    LIST,
+    (list: string, tag: string, attribute: string) => {
+      const named =
+        /of="(?<named>[^"]+)"/u.exec(attribute)?.groups?.["named"] ?? "";
+      const kind = LISTS[tag];
+      const body = kind?.body(sources, named);
+      if (kind === undefined || body === undefined) {
+        problems.push(kind?.missing(named) ?? `no list is of ${tag}`);
+        return list;
+      }
+      return `<!-- ${tag}${attribute} -->\n\n${body}\n\n<!-- /${tag} -->`;
+    },
+  );
+  return { problems, text };
+}
+
+/**
+ * The Markdown `page` with each of its regions and of its lists written
+ * from `sources`, and one line for each whose source is missing, which is
+ * left as it was.
+ */
+function written(page: string, sources: Sources): Written {
+  const regions = withRegions(page, sources);
+  const lists = withLists(regions.text, sources);
+  return {
+    problems: [...regions.problems, ...lists.problems],
+    text: lists.text,
+  };
+}
+
+/** Whether the Markdown `page` holds anything that is written from the sources: a region or a list. */
+function holdsSources(page: string): boolean {
+  return page.search(REGION) >= 0 || page.search(LIST) >= 0;
+}
+
+export { holdsSources, written };
+export type { Sources, Written };
