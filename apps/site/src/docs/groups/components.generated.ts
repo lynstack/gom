@@ -1,0 +1,91 @@
+// Written by `pnpm registry --update` from what is on disk, and compared by
+// `pnpm check`. It is not edited by hand.
+import type { DocGroup } from "@/docs/doc-page.ts";
+
+import Avatar from "@docs/components/avatar.md";
+import Badge from "@docs/components/badge.md";
+import Banner from "@docs/components/banner.md";
+import Button from "@docs/components/button.md";
+import Card from "@docs/components/card.md";
+import Checkbox from "@docs/components/checkbox.md";
+import Dialog from "@docs/components/dialog.md";
+import IconButton from "@docs/components/icon-button.md";
+import Menu from "@docs/components/menu.md";
+import Popover from "@docs/components/popover.md";
+import RadioGroup from "@docs/components/radio-group.md";
+import SegmentedControl from "@docs/components/segmented-control.md";
+import Select from "@docs/components/select.md";
+import Sheet from "@docs/components/sheet.md";
+import Skeleton from "@docs/components/skeleton.md";
+import Spinner from "@docs/components/spinner.md";
+import StatusScreen from "@docs/components/status-screen.md";
+import Switch from "@docs/components/switch.md";
+import Tabs from "@docs/components/tabs.md";
+import TextField from "@docs/components/text-field.md";
+import Textarea from "@docs/components/textarea.md";
+import Toast from "@docs/components/toast.md";
+import ToggleButton from "@docs/components/toggle-button.md";
+import Toolbar from "@docs/components/toolbar.md";
+import Tooltip from "@docs/components/tooltip.md";
+
+/**
+ * The pages of the components, each group under its heading, in the
+ * order that `components-order.ts` gives them.
+ */
+const COMPONENT_GROUPS: readonly DocGroup[] = [
+  {
+    name: "Actions",
+    pages: [
+      { Content: Button, slug: "components/button" },
+      { Content: IconButton, slug: "components/icon-button" },
+      { Content: ToggleButton, slug: "components/toggle-button" },
+      { Content: Toolbar, slug: "components/toolbar" },
+    ],
+  },
+  {
+    name: "Forms",
+    pages: [
+      { Content: TextField, slug: "components/text-field" },
+      { Content: Textarea, slug: "components/textarea" },
+      { Content: Checkbox, slug: "components/checkbox" },
+      { Content: RadioGroup, slug: "components/radio-group" },
+      { Content: Select, slug: "components/select" },
+      { Content: SegmentedControl, slug: "components/segmented-control" },
+      { Content: Switch, slug: "components/switch" },
+    ],
+  },
+  {
+    name: "Feedback",
+    pages: [
+      { Content: Banner, slug: "components/banner" },
+      { Content: Toast, slug: "components/toast" },
+      { Content: Spinner, slug: "components/spinner" },
+      { Content: Skeleton, slug: "components/skeleton" },
+      { Content: StatusScreen, slug: "components/status-screen" },
+    ],
+  },
+  {
+    name: "Overlays",
+    pages: [
+      { Content: Dialog, slug: "components/dialog" },
+      { Content: Sheet, slug: "components/sheet" },
+      { Content: Popover, slug: "components/popover" },
+      { Content: Menu, slug: "components/menu" },
+      { Content: Tooltip, slug: "components/tooltip" },
+    ],
+  },
+  {
+    name: "Data display",
+    pages: [
+      { Content: Avatar, slug: "components/avatar" },
+      { Content: Badge, slug: "components/badge" },
+      { Content: Card, slug: "components/card" },
+    ],
+  },
+  {
+    name: "Navigation",
+    pages: [{ Content: Tabs, slug: "components/tabs" }],
+  },
+];
+
+export { COMPONENT_GROUPS };

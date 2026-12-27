@@ -1,0 +1,36 @@
+/* What a host's stylesheet holds: Tailwind, the library, its fonts. A page links the theme it is drawn in. */
+@import "tailwindcss";
+@import "@lynstack/gom-react/styles.css";
+@import "./fonts.css";
+
+/* The classes that the cases write around a component, for its layout. */
+@source "../../../packages/*/src/*/*.cases.tsx";
+@source "../../../packages/*/src/*/examples/*.tsx";
+
+/*
+ * The colors of code. Each is a token of the theme, so code is drawn in
+ * the page's theme and scheme, at a contrast the themes are measured at
+ * on a card.
+ */
+:root {
+  --code-foreground: var(--foreground);
+  --code-token-keyword: var(--primary);
+  --code-token-constant: var(--primary);
+  --code-token-function: var(--foreground);
+  --code-token-parameter: var(--foreground);
+  --code-token-string: var(--destructive);
+  --code-token-string-expression: var(--destructive);
+  --code-token-comment: var(--muted-foreground);
+  --code-token-punctuation: var(--muted-foreground);
+  --code-token-link: var(--primary);
+}
+
+/*
+ * A key of the keyboard, which a page writes as <kbd>: Markdown hands it
+ * on as it is, so it is drawn here, as a key.
+ */
+@layer base {
+  kbd {
+    @apply inline-block min-w-7 rounded-md border border-b-2 border-border bg-card px-1.5 text-center font-mono text-xs/5.5 whitespace-nowrap;
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "$schema": "../../node_modules/oxlint/configuration_schema.json",
+  "extends": ["../../.oxlintrc.json", "../../tooling/lint/react.json"],
+  "plugins": [
+    "eslint",
+    "typescript",
+    "unicorn",
+    "oxc",
+    "import",
+    "promise",
+    "react",
+    "jsx-a11y"
+  ],
+  "rules": {
+    // The site is an app: it owns its words.
+    "react/jsx-no-literals": "off",
+    // A document imports its stylesheet for what it does to the page.
+    "import/no-unassigned-import": ["error", { "allow": ["**/*.css"] }],
+    // The site is built on a server, where it reads the files it shows.
+    "import/no-nodejs-modules": "off"
+  },
+  "overrides": [
+    {
+      // Next.js finds a page, a layout, the screen of a page that failed
+      // or was not found, the files it writes for a search engine, and
+      // its own configuration by their default export.
+      "files": [
+        "src/app/**/page.tsx",
+        "src/app/**/layout.tsx",
+        "src/app/**/error.tsx",
+        "src/app/global-not-found.tsx",
+        "src/app/robots.ts",
+        "src/app/sitemap.ts",
+        "next.config.ts"
+      ],
+      "rules": { "import/no-default-export": "off" }
+    },
+    {
+      // Next.js reads a setting of a route, `dynamic` or `dynamicParams`,
+      // only where it is declared, as `export const`: it cannot be
+      // exported in the list at the end of the module, as every other
+      // name is.
+      "files": [
+        "src/app/**/page.tsx",
+        "src/app/**/layout.tsx",
+        "src/app/**/route.ts",
+        "src/app/**/route.tsx",
+        "src/app/robots.ts",
+        "src/app/sitemap.ts"
+      ],
+      "rules": {
+        "import/exports-last": "off",
+        "import/group-exports": "off"
+      }
+    },
+    {
+      // The two modules that `pnpm registry --update` writes each import
+      // every component, which is what they are for: the limit on what
+      // one module imports is for a module that a person writes.
+      "files": [
+        "src/cases/cases.generated.ts",
+        "src/docs/groups/components.generated.ts"
+      ],
+      "rules": { "import/max-dependencies": "off" }
+    },
+    {
+      // TypeScript reads a declaration of modules by a pattern only in a
+      // file that is a script.
+      "files": ["src/**/*.d.ts"],
+      "rules": { "import/unambiguous": "off" }
+    }
+  ],
+  "ignorePatterns": [".next", "out", "test-results", "next-env.d.ts"]
+}

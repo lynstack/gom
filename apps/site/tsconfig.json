@@ -1,0 +1,31 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "allowImportingTsExtensions": true,
+    // Next.js bundles the app, and its own modules have no `exports`.
+    "module": "preserve",
+    "jsx": "react-jsx",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": ["node"],
+    "plugins": [{ "name": "next" }],
+    "paths": {
+      // The app's own modules, and the cases of the React binding, which
+      // no package exports.
+      "@/*": ["./src/*"],
+      "@cases/*": ["../../packages/react/src/*"],
+      // The color math of the core, for a picture that is drawn where no
+      // stylesheet reaches.
+      "@core/*": ["../../packages/core/src/*"],
+      // The pages of the docs, and what the docs checker knows of Markdown.
+      "@docs/*": ["../../docs/*"],
+      "@scripts/*": ["../../scripts/*"]
+    }
+  },
+  "include": [
+    "src",
+    "browser",
+    "*.config.ts",
+    "next-env.d.ts",
+    ".next/types/**/*.ts"
+  ]
+}
