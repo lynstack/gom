@@ -1,0 +1,61 @@
+# Size and shape
+
+A control has one of three heights, and its corner radius follows its
+height. A button has a fourth, the smallest.
+
+## Sizes
+
+| Size | Height | Use                                |
+| ---- | ------ | ---------------------------------- |
+| `sm` | 32 px  | A dense toolbar                    |
+| `md` | 40 px  | The default                        |
+| `lg` | 48 px  | The main action of a page or a bar |
+
+<ControlSizes />
+
+Only a [Button](../components/button.md), an
+[IconButton](../components/icon-button.md) and a
+[ToggleButton](../components/toggle-button.md) have `xs`, 28 px: for an
+action inside something that is itself small, a row of a list, a chip,
+the line under a text field. A text field, which a user types in, has no
+such size.
+
+On touch screens (`pointer: coarse`) every control is at least 44 px in
+each direction, and the text of a text field is 16 px, below which iOS
+zooms the page in.
+
+<TouchTarget />
+
+## Shape
+
+The corner radii derive from one base, `--radius`, as shadcn/ui's do:
+10 px, its default. They take its names, and Gốm's own factors from `xl`
+up, because shadcn/ui's give 14, 18, 22 and 26 px. `xs` takes the factor
+0.4.
+
+| Class         | Radius | For                                                 |
+| ------------- | ------ | --------------------------------------------------- |
+| `rounded-xs`  | 4 px   | The box of a checkbox                               |
+| `rounded-sm`  | 6 px   | What sits inside a control, and a button 28 px tall |
+| `rounded-md`  | 8 px   | A control 32 px tall                                |
+| `rounded-lg`  | 10 px  | A control 40 px tall                                |
+| `rounded-xl`  | 12 px  | A control 48 px tall                                |
+| `rounded-2xl` | 16 px  | A card                                              |
+| `rounded-3xl` | 20 px  | A dialog                                            |
+| `rounded-4xl` | 24 px  | The top of a sheet                                  |
+
+<Corners />
+
+- A control's radius follows its height: 6 px at 28 px, 8 px at 32 px,
+  10 px at 40 px, 12 px at 48 px.
+- A card's radius is 16 px, a dialog's 20 px, and a sheet's 24 px at the
+  top.
+- An inner radius is the outer one minus the gap between them. A
+  segmented control takes a control's radius, and each segment the inner
+  one.
+- The box of a checkbox, 16 px in a line of text, has the smallest
+  radius, 4 px: with the next, 6 px, it looks like the circle of a radio
+  button.
+- A pill is for a chip, a badge, the track of a switch, and a control
+  that sits in a pill-shaped bar. A circle is for a single-icon
+  transport button, and for the thumb of a switch.

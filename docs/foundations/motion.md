@@ -1,0 +1,76 @@
+# Motion
+
+Animation is brief, and changes only what the browser can render without
+running layout again.
+
+## Durations
+
+| What                                                        | Duration                                                    |
+| ----------------------------------------------------------- | ----------------------------------------------------------- |
+| A color changes                                             | 150 ms                                                      |
+| The thumb of a switch slides                                | 150 ms                                                      |
+| A control scales down while it is pressed                   | 120 ms, to a scale of 0.97                                  |
+| A menu, and the list of a select, enters and exits          | 140 ms, with a scale from 0.97, from its trigger            |
+| A tooltip enters, and exits                                 | 140 ms, with a scale from 0.97, from its arrow              |
+| A popover enters, and exits                                 | 140 ms, with a scale from 0.97, from its arrow              |
+| A dialog enters, and exits                                  | 140 ms, with a scale from 0.97, as its backdrop fades       |
+| A sheet slides in                                           | 280 ms, `cubic-bezier(0.32, 0.72, 0, 1)`                    |
+| A toast slides in, and a stack of toasts expands and closes | 200 ms, on the easing curve of a sheet                      |
+| A toast exits                                               | 140 ms                                                      |
+| A status screen enters                                      | 200 ms, as it fades in                                      |
+| A sheet slides out                                          | 200 ms                                                      |
+| A spinner turns                                             | 800 ms a turn, at a linear speed, in an infinite loop       |
+| A skeleton pulses                                           | 2 s a pulse, to half its fill and back, in an infinite loop |
+
+<MotionSamples />
+
+## What may change
+
+An animation changes only a transform (`transform`, `scale`,
+`translate`, `rotate`) or `opacity`, which the browser renders without
+running layout again. A color may change over its 150 ms. Nothing else
+is animated: no size, no position, no shadow. With
+`prefers-reduced-motion` each animation and each transition ends at
+once, and still ends: whatever waits for it carries on.
+
+## Continuous animation
+
+Two things animate for as long as they are shown, and both indicate a
+loading state: a [Spinner](../components/spinner.md) turns, and a
+[Skeleton](../components/skeleton.md) pulses. Nothing else loops: the
+stylesheet's test names the two animations that may (`styles.test.ts`).
+Each stops when your app removes its element, and with
+`prefers-reduced-motion` neither moves at all.
+
+## Enter and exit
+
+An enter or exit animation uses keyframes that name one end only, so
+that each starts from, or ends at, where the element is: a sheet that a
+finger has dragged half way down continues from there. A sheet follows
+the finger that drags it with no delay, and slides back up over the
+280 ms of its enter animation when the finger lets go. A
+[status screen](../components/status-screen.md) fades in with the
+keyframes of a backdrop, where it replaces a page's content.
+
+A toast moves by a transition, not by keyframes: Ark UI computes the
+position of each toast, and that changes whenever another arrives or
+exits, so a toast slides from where it is to where it must be, and a
+stack expands the same way.
+
+A tooltip opens once the pointer has rested on its trigger for 400 ms,
+and at once when the keyboard moves focus there or the pointer comes
+from another tooltip. It closes 150 ms after the pointer has left the
+trigger and the tooltip.
+
+## The layer of what floats
+
+Every overlay, a dialog, a sheet, the backdrop behind either, a menu,
+the list of a select, a popover and a tooltip, shares one `z-index`
+layer above the page
+(`--z-overlay`, 50 unless your app sets another), defined once in the
+core. Of two overlays on it, the one that
+opened later is in front.
+
+Toasts have a layer of their own, one step above it (`--z-toast`, 60 unless
+your app sets another), defined beside it: their region is rendered before whatever opens later, and a
+toast is still in front of it, a backdrop included.
