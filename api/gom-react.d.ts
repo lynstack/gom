@@ -1,0 +1,941 @@
+// @lynstack/gom-react/announce
+import { Politeness, announce, mountAnnouncer } from "@lynstack/gom-core/announce";
+export { type Politeness, announce, mountAnnouncer };
+
+// @lynstack/gom-react/avatar
+import { Avatar, AvatarProps } from "./avatar.js";
+import { AvatarIdentity, AvatarSize, avatarRecipe } from "@lynstack/gom-core/avatar";
+export { Avatar, type AvatarIdentity, type AvatarProps, type AvatarSize, avatarRecipe };
+
+// ./avatar
+import { AvatarIdentity, AvatarSize } from "@lynstack/gom-core/avatar";
+import { ReactElement, ReactNode, Ref } from "react";
+import { DataAttributes } from "../shared/data-attributes.js";
+interface AvatarProps extends DataAttributes {
+  readonly initials: string;
+  readonly src?: string | undefined;
+  readonly identity?: AvatarIdentity | undefined;
+  readonly size?: AvatarSize | undefined;
+  readonly mark?: Readonly<ReactElement> | undefined;
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLSpanElement> | undefined;
+}
+declare function Avatar(props: AvatarProps): ReactNode;
+export { Avatar, type AvatarProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/badge
+import { ComponentProps, ReactNode } from "react";
+import { BadgeVariant, BadgeVariant as BadgeVariant$1, badgeRecipe } from "@lynstack/gom-core/badge";
+interface BadgeProps extends Omit<ComponentProps<"span">, "children"> {
+  readonly children: ReactNode;
+  readonly variant?: BadgeVariant$1 | undefined;
+  readonly className?: string | undefined;
+}
+declare function Badge(props: BadgeProps): ReactNode;
+export { Badge, type BadgeProps, type BadgeVariant, badgeRecipe };
+
+// @lynstack/gom-react/banner
+import { Banner, BannerBaseProps, BannerCloseProps, BannerProps } from "./banner.js";
+import { BannerLayout, BannerVariant, bannerRecipe } from "@lynstack/gom-core/banner";
+export { Banner, type BannerBaseProps, type BannerCloseProps, type BannerLayout, type BannerProps, type BannerVariant, bannerRecipe };
+
+// ./banner
+import { BannerLayout, BannerVariant } from "@lynstack/gom-core/banner";
+import { ReactElement, ReactNode, Ref } from "react";
+import { Politeness } from "@lynstack/gom-core/announce";
+import { DataAttributes } from "../shared/data-attributes.js";
+interface BannerBaseProps extends DataAttributes {
+  readonly children: ReactNode;
+  readonly variant?: BannerVariant | undefined;
+  readonly layout?: BannerLayout | undefined;
+  readonly icon?: Readonly<ReactElement> | undefined;
+  readonly title?: ReactNode | undefined;
+  readonly actions?: ReactNode | undefined;
+  readonly onClose?: (() => void) | undefined;
+  readonly closeLabel?: string | undefined;
+  readonly announce?: Politeness | undefined;
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLDivElement> | undefined;
+}
+type BannerCloseProps = {
+  readonly onClose: () => void;
+  readonly closeLabel: string;
+} | {
+  readonly onClose?: undefined;
+  readonly closeLabel?: undefined;
+};
+type BannerProps = BannerBaseProps & BannerCloseProps;
+declare function Banner(props: BannerProps): ReactNode;
+export { Banner, type BannerBaseProps, type BannerCloseProps, type BannerProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/button
+import { Button, ButtonProps } from "./button.js";
+import { ButtonSize, ButtonVariant, buttonRecipe } from "@lynstack/gom-core/button";
+export { Button, type ButtonProps, type ButtonSize, type ButtonVariant, buttonRecipe };
+
+// ./button
+import { ButtonSize, ButtonVariant } from "@lynstack/gom-core/button";
+import { ComponentProps, ReactNode } from "react";
+interface ButtonProps extends Omit<ComponentProps<"button">, "children"> {
+  readonly children: ReactNode;
+  readonly variant?: ButtonVariant | undefined;
+  readonly size?: ButtonSize | undefined;
+  readonly busy?: boolean | undefined;
+  readonly disabled?: boolean | undefined;
+  readonly type?: "button" | "reset" | "submit" | undefined;
+  readonly className?: string | undefined;
+}
+declare function Button(props: ButtonProps): ReactNode;
+export { Button, type ButtonProps };
+
+// @lynstack/gom-react/card
+import { CardPadding, CardPadding as CardPadding$1, CardVariant, CardVariant as CardVariant$1, cardRecipe } from "@lynstack/gom-core/card";
+import { ComponentProps, ReactNode } from "react";
+interface CardProps extends Omit<ComponentProps<"div">, "children"> {
+  readonly children: ReactNode;
+  readonly variant?: CardVariant$1 | undefined;
+  readonly padding?: CardPadding$1 | undefined;
+  readonly className?: string | undefined;
+}
+declare function Card(props: CardProps): ReactNode;
+export { Card, type CardPadding, type CardProps, type CardVariant, cardRecipe };
+
+// @lynstack/gom-react/checkbox
+import { Checkbox, CheckboxProps } from "./checkbox.js";
+import { CheckboxGroup, CheckboxGroupProps } from "./checkbox-group.js";
+import { CheckboxOption } from "./checkbox-option.js";
+import { checkboxGroupRecipe, checkboxRecipe } from "@lynstack/gom-core/checkbox";
+export { Checkbox, CheckboxGroup, type CheckboxGroupProps, type CheckboxOption, type CheckboxProps, checkboxGroupRecipe, checkboxRecipe };
+
+// ./checkbox
+import { ReactNode, Ref } from "react";
+import { DataAttributes } from "../shared/data-attributes.js";
+interface CheckboxProps extends DataAttributes {
+  readonly label: ReactNode;
+  readonly description?: ReactNode | undefined;
+  readonly error?: ReactNode | undefined;
+  readonly checked: boolean | "indeterminate";
+  readonly onCheckedChange: (checked: boolean) => void;
+  readonly name?: string | undefined;
+  readonly required?: boolean | undefined;
+  readonly busy?: boolean | undefined;
+  readonly disabled?: boolean | undefined;
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLInputElement> | undefined;
+}
+declare function Checkbox(props: CheckboxProps): ReactNode;
+export { Checkbox, type CheckboxProps };
+
+// ./checkbox-group
+import { Dispatch, ReactNode, Ref } from "react";
+import { CheckboxOption } from "./checkbox-option.js";
+import { DataAttributes } from "../shared/data-attributes.js";
+interface CheckboxGroupProps<Value extends string = string> extends DataAttributes {
+  readonly label: ReactNode;
+  readonly labelHidden?: boolean | undefined;
+  readonly description?: ReactNode | undefined;
+  readonly error?: ReactNode | undefined;
+  readonly value: readonly Value[];
+  readonly onValueChange: Dispatch<Value[]>;
+  readonly options: readonly CheckboxOption<Value>[];
+  readonly name?: string | undefined;
+  readonly required?: boolean | undefined;
+  readonly busy?: boolean | undefined;
+  readonly disabled?: boolean | undefined;
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLInputElement> | undefined;
+}
+declare function CheckboxGroup<Value extends string>(props: CheckboxGroupProps<Value>): ReactNode;
+export { CheckboxGroup, type CheckboxGroupProps };
+
+// ./checkbox-option
+import { ReactNode } from "react";
+interface CheckboxOption<Value extends string = string> {
+  readonly value: Value;
+  readonly label: ReactNode;
+  readonly description?: ReactNode | undefined;
+  readonly disabled?: boolean | undefined;
+}
+export type { CheckboxOption };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/dialog
+import { Dialog, DialogProps } from "./dialog.js";
+import { DialogBody } from "./dialog-body.js";
+import { DialogFooter } from "./dialog-footer.js";
+import { DialogPartProps } from "./dialog-part-props.js";
+import { DialogSize, dialogRecipe } from "@lynstack/gom-core/dialog";
+export { Dialog, DialogBody, DialogFooter, type DialogPartProps, type DialogProps, type DialogSize, dialogRecipe };
+
+// ./dialog
+import { ReactNode, Ref } from "react";
+import { DialogSize } from "@lynstack/gom-core/dialog";
+import { DataAttributes } from "../shared/data-attributes.js";
+interface DialogProps extends DataAttributes {
+  readonly open: boolean;
+  readonly onOpenChange: (open: boolean) => void;
+  readonly title: ReactNode;
+  readonly description?: ReactNode | undefined;
+  readonly closeLabel: string;
+  readonly initialFocus?: (() => HTMLElement | null) | undefined;
+  readonly size?: DialogSize | undefined;
+  readonly closeOnOutsideClick?: boolean | undefined;
+  readonly role?: "alertdialog" | "dialog" | undefined;
+  readonly children: ReactNode;
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLDivElement> | undefined;
+}
+declare function Dialog(props: DialogProps): ReactNode;
+export { Dialog, type DialogProps };
+
+// ./dialog-body
+import { ReactNode } from "react";
+import { DialogPartProps } from "./dialog-part-props.js";
+declare function DialogBody(props: DialogPartProps): ReactNode;
+export { DialogBody };
+
+// ./dialog-footer
+import { ReactNode } from "react";
+import { DialogPartProps } from "./dialog-part-props.js";
+declare function DialogFooter(props: DialogPartProps): ReactNode;
+export { DialogFooter };
+
+// ./dialog-part-props
+import { ReactNode, Ref } from "react";
+import { DataAttributes } from "../shared/data-attributes.js";
+interface DialogPartProps extends DataAttributes {
+  readonly children: ReactNode;
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLDivElement> | undefined;
+}
+export type { DialogPartProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/icon-button
+import { IconButton, IconButtonProps } from "./icon-button.js";
+import { IconButtonSize, IconButtonVariant, iconButtonRecipe } from "@lynstack/gom-core/icon-button";
+export { IconButton, type IconButtonProps, type IconButtonSize, type IconButtonVariant, iconButtonRecipe };
+
+// ./icon-button
+import { ComponentProps, ReactNode } from "react";
+import { IconButtonSize, IconButtonVariant } from "@lynstack/gom-core/icon-button";
+interface IconButtonProps extends Omit<ComponentProps<"button">, "aria-label" | "aria-labelledby" | "children" | "title"> {
+  readonly label: string;
+  readonly children: ReactNode;
+  readonly variant?: IconButtonVariant | undefined;
+  readonly size?: IconButtonSize | undefined;
+  readonly busy?: boolean | undefined;
+  readonly disabled?: boolean | undefined;
+  readonly type?: "button" | "reset" | "submit" | undefined;
+  readonly className?: string | undefined;
+}
+declare function IconButton(props: IconButtonProps): ReactNode;
+export { IconButton, type IconButtonProps };
+
+// @lynstack/gom-react/menu
+import { Menu, MenuProps } from "./menu.js";
+import { MenuGroup, MenuGroupProps } from "./menu-group.js";
+import { MenuItem, MenuItemProps } from "./menu-item.js";
+import { MenuRadioGroup, MenuRadioGroupProps } from "./menu-radio-group.js";
+import { MenuRadioItem, MenuRadioItemProps } from "./menu-radio-item.js";
+import { MenuSeparator, MenuSeparatorProps } from "./menu-separator.js";
+import { MenuSub, MenuSubProps } from "./menu-sub.js";
+import { MenuItemVariant, menuRecipe } from "@lynstack/gom-core/menu";
+export { Menu, MenuGroup, type MenuGroupProps, MenuItem, type MenuItemProps, type MenuItemVariant, type MenuProps, MenuRadioGroup, type MenuRadioGroupProps, MenuRadioItem, type MenuRadioItemProps, MenuSeparator, type MenuSeparatorProps, MenuSub, type MenuSubProps, menuRecipe };
+
+// ./menu
+import { ReactElement, ReactNode, Ref } from "react";
+import { DataAttributes } from "../shared/data-attributes.js";
+interface MenuProps extends DataAttributes {
+  readonly trigger: Readonly<ReactElement>;
+  readonly align?: "end" | "start" | undefined;
+  readonly finalFocus?: (() => HTMLElement | null) | undefined;
+  readonly onOpenChange?: ((open: boolean) => void) | undefined;
+  readonly children: ReactNode;
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLDivElement> | undefined;
+}
+declare function Menu(props: MenuProps): ReactNode;
+export { Menu, type MenuProps };
+
+// ./menu-group
+import { ReactNode, Ref } from "react";
+import { DataAttributes } from "../shared/data-attributes.js";
+interface MenuGroupProps extends DataAttributes {
+  readonly label: ReactNode;
+  readonly children: ReactNode;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLDivElement> | undefined;
+}
+declare function MenuGroup(props: MenuGroupProps): ReactNode;
+export { MenuGroup, type MenuGroupProps };
+
+// ./menu-item
+import { ReactNode, Ref } from "react";
+import { MenuItemVariant } from "@lynstack/gom-core/menu";
+import { DataAttributes } from "../shared/data-attributes.js";
+interface MenuItemProps extends DataAttributes {
+  readonly children: ReactNode;
+  readonly onSelect: () => void;
+  readonly variant?: MenuItemVariant | undefined;
+  readonly disabled?: boolean | undefined;
+  readonly className?: string | undefined;
+  readonly ref?: Ref<HTMLDivElement> | undefined;
+}
+declare function MenuItem(props: MenuItemProps): ReactNode;
+export { MenuItem, type MenuItemProps };
+
+// ./menu-radio-group
+import { ReactNode, Ref } from "react";
+import { DataAttributes } from "../shared/data-attributes.js";
+interface MenuRadioGroupProps extends DataAttributes {
+  readonly value: string;
+  readonly onValueChange: (value: string) => void;
+  readonly label?: ReactNode | undefined;
+  readonly children: ReactNode;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLDivElement> | undefined;
+}
+declare function MenuRadioGroup(props: MenuRadioGroupProps): ReactNode;
+export { MenuRadioGroup, type MenuRadioGroupProps };
+
+// ./menu-radio-item
+import { ReactNode, Ref } from "react";
+import { DataAttributes } from "../shared/data-attributes.js";
+interface MenuRadioItemProps extends DataAttributes {
+  readonly value: string;
+  readonly children: ReactNode;
+  readonly disabled?: boolean | undefined;
+  readonly className?: string | undefined;
+  readonly ref?: Ref<HTMLDivElement> | undefined;
+}
+declare function MenuRadioItem(props: MenuRadioItemProps): ReactNode;
+export { MenuRadioItem, type MenuRadioItemProps };
+
+// ./menu-separator
+import { ReactNode, Ref } from "react";
+import { DataAttributes } from "../shared/data-attributes.js";
+interface MenuSeparatorProps extends DataAttributes {
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLHRElement> | undefined;
+}
+declare function MenuSeparator(props: MenuSeparatorProps): ReactNode;
+export { MenuSeparator, type MenuSeparatorProps };
+
+// ./menu-sub
+import { ReactNode, Ref } from "react";
+import { DataAttributes } from "../shared/data-attributes.js";
+interface MenuSubProps extends DataAttributes {
+  readonly label: ReactNode;
+  readonly children: ReactNode;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLDivElement> | undefined;
+}
+declare function MenuSub(props: MenuSubProps): ReactNode;
+export { MenuSub, type MenuSubProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/popover
+import { Popover, PopoverBaseProps, PopoverOpenProps, PopoverProps } from "./popover.js";
+import { PopoverSize, popoverRecipe } from "@lynstack/gom-core/popover";
+export { Popover, type PopoverBaseProps, type PopoverOpenProps, type PopoverProps, type PopoverSize, popoverRecipe };
+
+// ./popover
+import { ReactElement, ReactNode, Ref } from "react";
+import { PopoverSize } from "@lynstack/gom-core/popover";
+import { DataAttributes } from "../shared/data-attributes.js";
+interface PopoverBaseProps extends DataAttributes {
+  readonly trigger: Readonly<ReactElement>;
+  readonly title?: ReactNode | undefined;
+  readonly description?: ReactNode | undefined;
+  readonly align?: "end" | "start" | undefined;
+  readonly side?: "bottom" | "top" | undefined;
+  readonly size?: PopoverSize | undefined;
+  readonly open?: boolean | undefined;
+  readonly onOpenChange?: ((open: boolean) => void) | undefined;
+  readonly onEscapeKeyDown?: ((event: KeyboardEvent) => void) | undefined;
+  readonly initialFocus?: (() => HTMLElement | null) | undefined;
+  readonly children: ReactNode;
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLDivElement> | undefined;
+}
+type PopoverOpenProps = {
+  readonly open: boolean;
+  readonly onOpenChange: (open: boolean) => void;
+} | {
+  readonly open?: undefined;
+  readonly onOpenChange?: ((open: boolean) => void) | undefined;
+};
+type PopoverProps = PopoverBaseProps & PopoverOpenProps;
+declare function Popover(props: PopoverProps): ReactNode;
+export { Popover, type PopoverBaseProps, type PopoverOpenProps, type PopoverProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/radio-group
+import { RadioGroup, RadioGroupProps } from "./radio-group.js";
+import { RadioOption } from "./radio-option.js";
+import { RadioGroupOrientation, RadioGroupVariant, radioGroupRecipe } from "@lynstack/gom-core/radio-group";
+export { RadioGroup, type RadioGroupOrientation, type RadioGroupProps, type RadioGroupVariant, type RadioOption, radioGroupRecipe };
+
+// ./radio-group
+import { RadioGroupOrientation, RadioGroupVariant } from "@lynstack/gom-core/radio-group";
+import { ReactNode, Ref } from "react";
+import { DataAttributes } from "../shared/data-attributes.js";
+import { RadioOption } from "./radio-option.js";
+interface RadioGroupProps<Value extends string = string> extends DataAttributes {
+  readonly label: ReactNode;
+  readonly labelHidden?: boolean | undefined;
+  readonly description?: ReactNode | undefined;
+  readonly error?: ReactNode | undefined;
+  readonly value: Value | undefined;
+  readonly onValueChange: (value: Value) => void;
+  readonly options: readonly RadioOption<Value>[];
+  readonly variant?: RadioGroupVariant | undefined;
+  readonly orientation?: RadioGroupOrientation | undefined;
+  readonly name?: string | undefined;
+  readonly required?: boolean | undefined;
+  readonly disabled?: boolean | undefined;
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLInputElement> | undefined;
+}
+declare function RadioGroup<Value extends string>(props: RadioGroupProps<Value>): ReactNode;
+export { RadioGroup, type RadioGroupProps };
+
+// ./radio-option
+import { ReactNode } from "react";
+interface RadioOption<Value extends string = string> {
+  readonly value: Value;
+  readonly label: ReactNode;
+  readonly description?: ReactNode | undefined;
+  readonly disabled?: boolean | undefined;
+}
+export type { RadioOption };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/segmented-control
+import { SegmentedControl, SegmentedControlProps } from "./segmented-control.js";
+import { SegmentOption } from "./segment-option.js";
+import { SegmentedControlSize, segmentedControlRecipe } from "@lynstack/gom-core/segmented-control";
+export { type SegmentOption, SegmentedControl, type SegmentedControlProps, type SegmentedControlSize, segmentedControlRecipe };
+
+// ./segmented-control
+import { ReactNode, Ref } from "react";
+import { DataAttributes } from "../shared/data-attributes.js";
+import { SegmentOption } from "./segment-option.js";
+import { SegmentedControlSize } from "@lynstack/gom-core/segmented-control";
+interface SegmentedControlProps<Value extends string = string> extends DataAttributes {
+  readonly label: ReactNode;
+  readonly labelHidden?: boolean | undefined;
+  readonly value: Value;
+  readonly onValueChange: (value: Value) => void;
+  readonly options: readonly SegmentOption<Value>[];
+  readonly size?: SegmentedControlSize | undefined;
+  readonly name?: string | undefined;
+  readonly disabled?: boolean | undefined;
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLInputElement> | undefined;
+}
+declare function SegmentedControl<Value extends string>(props: SegmentedControlProps<Value>): ReactNode;
+export { SegmentedControl, type SegmentedControlProps };
+
+// ./segment-option
+import { ReactNode } from "react";
+interface SegmentOption<Value extends string = string> {
+  readonly value: Value;
+  readonly label: ReactNode;
+  readonly icon?: ReactNode | undefined;
+  readonly disabled?: boolean | undefined;
+}
+export type { SegmentOption };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/select
+import { Select, SelectProps } from "./select.js";
+import { SelectOption, SelectOptionGroup } from "./select-option.js";
+import { selectRecipe } from "@lynstack/gom-core/select";
+export { Select, type SelectOption, type SelectOptionGroup, type SelectProps, selectRecipe };
+
+// ./select
+import { ReactNode, Ref } from "react";
+import { SelectOption, SelectOptionGroup } from "./select-option.js";
+import { DataAttributes } from "../shared/data-attributes.js";
+interface SelectProps<Value extends string = string> extends DataAttributes {
+  readonly label: ReactNode;
+  readonly labelHidden?: boolean | undefined;
+  readonly description?: ReactNode | undefined;
+  readonly error?: ReactNode | undefined;
+  readonly value: Value | undefined;
+  readonly onValueChange: (value: Value) => void;
+  readonly options: readonly (SelectOption<Value> | SelectOptionGroup<Value>)[];
+  readonly placeholder?: string | undefined;
+  readonly name?: string | undefined;
+  readonly required?: boolean | undefined;
+  readonly busy?: boolean | undefined;
+  readonly disabled?: boolean | undefined;
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLButtonElement> | undefined;
+}
+declare function Select<Value extends string>(props: SelectProps<Value>): ReactNode;
+export { Select, type SelectProps };
+
+// ./select-option
+import { ReactNode } from "react";
+interface SelectOption<Value extends string = string> {
+  readonly value: Value;
+  readonly label: string;
+  readonly icon?: ReactNode | undefined;
+  readonly disabled?: boolean | undefined;
+}
+interface SelectOptionGroup<Value extends string = string> {
+  readonly label: ReactNode;
+  readonly options: readonly SelectOption<Value>[];
+}
+export type { SelectOption, SelectOptionGroup };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/sheet
+import { Sheet, SheetProps } from "./sheet.js";
+import { SheetBody } from "./sheet-body.js";
+import { SheetFooter } from "./sheet-footer.js";
+import { SheetPartProps } from "./sheet-part-props.js";
+import { sheetRecipe } from "@lynstack/gom-core/sheet";
+export { Sheet, SheetBody, SheetFooter, type SheetPartProps, type SheetProps, sheetRecipe };
+
+// ./sheet
+import { ReactNode, Ref } from "react";
+import { DataAttributes } from "../shared/data-attributes.js";
+interface SheetProps extends DataAttributes {
+  readonly open: boolean;
+  readonly onOpenChange: (open: boolean) => void;
+  readonly title: ReactNode;
+  readonly description?: ReactNode | undefined;
+  readonly closeLabel: string;
+  readonly initialFocus?: (() => HTMLElement | null) | undefined;
+  readonly closeOnOutsideClick?: boolean | undefined;
+  readonly role?: "alertdialog" | "dialog" | undefined;
+  readonly children: ReactNode;
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLDivElement> | undefined;
+}
+declare function Sheet(props: SheetProps): ReactNode;
+export { Sheet, type SheetProps };
+
+// ./sheet-body
+import { ReactNode } from "react";
+import { SheetPartProps } from "./sheet-part-props.js";
+declare function SheetBody(props: SheetPartProps): ReactNode;
+export { SheetBody };
+
+// ./sheet-footer
+import { ReactNode } from "react";
+import { SheetPartProps } from "./sheet-part-props.js";
+declare function SheetFooter(props: SheetPartProps): ReactNode;
+export { SheetFooter };
+
+// ./sheet-part-props
+import { ReactNode, Ref } from "react";
+import { DataAttributes } from "../shared/data-attributes.js";
+interface SheetPartProps extends DataAttributes {
+  readonly children: ReactNode;
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLDivElement> | undefined;
+}
+export type { SheetPartProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/skeleton
+import { ReactNode, Ref } from "react";
+import { SkeletonShape, SkeletonShape as SkeletonShape$1, SkeletonSize, SkeletonSize as SkeletonSize$1, skeletonRecipe } from "@lynstack/gom-core/skeleton";
+import { DataAttributes } from "../shared/data-attributes.js";
+interface SkeletonBaseProps extends DataAttributes {
+  readonly shape?: SkeletonShape$1 | undefined;
+  readonly size?: SkeletonSize$1 | undefined;
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLSpanElement> | undefined;
+}
+type SkeletonSizeProps = {
+  readonly shape?: "line" | undefined;
+  readonly size?: "none" | undefined;
+} | {
+  readonly shape: Exclude<SkeletonShape$1, "line">;
+  readonly size?: SkeletonSize$1 | undefined;
+};
+type SkeletonProps = SkeletonBaseProps & SkeletonSizeProps;
+declare function Skeleton(props: SkeletonProps): ReactNode;
+export { Skeleton, type SkeletonBaseProps, type SkeletonProps, type SkeletonShape, type SkeletonSize, type SkeletonSizeProps, skeletonRecipe };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/spinner
+import { ReactNode, Ref } from "react";
+import { SpinnerSize, SpinnerSize as SpinnerSize$1, spinnerRecipe } from "@lynstack/gom-core/spinner";
+import { DataAttributes } from "../shared/data-attributes.js";
+interface SpinnerProps extends DataAttributes {
+  readonly size?: SpinnerSize$1 | undefined;
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<SVGSVGElement> | undefined;
+}
+declare function Spinner(props: SpinnerProps): ReactNode;
+export { Spinner, type SpinnerProps, type SpinnerSize, spinnerRecipe };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/status-screen
+import { StatusScreen, StatusScreenProps } from "./status-screen.js";
+import { StatusScreenVariant, statusScreenRecipe } from "@lynstack/gom-core/status-screen";
+export { StatusScreen, type StatusScreenProps, type StatusScreenVariant, statusScreenRecipe };
+
+// ./status-screen
+import { ReactElement, ReactNode, Ref } from "react";
+import { StatusScreenVariant } from "@lynstack/gom-core/status-screen";
+import { DataAttributes } from "../shared/data-attributes.js";
+interface StatusScreenProps extends DataAttributes {
+  readonly icon: Readonly<ReactElement>;
+  readonly title: ReactNode;
+  readonly description?: ReactNode | undefined;
+  readonly variant?: StatusScreenVariant | undefined;
+  readonly actions?: ReactNode | undefined;
+  readonly children?: ReactNode | undefined;
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLDivElement> | undefined;
+}
+declare function StatusScreen(props: StatusScreenProps): ReactNode;
+export { StatusScreen, type StatusScreenProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/switch
+import { Switch, SwitchProps } from "./switch.js";
+import { switchRecipe } from "@lynstack/gom-core/switch";
+export { Switch, type SwitchProps, switchRecipe };
+
+// ./switch
+import { ReactNode, Ref } from "react";
+import { DataAttributes } from "../shared/data-attributes.js";
+interface SwitchProps extends DataAttributes {
+  readonly label: ReactNode;
+  readonly description?: ReactNode | undefined;
+  readonly checked: boolean;
+  readonly onCheckedChange: (checked: boolean) => void;
+  readonly name?: string | undefined;
+  readonly busy?: boolean | undefined;
+  readonly disabled?: boolean | undefined;
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLInputElement> | undefined;
+}
+declare function Switch(props: SwitchProps): ReactNode;
+export { Switch, type SwitchProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/tabs
+import { Tabs, TabsProps } from "./tabs.js";
+import { TabList, TabListProps } from "./tab-list.js";
+import { Tab, TabProps } from "./tab.js";
+import { TabPanel, TabPanelProps } from "./tab-panel.js";
+import { TabsOrientation, tabsRecipe } from "@lynstack/gom-core/tabs";
+export { Tab, TabList, type TabListProps, TabPanel, type TabPanelProps, type TabProps, Tabs, type TabsOrientation, type TabsProps, tabsRecipe };
+
+// ./tabs
+import { ReactNode, Ref } from "react";
+import { TabsOrientation } from "@lynstack/gom-core/tabs";
+import { DataAttributes } from "../shared/data-attributes.js";
+interface TabsProps extends DataAttributes {
+  readonly value: string;
+  readonly onValueChange: (value: string) => void;
+  readonly orientation?: TabsOrientation | undefined;
+  readonly children: ReactNode;
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLDivElement> | undefined;
+}
+declare function Tabs(props: TabsProps): ReactNode;
+export { Tabs, type TabsProps };
+
+// ./tab-list
+import { ReactNode, Ref } from "react";
+import { DataAttributes } from "../shared/data-attributes.js";
+interface TabListProps extends DataAttributes {
+  readonly label: string;
+  readonly children: ReactNode;
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLDivElement> | undefined;
+}
+declare function TabList(props: TabListProps): ReactNode;
+export { TabList, type TabListProps };
+
+// ./tab
+import { ReactNode, Ref } from "react";
+import { DataAttributes } from "../shared/data-attributes.js";
+interface TabProps extends DataAttributes {
+  readonly value: string;
+  readonly children: ReactNode;
+  readonly disabled?: boolean | undefined;
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLButtonElement> | undefined;
+}
+declare function Tab(props: TabProps): ReactNode;
+export { Tab, type TabProps };
+
+// ./tab-panel
+import { ReactNode, Ref } from "react";
+import { DataAttributes } from "../shared/data-attributes.js";
+interface TabPanelProps extends DataAttributes {
+  readonly value: string;
+  readonly children: ReactNode;
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLDivElement> | undefined;
+}
+declare function TabPanel(props: TabPanelProps): ReactNode;
+export { TabPanel, type TabPanelProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/text-field
+import { TextField, TextFieldProps, TextFieldType } from "./text-field.js";
+import { textFieldRecipe } from "@lynstack/gom-core/text-field";
+export { TextField, type TextFieldProps, type TextFieldType, textFieldRecipe };
+
+// ./text-field
+import { ComponentProps, ReactNode, Ref } from "react";
+type TextFieldType = "text" | "email" | "password" | "search" | "tel" | "url" | "number" | "date" | "time";
+interface TextFieldProps extends Omit<ComponentProps<"input">, "aria-describedby" | "aria-invalid" | "aria-label" | "aria-labelledby" | "children" | "className" | "defaultValue" | "type" | "value"> {
+  readonly label: ReactNode;
+  readonly labelHidden?: boolean | undefined;
+  readonly description?: ReactNode | undefined;
+  readonly error?: ReactNode | undefined;
+  readonly value?: string | undefined;
+  readonly defaultValue?: string | undefined;
+  readonly onValueChange?: ((value: string) => void) | undefined;
+  readonly onChange?: ComponentProps<"input">["onChange"];
+  readonly type?: TextFieldType | undefined;
+  readonly disabled?: boolean | undefined;
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLInputElement> | undefined;
+  readonly "aria-label"?: never;
+  readonly "aria-labelledby"?: never;
+}
+declare function TextField(props: TextFieldProps): ReactNode;
+export { TextField, type TextFieldProps, type TextFieldType };
+
+// @lynstack/gom-react/textarea
+import { Textarea, TextareaProps } from "./textarea.js";
+import { textareaRecipe } from "@lynstack/gom-core/textarea";
+export { Textarea, type TextareaProps, textareaRecipe };
+
+// ./textarea
+import { ComponentProps, ReactNode, Ref } from "react";
+interface TextareaProps extends Omit<ComponentProps<"textarea">, "aria-describedby" | "aria-invalid" | "aria-label" | "aria-labelledby" | "children" | "className" | "defaultValue" | "value"> {
+  readonly label: ReactNode;
+  readonly labelHidden?: boolean | undefined;
+  readonly description?: ReactNode | undefined;
+  readonly error?: ReactNode | undefined;
+  readonly value?: string | undefined;
+  readonly defaultValue?: string | undefined;
+  readonly onValueChange?: ((value: string) => void) | undefined;
+  readonly onChange?: ComponentProps<"textarea">["onChange"];
+  readonly rows?: number | undefined;
+  readonly disabled?: boolean | undefined;
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLTextAreaElement> | undefined;
+  readonly "aria-label"?: never;
+  readonly "aria-labelledby"?: never;
+}
+declare function Textarea(props: TextareaProps): ReactNode;
+export { Textarea, type TextareaProps };
+
+// @lynstack/gom-react/toast
+import { Toaster, ToasterProps } from "./toast.js";
+import { dismissToast, toast } from "./toast-calls.js";
+import { ToastAction, ToastOptions } from "./toast-options.js";
+import { ToastVariant, toastRecipe } from "@lynstack/gom-core/toast";
+export { type ToastAction, type ToastOptions, type ToastVariant, Toaster, type ToasterProps, dismissToast, toast, toastRecipe };
+
+// ./toast
+import { ReactNode, Ref } from "react";
+import { DataAttributes } from "../shared/data-attributes.js";
+interface ToasterProps extends DataAttributes {
+  readonly label: string;
+  readonly closeLabel: string;
+  readonly clearLabel: string;
+  readonly className?: string | undefined;
+  readonly ref?: Ref<HTMLDivElement> | undefined;
+}
+declare function Toaster(props: ToasterProps): ReactNode;
+export { Toaster, type ToasterProps };
+
+// ./toast-calls
+import { ToastOptions } from "./toast-options.js";
+declare function toast(options: ToastOptions): string;
+declare function dismissToast(id?: string): void;
+export { dismissToast, toast };
+
+// ./toast-options
+import { ReactNode } from "react";
+import { ToastVariant } from "@lynstack/gom-core/toast";
+interface ToastAction {
+  readonly label: ReactNode;
+  readonly onClick: () => void;
+}
+interface ToastOptions {
+  readonly title: ReactNode;
+  readonly description?: ReactNode | undefined;
+  readonly variant?: ToastVariant | undefined;
+  readonly action?: ToastAction | undefined;
+  readonly id?: string | undefined;
+}
+export type { ToastAction, ToastOptions };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/toggle-button
+import { ToggleButton, ToggleButtonBaseProps, ToggleButtonLabelProps, ToggleButtonProps } from "./toggle-button.js";
+import { ToggleButtonSize, toggleButtonRecipe } from "@lynstack/gom-core/toggle-button";
+export { ToggleButton, type ToggleButtonBaseProps, type ToggleButtonLabelProps, type ToggleButtonProps, type ToggleButtonSize, toggleButtonRecipe };
+
+// ./toggle-button
+import { ComponentProps, ReactNode } from "react";
+import { ToggleButtonSize } from "@lynstack/gom-core/toggle-button";
+interface ToggleButtonBaseProps extends Omit<ComponentProps<"button">, "aria-label" | "aria-labelledby" | "aria-pressed" | "children" | "onClick" | "title" | "type"> {
+  readonly label: string;
+  readonly icon?: ReactNode | undefined;
+  readonly labelHidden?: boolean | undefined;
+  readonly pressed: boolean;
+  readonly onPressedChange: (pressed: boolean) => void;
+  readonly size?: ToggleButtonSize | undefined;
+  readonly busy?: boolean | undefined;
+  readonly disabled?: boolean | undefined;
+  readonly className?: string | undefined;
+}
+type ToggleButtonLabelProps = {
+  readonly labelHidden?: false | undefined;
+} | {
+  readonly icon: ReactNode;
+  readonly labelHidden: true;
+};
+type ToggleButtonProps = ToggleButtonBaseProps & ToggleButtonLabelProps;
+declare function ToggleButton(props: ToggleButtonProps): ReactNode;
+export { ToggleButton, type ToggleButtonBaseProps, type ToggleButtonLabelProps, type ToggleButtonProps };
+
+// @lynstack/gom-react/toolbar
+import { Toolbar, ToolbarProps } from "./toolbar.js";
+import { ToolbarSeparator, ToolbarSeparatorProps } from "./toolbar-separator.js";
+import { ToolbarOverflow, toolbarRecipe } from "@lynstack/gom-core/toolbar";
+export { Toolbar, type ToolbarOverflow, type ToolbarProps, ToolbarSeparator, type ToolbarSeparatorProps, toolbarRecipe };
+
+// ./toolbar
+import { ReactNode, Ref } from "react";
+import { ToolbarOverflow } from "@lynstack/gom-core/toolbar";
+import { DataAttributes } from "../shared/data-attributes.js";
+interface ToolbarProps extends DataAttributes {
+  readonly label: string;
+  readonly children: ReactNode;
+  readonly overflow?: ToolbarOverflow | undefined;
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLDivElement> | undefined;
+}
+declare function Toolbar(props: ToolbarProps): ReactNode;
+export { Toolbar, type ToolbarProps };
+
+// ./toolbar-separator
+import { ReactNode, Ref } from "react";
+import { DataAttributes } from "../shared/data-attributes.js";
+interface ToolbarSeparatorProps extends DataAttributes {
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLHRElement> | undefined;
+}
+declare function ToolbarSeparator(props: ToolbarSeparatorProps): ReactNode;
+export { ToolbarSeparator, type ToolbarSeparatorProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/tooltip
+import { Tooltip, TooltipProps } from "./tooltip.js";
+import { tooltipRecipe } from "@lynstack/gom-core/tooltip";
+export { Tooltip, type TooltipProps, tooltipRecipe };
+
+// ./tooltip
+import { ReactElement, ReactNode, Ref } from "react";
+import { DataAttributes } from "../shared/data-attributes.js";
+interface TooltipProps extends DataAttributes {
+  readonly content: ReactNode;
+  readonly children: Readonly<ReactElement>;
+  readonly side?: "bottom" | "end" | "start" | "top" | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLDivElement> | undefined;
+}
+declare function Tooltip(props: TooltipProps): ReactNode;
+export { Tooltip, type TooltipProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };

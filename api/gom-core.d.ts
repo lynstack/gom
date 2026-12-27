@@ -1,0 +1,335 @@
+// @lynstack/gom-core/announce
+type Politeness = "assertive" | "polite";
+declare function mountAnnouncer(): void;
+declare function announce(words: string, politeness?: Politeness): void;
+export { type Politeness, announce, mountAnnouncer };
+
+// @lynstack/gom-core/avatar
+import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
+type AvatarSize = "sm" | "md" | "lg";
+type AvatarIdentity = 1 | 2 | 3 | 4 | 5;
+type AvatarPart = "root" | "fallback" | "image" | "mark";
+interface AvatarRecipeProps {
+  readonly identity?: AvatarIdentity | "none" | undefined;
+  readonly size?: AvatarSize | undefined;
+  readonly classNames?: SlotClasses<AvatarPart> | undefined;
+}
+declare const avatarRecipe: SlotRecipe<AvatarPart, AvatarRecipeProps>;
+export { type AvatarIdentity, type AvatarPart, type AvatarRecipeProps, type AvatarSize, avatarRecipe };
+
+// @lynstack/gom-core/badge
+import { Recipe } from "@lynstack/class-recipe";
+type BadgeVariant = "neutral" | "primary" | "success" | "warning" | "destructive";
+interface BadgeRecipeProps {
+  readonly variant?: BadgeVariant | undefined;
+  readonly className?: string | undefined;
+}
+declare const badgeRecipe: Recipe<BadgeRecipeProps>;
+export { type BadgeRecipeProps, type BadgeVariant, badgeRecipe };
+
+// @lynstack/gom-core/banner
+import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
+type BannerVariant = "neutral" | "success" | "warning" | "destructive";
+type BannerLayout = "box" | "strip";
+type BannerPart = "root" | "indicator" | "body" | "words" | "title" | "message" | "action" | "closeTrigger" | "icon";
+interface BannerRecipeProps {
+  readonly variant?: BannerVariant | undefined;
+  readonly layout?: BannerLayout | undefined;
+  readonly classNames?: SlotClasses<BannerPart> | undefined;
+}
+declare const bannerRecipe: SlotRecipe<BannerPart, BannerRecipeProps>;
+export { type BannerLayout, type BannerPart, type BannerRecipeProps, type BannerVariant, bannerRecipe };
+
+// @lynstack/gom-core/button
+import { Recipe } from "@lynstack/class-recipe";
+type ButtonVariant = "primary" | "secondary" | "outline" | "ghost" | "destructive" | "destructive-ghost" | "link";
+type ButtonSize = "xs" | "sm" | "md" | "lg";
+interface ButtonRecipeProps {
+  readonly variant?: ButtonVariant | undefined;
+  readonly size?: ButtonSize | undefined;
+  readonly className?: string | undefined;
+}
+declare const buttonRecipe: Recipe<ButtonRecipeProps>;
+export { type ButtonRecipeProps, type ButtonSize, type ButtonVariant, buttonRecipe };
+
+// @lynstack/gom-core/card
+import { Recipe } from "@lynstack/class-recipe";
+type CardVariant = "plain" | "field";
+type CardPadding = "none" | "sm" | "md";
+interface CardRecipeProps {
+  readonly variant?: CardVariant | undefined;
+  readonly padding?: CardPadding | undefined;
+  readonly className?: string | undefined;
+}
+declare const cardRecipe: Recipe<CardRecipeProps>;
+export { type CardPadding, type CardRecipeProps, type CardVariant, cardRecipe };
+
+// @lynstack/gom-core/checkbox
+import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
+type CheckboxGroupPart = "root" | "text" | "label" | "helperText" | "list" | "errorText";
+interface CheckboxGroupRecipeProps {
+  readonly labelHidden?: boolean | undefined;
+  readonly classNames?: SlotClasses<CheckboxGroupPart> | undefined;
+}
+type CheckboxGroupRecipe = SlotRecipe<CheckboxGroupPart, CheckboxGroupRecipeProps>;
+declare const checkboxGroupRecipe: CheckboxGroupRecipe;
+type CheckboxPart = "root" | "hiddenInput" | "control" | "indicator" | "text" | "label" | "helperText" | "errorText";
+interface CheckboxRecipeProps {
+  readonly indeterminate?: boolean | undefined;
+  readonly classNames?: SlotClasses<CheckboxPart> | undefined;
+}
+declare const checkboxRecipe: SlotRecipe<CheckboxPart, CheckboxRecipeProps>;
+export { type CheckboxGroupPart, type CheckboxGroupRecipeProps, type CheckboxPart, type CheckboxRecipeProps, checkboxGroupRecipe, checkboxRecipe };
+
+// @lynstack/gom-core/color
+declare function inSrgbGamut(color: string): boolean;
+declare function alphaOf(color: string): number;
+declare function over(color: string, surface: string, alpha?: number): string;
+declare function isColor(color: string): boolean;
+declare function sameColor(one: string, other: string): boolean;
+declare function contrast(one: string, other: string): number;
+export { alphaOf, contrast, inSrgbGamut, isColor, over, sameColor };
+
+// @lynstack/gom-core/dialog
+import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
+type DialogPart = "backdrop" | "positioner" | "content" | "header" | "heading" | "title" | "description" | "closeTrigger" | "icon" | "body" | "footer";
+type DialogSize = "sm" | "md" | "lg";
+interface DialogRecipeProps {
+  readonly size?: DialogSize | undefined;
+  readonly classNames?: SlotClasses<DialogPart> | undefined;
+}
+declare const dialogRecipe: SlotRecipe<DialogPart, DialogRecipeProps>;
+export { type DialogPart, type DialogRecipeProps, type DialogSize, dialogRecipe };
+
+// @lynstack/gom-core/focus
+interface Focusable {
+  readonly focus: (options: {
+    readonly preventScroll: boolean;
+  }) => void;
+  readonly ownerDocument: {
+    readonly activeElement: {
+      readonly isConnected: boolean;
+    } | null | undefined;
+    readonly body: unknown;
+    readonly documentElement: unknown;
+  };
+}
+declare function takeLostFocus(element: Focusable): boolean;
+export { type Focusable, takeLostFocus };
+
+// @lynstack/gom-core/icon-button
+import { Recipe } from "@lynstack/class-recipe";
+type IconButtonVariant = "primary" | "secondary" | "outline" | "ghost" | "destructive";
+type IconButtonSize = "xs" | "sm" | "md" | "lg";
+interface IconButtonRecipeProps {
+  readonly variant?: IconButtonVariant | undefined;
+  readonly size?: IconButtonSize | undefined;
+  readonly className?: string | undefined;
+}
+declare const iconButtonRecipe: Recipe<IconButtonRecipeProps>;
+export { type IconButtonRecipeProps, type IconButtonSize, type IconButtonVariant, iconButtonRecipe };
+
+// @lynstack/gom-core/menu
+import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
+type MenuPart = "positioner" | "content" | "itemGroupLabel" | "item" | "itemIndicator" | "indicator" | "separator";
+type MenuItemVariant = "neutral" | "destructive";
+interface MenuRecipeProps {
+  readonly variant?: MenuItemVariant | undefined;
+  readonly classNames?: SlotClasses<MenuPart> | undefined;
+}
+declare const menuRecipe: SlotRecipe<MenuPart, MenuRecipeProps>;
+export { type MenuItemVariant, type MenuPart, type MenuRecipeProps, menuRecipe };
+
+// @lynstack/gom-core/popover
+import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
+type PopoverPart = "positioner" | "content" | "arrow" | "arrowTip" | "heading" | "title" | "description" | "body";
+type PopoverSize = "sm" | "md" | "lg";
+interface PopoverRecipeProps {
+  readonly size?: PopoverSize | undefined;
+  readonly classNames?: SlotClasses<PopoverPart> | undefined;
+}
+declare const popoverRecipe: SlotRecipe<PopoverPart, PopoverRecipeProps>;
+export { type PopoverPart, type PopoverRecipeProps, type PopoverSize, popoverRecipe };
+
+// @lynstack/gom-core/radio-group
+import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
+type RadioGroupPart = "root" | "text" | "label" | "helperText" | "list" | "item" | "itemHiddenInput" | "itemControl" | "indicator" | "itemContent" | "itemText" | "itemDescription" | "errorText";
+type RadioGroupVariant = "list" | "card";
+type RadioGroupOrientation = "vertical" | "horizontal";
+interface RadioGroupRecipeProps {
+  readonly variant?: RadioGroupVariant | undefined;
+  readonly orientation?: RadioGroupOrientation | undefined;
+  readonly labelHidden?: boolean | undefined;
+  readonly classNames?: SlotClasses<RadioGroupPart> | undefined;
+}
+declare const radioGroupRecipe: SlotRecipe<RadioGroupPart, RadioGroupRecipeProps>;
+export { type RadioGroupOrientation, type RadioGroupPart, type RadioGroupRecipeProps, type RadioGroupVariant, radioGroupRecipe };
+
+// @lynstack/gom-core/roving-focus
+declare function roveFocus(row: Element): () => void;
+export { roveFocus };
+
+// @lynstack/gom-core/scroll
+interface Scroller {
+  readonly clientHeight: number;
+  readonly scrollHeight: number;
+  readonly querySelectorAll: (selectors: string) => {
+    readonly length: number;
+  };
+}
+declare function scrollsUnreached(element: Scroller): boolean;
+export { type Scroller, scrollsUnreached };
+
+// @lynstack/gom-core/segmented-control
+import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
+type SegmentedControlPart = "root" | "text" | "label" | "list" | "item" | "itemHiddenInput" | "itemText";
+type SegmentedControlSize = "sm" | "md";
+interface SegmentedControlRecipeProps {
+  readonly size?: SegmentedControlSize | undefined;
+  readonly labelHidden?: boolean | undefined;
+  readonly classNames?: SlotClasses<SegmentedControlPart> | undefined;
+}
+type SegmentedControlRecipe = SlotRecipe<SegmentedControlPart, SegmentedControlRecipeProps>;
+declare const segmentedControlRecipe: SegmentedControlRecipe;
+export { type SegmentedControlPart, type SegmentedControlRecipeProps, type SegmentedControlSize, segmentedControlRecipe };
+
+// @lynstack/gom-core/select
+import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
+type SelectPart = "root" | "text" | "label" | "helperText" | "trigger" | "valueText" | "indicator" | "positioner" | "content" | "itemGroup" | "itemGroupLabel" | "item" | "itemText" | "itemIndicator" | "errorText";
+interface SelectRecipeProps {
+  readonly labelHidden?: boolean | undefined;
+  readonly classNames?: SlotClasses<SelectPart> | undefined;
+}
+declare const selectRecipe: SlotRecipe<SelectPart, SelectRecipeProps>;
+export { type SelectPart, type SelectRecipeProps, selectRecipe };
+
+// @lynstack/gom-core/sheet
+import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
+type SheetPart = "backdrop" | "positioner" | "content" | "grabber" | "grabberIndicator" | "header" | "heading" | "title" | "description" | "closeTrigger" | "icon" | "body" | "footer";
+interface SheetRecipeProps {
+  readonly classNames?: SlotClasses<SheetPart> | undefined;
+}
+declare const sheetRecipe: SlotRecipe<SheetPart, SheetRecipeProps>;
+export { type SheetPart, type SheetRecipeProps, sheetRecipe };
+
+// @lynstack/gom-core/skeleton
+import { Recipe } from "@lynstack/class-recipe";
+type SkeletonShape = "line" | "box" | "pill";
+type SkeletonSize = "none" | "sm" | "md" | "lg";
+interface LineRecipeProps {
+  readonly shape?: "line" | undefined;
+  readonly size?: "none" | undefined;
+  readonly className?: string | undefined;
+}
+interface BlockRecipeProps {
+  readonly shape: "box" | "pill";
+  readonly size?: SkeletonSize | undefined;
+  readonly className?: string | undefined;
+}
+type SkeletonRecipeProps = LineRecipeProps | BlockRecipeProps;
+declare const skeletonRecipe: Recipe<SkeletonRecipeProps>;
+export { type SkeletonRecipeProps, type SkeletonShape, type SkeletonSize, skeletonRecipe };
+
+// @lynstack/gom-core/spinner
+import { Recipe } from "@lynstack/class-recipe";
+type SpinnerSize = "sm" | "md" | "lg";
+interface SpinnerRecipeProps {
+  readonly size?: SpinnerSize | undefined;
+  readonly className?: string | undefined;
+}
+declare const spinnerRecipe: Recipe<SpinnerRecipeProps>;
+export { type SpinnerRecipeProps, type SpinnerSize, spinnerRecipe };
+
+// @lynstack/gom-core/status-screen
+import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
+type StatusScreenVariant = "neutral" | "primary" | "destructive";
+type StatusScreenPart = "root" | "indicator" | "title" | "description" | "action" | "body";
+interface StatusScreenRecipeProps {
+  readonly variant?: StatusScreenVariant | undefined;
+  readonly classNames?: SlotClasses<StatusScreenPart> | undefined;
+}
+type StatusScreenRecipe = SlotRecipe<StatusScreenPart, StatusScreenRecipeProps>;
+declare const statusScreenRecipe: StatusScreenRecipe;
+export { type StatusScreenPart, type StatusScreenRecipeProps, type StatusScreenVariant, statusScreenRecipe };
+
+// @lynstack/gom-core/switch
+import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
+type SwitchPart = "root" | "text" | "label" | "helperText" | "hiddenInput" | "control" | "thumb";
+interface SwitchRecipeProps {
+  readonly classNames?: SlotClasses<SwitchPart> | undefined;
+}
+declare const switchRecipe: SlotRecipe<SwitchPart, SwitchRecipeProps>;
+export { type SwitchPart, type SwitchRecipeProps, switchRecipe };
+
+// @lynstack/gom-core/tabs
+import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
+type TabsPart = "root" | "list" | "trigger" | "indicator" | "content";
+type TabsOrientation = "horizontal" | "vertical";
+interface TabsRecipeProps {
+  readonly orientation?: TabsOrientation | undefined;
+  readonly classNames?: SlotClasses<TabsPart> | undefined;
+}
+declare const tabsRecipe: SlotRecipe<TabsPart, TabsRecipeProps>;
+export { type TabsOrientation, type TabsPart, type TabsRecipeProps, tabsRecipe };
+
+// @lynstack/gom-core/text-field
+import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
+type TextFieldPart = "root" | "text" | "label" | "helperText" | "input" | "errorText";
+interface TextFieldRecipeProps {
+  readonly labelHidden?: boolean | undefined;
+  readonly classNames?: SlotClasses<TextFieldPart> | undefined;
+}
+declare const textFieldRecipe: SlotRecipe<TextFieldPart, TextFieldRecipeProps>;
+export { type TextFieldPart, type TextFieldRecipeProps, textFieldRecipe };
+
+// @lynstack/gom-core/textarea
+import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
+type TextareaPart = "root" | "text" | "label" | "helperText" | "textarea" | "errorText";
+interface TextareaRecipeProps {
+  readonly labelHidden?: boolean | undefined;
+  readonly classNames?: SlotClasses<TextareaPart> | undefined;
+}
+declare const textareaRecipe: SlotRecipe<TextareaPart, TextareaRecipeProps>;
+export { type TextareaPart, type TextareaRecipeProps, textareaRecipe };
+
+// @lynstack/gom-core/toast
+import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
+type ToastPart = "group" | "root" | "mark" | "body" | "words" | "title" | "description" | "actionTrigger" | "closeTrigger" | "icon" | "clearTrigger";
+type ToastVariant = "neutral" | "success" | "warning" | "destructive";
+interface ToastRecipeProps {
+  readonly variant?: ToastVariant | undefined;
+  readonly classNames?: SlotClasses<ToastPart> | undefined;
+}
+declare const toastRecipe: SlotRecipe<ToastPart, ToastRecipeProps>;
+export { type ToastPart, type ToastRecipeProps, type ToastVariant, toastRecipe };
+
+// @lynstack/gom-core/toggle-button
+import { Recipe } from "@lynstack/class-recipe";
+type ToggleButtonSize = "xs" | "sm" | "md";
+interface ToggleButtonRecipeProps {
+  readonly size?: ToggleButtonSize | undefined;
+  readonly labelHidden?: boolean | undefined;
+  readonly className?: string | undefined;
+}
+declare const toggleButtonRecipe: Recipe<ToggleButtonRecipeProps>;
+export { type ToggleButtonRecipeProps, type ToggleButtonSize, toggleButtonRecipe };
+
+// @lynstack/gom-core/toolbar
+import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
+type ToolbarPart = "root" | "separator";
+type ToolbarOverflow = "scroll" | "wrap";
+interface ToolbarRecipeProps {
+  readonly overflow?: ToolbarOverflow | undefined;
+  readonly classNames?: SlotClasses<ToolbarPart> | undefined;
+}
+declare const toolbarRecipe: SlotRecipe<ToolbarPart, ToolbarRecipeProps>;
+export { type ToolbarOverflow, type ToolbarPart, type ToolbarRecipeProps, toolbarRecipe };
+
+// @lynstack/gom-core/tooltip
+import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
+type TooltipPart = "positioner" | "content" | "arrow" | "arrowTip";
+interface TooltipRecipeProps {
+  readonly classNames?: SlotClasses<TooltipPart> | undefined;
+}
+declare const tooltipRecipe: SlotRecipe<TooltipPart, TooltipRecipeProps>;
+export { type TooltipPart, type TooltipRecipeProps, tooltipRecipe };
