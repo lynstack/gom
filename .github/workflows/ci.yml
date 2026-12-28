@@ -1,0 +1,89 @@
+name: CI
+
+# Every check of the repository, on each change. release.yml runs it
+# before it publishes.
+on:
+  push:
+    branches: [main, next]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+# A newer push to the same branch or pull request supersedes the run
+# before it.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# The jobs need nothing of each other, so they run side by side.
+jobs:
+  repository:
+    name: Build, API, tests, docs, types, lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Installs pnpm and Node.js as package.json names them, then the
+      # dependencies, from a store cached on the lockfile.
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          cache: true
+          require-lockfile: true
+      # The command run before a commit, so the two can't drift apart.
+      - run: pnpm check
+
+  browser:
+    name: Browser tests in ${{ matrix.name }} (${{ matrix.part }} of 4)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # Each engine runs every test, in a browser of its own. The tests run
+    # one after another on a runner, so four runners take a quarter of
+    # them each, which keeps the slowest engine, WebKit, under the time
+    # limit. No runner stops for a failure of another.
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+        part: [1, 2, 3, 4]
+        # What each engine is called, and what Playwright installs for
+        # it: of Chromium the headless shell alone, which is all a
+        # headless run needs.
+        include:
+          - engine: chromium
+            name: Chromium
+            browser: --only-shell chromium
+          - engine: firefox
+            name: Firefox
+            browser: firefox
+          - engine: webkit
+            name: WebKit
+            browser: webkit
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The same store, restored only: the other job saves it.
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          cache: true
+          save-cache: false
+          require-lockfile: true
+      # The browser of this engine alone, with what it needs of the
+      # system. Not cached: restoring it takes as long as downloading it.
+      - name: Browser
+        run: pnpm --filter @gom/site exec playwright install --with-deps ${{ matrix.browser }}
+      - name: Build, then drive the site in the browser
+        run: pnpm test:browser --shard=${{ matrix.part }}/4
+        env:
+          ENGINES: ${{ matrix.engine }}
+      - name: The traces of the tests that failed
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: browser-test-results-${{ matrix.engine }}-${{ matrix.part }}
+          path: apps/site/test-results
+          retention-days: 3
