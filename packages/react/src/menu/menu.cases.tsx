@@ -1,5 +1,11 @@
 import { caseOf, exampleOf } from "#src/shared/cases.ts";
-import { context, sameValue, stackedAccents } from "./menu-tested.cases.tsx";
+import {
+  context,
+  contextInDialog,
+  opensAnother,
+  sameValue,
+  stackedAccents,
+} from "./menu-tested.cases.tsx";
 import type { Cases } from "#src/shared/cases.ts";
 import { MenuActions } from "./examples/actions.tsx";
 import { MenuAtAPoint } from "./examples/at-a-point.tsx";
@@ -22,6 +28,8 @@ const cases: Cases = [
   exampleOf("one-item", <MenuOneItem />),
   caseOf("same-value", sameValue),
   caseOf("context", context),
+  caseOf("context-in-dialog", contextInDialog),
+  caseOf("opens-another", opensAnother),
 ];
 
 export { cases };

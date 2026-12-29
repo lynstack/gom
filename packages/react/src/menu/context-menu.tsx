@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode, Ref } from "react";
-import { useLayoutEffect, useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { Menu as ArkMenu } from "@ark-ui/react/menu";
 
 import type { DataAttributes } from "#src/shared/data-attributes.ts";
@@ -10,6 +10,7 @@ import { MenuList } from "./menu-list.tsx";
 import type { Point } from "./menu-anchor.tsx";
 import { dataAttributesOf } from "#src/shared/data-attributes.ts";
 import { groupId } from "./menu-ids.ts";
+import { useContextFocus } from "./context-focus.ts";
 
 /** The props of a ContextMenu: where it is open, its name, and its items. */
 interface ContextMenuProps extends DataAttributes {
@@ -69,15 +70,6 @@ function useLastPoint(point: Point | undefined): Point | undefined {
   return point ?? last;
 }
 
-/** What has the focus, unless it is a menu, which is leaving when another opens. */
-function focusedOutside(): HTMLElement | undefined {
-  const { activeElement } = document;
-  return activeElement instanceof HTMLElement &&
-    !activeElement.closest('[data-scope="menu"][data-part="content"]')
-    ? activeElement
-    : undefined;
-}
-
 /**
  * What has the focus, which keeps it when a right click has closed the
  * menu and opened it elsewhere: Ark UI gives the focus back a moment
@@ -97,19 +89,16 @@ function withFocus(): HTMLElement | null {
  */
 function ContextMenu(props: ContextMenuProps): ReactNode {
   const { finalFocus, onClose } = props;
+  const own = useId();
+  const content = props.id ?? own;
   const point = props.point ?? undefined;
   const open = point !== undefined;
   const anchor = useRef<HTMLSpanElement>(null);
   const place = useLastPoint(point);
-  /** What had the focus when the menu opened. */
-  const before = useRef<HTMLElement>(null);
-
-  // Before Ark UI moves the focus into the list, a frame later.
-  useLayoutEffect(() => {
-    if (open) {
-      before.current = focusedOutside() ?? before.current;
-    }
-  }, [open]);
+  const before = useContextFocus({
+    at: point && `${point.x} ${point.y}`,
+    menu: content,
+  });
 
   return (
     <ArkMenu.Root
@@ -117,7 +106,7 @@ function ContextMenu(props: ContextMenuProps): ReactNode {
       finalFocusEl={() =>
         open ? withFocus() : (finalFocus?.() ?? before.current)
       }
-      ids={{ content: props.id, group: groupId }}
+      ids={{ content, group: groupId }}
       // A menu of its own at each point: Ark UI places one where it opened.
       key={place && `${place.x} ${place.y}`}
       lazyMount
@@ -127,10 +116,7 @@ function ContextMenu(props: ContextMenuProps): ReactNode {
         }
       }}
       open={open}
-      positioning={{
-        ...PLACE,
-        getAnchorElement: () => anchor.current,
-      }}
+      positioning={{ ...PLACE, getAnchorElement: () => anchor.current }}
       unmountOnExit
     >
       {place !== undefined && <MenuAnchor point={place} ref={anchor} />}

@@ -1,5 +1,5 @@
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { render, screen, waitFor, within } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { createRef } from "react";
 import { expectLogged } from "@gom/vitest-config/log";
@@ -1070,7 +1070,7 @@ const POINT = new DOMRect(10, 20);
 interface ContextMenuCase {
   readonly onClose?: OnClose;
   readonly onSelect?: OnSelect;
-  readonly point?: DOMRect;
+  readonly point?: DOMRect | undefined;
 }
 
 /** A context menu of the three things to do, open at `point` when it has one. */
@@ -1086,6 +1086,17 @@ function contextMenuOf(given: ContextMenuCase): ReactNode {
     >
       {actions(given.onSelect)}
     </ContextMenu>
+  );
+}
+
+/** Two rows that take the focus, and the menu, open at `point` when it has one. */
+function rowsAnd(point?: DOMRect): ReactNode {
+  return (
+    <>
+      <button type="button">Hàng một</button>
+      <button type="button">Hàng hai</button>
+      {contextMenuOf({ point })}
+    </>
   );
 }
 
@@ -1146,6 +1157,31 @@ describe(ContextMenu, () => {
 
     await waitFor(() => {
       expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+    });
+  });
+
+  it("gives the focus back to what had it at its last point, when a right click elsewhere has moved it", async () => {
+    expect.hasAssertions();
+
+    const { rerender } = render(rowsAnd());
+    screen.getByRole("button", { name: "Hàng một" }).focus();
+    rerender(rowsAnd(POINT));
+    const second = screen.getByRole("button", { name: "Hàng hai" });
+    await waitFor(() => {
+      expect(screen.getByRole("menu")).toHaveFocus();
+    });
+
+    act(() => {
+      second.focus();
+    });
+    rerender(rowsAnd(new DOMRect(5, 5)));
+    await waitFor(() => {
+      expect(screen.getByRole("menu")).toHaveFocus();
+    });
+    rerender(rowsAnd());
+
+    await waitFor(() => {
+      expect(second).toHaveFocus();
     });
   });
 });

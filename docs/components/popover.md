@@ -521,6 +521,8 @@ every component, and what is not.
   [Dialog](dialog.md).
 - **Not responsive by itself.** It does not become a
   [Sheet](sheet.md) on a phone: your app chooses which to render.
+- **One popover in another.** A third one, inside the second, is not
+  supported: <kbd>Tab</kbd> passes over its box.
 - **Three widths.** A width other than the three of `size` needs the
   recipe on your own elements.
 - **A disabled trigger opens nothing.** A trigger that is `disabled`,

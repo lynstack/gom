@@ -1,4 +1,6 @@
 import { MenuContext } from "./menu-context.cases.tsx";
+import { MenuContextInDialog } from "./menu-context-in-dialog.cases.tsx";
+import { MenuOpensAnother } from "./menu-opens-another.cases.tsx";
 import { MenuSameValue } from "./menu-same-value.cases.tsx";
 import { MenuStackedAccents } from "./menu-stacked-accents.cases.tsx";
 import type { ReactNode } from "react";
@@ -8,7 +10,11 @@ import type { ReactNode } from "react";
  * handed to the menu's cases from one module, which names them.
  */
 const context: ReactNode = <MenuContext />;
+
+const contextInDialog: ReactNode = <MenuContextInDialog />;
+
+const opensAnother: ReactNode = <MenuOpensAnother />;
 const sameValue: ReactNode = <MenuSameValue />;
 const stackedAccents: ReactNode = <MenuStackedAccents />;
 
-export { context, sameValue, stackedAccents };
+export { context, contextInDialog, opensAnother, sameValue, stackedAccents };

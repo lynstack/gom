@@ -811,6 +811,60 @@ test.describe("at a point", () => {
     await expect(menu).toBeFocused();
   });
 
+  for (const way of ["the keyboard", "the mouse"] as const) {
+    test(`opened by a choice of another menu, with ${way}, it takes the focus from the text that the other gives it to`, async ({
+      page,
+    }: Fixtures) => {
+      await open(page, addressOf("jade", "light", "menu/opens-another"));
+      const button = buttonOf(page, "Thêm");
+      const item = page.getByRole("menuitem", { name: "Bảng" });
+      const ways = {
+        "the keyboard": async (): Promise<void> => {
+          await button.press("Enter");
+          await expect(item).toHaveAttribute("data-highlighted");
+          await page.keyboard.press("Enter");
+        },
+        "the mouse": async (): Promise<void> => {
+          await button.click();
+          await standsStill(item);
+          await item.click();
+        },
+      };
+
+      await ways[way]();
+
+      const menu = page.getByRole("menu", { name: "Bảng" });
+      await standsStill(menu);
+      await expect(menu).toBeFocused();
+      await expect(page.getByRole("menu")).toHaveCount(1);
+      await page.keyboard.press("ArrowDown");
+      expect(await itemWithFocus(page, "Bảng")).toBe("Thêm hàng dưới");
+      await page.keyboard.press("Escape");
+
+      await expect(menu).toHaveCount(0);
+      await expect(
+        page.getByRole("textbox", { name: "Văn bản" }),
+      ).toBeFocused();
+    });
+  }
+
+  test("a right click on one of its items leaves it where it is", async ({
+    page,
+  }: Fixtures) => {
+    await open(page, addressOf("jade", "light", "menu/at-a-point"));
+    const { menu } = await openAt(
+      page,
+      page.getByRole("button", { name: "Options of Tâm’s voice" }),
+      "Tâm’s voice",
+    );
+    const before = await boxOf(menu);
+
+    await menu.getByRole("menuitem").last().click({ button: "right" });
+    await standsStill(menu);
+
+    expect(await boxOf(menu)).toStrictEqual(before);
+  });
+
   for (const way of ["Escape", "a press beside it", "a choice"] as const) {
     test(`by ${way}, it leaves the page from where it was, and the focus goes to the text that the app names`, async ({
       page,
@@ -856,6 +910,34 @@ test.describe("at a point", () => {
 
     await expect(page.getByRole("menu")).toHaveCount(0);
     await expect(page.getByRole("textbox", { name: "Văn bản" })).toBeFocused();
+  });
+
+  test("inside a dialog, it takes the focus and the arrow keys, and Escape closes it alone", async ({
+    page,
+  }: Fixtures) => {
+    await open(page, addressOf("jade", "light", "menu/context-in-dialog"));
+    await page.getByRole("button", { name: "Sửa bảng" }).click();
+    const dialog = page.getByRole("dialog", { name: "Sửa bảng" });
+    await standsStill(dialog);
+    const place = dialog.getByText("Bảng", { exact: true });
+
+    const { menu } = await openAt(page, place, "Bảng");
+    await expect(menu).toBeFocused();
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("ArrowRight");
+    await expect
+      .poll(async () => {
+        const words = await itemWithFocus(page, "Hàng");
+        return words;
+      })
+      .toBe("Thêm hàng dưới");
+    await page.keyboard.press("Escape");
+
+    await expect(page.getByRole("menu")).toHaveCount(0);
+    await expect(dialog).toBeVisible();
+    await expect(
+      dialog.getByRole("textbox", { name: "Văn bản" }),
+    ).toBeFocused();
   });
 
   test("with nothing named, the focus goes back to what had it, and the row's button opens the same items", async ({

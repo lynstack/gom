@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode, Ref } from "react";
+import type { ReactNode, Ref, SyntheticEvent } from "react";
 import { Menu as ArkMenu } from "@ark-ui/react/menu";
 import { Portal } from "@ark-ui/react/portal";
 import { menuRecipe } from "@lynstack/gom-core/menu";
@@ -17,12 +17,26 @@ interface MenuListProps {
 }
 
 /**
+ * Keeps a right click on the list from what holds the menu: React hands an
+ * event on to the parents of a component wherever it is in the page, and
+ * one that opens a ContextMenu would move it under the pointer.
+ */
+function stayInside(event: Pick<SyntheticEvent, "stopPropagation">): void {
+  event.stopPropagation();
+}
+
+/**
  * The list itself, drawn as an element of ours, which takes the app's
  * data attributes under Ark UI's own.
  */
 function contentOf(props: MenuListProps, className: string): ReactNode {
   return (
-    <ArkMenu.Content asChild className={className} ref={props.listRef}>
+    <ArkMenu.Content
+      asChild
+      className={className}
+      onContextMenu={stayInside}
+      ref={props.listRef}
+    >
       <PartRoot app={props.app ?? {}}>{props.children}</PartRoot>
     </ArkMenu.Content>
   );
