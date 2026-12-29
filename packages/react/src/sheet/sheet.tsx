@@ -45,6 +45,12 @@ interface SheetProps extends DataAttributes {
    */
   readonly initialFocus?: (() => HTMLElement | null) | undefined;
   /**
+   * Returns the element that receives focus when the sheet closes, such as
+   * the text the user was editing. When it is omitted or returns `null`,
+   * focus returns to the element that had it when the sheet opened.
+   */
+  readonly finalFocus?: (() => HTMLElement | null) | undefined;
+  /**
    * Whether a click on the backdrop closes the sheet. With `false`, for
    * work that a stray click would lose, a drag down, the close button
    * and Escape still close it.
@@ -52,6 +58,12 @@ interface SheetProps extends DataAttributes {
    * @default true
    */
   readonly closeOnOutsideClick?: boolean | undefined;
+  /**
+   * Called with the `keydown` event of Escape before the sheet closes on
+   * it, for a control inside that Escape cancels. Call its
+   * `preventDefault()` to keep the sheet open.
+   */
+  readonly onEscapeKeyDown?: ((event: KeyboardEvent) => void) | undefined;
   /**
    * The ARIA role of the sheet. Use `alertdialog` for a message that
    * interrupts and must be answered, such as the confirmation before
@@ -131,12 +143,14 @@ function Sheet(props: SheetProps): ReactNode {
   return (
     <Drawer.Root
       closeOnInteractOutside={closeOnOutsideClick}
+      finalFocusEl={props.finalFocus}
       ids={{ content }}
       initialFocusEl={() =>
         initialFocus?.() ??
         document.querySelector<HTMLElement>(`[id="${content}"]`)
       }
       lazyMount
+      onEscapeKeyDown={props.onEscapeKeyDown}
       onOpenChange={(details: { readonly open: boolean }) => {
         // Ark UI's Drawer tells of a close twice: when a person asks for
         // it, and again once the sheet has left.

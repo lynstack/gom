@@ -1,5 +1,10 @@
+import {
+  cancelsInside,
+  fromMenu,
+  holdsMore,
+  leaves,
+} from "./dialog-tested.cases.tsx";
 import { caseOf, exampleOf } from "#src/shared/cases.ts";
-import { fromMenu, holdsMore, leaves } from "./dialog-tested.cases.tsx";
 import type { Cases } from "#src/shared/cases.ts";
 import { DialogAlert } from "./examples/alert.tsx";
 import { DialogLongBody } from "./examples/long-body.tsx";
@@ -20,6 +25,7 @@ const cases: Cases = [
   caseOf("holds-more", holdsMore),
   caseOf("from-menu", fromMenu),
   caseOf("leaves", leaves),
+  caseOf("cancels-inside", cancelsInside),
 ];
 
 export { cases };

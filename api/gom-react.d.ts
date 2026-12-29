@@ -193,8 +193,10 @@ interface DialogProps extends DataAttributes {
   readonly description?: ReactNode | undefined;
   readonly closeLabel: string;
   readonly initialFocus?: (() => HTMLElement | null) | undefined;
+  readonly finalFocus?: (() => HTMLElement | null) | undefined;
   readonly size?: DialogSize | undefined;
   readonly closeOnOutsideClick?: boolean | undefined;
+  readonly onEscapeKeyDown?: ((event: KeyboardEvent) => void) | undefined;
   readonly role?: "alertdialog" | "dialog" | undefined;
   readonly children: ReactNode;
   readonly className?: string | undefined;
@@ -551,7 +553,9 @@ interface SheetProps extends DataAttributes {
   readonly description?: ReactNode | undefined;
   readonly closeLabel: string;
   readonly initialFocus?: (() => HTMLElement | null) | undefined;
+  readonly finalFocus?: (() => HTMLElement | null) | undefined;
   readonly closeOnOutsideClick?: boolean | undefined;
+  readonly onEscapeKeyDown?: ((event: KeyboardEvent) => void) | undefined;
   readonly role?: "alertdialog" | "dialog" | undefined;
   readonly children: ReactNode;
   readonly className?: string | undefined;

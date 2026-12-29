@@ -717,3 +717,43 @@ test.describe("taken out of the page while it is open", () => {
     await expect(page.getByRole("dialog")).toBeVisible();
   });
 });
+
+test.describe("with a field that Escape cancels", () => {
+  test("the first Escape empties the field and leaves the dialog open, the second closes it, and the focus goes to the text that the app names", async ({
+    page,
+  }: Fixtures) => {
+    const { surface } = await openCase(
+      page,
+      "dialog/cancels-inside",
+      "Thêm ghi chú",
+    );
+    const field = page.getByRole("textbox", { name: "Ghi chú" });
+    await field.fill("Ễnh ương");
+
+    await field.press("Escape");
+
+    await expect(field).toHaveValue("");
+    await expect(field).toBeFocused();
+    await expect(surface).toBeVisible();
+
+    await field.press("Escape");
+
+    await expect(surface).toHaveCount(0);
+    await expect(page.getByRole("textbox", { name: "Văn bản" })).toBeFocused();
+  });
+
+  test("closed by its button, the focus goes to that text too", async ({
+    page,
+  }: Fixtures) => {
+    const { close, surface } = await openCase(
+      page,
+      "dialog/cancels-inside",
+      "Thêm ghi chú",
+    );
+
+    await close.click();
+
+    await expect(surface).toHaveCount(0);
+    await expect(page.getByRole("textbox", { name: "Văn bản" })).toBeFocused();
+  });
+});

@@ -172,7 +172,11 @@ export function SavedVoices() {
 - When the dialog opens, the window itself receives focus, so that a
   key the user was pressing activates nothing. Pass `initialFocus` to
   move focus elsewhere, such as to the field to type in. When the dialog
-  closes, focus returns to the element that had it.
+  closes, focus returns to the element that had it, or goes to the one
+  that `finalFocus` returns, such as the text the user was editing.
+- When a control inside the dialog uses <kbd>Escape</kbd> itself, such as
+  a field that cancels an edit, call `event.preventDefault()` in
+  `onEscapeKeyDown`: the dialog then stays open.
 - `size` sets the maximum width of the window: `sm`, `md` or `lg`. A
   class cannot change the width: the recipe sets it, and
   [`className` only adds what a recipe does not set](../guides/styling.md#classname-is-for-layout).
@@ -539,22 +543,24 @@ marks) in the title, the description and the body.
 
 <Props of="DialogProps">
 
-| Prop                  | Type                          | Default    | Description                                                                                                                                                                                                                 |
-| --------------------- | ----------------------------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `open`                | `boolean`                     | Required   | Whether the dialog is open. The dialog is controlled: it renders what this says, and has no state of its own.                                                                                                               |
-| `onOpenChange`        | `(open: boolean) => void`     | Required   | Called with `false` when the user closes the dialog, with the close button, with Escape or with a click on the backdrop. Set `open` from it.                                                                                |
-| `title`               | `ReactNode`                   | Required   | The title of the dialog, rendered as an `<h2>`. It is the dialog's accessible name.                                                                                                                                         |
-| `description`         | `ReactNode`                   | —          | What the user must know to answer, rendered under the title. It is the dialog's accessible description. When it is omitted, or a value React renders nothing for, the dialog has none.                                      |
-| `closeLabel`          | `string`                      | Required   | The accessible name of the close button.                                                                                                                                                                                    |
-| `initialFocus`        | `() => HTMLElement \| null`   | —          | Returns the element that receives focus when the dialog opens, such as the field to type in. When it is omitted or returns `null`, the window itself receives focus, so that a key the user was pressing activates nothing. |
-| `size`                | `"sm" \| "md" \| "lg"`        | `"md"`     | The maximum width of the window: 384 px for `sm`, 448 px for `md`, 640 px for `lg`. The window is never wider than the viewport less 16 px at each side.                                                                    |
-| `closeOnOutsideClick` | `boolean`                     | `true`     | Whether a click on the backdrop closes the dialog. With `false`, for work that a stray click would lose, the close button and Escape still close it.                                                                        |
-| `role`                | `"alertdialog" \| "dialog"`   | `"dialog"` | The ARIA role of the window. Use `alertdialog` for a message that interrupts and must be answered, such as the confirmation before something is deleted, and pass `initialFocus` with it: the least destructive action.     |
-| `children`            | `ReactNode`                   | Required   | A `DialogBody`, a `DialogFooter`, or both.                                                                                                                                                                                  |
-| `className`           | `string`                      | —          | Classes for layout only, on the window, such as a minimum height. The width is set by `size`.                                                                                                                               |
-| `id`                  | `string`                      | —          | The `id` of the window. When omitted, the dialog generates one. The title and the description name and describe the window either way.                                                                                      |
-| `ref`                 | `Ref<HTMLDivElement>`         | —          | A ref to the window, a `<div>`. It is `null` while the dialog is closed.                                                                                                                                                    |
-| `data-*`              | `boolean \| number \| string` | —          | Any `data-*` attribute, such as `data-testid`. It is set on the component's root element (for an overlay, the element that holds its content), and never replaces an attribute the component sets itself.                   |
+| Prop                  | Type                             | Default    | Description                                                                                                                                                                                                                 |
+| --------------------- | -------------------------------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `open`                | `boolean`                        | Required   | Whether the dialog is open. The dialog is controlled: it renders what this says, and has no state of its own.                                                                                                               |
+| `onOpenChange`        | `(open: boolean) => void`        | Required   | Called with `false` when the user closes the dialog, with the close button, with Escape or with a click on the backdrop. Set `open` from it.                                                                                |
+| `title`               | `ReactNode`                      | Required   | The title of the dialog, rendered as an `<h2>`. It is the dialog's accessible name.                                                                                                                                         |
+| `description`         | `ReactNode`                      | —          | What the user must know to answer, rendered under the title. It is the dialog's accessible description. When it is omitted, or a value React renders nothing for, the dialog has none.                                      |
+| `closeLabel`          | `string`                         | Required   | The accessible name of the close button.                                                                                                                                                                                    |
+| `initialFocus`        | `() => HTMLElement \| null`      | —          | Returns the element that receives focus when the dialog opens, such as the field to type in. When it is omitted or returns `null`, the window itself receives focus, so that a key the user was pressing activates nothing. |
+| `finalFocus`          | `() => HTMLElement \| null`      | —          | Returns the element that receives focus when the dialog closes, such as the text the user was editing. When it is omitted or returns `null`, focus returns to the element that had it when the dialog opened.               |
+| `size`                | `"sm" \| "md" \| "lg"`           | `"md"`     | The maximum width of the window: 384 px for `sm`, 448 px for `md`, 640 px for `lg`. The window is never wider than the viewport less 16 px at each side.                                                                    |
+| `closeOnOutsideClick` | `boolean`                        | `true`     | Whether a click on the backdrop closes the dialog. With `false`, for work that a stray click would lose, the close button and Escape still close it.                                                                        |
+| `onEscapeKeyDown`     | `(event: KeyboardEvent) => void` | —          | Called with the `keydown` event of Escape before the dialog closes on it, for a control inside that Escape cancels. Call its `preventDefault()` to keep the dialog open.                                                    |
+| `role`                | `"alertdialog" \| "dialog"`      | `"dialog"` | The ARIA role of the window. Use `alertdialog` for a message that interrupts and must be answered, such as the confirmation before something is deleted, and pass `initialFocus` with it: the least destructive action.     |
+| `children`            | `ReactNode`                      | Required   | A `DialogBody`, a `DialogFooter`, or both.                                                                                                                                                                                  |
+| `className`           | `string`                         | —          | Classes for layout only, on the window, such as a minimum height. The width is set by `size`.                                                                                                                               |
+| `id`                  | `string`                         | —          | The `id` of the window. When omitted, the dialog generates one. The title and the description name and describe the window either way.                                                                                      |
+| `ref`                 | `Ref<HTMLDivElement>`            | —          | A ref to the window, a `<div>`. It is `null` while the dialog is closed.                                                                                                                                                    |
+| `data-*`              | `boolean \| number \| string`    | —          | Any `data-*` attribute, such as `data-testid`. It is set on the component's root element (for an overlay, the element that holds its content), and never replaces an attribute the component sets itself.                   |
 
 </Props>
 
@@ -588,11 +594,11 @@ own elements, or on Ark UI's parts
 
 ## Keyboard interactions
 
-| Key                               | Action                                                                                              |
-| --------------------------------- | --------------------------------------------------------------------------------------------------- |
-| <kbd>Tab</kbd>                    | Moves focus to the next focusable element in the dialog. From the last one, moves to the first.     |
-| <kbd>Shift</kbd> + <kbd>Tab</kbd> | Moves focus to the previous focusable element in the dialog. From the first one, moves to the last. |
-| <kbd>Escape</kbd>                 | Closes the dialog. When a menu, a popover or a tooltip is open inside it, closes that one first.    |
+| Key                               | Action                                                                                                                                              |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <kbd>Tab</kbd>                    | Moves focus to the next focusable element in the dialog. From the last one, moves to the first.                                                     |
+| <kbd>Shift</kbd> + <kbd>Tab</kbd> | Moves focus to the previous focusable element in the dialog. From the first one, moves to the last.                                                 |
+| <kbd>Escape</kbd>                 | Closes the dialog, unless `onEscapeKeyDown` calls `preventDefault()`. When a menu, a popover or a tooltip is open inside it, closes that one first. |
 
 A body that scrolls and contains no focusable element is in the tab
 order, so that the user can scroll it with the keyboard.
@@ -613,7 +619,8 @@ Accessibility (a11y) of the dialog:
 - **Focus management.** The dialog is a focus trap: <kbd>Tab</kbd>
   never leaves it. When it opens, the window itself receives focus,
   or the element that `initialFocus` returns. When it closes, focus
-  returns to the element that had it when it opened. A dialog opened
+  returns to the element that had it when it opened, or goes to the one
+  that `finalFocus` returns. A dialog opened
   from an item of a [Menu](menu.md) returns focus to the menu's button.
 - **Close button.** Its accessible name is `closeLabel`, and its cross
   is hidden from screen readers. On touch screens (`pointer: coarse`)
@@ -646,8 +653,9 @@ every component, and what is not.
   [Button](button.md), by setting `open`.
 - **Controlled only.** There is no `defaultOpen`.
 - **Always a close button.** A dialog cannot be rendered without its
-  close button, and <kbd>Escape</kbd> always closes it, also with
-  `closeOnOutsideClick={false}`.
+  close button. <kbd>Escape</kbd> closes it too, also with
+  `closeOnOutsideClick={false}`, unless `onEscapeKeyDown` keeps it open
+  for a control inside.
 - **Three widths.** A width other than the three of `size` needs the
   recipe on your own elements.
 - **Not non-modal.** A dialog always blocks the page behind it. For
@@ -676,9 +684,9 @@ behind inert, and locks its scroll: a dialog is among what Ark UI is for
 ([TypeScript and React](../conventions.md#typescript-and-react)).
 `closeOnOutsideClick` is Ark UI's `closeOnInteractOutside`, and `role`
 its `role`, each passed on in `dialog.tsx` alone. Ark UI's next major
-version replaces the first with one function, `dismissable`, that is
-asked whether to close and why, a change made by hand and not by its
-codemod: it stays inside this component.
+version replaces the first, and `onEscapeKeyDown`, with one function,
+`dismissable`, that is asked whether to close and why, a change made by
+hand and not by its codemod: it stays inside this component.
 
 ### Parts
 
@@ -762,6 +770,10 @@ Of the [states](../foundations/states.md), those that apply:
   reader then reads its title and its description. An app that asks for
   one value passes the element that receives focus instead
   (`initialFocus`), such as the field to type in.
+- **Escape goes to the app first** (`onEscapeKeyDown`): a control in
+  the dialog may cancel on it, and the dialog then stays open.
+- **When it closes, the app may choose where focus goes**
+  (`finalFocus`), however it was closed.
 - A body that scrolls and contains no focusable element is focusable
   with <kbd>Tab</kbd>, so that the keyboard can scroll it.
 - With reduced motion it appears and disappears with no animation.
@@ -796,6 +808,8 @@ the others in [Vietnamese](../foundations/language.md#vietnamese):
 - `dialog/stacked-accents`, with the Vietnamese diacritics (stacked
   tone marks) Ấ, Ễ, ỗ and ự in the title, the description and the
   body, and a title long enough to wrap;
+- `dialog/cancels-inside`, whose field the first <kbd>Escape</kbd>
+  empties, and which gives focus to the page's text when it closes;
 - `dialog/holds-more`, which contains a menu, a popover and an icon
   button with its tooltip;
 - `dialog/from-menu`, opened by an item of a menu;

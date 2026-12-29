@@ -184,6 +184,8 @@ export function ChooseVoice() {
 - `closeOnOutsideClick={false}` keeps the sheet open when the user
   clicks the backdrop. A drag down, the close button and
   <kbd>Escape</kbd> still close it.
+- `initialFocus`, `finalFocus` and `onEscapeKeyDown` work as they do on a
+  [Dialog](dialog.md#usage).
 - A sheet has one width: the width of the viewport, up to 640 px. It
   takes no `size`. Its `className` adds what the recipe does not set,
   such as a minimum height.
@@ -248,21 +250,23 @@ title long enough to wrap.
 
 <Props of="SheetProps">
 
-| Prop                  | Type                          | Default    | Description                                                                                                                                                                                                                              |
-| --------------------- | ----------------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `open`                | `boolean`                     | Required   | Whether the sheet is open. The sheet is controlled: it renders what this says, and has no state of its own.                                                                                                                              |
-| `onOpenChange`        | `(open: boolean) => void`     | Required   | Called with `false` when the user closes the sheet, by dragging it down, with the close button, with Escape or with a click on the backdrop. Set `open` from it. A sheet that was dragged down while `open` stays `true` slides back up. |
-| `title`               | `ReactNode`                   | Required   | The title of the sheet, rendered as an `<h2>`. It is the sheet's accessible name.                                                                                                                                                        |
-| `description`         | `ReactNode`                   | —          | What the user must know to answer, rendered under the title. It is the sheet's accessible description. When it is omitted, or a value React renders nothing for, the sheet has none.                                                     |
-| `closeLabel`          | `string`                      | Required   | The accessible name of the close button.                                                                                                                                                                                                 |
-| `initialFocus`        | `() => HTMLElement \| null`   | —          | Returns the element that receives focus when the sheet opens, such as the field to type in. When it is omitted or returns `null`, the sheet itself receives focus, so that a key the user was pressing activates nothing.                |
-| `closeOnOutsideClick` | `boolean`                     | `true`     | Whether a click on the backdrop closes the sheet. With `false`, for work that a stray click would lose, a drag down, the close button and Escape still close it.                                                                         |
-| `role`                | `"alertdialog" \| "dialog"`   | `"dialog"` | The ARIA role of the sheet. Use `alertdialog` for a message that interrupts and must be answered, such as the confirmation before something is deleted, and pass `initialFocus` with it: the least destructive action.                   |
-| `children`            | `ReactNode`                   | Required   | A `SheetBody`, a `SheetFooter`, or both.                                                                                                                                                                                                 |
-| `className`           | `string`                      | —          | Classes for layout only, on the sheet, such as a minimum height. The width is set by the recipe.                                                                                                                                         |
-| `id`                  | `string`                      | —          | The `id` of the sheet. When omitted, the sheet generates one. The title and the description name and describe the sheet either way.                                                                                                      |
-| `ref`                 | `Ref<HTMLDivElement>`         | —          | A ref to the sheet, a `<div>`. It is `null` while the sheet is closed.                                                                                                                                                                   |
-| `data-*`              | `boolean \| number \| string` | —          | Any `data-*` attribute, such as `data-testid`. It is set on the component's root element (for an overlay, the element that holds its content), and never replaces an attribute the component sets itself.                                |
+| Prop                  | Type                             | Default    | Description                                                                                                                                                                                                                              |
+| --------------------- | -------------------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `open`                | `boolean`                        | Required   | Whether the sheet is open. The sheet is controlled: it renders what this says, and has no state of its own.                                                                                                                              |
+| `onOpenChange`        | `(open: boolean) => void`        | Required   | Called with `false` when the user closes the sheet, by dragging it down, with the close button, with Escape or with a click on the backdrop. Set `open` from it. A sheet that was dragged down while `open` stays `true` slides back up. |
+| `title`               | `ReactNode`                      | Required   | The title of the sheet, rendered as an `<h2>`. It is the sheet's accessible name.                                                                                                                                                        |
+| `description`         | `ReactNode`                      | —          | What the user must know to answer, rendered under the title. It is the sheet's accessible description. When it is omitted, or a value React renders nothing for, the sheet has none.                                                     |
+| `closeLabel`          | `string`                         | Required   | The accessible name of the close button.                                                                                                                                                                                                 |
+| `initialFocus`        | `() => HTMLElement \| null`      | —          | Returns the element that receives focus when the sheet opens, such as the field to type in. When it is omitted or returns `null`, the sheet itself receives focus, so that a key the user was pressing activates nothing.                |
+| `finalFocus`          | `() => HTMLElement \| null`      | —          | Returns the element that receives focus when the sheet closes, such as the text the user was editing. When it is omitted or returns `null`, focus returns to the element that had it when the sheet opened.                              |
+| `closeOnOutsideClick` | `boolean`                        | `true`     | Whether a click on the backdrop closes the sheet. With `false`, for work that a stray click would lose, a drag down, the close button and Escape still close it.                                                                         |
+| `onEscapeKeyDown`     | `(event: KeyboardEvent) => void` | —          | Called with the `keydown` event of Escape before the sheet closes on it, for a control inside that Escape cancels. Call its `preventDefault()` to keep the sheet open.                                                                   |
+| `role`                | `"alertdialog" \| "dialog"`      | `"dialog"` | The ARIA role of the sheet. Use `alertdialog` for a message that interrupts and must be answered, such as the confirmation before something is deleted, and pass `initialFocus` with it: the least destructive action.                   |
+| `children`            | `ReactNode`                      | Required   | A `SheetBody`, a `SheetFooter`, or both.                                                                                                                                                                                                 |
+| `className`           | `string`                         | —          | Classes for layout only, on the sheet, such as a minimum height. The width is set by the recipe.                                                                                                                                         |
+| `id`                  | `string`                         | —          | The `id` of the sheet. When omitted, the sheet generates one. The title and the description name and describe the sheet either way.                                                                                                      |
+| `ref`                 | `Ref<HTMLDivElement>`            | —          | A ref to the sheet, a `<div>`. It is `null` while the sheet is closed.                                                                                                                                                                   |
+| `data-*`              | `boolean \| number \| string`    | —          | Any `data-*` attribute, such as `data-testid`. It is set on the component's root element (for an overlay, the element that holds its content), and never replaces an attribute the component sets itself.                                |
 
 </Props>
 
@@ -293,11 +297,11 @@ or on Ark UI's parts
 
 ## Keyboard interactions
 
-| Key                               | Action                                                                                             |
-| --------------------------------- | -------------------------------------------------------------------------------------------------- |
-| <kbd>Tab</kbd>                    | Moves focus to the next focusable element in the sheet. From the last one, moves to the first.     |
-| <kbd>Shift</kbd> + <kbd>Tab</kbd> | Moves focus to the previous focusable element in the sheet. From the first one, moves to the last. |
-| <kbd>Escape</kbd>                 | Closes the sheet. When a tooltip is open inside it, hides the tooltip first.                       |
+| Key                               | Action                                                                                                                          |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| <kbd>Tab</kbd>                    | Moves focus to the next focusable element in the sheet. From the last one, moves to the first.                                  |
+| <kbd>Shift</kbd> + <kbd>Tab</kbd> | Moves focus to the previous focusable element in the sheet. From the first one, moves to the last.                              |
+| <kbd>Escape</kbd>                 | Closes the sheet, unless `onEscapeKeyDown` calls `preventDefault()`. When a tooltip is open inside it, hides the tooltip first. |
 
 These are the keys of a [Dialog](dialog.md#keyboard-interactions). The
 drag has no keyboard equivalent of its own: <kbd>Escape</kbd> and the
@@ -441,7 +445,9 @@ page, in English. The others are in
   scrolls, with Vietnamese diacritics (stacked tone marks) in a title
   long enough to wrap;
 - `sheet/kept-open`, which its app keeps open until the user clicks
-  its action.
+  its action;
+- `sheet/cancels-inside`, whose field the first <kbd>Escape</kbd>
+  empties, and which gives focus to the page's text when it closes.
 
 The contract test (`apps/site/browser/sheet.test.ts`) drags a sheet
 down by its handle: it follows the pointer, a long drag closes it, and
