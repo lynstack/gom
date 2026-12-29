@@ -560,6 +560,8 @@ framework.
 | The focus that something takes when what had it has left the page                             | `takeLostFocus` of [`focus.ts`](../packages/core/src/focus/focus.ts)                                                                                                                                                |
 | One stop of Tab for a row of tools, and the arrows that move in it                            | `roveFocus` of [`roving-focus.ts`](../packages/core/src/roving-focus/roving-focus.ts), with [`roving-moves.ts`](../packages/core/src/roving-focus/roving-moves.ts), which decides where the focus goes with no page |
 | Whether a part scrolls and holds nothing that takes the focus, so that it must take it itself | `scrollsUnreached` of [`scroll.ts`](../packages/core/src/scroll/scroll.ts)                                                                                                                                          |
+| What Tab stops at inside a part of the page, in its order                                     | `tabStopsOf` of [`scroll.ts`](../packages/core/src/scroll/scroll.ts)                                                                                                                                                |
+| Whether an element is drawn, or a style keeps it out of the page                              | `isDrawn` of [`drawn.ts`](../packages/core/src/scroll/drawn.ts)                                                                                                                                                     |
 
 ### What the components share
 

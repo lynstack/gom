@@ -48,6 +48,19 @@ function buttonOf(page: Page, opens: string): Locator {
   return page.getByRole("button", { exact: true, name: opens });
 }
 
+/** Opens the outer popover of the case, then the one inside it, and gives both. */
+async function openBoth(
+  page: Page,
+): Promise<{ readonly inner: Locator; readonly outer: Locator }> {
+  await buttonOf(page, "Thời hạn").click();
+  const outer = page.getByRole("dialog", { name: "Thời hạn" });
+  await standsStill(outer);
+  await buttonOf(page, "Giải thích").click();
+  const inner = page.getByRole("dialog", { name: "Giải thích" });
+  await standsStill(inner);
+  return { inner, outer };
+}
+
 /**
  * Opens the page at `address`, which draws one case, presses its button
  * named `opens`, and gives the popover once it has appeared.
@@ -669,6 +682,128 @@ test.describe("from an icon button", () => {
     await expect(
       page.getByRole("tooltip", { includeHidden: true }),
     ).toHaveCount(0);
+  });
+});
+
+test.describe("inside another popover", () => {
+  test("it takes the focus, and Escape closes it alone, then the outer one, each giving the focus back to its button", async ({
+    page,
+  }: Fixtures) => {
+    await open(page, addressOf("jade", "light", "popover/nested"));
+    const { inner, outer } = await openBoth(page);
+
+    await expect(buttonOf(page, "Đã hiểu")).toBeFocused();
+    expect(await violationsOf(page)).toStrictEqual([]);
+
+    await page.keyboard.press("Escape");
+
+    await expect(inner).toHaveCount(0);
+    await expect(outer).toBeVisible();
+    await expect(buttonOf(page, "Giải thích")).toBeFocused();
+
+    await page.keyboard.press("Escape");
+
+    await expect(outer).toHaveCount(0);
+    await expect(buttonOf(page, "Thời hạn")).toBeFocused();
+  });
+
+  test("a press in the outer one closes the inner alone, and a press beside both closes both", async ({
+    page,
+  }: Fixtures) => {
+    await open(page, addressOf("jade", "light", "popover/nested"));
+    const { inner, outer } = await openBoth(page);
+
+    await outer.getByRole("heading").click();
+
+    await expect(inner).toHaveCount(0);
+    await expect(outer).toBeVisible();
+
+    await buttonOf(page, "Giải thích").click();
+    await standsStill(inner);
+    await page.mouse.click(2, 2);
+
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await expect(buttonOf(page, "Thời hạn")).toBeFocused();
+  });
+
+  test("a press on another control closes both, and the focus stays where that press puts it", async ({
+    page,
+  }: Fixtures) => {
+    await open(page, addressOf("jade", "light", "popover/nested"));
+    const after = await putButtonsAround(page);
+    // What a press gives the focus is the engine's own, as above.
+    await after.click();
+    const put = await hasFocus(after);
+    await openBoth(page);
+
+    await after.click();
+
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await expect(buttonOf(page, "Thời hạn")).not.toBeFocused();
+    expect(await hasFocus(after)).toBe(put);
+  });
+
+  test("Tab from its last control goes to what follows its button in the outer one, and it closes alone", async ({
+    page,
+  }: Fixtures) => {
+    await open(page, addressOf("jade", "light", "popover/nested"));
+    const { inner, outer } = await openBoth(page);
+
+    await pressTab(page);
+
+    await expect(buttonOf(page, "Xóa ngay")).toBeFocused();
+    await expect(inner).toHaveCount(0);
+    await expect(outer).toBeVisible();
+  });
+
+  test("Shift and Tab from its first control goes to its button, it stays open, and Tab goes into it again", async ({
+    page,
+  }: Fixtures) => {
+    await open(page, addressOf("jade", "light", "popover/nested"));
+    const { inner, outer } = await openBoth(page);
+
+    await pressShiftTab(page);
+
+    await expect(buttonOf(page, "Giải thích")).toBeFocused();
+    await expect(inner).toBeVisible();
+
+    await pressTab(page);
+
+    await expect(buttonOf(page, "Đã hiểu")).toBeFocused();
+
+    await pressShiftTab(page);
+    await pressShiftTab(page);
+
+    await expect(buttonOf(page, "Giữ khi còn dùng")).toBeFocused();
+    await expect(inner).toHaveCount(0);
+    await expect(outer).toBeVisible();
+  });
+
+  test("with words alone, opened from the last control of the outer one, Shift and Tab goes to its button", async ({
+    page,
+  }: Fixtures) => {
+    await open(page, addressOf("jade", "light", "popover/nested-last"));
+    const { inner, outer } = await openBoth(page);
+
+    await expect(inner).toBeFocused();
+
+    await pressShiftTab(page);
+
+    await expect(buttonOf(page, "Giải thích")).toBeFocused();
+    await expect(outer).toBeVisible();
+  });
+
+  test("and Tab goes to what follows the button of the outer one in the page, and both close", async ({
+    page,
+  }: Fixtures) => {
+    await open(page, addressOf("jade", "light", "popover/nested-last"));
+    const after = await putButtonsAround(page);
+    await openBoth(page);
+
+    await pressTab(page);
+
+    await expect(after).toBeFocused();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
   });
 });
 

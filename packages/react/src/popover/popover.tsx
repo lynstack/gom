@@ -6,6 +6,7 @@ import { Popover as ArkPopover } from "@ark-ui/react/popover";
 import type { PopoverSize } from "@lynstack/gom-core/popover";
 import { popoverRecipe } from "@lynstack/gom-core/popover";
 
+import { focusAfter, useNestedTab } from "./nested.ts";
 import type { DataAttributes } from "#src/shared/data-attributes.ts";
 import { PopoverBox } from "./popover-box.tsx";
 import { dataAttributesOf } from "#src/shared/data-attributes.ts";
@@ -153,9 +154,11 @@ function Popover(props: PopoverProps): ReactNode {
     size: props.size,
   });
   useTriggerTaken(button, "Popover");
+  useNestedTab(button);
 
   return (
     <ArkPopover.Root
+      finalFocusEl={() => focusAfter(button)}
       ids={{ content: props.id, trigger: button }}
       initialFocusEl={props.initialFocus}
       lazyMount

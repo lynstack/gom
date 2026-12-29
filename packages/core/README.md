@@ -83,7 +83,7 @@ One entry point for each recipe and each utility, and no root entry.
 | `@lynstack/gom-core/popover`           | `popoverRecipe`                                                      |
 | `@lynstack/gom-core/radio-group`       | `radioGroupRecipe`                                                   |
 | `@lynstack/gom-core/roving-focus`      | `roveFocus`                                                          |
-| `@lynstack/gom-core/scroll`            | `scrollsUnreached`                                                   |
+| `@lynstack/gom-core/scroll`            | `scrollsUnreached`, `tabStopsOf`                                     |
 | `@lynstack/gom-core/segmented-control` | `segmentedControlRecipe`                                             |
 | `@lynstack/gom-core/select`            | `selectRecipe`                                                       |
 | `@lynstack/gom-core/sheet`             | `sheetRecipe`                                                        |

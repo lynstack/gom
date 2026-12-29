@@ -121,6 +121,9 @@ export function CharacterCount() {
   passes them on whole, so that the two stay together.
 - When it opens, focus moves to the first focusable element in it, or
   to the element that `initialFocus` returns.
+- A popover can hold another one, such as a short explanation beside a
+  setting. The inner one closes alone, with <kbd>Escape</kbd> or with a
+  click in the outer one, and a click outside both closes both.
 - `size` sets the width of the box: `sm`, `md` or `lg`. A class cannot
   change the width: the recipe sets it, and
   [`className` only adds what a recipe does not set](../guides/styling.md#classname-is-for-layout).
@@ -516,8 +519,6 @@ every component, and what is not.
 - **Click only.** A popover does not open on hover.
 - **Not modal.** A popover never blocks the page behind it: use a
   [Dialog](dialog.md).
-- **No nested popovers.** A popover inside a popover is not supported
-  and not tested.
 - **Not responsive by itself.** It does not become a
   [Sheet](sheet.md) on a phone: your app chooses which to render.
 - **Three widths.** A width other than the three of `size` needs the
@@ -653,6 +654,12 @@ Of the [states](../foundations/states.md), those that apply:
   another focusable element, focus stays there.
 - **A trigger that is `disabled` or `busy` opens nothing**, by a click
   or by a key.
+- **In another popover** the order of <kbd>Tab</kbd> is the same: out of
+  the box to its trigger, and to what follows the trigger, out to the
+  page after the last control of the outer box. When both close at once,
+  focus goes where it does for one: it stays on what the user clicked,
+  or returns to the outer trigger. Ark UI does these for one popover
+  alone, so the component does them itself there (`nested.ts`).
 - With reduced motion it appears and disappears with no animation.
 - In forced-colors mode the box and its arrow are rendered by their
   borders.
@@ -684,7 +691,10 @@ English, and the others in
 - `popover/tall`, taller than the space the viewport leaves it, which
   scrolls;
 - `popover/busy`, on a trigger in the loading state (`busy`), which
-  opens nothing.
+  opens nothing;
+- `popover/nested`, which holds a popover between two of its controls,
+  and `popover/nested-last`, whose last control opens one that holds
+  text alone.
 
 Shared code: with a menu, the look of the box (`float-parts.ts` of the
 core) and the check that the trigger took its props (`trigger-taken.ts`

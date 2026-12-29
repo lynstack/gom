@@ -1,4 +1,10 @@
-import { busy, stackedAccents, tall } from "./popover-states.cases.tsx";
+import {
+  busy,
+  nested,
+  nestedLast,
+  stackedAccents,
+  tall,
+} from "./popover-states.cases.tsx";
 import { caseOf, exampleOf } from "#src/shared/cases.ts";
 import type { Cases } from "#src/shared/cases.ts";
 import { PopoverAbove } from "./examples/above.tsx";
@@ -18,6 +24,8 @@ const cases: Cases = [
   caseOf("stacked-accents", stackedAccents),
   caseOf("tall", tall),
   caseOf("busy", busy),
+  caseOf("nested", nested),
+  caseOf("nested-last", nestedLast),
   exampleOf("must-answer", <PopoverMustAnswer />),
   exampleOf("sizes", <PopoverSizes />),
 ];

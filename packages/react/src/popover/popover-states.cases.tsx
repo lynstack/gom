@@ -49,4 +49,45 @@ const busy: ReactNode = (
   </Popover>
 );
 
-export { busy, stackedAccents, tall };
+const nested: ReactNode = (
+  <Popover
+    title="Thời hạn"
+    trigger={<Button variant="outline">Thời hạn</Button>}
+  >
+    <Button>Giữ khi còn dùng</Button>
+    <Popover
+      size="sm"
+      trigger={
+        <Button size="sm" variant="ghost">
+          Giải thích
+        </Button>
+      }
+    >
+      <p>Bản ghi bị xóa sau 30 ngày không ai mở.</p>
+      <Button size="sm">Đã hiểu</Button>
+    </Popover>
+    <Button>Xóa ngay</Button>
+  </Popover>
+);
+
+/** A popover whose last control opens one that holds words alone. */
+const nestedLast: ReactNode = (
+  <Popover
+    title="Thời hạn"
+    trigger={<Button variant="outline">Thời hạn</Button>}
+  >
+    <Button>Giữ khi còn dùng</Button>
+    <Popover
+      size="sm"
+      trigger={
+        <Button size="sm" variant="ghost">
+          Giải thích
+        </Button>
+      }
+    >
+      <p>Bản ghi bị xóa sau 30 ngày không ai mở.</p>
+    </Popover>
+  </Popover>
+);
+
+export { busy, nested, nestedLast, stackedAccents, tall };

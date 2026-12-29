@@ -3,6 +3,7 @@
  * arrows move the focus among them, and Tab leaves the row.
  */
 import { movedTo, nearestTo } from "./roving-moves.ts";
+import { isDrawn } from "#src/scroll/drawn.ts";
 
 /** What takes part in a row: a button, and a link. */
 const TOOLS = "button, a[href]";
@@ -18,19 +19,6 @@ const WATCHED: MutationObserverInit = {
   childList: true,
   subtree: true,
 };
-
-/** What says whether an element is drawn: the browser's own word, where it has one, and the element's boxes. */
-interface Drawable {
-  readonly checkVisibility?: () => boolean;
-  readonly getClientRects: () => { readonly length: number };
-}
-
-/** Whether `element` is drawn: no style keeps it, or what holds it, out of the page. */
-function isDrawn(element: Drawable): boolean {
-  // Safari has `checkVisibility` from 17.4. Before it, what is not drawn
-  // is what has no box.
-  return element.checkVisibility?.() ?? element.getClientRects().length > 0;
-}
 
 /** The tools of `row`, in its order. */
 function toolsOf(row: Element): readonly Element[] {

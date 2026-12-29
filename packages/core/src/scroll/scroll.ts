@@ -1,4 +1,10 @@
 /**
+ * What a part of the page holds that takes the focus by Tab, and whether
+ * a part that scrolls must take it itself.
+ */
+import { isDrawn } from "./drawn.ts";
+
+/**
  * What `scrollsUnreached` reads of an element. The page's own `Element`
  * is one.
  */
@@ -62,5 +68,59 @@ function scrollsUnreached(element: Scroller): boolean {
   );
 }
 
-export { scrollsUnreached };
+/** The name and the form of the group that `control` is a radio button of, or nothing when it is of none. */
+function groupOf(
+  control: Element,
+): { readonly form: unknown; readonly name: string } | undefined {
+  return control instanceof HTMLInputElement &&
+    control.type === "radio" &&
+    control.name !== ""
+    ? { form: control.form, name: control.name }
+    : undefined;
+}
+
+/**
+ * Whether Tab stops at `control`, one of `controls`, as far as its group
+ * goes: a group of radio buttons is one stop. It is the one that is
+ * chosen, or, with none, the one that has the focus, else the first.
+ */
+function isStopOfItsGroup(
+  control: Element,
+  controls: readonly Element[],
+): boolean {
+  const group = groupOf(control);
+  if (group === undefined) {
+    return true;
+  }
+  const radios = controls.filter((other: Element) => {
+    const its = groupOf(other);
+    return its?.name === group.name && its.form === group.form;
+  });
+  const stop =
+    radios.find((radio: Element) => radio.matches(":checked")) ??
+    radios.find((radio: Element) => radio.matches(":focus")) ??
+    radios[0];
+  return stop === control;
+}
+
+/**
+ * What Tab stops at inside `element`, in the order of the page: what
+ * takes the focus by Tab and is drawn, with one stop for a group of radio
+ * buttons. It goes by the order of the page alone, so a `tabindex` over
+ * zero changes nothing, and it does not look inside a frame or a shadow
+ * root. In an `element` that is not drawn itself nothing is, so there it
+ * leaves nothing out: a page that lays nothing out, as a test outside a
+ * browser has it, is such a one.
+ */
+function tabStopsOf(element: Element): readonly Element[] {
+  const laidOut = isDrawn(element);
+  const controls = [...element.querySelectorAll(TAKES_FOCUS)].filter(
+    (control: Element) => !laidOut || isDrawn(control),
+  );
+  return controls.filter((control: Element) =>
+    isStopOfItsGroup(control, controls),
+  );
+}
+
+export { scrollsUnreached, tabStopsOf };
 export type { Scroller };

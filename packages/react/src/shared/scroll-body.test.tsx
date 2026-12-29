@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
+import { scrollsUnreached, tabStopsOf } from "@lynstack/gom-core/scroll";
 import { createRef } from "react";
-import { scrollsUnreached } from "@lynstack/gom-core/scroll";
 
 import { ScrollBody } from "./scroll-body.tsx";
 
@@ -90,6 +90,48 @@ describe(scrollsUnreached, () => {
       expect(unreached(markup)).toBe(true);
     },
   );
+});
+
+/** The text, or the value, of what Tab stops at in `markup`, in its order. */
+function stopsIn(markup: string): readonly string[] {
+  const { body } = new DOMParser().parseFromString(markup, "text/html");
+  return tabStopsOf(document.importNode(body, true)).map((stop: Element) =>
+    stop instanceof HTMLInputElement ? stop.value : (stop.textContent ?? ""),
+  );
+}
+
+describe(tabStopsOf, () => {
+  it("names what takes the focus by Tab, in the order of the page, and nothing else", () => {
+    expect(
+      stopsIn(
+        '<button>Một</button><p>Chữ</p><button disabled>Tắt</button><a href="/trang">Hai</a><button tabindex="-1">Bỏ</button><div hidden><button>Ẩn</button></div>',
+      ),
+    ).toStrictEqual(["Một", "Hai"]);
+  });
+
+  it("stops once at a group of radio buttons: at the one that is chosen", () => {
+    expect(
+      stopsIn(
+        '<input type="radio" name="hạn" value="ngày"><input type="radio" name="hạn" value="tuần" checked><button>Lưu</button>',
+      ),
+    ).toStrictEqual(["tuần", "Lưu"]);
+  });
+
+  it("stops at the first of a group of which none is chosen, and at a radio button of no group", () => {
+    expect(
+      stopsIn(
+        '<input type="radio" name="hạn" value="ngày"><input type="radio" name="hạn" value="tuần"><input type="radio" value="lẻ">',
+      ),
+    ).toStrictEqual(["ngày", "lẻ"]);
+  });
+
+  it("tells the groups of two forms apart, though they share a name", () => {
+    expect(
+      stopsIn(
+        '<form><input type="radio" name="hạn" value="ngày" checked></form><form><input type="radio" name="hạn" value="tuần"></form>',
+      ),
+    ).toStrictEqual(["ngày", "tuần"]);
+  });
 });
 
 /** Makes every element taller inside than outside, as one that scrolls is: jsdom lays nothing out. */

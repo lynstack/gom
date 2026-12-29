@@ -178,7 +178,8 @@ interface Scroller {
   };
 }
 declare function scrollsUnreached(element: Scroller): boolean;
-export { type Scroller, scrollsUnreached };
+declare function tabStopsOf(element: Element): readonly Element[];
+export { type Scroller, scrollsUnreached, tabStopsOf };
 
 // @lynstack/gom-core/segmented-control
 import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
