@@ -18,6 +18,7 @@ import {
   violationsOf,
 } from "./site.ts";
 import { expect } from "@playwright/test";
+import { shownAsItLeaves } from "./pages.ts";
 
 /** What Playwright hands a test. */
 interface Fixtures {
@@ -506,6 +507,17 @@ test.describe("at each size", () => {
       expect(box?.width).toBe(width);
     });
   }
+
+  test("it keeps its width while it leaves", async ({ page }: Fixtures) => {
+    const { surface: window } = await openCase(page, "dialog/sizes", "Small");
+
+    expect(
+      await shownAsItLeaves(
+        window,
+        window.getByRole("button", { name: "Done" }),
+      ),
+    ).toStrictEqual(["384px, Saved voices"]);
+  });
 
   test("the widest is never wider than the screen less 16 px at each side", async ({
     page,

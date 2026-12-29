@@ -161,6 +161,10 @@ export function SavedVoices() {
   with a click on the backdrop. Each calls `onOpenChange(false)`: set
   `open` from it. An action in the footer is your own button: its
   handler does its work and sets `open` too.
+- Keep `open` in a state of its own, apart from what the dialog shows.
+  The dialog fades out for 140 ms after it closes: clear the selected
+  item or the `size` at the same time, and the user sees the title or
+  the width change on the way out.
 - `closeOnOutsideClick={false}` keeps the dialog open when the user
   clicks the backdrop, for work that a stray click would lose. The close
   button and <kbd>Escape</kbd> still close it: a dialog always has a way
@@ -404,9 +408,11 @@ function answer(close: () => void): ReactNode {
 
 /** A dialog at each size: `sm` for a confirmation, `md` for a short form, `lg` for content that needs room. */
 function DialogSizes(): ReactNode {
-  const [size, setSize] = useState<DialogSize>();
+  const [open, setOpen] = useState(false);
+  // Apart from `open`, so that the dialog keeps its size while it fades out.
+  const [size, setSize] = useState<DialogSize>("sm");
   const close = (): void => {
-    setSize(undefined);
+    setOpen(false);
   };
   return (
     <div className="flex flex-wrap gap-2">
@@ -415,6 +421,7 @@ function DialogSizes(): ReactNode {
           key={one}
           onClick={() => {
             setSize(one);
+            setOpen(true);
           }}
         >
           {words}
@@ -422,8 +429,8 @@ function DialogSizes(): ReactNode {
       ))}
       <Dialog
         closeLabel="Close"
-        onOpenChange={close}
-        open={size !== undefined}
+        onOpenChange={setOpen}
+        open={open}
         size={size}
         title="Saved voices"
       >

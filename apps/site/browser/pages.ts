@@ -3,9 +3,10 @@
  * page of the docs, the list of them all, and what a test reads of a
  * text.
  */
+import type { Locator, Page } from "@playwright/test";
 import { AxeBuilder } from "@axe-core/playwright";
-import type { Page } from "@playwright/test";
 import { engineOf } from "./engines.ts";
+import { expect } from "@playwright/test";
 import { hasAppeared } from "./site.ts";
 
 /** Where the public reads the site: what its own links to itself start with. */
@@ -152,6 +153,37 @@ function refuseTheClipboard(): void {
   });
 }
 
+/**
+ * What `surface`, a window or a sheet that is open, shows from the moment
+ * `button` closes it until it has left the page: its width and its title,
+ * a line for each it had. It is one line when nothing in it changes under
+ * the eyes of the person who closes it.
+ */
+async function shownAsItLeaves(
+  surface: Readonly<Locator>,
+  button: Readonly<Locator>,
+): Promise<readonly string[]> {
+  const seen = await surface.evaluateHandle((node: Element) => {
+    const lines: string[] = [];
+    new MutationObserver(() => {
+      if (node.isConnected && node.matches("[data-state='closed']")) {
+        const title = node.querySelector("h2")?.textContent ?? "";
+        lines.push(`${getComputedStyle(node).width}, ${title}`);
+      }
+    }).observe(node, {
+      attributes: true,
+      characterData: true,
+      childList: true,
+      subtree: true,
+    });
+    return lines;
+  });
+  await button.click();
+  await expect(surface).toHaveCount(0);
+  const lines = await seen.jsonValue();
+  return [...new Set(lines)];
+}
+
 export {
   SITE,
   copiedOn,
@@ -162,5 +194,6 @@ export {
   readOnEach,
   refuseTheClipboard,
   saidOn,
+  shownAsItLeaves,
   violationsWithin,
 };

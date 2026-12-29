@@ -12,8 +12,12 @@ import { TextField } from "@lynstack/gom-react/text-field";
 import { toast } from "@lynstack/gom-react/toast";
 import { useState } from "react";
 
-/** The question that removing a member asks first, with its two answers. */
+/**
+ * The question that removing `asked` asks first, with its two answers.
+ * It names the member while it fades out too, so `open` is apart.
+ */
 function question(
+  open: boolean,
   asked: Member | undefined,
   answer: (remove: boolean) => void,
 ): ReactNode {
@@ -24,7 +28,7 @@ function question(
       onOpenChange={() => {
         answer(false);
       }}
-      open={asked !== undefined}
+      open={open}
       role="alertdialog"
       size="sm"
       title={`Remove ${asked?.name ?? "this member"}?`}
@@ -98,10 +102,11 @@ function TeamPanel(props: { readonly className: string }): ReactNode {
   const [view, setView] = useState("members");
   const [members, setMembers] = useState(MEMBERS);
   const [asked, setAsked] = useState<Member>();
+  const [asking, setAsking] = useState(false);
 
   function answer(remove: boolean): void {
     const kept = members;
-    if (remove && asked !== undefined) {
+    if (remove && asking && asked !== undefined) {
       setMembers(members.filter((one: Member) => one !== asked));
       toast({
         action: {
@@ -113,7 +118,7 @@ function TeamPanel(props: { readonly className: string }): ReactNode {
         title: `Removed ${asked.name}`,
       });
     }
-    setAsked(undefined);
+    setAsking(false);
   }
 
   const list = (
@@ -124,6 +129,7 @@ function TeamPanel(props: { readonly className: string }): ReactNode {
           member={member}
           onRemove={() => {
             setAsked(member);
+            setAsking(true);
           }}
         />
       ))}
@@ -137,7 +143,7 @@ function TeamPanel(props: { readonly className: string }): ReactNode {
         <TabPanel value="members">{list}</TabPanel>
         <TabPanel value="invite">{invite()}</TabPanel>
       </Tabs>
-      {question(asked, answer)}
+      {question(asking, asked, answer)}
     </Panel>
   );
 }

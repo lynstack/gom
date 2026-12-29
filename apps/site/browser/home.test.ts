@@ -6,7 +6,12 @@
  */
 import type { Locator, Page, Request } from "@playwright/test";
 import { colorOf, open, overflowOf, test, violationsOf } from "./site.ts";
-import { copiedOn, letReadTheClipboard, saidOn } from "./pages.ts";
+import {
+  copiedOn,
+  letReadTheClipboard,
+  saidOn,
+  shownAsItLeaves,
+} from "./pages.ts";
 import { expect } from "@playwright/test";
 
 /** What Playwright hands a test. */
@@ -167,13 +172,15 @@ test.describe("the showcase of the first page", () => {
       .getByRole("button", { name: "Options for Trần Quốc Đạt" })
       .click();
     await page.getByRole("menuitem", { name: "Remove from the team…" }).click();
-    const question = page.getByRole("alertdialog", {
-      name: "Remove Trần Quốc Đạt?",
-    });
+    const question = page.getByRole("alertdialog");
 
-    await expect(question).toBeVisible();
-
-    await question.getByRole("button", { name: "Remove" }).click();
+    await expect(question).toHaveAccessibleName("Remove Trần Quốc Đạt?");
+    expect(
+      await shownAsItLeaves(
+        question,
+        question.getByRole("button", { name: "Remove" }),
+      ),
+    ).toStrictEqual(["384px, Remove Trần Quốc Đạt?"]);
 
     await expect(members).toHaveCount(2);
     await expect(team).not.toContainText("Trần Quốc Đạt");

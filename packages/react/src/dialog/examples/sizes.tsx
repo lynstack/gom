@@ -26,9 +26,11 @@ function answer(close: () => void): ReactNode {
 
 /** A dialog at each size: `sm` for a confirmation, `md` for a short form, `lg` for content that needs room. */
 function DialogSizes(): ReactNode {
-  const [size, setSize] = useState<DialogSize>();
+  const [open, setOpen] = useState(false);
+  // Apart from `open`, so that the dialog keeps its size while it fades out.
+  const [size, setSize] = useState<DialogSize>("sm");
   const close = (): void => {
-    setSize(undefined);
+    setOpen(false);
   };
   return (
     <div className="flex flex-wrap gap-2">
@@ -37,6 +39,7 @@ function DialogSizes(): ReactNode {
           key={one}
           onClick={() => {
             setSize(one);
+            setOpen(true);
           }}
         >
           {words}
@@ -44,8 +47,8 @@ function DialogSizes(): ReactNode {
       ))}
       <Dialog
         closeLabel="Close"
-        onOpenChange={close}
-        open={size !== undefined}
+        onOpenChange={setOpen}
+        open={open}
         size={size}
         title="Saved voices"
       >

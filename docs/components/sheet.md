@@ -178,6 +178,9 @@ export function ChooseVoice() {
   dragging it down. Each calls `onOpenChange(false)`: set `open` from
   it. A sheet that was dragged down while your app keeps `open` at
   `true` slides back up.
+- Keep `open` in a state of its own, apart from what the sheet shows,
+  as for a [Dialog](dialog.md#usage): it is still visible while it slides
+  out.
 - `closeOnOutsideClick={false}` keeps the sheet open when the user
   clicks the backdrop. A drag down, the close button and
   <kbd>Escape</kbd> still close it.
