@@ -173,6 +173,21 @@ for (const [theme, scheme] of PAGES) {
       );
       expect(await violationsOf(page)).toStrictEqual([]);
     });
+
+    test("the keys of its shortcut are read on the tooltip's own fill, in the color of its name", async ({
+      page,
+    }: Fixtures) => {
+      await open(page, addressOf(theme, scheme, "icon-button/shortcut"));
+
+      await pressTab(page);
+      const tooltip = tooltipOf(page);
+      await standsStill(tooltip);
+      const keys = tooltip.getByText("Ctrl+S", { exact: true });
+
+      await expect(keys).toHaveCSS("background-color", TRANSPARENT);
+      await expect(keys).toHaveCSS("color", await colorOf(page, "background"));
+      await expect(page.getByRole("button")).toHaveAccessibleName("Tải xuống");
+    });
   });
 }
 

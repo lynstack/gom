@@ -168,6 +168,25 @@ describe(IconButton, () => {
       expect(element).toHaveFocus();
     });
 
+    it("shows the keys of its shortcut after the name, which stays the name alone", async () => {
+      expect.assertions(3);
+
+      vi.useFakeTimers();
+      const user = setupUser();
+      render(
+        <IconButton label="Tải xuống" shortcut="Ctrl+S">
+          {icon()}
+        </IconButton>,
+      );
+
+      await user.tab();
+      await pass(50);
+
+      expect(tooltip()).toHaveTextContent(/^Tải xuốngCtrl\+S$/u);
+      expect(screen.getByText("Ctrl+S")).toHaveClass("whitespace-nowrap");
+      expect(screen.getByRole("button")).toHaveAccessibleName("Tải xuống");
+    });
+
     it("shows once the pointer has rested on it for 400 ms, and not before", async () => {
       expect.assertions(2);
 

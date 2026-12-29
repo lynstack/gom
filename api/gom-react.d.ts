@@ -243,6 +243,7 @@ import { ComponentProps, ReactNode } from "react";
 import { IconButtonSize, IconButtonVariant } from "@lynstack/gom-core/icon-button";
 interface IconButtonProps extends Omit<ComponentProps<"button">, "aria-label" | "aria-labelledby" | "children" | "title"> {
   readonly label: string;
+  readonly shortcut?: string | undefined;
   readonly children: ReactNode;
   readonly variant?: IconButtonVariant | undefined;
   readonly size?: IconButtonSize | undefined;
@@ -958,6 +959,7 @@ interface ToggleButtonBaseProps extends Omit<ComponentProps<"button">, "aria-lab
   readonly onPressedChange: (pressed: boolean) => void;
   readonly size?: ToggleButtonSize | undefined;
   readonly busy?: boolean | undefined;
+  readonly shortcut?: string | undefined;
   readonly disabled?: boolean | undefined;
   readonly className?: string | undefined;
 }
@@ -967,9 +969,11 @@ type ToggleButtonLabelProps = {
   readonly icon: ReactNode;
   readonly labelHidden: true;
 };
+  readonly shortcut?: undefined;
 type ToggleButtonProps = ToggleButtonBaseProps & ToggleButtonLabelProps;
 declare function ToggleButton(props: ToggleButtonProps): ReactNode;
 export { ToggleButton, type ToggleButtonBaseProps, type ToggleButtonLabelProps, type ToggleButtonProps };
+  readonly shortcut?: string | undefined;
 
 // @lynstack/gom-react/toolbar
 import { Toolbar, ToolbarProps } from "./toolbar.js";

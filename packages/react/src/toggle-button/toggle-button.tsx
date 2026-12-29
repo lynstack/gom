@@ -11,14 +11,15 @@ import { toggleButtonRecipe } from "@lynstack/gom-core/toggle-button";
 
 import { TooltipBox } from "#src/shared/tooltip-box.tsx";
 import { ignorePress } from "#src/shared/ignore-press.ts";
+import { namedKeys } from "#src/shared/named-keys.tsx";
 
 /**
  * Every native `<button>` attribute, plus the accessible name and the
  * pressed state of a ToggleButton: every prop of a ToggleButton, without
- * the rule that `labelHidden` requires an `icon`
- * (`ToggleButtonLabelProps`). A component that wraps a ToggleButton
+ * the rule that `labelHidden` requires an `icon` and `shortcut`
+ * requires `labelHidden` (`ToggleButtonLabelProps`). A component that wraps a ToggleButton
  * builds its props from the two types, because `Omit` and `Pick` of
- * `ToggleButtonProps` lose that rule.
+ * `ToggleButtonProps` lose those rules.
  */
 interface ToggleButtonBaseProps extends Omit<
   ComponentProps<"button">,
@@ -50,6 +51,14 @@ interface ToggleButtonBaseProps extends Omit<
    * @default false
    */
   readonly labelHidden?: boolean | undefined;
+  /**
+   * The keyboard shortcut that does the same, as the user reads it, such
+   * as "⌘B" or "Ctrl+B": the tooltip shows it after the label. Your
+   * app listens for the keys. A screen reader does not read the tooltip:
+   * expose the same keys with `aria-keyshortcuts`. Only with
+   * `labelHidden`: a button with a visible label has no tooltip.
+   */
+  readonly shortcut?: string | undefined;
   /** Whether the button is on. It is controlled: the button renders what this prop says. */
   readonly pressed: boolean;
   /**
@@ -87,13 +96,18 @@ interface ToggleButtonBaseProps extends Omit<
 /**
  * The two ways a ToggleButton shows its label: visible, beside its icon,
  * or hidden. A button that hides its label shows only its icon, so
- * `icon` is required with `labelHidden`.
+ * `icon` is required with `labelHidden`, and has a tooltip, which alone
+ * shows a `shortcut`.
  */
 type ToggleButtonLabelProps =
-  | { readonly labelHidden?: false | undefined }
+  | {
+      readonly labelHidden?: false | undefined;
+      readonly shortcut?: undefined;
+    }
   | {
       readonly icon: ReactNode;
       readonly labelHidden: true;
+      readonly shortcut?: string | undefined;
     };
 
 /**
@@ -131,6 +145,7 @@ function ToggleButton(props: ToggleButtonProps): ReactNode {
     onClick,
     onPressedChange,
     pressed,
+    shortcut,
     size,
     ...rest
   }: ToggleButtonProps & Written = props;
@@ -161,7 +176,7 @@ function ToggleButton(props: ToggleButtonProps): ReactNode {
   );
 
   return labelHidden ? (
-    <TooltipBox content={label} named trigger={rest.id}>
+    <TooltipBox content={namedKeys(label, shortcut)} named trigger={rest.id}>
       {button}
     </TooltipBox>
   ) : (

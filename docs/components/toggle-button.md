@@ -120,6 +120,11 @@ function BoldToggle({ icon }: { icon: ReactNode }) {
   its label in a tooltip on hover and on keyboard focus. Do not wrap it
   in a [Tooltip](tooltip.md) of your own. The type requires `icon` with
   `labelHidden`.
+- `shortcut` shows the keys that do the same after the label in that tooltip, as the
+  user reads them: "⌘B" on a Mac, "Ctrl+B" elsewhere. Your app listens
+  for them, and exposes them with `aria-keyshortcuts="Meta+B"`, which a
+  screen reader reads in the place of the tooltip.
+  The type accepts it only with `labelHidden`.
 - Several toggle buttons in a row are 4 px apart. Three or more belong
   in a [Toolbar](toolbar.md).
 - ToggleButton accepts every native `<button>` attribute, `ref`, `id`
@@ -367,17 +372,18 @@ button, as it must be.
 
 <Props of="ToggleButtonProps">
 
-| Prop              | Type                         | Default  | Description                                                                                                                                                                                       |
-| ----------------- | ---------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `label`           | `string`                     | Required | The accessible name. It says what the button turns on: "Bold", not "Turn bold on". Keep it the same on and off: a screen reader announces the pressed state.                                      |
-| `icon`            | `ReactNode`                  | —        | The icon before the label, which your app supplies and sizes: 14 px in `xs`, 16 px in `sm` and `md`. With `labelHidden`, it is all the button shows: 14 px in `xs`, 16 px in `sm`, 20 px in `md`. |
-| `labelHidden`     | `boolean`                    | `false`  | Hides the label visually: the button shows only its icon, in a square. The label stays the accessible name, and shows in a tooltip on hover and on keyboard focus. Requires `icon`.               |
-| `pressed`         | `boolean`                    | Required | Whether the button is on. It is controlled: the button renders what this prop says.                                                                                                               |
-| `onPressedChange` | `(pressed: boolean) => void` | Required | Called with the new state when the user clicks the button, `true` for on. Set `pressed` from it. Not called while `busy` or `disabled`.                                                           |
-| `size`            | `"xs" \| "sm" \| "md"`       | `"md"`   | The minimum height: 28, 32 or 40 px.                                                                                                                                                              |
-| `busy`            | `boolean`                    | `false`  | The loading state: an action is in progress. The button ignores clicks and is exposed as `aria-disabled`. Unlike `disabled`, it keeps focus.                                                      |
-| `disabled`        | `boolean`                    | `false`  | The native `disabled` attribute, for a tool that is not available yet. The button cannot be clicked or focused, and shows no tooltip. For an action in progress, use `busy`.                      |
-| `className`       | `string`                     | —        | Classes for layout only: margin, grid placement.                                                                                                                                                  |
+| Prop              | Type                         | Default  | Description                                                                                                                                                                                                                                                                                                                     |
+| ----------------- | ---------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `label`           | `string`                     | Required | The accessible name. It says what the button turns on: "Bold", not "Turn bold on". Keep it the same on and off: a screen reader announces the pressed state.                                                                                                                                                                    |
+| `icon`            | `ReactNode`                  | —        | The icon before the label, which your app supplies and sizes: 14 px in `xs`, 16 px in `sm` and `md`. With `labelHidden`, it is all the button shows: 14 px in `xs`, 16 px in `sm`, 20 px in `md`.                                                                                                                               |
+| `labelHidden`     | `boolean`                    | `false`  | Hides the label visually: the button shows only its icon, in a square. The label stays the accessible name, and shows in a tooltip on hover and on keyboard focus. Requires `icon`.                                                                                                                                             |
+| `shortcut`        | `string`                     | —        | The keyboard shortcut that does the same, as the user reads it, such as "⌘B" or "Ctrl+B": the tooltip shows it after the label. Your app listens for the keys. A screen reader does not read the tooltip: expose the same keys with `aria-keyshortcuts`. Only with `labelHidden`: a button with a visible label has no tooltip. |
+| `pressed`         | `boolean`                    | Required | Whether the button is on. It is controlled: the button renders what this prop says.                                                                                                                                                                                                                                             |
+| `onPressedChange` | `(pressed: boolean) => void` | Required | Called with the new state when the user clicks the button, `true` for on. Set `pressed` from it. Not called while `busy` or `disabled`.                                                                                                                                                                                         |
+| `size`            | `"xs" \| "sm" \| "md"`       | `"md"`   | The minimum height: 28, 32 or 40 px.                                                                                                                                                                                                                                                                                            |
+| `busy`            | `boolean`                    | `false`  | The loading state: an action is in progress. The button ignores clicks and is exposed as `aria-disabled`. Unlike `disabled`, it keeps focus.                                                                                                                                                                                    |
+| `disabled`        | `boolean`                    | `false`  | The native `disabled` attribute, for a tool that is not available yet. The button cannot be clicked or focused, and shows no tooltip. For an action in progress, use `busy`.                                                                                                                                                    |
+| `className`       | `string`                     | —        | Classes for layout only: margin, grid placement.                                                                                                                                                                                                                                                                                |
 
 </Props>
 
@@ -461,9 +467,8 @@ every component, and what is not.
 - There is no toggle group. For one choice out of a few, use a
   [SegmentedControl](segmented-control.md); for several independent
   toggles, put toggle buttons in a [Toolbar](toolbar.md).
-- The tooltip shows only with `labelHidden`, always shows `label`, and
-  does not show on touch screens. It does not show a keyboard shortcut:
-  expose one with `aria-keyshortcuts`.
+- The tooltip shows only with `labelHidden`, shows only `label` and
+  `shortcut`, and does not show on touch screens.
 - `busy` renders no spinner and changes no text.
 
 </Guide>

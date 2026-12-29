@@ -106,6 +106,16 @@ const cases: Cases = [
     </IconButton>,
   ),
   caseOf(
+    "shortcut",
+    <IconButton
+      aria-keyshortcuts="Control+S"
+      label="Tải xuống"
+      shortcut="Ctrl+S"
+    >
+      {icon()}
+    </IconButton>,
+  ),
+  caseOf(
     "stacked-accents",
     <IconButton label="ẤỄỖỰ ấễỗự: tải xuống" variant="outline">
       {icon()}

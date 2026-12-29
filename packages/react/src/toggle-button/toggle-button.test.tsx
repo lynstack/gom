@@ -321,6 +321,30 @@ describe(ToggleButton, () => {
       expect(tooltip()).toBeInTheDocument();
     });
 
+    it("shows the keys of its shortcut after the name, which stays the name alone", async () => {
+      expect.assertions(3);
+
+      vi.useFakeTimers();
+      const user = setupUser();
+      render(
+        <ToggleButton
+          icon={icon()}
+          label="Chữ đậm"
+          labelHidden
+          onPressedChange={vi.fn<(pressed: boolean) => void>()}
+          pressed
+          shortcut="Ctrl+B"
+        />,
+      );
+
+      await user.tab();
+      await pass(50);
+
+      expect(tooltip()).toHaveTextContent(/^Chữ đậmCtrl\+B$/u);
+      expect(screen.getByText("Ctrl+B")).toHaveClass("whitespace-nowrap");
+      expect(screen.getByRole("button")).toHaveAccessibleName("Chữ đậm");
+    });
+
     it("leaves what the app says describes it, while the tooltip shows too", async () => {
       expect.assertions(2);
 

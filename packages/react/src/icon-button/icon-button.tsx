@@ -9,6 +9,7 @@ import { iconButtonRecipe } from "@lynstack/gom-core/icon-button";
 
 import { TooltipBox } from "#src/shared/tooltip-box.tsx";
 import { ignorePress } from "#src/shared/ignore-press.ts";
+import { namedKeys } from "#src/shared/named-keys.tsx";
 
 /** Every native `<button>` attribute, plus the accessible name, the variant, the size and the loading state of an IconButton. */
 interface IconButtonProps extends Omit<
@@ -20,6 +21,13 @@ interface IconButtonProps extends Omit<
    * what the button does: "Delete the voice", not "Trash".
    */
   readonly label: string;
+  /**
+   * The keyboard shortcut that does the same, as the user reads it, such
+   * as "⌘B" or "Ctrl+B": the tooltip shows it after the label. Your
+   * app listens for the keys. A screen reader does not read the tooltip:
+   * expose the same keys with `aria-keyshortcuts`.
+   */
+  readonly shortcut?: string | undefined;
   /** The icon, which your app supplies and sizes: 14 px in `xs`, 16 px in
    * `sm`, 20 px in `md` and `lg`. */
   readonly children: ReactNode;
@@ -76,13 +84,14 @@ function IconButton(props: IconButtonProps): ReactNode {
     id,
     label,
     onClick,
+    shortcut,
     size,
     type = "button",
     variant,
     ...rest
   } = props;
   return (
-    <TooltipBox content={label} named trigger={id}>
+    <TooltipBox content={namedKeys(label, shortcut)} named trigger={id}>
       {/* A tooltip makes its control say that the tooltip's words describe
           it. Here the words are the button's name, which a screen reader
           would then read twice: so the button says what the app says

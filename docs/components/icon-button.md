@@ -108,6 +108,10 @@ function MoreButton({ icon, onOpen }: { icon: ReactNode; onOpen: () => void }) {
   a screen reader nothing to read.
 - The label also shows in a tooltip, on hover and on keyboard focus. Do
   not wrap an icon button in a [Tooltip](tooltip.md) of your own.
+- `shortcut` shows the keys that do the same after the label in the tooltip, as the
+  user reads them: "⌘B" on a Mac, "Ctrl+B" elsewhere. Your app listens
+  for them, and exposes them with `aria-keyshortcuts="Meta+B"`, which a
+  screen reader reads in the place of the tooltip.
 - The default variant is `ghost`: an icon button usually sits among
   others, in a row or a toolbar.
 - IconButton accepts every native `<button>` attribute, `ref`, `id` and
@@ -361,16 +365,17 @@ export { IconButtonSaving };
 
 <Props of="IconButtonProps">
 
-| Prop        | Type                                                                                                      | Default    | Description                                                                                                                                                                     |
-| ----------- | --------------------------------------------------------------------------------------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `label`     | `string`                                                                                                  | Required   | The accessible name, which is also the text of the tooltip. It says what the button does: "Delete the voice", not "Trash".                                                      |
-| `children`  | `ReactNode`                                                                                               | Required   | The icon, which your app supplies and sizes: 14 px in `xs`, 16 px in `sm`, 20 px in `md` and `lg`.                                                                              |
-| `variant`   | `"primary" \| "secondary" \| "outline" \| "ghost" \| "destructive" \| "active" \| "success" \| "warning"` | `"ghost"`  | What the action is for.                                                                                                                                                         |
-| `size`      | `"xs" \| "sm" \| "md" \| "lg"`                                                                            | `"md"`     | The side of the square: 28, 32, 40 or 48 px.                                                                                                                                    |
-| `busy`      | `boolean`                                                                                                 | `false`    | The loading state: an action is in progress. The button ignores clicks, submits nothing and is exposed as `aria-disabled`. Unlike `disabled`, it keeps focus.                   |
-| `disabled`  | `boolean`                                                                                                 | `false`    | The native `disabled` attribute, for an action that is not available yet. The button cannot be clicked or focused, and shows no tooltip. For an action in progress, use `busy`. |
-| `type`      | `"button" \| "reset" \| "submit"`                                                                         | `"button"` | The native button type. Only `"submit"` submits a form.                                                                                                                         |
-| `className` | `string`                                                                                                  | —          | Classes for layout only: margin, grid placement.                                                                                                                                |
+| Prop        | Type                                                                                                      | Default    | Description                                                                                                                                                                                                                                              |
+| ----------- | --------------------------------------------------------------------------------------------------------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `label`     | `string`                                                                                                  | Required   | The accessible name, which is also the text of the tooltip. It says what the button does: "Delete the voice", not "Trash".                                                                                                                               |
+| `shortcut`  | `string`                                                                                                  | —          | The keyboard shortcut that does the same, as the user reads it, such as "⌘B" or "Ctrl+B": the tooltip shows it after the label. Your app listens for the keys. A screen reader does not read the tooltip: expose the same keys with `aria-keyshortcuts`. |
+| `children`  | `ReactNode`                                                                                               | Required   | The icon, which your app supplies and sizes: 14 px in `xs`, 16 px in `sm`, 20 px in `md` and `lg`.                                                                                                                                                       |
+| `variant`   | `"primary" \| "secondary" \| "outline" \| "ghost" \| "destructive" \| "active" \| "success" \| "warning"` | `"ghost"`  | What the action is for.                                                                                                                                                                                                                                  |
+| `size`      | `"xs" \| "sm" \| "md" \| "lg"`                                                                            | `"md"`     | The side of the square: 28, 32, 40 or 48 px.                                                                                                                                                                                                             |
+| `busy`      | `boolean`                                                                                                 | `false`    | The loading state: an action is in progress. The button ignores clicks, submits nothing and is exposed as `aria-disabled`. Unlike `disabled`, it keeps focus.                                                                                            |
+| `disabled`  | `boolean`                                                                                                 | `false`    | The native `disabled` attribute, for an action that is not available yet. The button cannot be clicked or focused, and shows no tooltip. For an action in progress, use `busy`.                                                                          |
+| `type`      | `"button" \| "reset" \| "submit"`                                                                         | `"button"` | The native button type. Only `"submit"` submits a form.                                                                                                                                                                                                  |
+| `className` | `string`                                                                                                  | —          | Classes for layout only: margin, grid placement.                                                                                                                                                                                                         |
 
 </Props>
 
@@ -423,9 +428,9 @@ every component, and what is not.
 
 ### Limitations
 
-- The tooltip cannot be turned off, always shows `label`, and opens
-  above the button (below it when there is no room above): there is no
-  prop for its text or its side.
+- The tooltip cannot be turned off, shows only `label` and `shortcut`,
+  and opens above the button (below it when there is no room above):
+  there is no prop for another text or for its side.
 - Touch screens show no tooltip.
 - There are no `link` and `destructive-ghost` variants.
 - There is no round shape: every icon button is a square with rounded
@@ -486,6 +491,8 @@ pressed, busy and disabled, rendered the same way. What differs:
   no room: after the pointer rests on it for 400 ms, and immediately on
   keyboard focus. It hides when the pointer leaves, when focus leaves,
   on a click, and on Escape ([Tooltip](tooltip.md#states)).
+- **Its shortcut** follows the label in the tooltip, 8 px after it, in
+  weight 400, and never breaks over two lines.
 - **A disabled icon button shows no tooltip.** A busy one has no pointer
   events either, and keeps focus: its tooltip shows on keyboard focus.
 - **As the trigger of a [Menu](menu.md)**, its label shows until the
