@@ -1,7 +1,7 @@
+import { existsSync, readdirSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
-import { readdirSync } from "node:fs";
 
 import type { Dirent } from "node:fs";
 
@@ -19,17 +19,21 @@ function packageFolders(): readonly string[] {
 }
 
 /**
- * The Markdown files of the repository, by their path from the root: those
- * that git tracks and those it would track once added.
+ * The Markdown files under `folder`, by their path from it: those that
+ * git tracks and those it would track once added, but for one that is
+ * gone from the disk and still in the index, as a changeset is once
+ * `changeset version` has applied it.
  */
-function markdownFiles(): readonly string[] {
+function markdownFiles(folder = root): readonly string[] {
   return execFileSync(
     "git",
     ["ls-files", "--cached", "--others", "--exclude-standard", "--", "*.md"],
-    { cwd: root, encoding: "utf8" },
+    { cwd: folder, encoding: "utf8" },
   )
     .split("\n")
-    .filter((file: string) => file !== "");
+    .filter(
+      (file: string) => file !== "" && existsSync(path.join(folder, file)),
+    );
 }
 
 export { markdownFiles, packageFolders, packagesFolder, root };
