@@ -461,6 +461,28 @@ describe(Textarea, () => {
     });
   });
 
+  it("is described by what the app names elsewhere, after its own description and error", () => {
+    render(
+      <>
+        <p id="ngoài">Đoạn ở ngoài.</p>
+        <Textarea
+          aria-describedby="ngoài"
+          description="Mô tả."
+          error="Lỗi."
+          label="Ghi chú"
+        />
+        <Textarea aria-describedby="ngoài" label="Ô khác" />
+      </>,
+    );
+
+    expect(screen.getByLabelText("Ghi chú")).toHaveAccessibleDescription(
+      "Mô tả. Lỗi. Đoạn ở ngoài.",
+    );
+    expect(screen.getByLabelText("Ô khác")).toHaveAccessibleDescription(
+      "Đoạn ở ngoài.",
+    );
+  });
+
   it("puts an attribute of the app's own on its text area, where none takes the place of the part's name", () => {
     render(
       <Textarea data-part="của-app" data-testid="ghi-chu" label="Ghi chú" />,

@@ -209,4 +209,33 @@ describe(PasswordField, () => {
       passwordFieldRecipe({ labelHidden: true }).label,
     );
   });
+
+  it("is described by what the app names elsewhere, after its own description and error", () => {
+    render(
+      <>
+        <p id="ngoài">Đoạn ở ngoài.</p>
+        <PasswordField
+          aria-describedby="ngoài"
+          description="Mô tả."
+          error="Lỗi."
+          hideLabel="Ẩn"
+          label="Mật khẩu"
+          showLabel="Hiện"
+        />
+        <PasswordField
+          aria-describedby="ngoài"
+          hideLabel="Ẩn"
+          label="Ô khác"
+          showLabel="Hiện"
+        />
+      </>,
+    );
+
+    expect(screen.getByLabelText("Mật khẩu")).toHaveAccessibleDescription(
+      "Mô tả. Lỗi. Đoạn ở ngoài.",
+    );
+    expect(screen.getByLabelText("Ô khác")).toHaveAccessibleDescription(
+      "Đoạn ở ngoài.",
+    );
+  });
 });

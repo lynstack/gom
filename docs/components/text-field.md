@@ -432,9 +432,8 @@ goes to the input: `name`, `placeholder`, `autoComplete`, `inputMode`,
 `maxLength`, `min`, `max`, `step`, `required`, `readOnly`, `onBlur` and
 `data-*`, such as a `data-testid`.
 
-It does not accept what it sets itself: `aria-invalid` and
-`aria-describedby`, which it wires; `aria-label` and `aria-labelledby`,
-because its label names it; and `children`.
+It does not accept what it sets itself: `aria-invalid`; `aria-label`
+and `aria-labelledby`, because its label names it; and `children`.
 
 `textFieldRecipe`, exported beside the component, takes `labelHidden`
 and `classNames`, and returns the class names of each part. The classes
@@ -460,7 +459,8 @@ Accessibility (a11y) of the text field:
 - **Role and name.** It is a native `<input>` with a `<label>`. The APG
   has no pattern for a text input: the native element is the pattern.
   The accessible name is the label alone. A screen reader reads the
-  description after it, then the error, through `aria-describedby`.
+  description after it, then the error, then what your app names in
+  `aria-describedby`.
 - **Errors.** An input with an `error` has `aria-invalid="true"`. An
   error that appears is not announced: a live region would interrupt
   typing. It is read with the input when the input receives focus, so

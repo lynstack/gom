@@ -1,7 +1,7 @@
 "use client";
 
 import type { ComponentProps, ReactNode, Ref } from "react";
-import { describedBy, useControlId } from "#src/shared/field-ids.ts";
+import { describedBy, joinedIds, useControlId } from "#src/shared/field-ids.ts";
 import { FieldFrame } from "#src/shared/field-frame.tsx";
 import { tellChange } from "#src/shared/tell-change.ts";
 import { textFieldRecipe } from "@lynstack/gom-core/text-field";
@@ -20,7 +20,6 @@ type TextFieldType =
 /** Every native `<input>` attribute, plus the label, the description, the error and the value of a TextField. */
 interface TextFieldProps extends Omit<
   ComponentProps<"input">,
-  | "aria-describedby"
   | "aria-invalid"
   | "aria-label"
   | "aria-labelledby"
@@ -56,6 +55,13 @@ interface TextFieldProps extends Omit<
    * when it appears: move focus to the input for it to be read.
    */
   readonly error?: ReactNode | undefined;
+  /**
+   * The ids of other elements that describe the input, separated by
+   * spaces, for words that stand elsewhere on the page. A screen reader
+   * reads them after the description and the error. For words about this
+   * field alone, use `description`.
+   */
+  readonly "aria-describedby"?: string | undefined;
   /**
    * The value of a controlled text field: the input shows this, and you
    * update it in `onValueChange`. Without it the text field is
@@ -119,6 +125,7 @@ interface TextFieldProps extends Omit<
  */
 function TextField(props: TextFieldProps): ReactNode {
   const {
+    "aria-describedby": others,
     className,
     description,
     error,
@@ -147,7 +154,10 @@ function TextField(props: TextFieldProps): ReactNode {
     >
       <input
         {...rest}
-        aria-describedby={describedBy(id, description, error)}
+        aria-describedby={joinedIds(
+          describedBy(id, description, error),
+          others,
+        )}
         aria-invalid={invalid ? true : undefined}
         className={classNames.input}
         data-part="input"

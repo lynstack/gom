@@ -1,7 +1,7 @@
 "use client";
 
 import type { ComponentProps, ReactNode, Ref } from "react";
-import { describedBy, useControlId } from "#src/shared/field-ids.ts";
+import { describedBy, joinedIds, useControlId } from "#src/shared/field-ids.ts";
 import { FieldFrame } from "#src/shared/field-frame.tsx";
 import { tellChange } from "#src/shared/tell-change.ts";
 import { textareaRecipe } from "@lynstack/gom-core/textarea";
@@ -12,7 +12,6 @@ const ROWS = 3;
 /** Every native `<textarea>` attribute, plus the label, the description, the error and the value of a Textarea. */
 interface TextareaProps extends Omit<
   ComponentProps<"textarea">,
-  | "aria-describedby"
   | "aria-invalid"
   | "aria-label"
   | "aria-labelledby"
@@ -47,6 +46,13 @@ interface TextareaProps extends Omit<
    * when it appears: move focus to the text area for it to be read.
    */
   readonly error?: ReactNode | undefined;
+  /**
+   * The ids of other elements that describe the text area, separated by
+   * spaces, for words that stand elsewhere on the page. A screen reader
+   * reads them after the description and the error. For words about this
+   * field alone, use `description`.
+   */
+  readonly "aria-describedby"?: string | undefined;
   /**
    * The value of a controlled text area: the text area shows this, and
    * you update it in `onValueChange`. Without it the text area is
@@ -111,6 +117,7 @@ interface TextareaProps extends Omit<
  */
 function Textarea(props: TextareaProps): ReactNode {
   const {
+    "aria-describedby": others,
     className,
     description,
     error,
@@ -139,7 +146,10 @@ function Textarea(props: TextareaProps): ReactNode {
     >
       <textarea
         {...rest}
-        aria-describedby={describedBy(id, description, error)}
+        aria-describedby={joinedIds(
+          describedBy(id, description, error),
+          others,
+        )}
         aria-invalid={invalid ? true : undefined}
         className={classNames.textarea}
         data-part="textarea"

@@ -510,6 +510,28 @@ describe(TextField, () => {
     });
   });
 
+  it("is described by what the app names elsewhere, after its own description and error", () => {
+    render(
+      <>
+        <p id="ngoài">Đoạn ở ngoài.</p>
+        <TextField
+          aria-describedby="ngoài"
+          description="Mô tả."
+          error="Lỗi."
+          label="Tên tệp"
+        />
+        <TextField aria-describedby="ngoài" label="Ô khác" />
+      </>,
+    );
+
+    expect(screen.getByLabelText("Tên tệp")).toHaveAccessibleDescription(
+      "Mô tả. Lỗi. Đoạn ở ngoài.",
+    );
+    expect(screen.getByLabelText("Ô khác")).toHaveAccessibleDescription(
+      "Đoạn ở ngoài.",
+    );
+  });
+
   it("puts an attribute of the app's own on its input, where none takes the place of the part's name", () => {
     render(
       <TextField data-part="của-app" data-testid="ten-tep" label="Tên tệp" />,

@@ -1,6 +1,6 @@
 "use client";
 
-import { describedBy, useControlId } from "#src/shared/field-ids.ts";
+import { describedBy, joinedIds, useControlId } from "#src/shared/field-ids.ts";
 import { FieldFrame } from "#src/shared/field-frame.tsx";
 import type { ReactNode } from "react";
 import type { TextFieldProps } from "#src/text-field/text-field.tsx";
@@ -106,7 +106,10 @@ function PasswordField(props: PasswordFieldProps): ReactNode {
           autoCorrect="off"
           spellCheck={false}
           {...rest}
-          aria-describedby={describedBy(id, description, error)}
+          aria-describedby={joinedIds(
+            describedBy(id, description, error),
+            rest["aria-describedby"],
+          )}
           aria-invalid={Boolean(error) || undefined}
           className={classNames.input}
           data-part="input"

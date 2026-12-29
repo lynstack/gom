@@ -121,7 +121,9 @@ the change.
   `ref` and `id` on the element a user operates (the input, the button)
   or else on its root, and `data-*` on its root, written before the
   component's own attributes so that none replaces `data-part`. Nothing
-  else of the element opens up: no free `aria-*`, no free handler. Where
+  else of the element opens up: no free `aria-*`, no free handler. A
+  text field takes `aria-describedby`, which it joins to its own
+  description and error, for words that stand elsewhere. Where
   Ark UI owns an element's id, a component takes none there, and its page
   says so.
 - A component takes every word as a prop ([Words](foundations/language.md#words)).

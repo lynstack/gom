@@ -361,9 +361,8 @@ goes to the text area: `name`, `placeholder`, `maxLength`, `required`,
 `readOnly`, `onBlur`, `onKeyDown`, `onPaste` and `data-*`, such as a
 `data-testid`.
 
-It does not accept what it sets itself: `aria-invalid` and
-`aria-describedby`, which it wires; `aria-label` and `aria-labelledby`,
-because its label names it; and `children`.
+It does not accept what it sets itself: `aria-invalid`; `aria-label`
+and `aria-labelledby`, because its label names it; and `children`.
 
 `textareaRecipe`, exported beside the component, takes `labelHidden` and
 `classNames`, and returns the class names of each part. The classes
@@ -387,7 +386,8 @@ Accessibility (a11y) of the text area:
 - **Role and name.** It is a native `<textarea>` with a `<label>`. The
   APG has no pattern for a text input: the native element is the
   pattern. The accessible name is the label alone. A screen reader reads
-  the description after it, then the error, through `aria-describedby`.
+  the description after it, then the error, then what your app names in
+  `aria-describedby`.
 - **Errors.** A text area with an `error` has `aria-invalid="true"`. An
   error that appears is not announced, as in a TextField: when you
   validate a form on submit, move focus to the first field that has an

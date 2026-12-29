@@ -407,11 +407,12 @@ export { PasswordField, type PasswordFieldProps };
 // ./../text-field/text-field
 import { ComponentProps, ReactNode, Ref } from "react";
 type TextFieldType = "text" | "email" | "search" | "tel" | "url" | "number" | "date" | "time";
-interface TextFieldProps extends Omit<ComponentProps<"input">, "aria-describedby" | "aria-invalid" | "aria-label" | "aria-labelledby" | "children" | "className" | "defaultValue" | "type" | "value"> {
+interface TextFieldProps extends Omit<ComponentProps<"input">, "aria-invalid" | "aria-label" | "aria-labelledby" | "children" | "className" | "defaultValue" | "type" | "value"> {
   readonly label: ReactNode;
   readonly labelHidden?: boolean | undefined;
   readonly description?: ReactNode | undefined;
   readonly error?: ReactNode | undefined;
+  readonly "aria-describedby"?: string | undefined;
   readonly value?: string | undefined;
   readonly defaultValue?: string | undefined;
   readonly onValueChange?: ((value: string) => void) | undefined;
@@ -439,8 +440,8 @@ import { DataAttributes } from "../shared/data-attributes.js";
 interface PopoverBaseProps extends DataAttributes {
   readonly trigger: Readonly<ReactElement>;
   readonly title?: ReactNode | undefined;
-  readonly description?: ReactNode | undefined;
   readonly label?: string | undefined;
+  readonly description?: ReactNode | undefined;
   readonly align?: "end" | "start" | undefined;
   readonly side?: "bottom" | "top" | undefined;
   readonly size?: PopoverSize | undefined;
@@ -851,11 +852,12 @@ export { TextField, type TextFieldProps, type TextFieldType, textFieldRecipe };
 // ./text-field
 import { ComponentProps, ReactNode, Ref } from "react";
 type TextFieldType = "text" | "email" | "search" | "tel" | "url" | "number" | "date" | "time";
-interface TextFieldProps extends Omit<ComponentProps<"input">, "aria-describedby" | "aria-invalid" | "aria-label" | "aria-labelledby" | "children" | "className" | "defaultValue" | "type" | "value"> {
+interface TextFieldProps extends Omit<ComponentProps<"input">, "aria-invalid" | "aria-label" | "aria-labelledby" | "children" | "className" | "defaultValue" | "type" | "value"> {
   readonly label: ReactNode;
   readonly labelHidden?: boolean | undefined;
   readonly description?: ReactNode | undefined;
   readonly error?: ReactNode | undefined;
+  readonly "aria-describedby"?: string | undefined;
   readonly value?: string | undefined;
   readonly defaultValue?: string | undefined;
   readonly onValueChange?: ((value: string) => void) | undefined;
@@ -878,11 +880,12 @@ export { Textarea, type TextareaProps, textareaRecipe };
 
 // ./textarea
 import { ComponentProps, ReactNode, Ref } from "react";
-interface TextareaProps extends Omit<ComponentProps<"textarea">, "aria-describedby" | "aria-invalid" | "aria-label" | "aria-labelledby" | "children" | "className" | "defaultValue" | "value"> {
+interface TextareaProps extends Omit<ComponentProps<"textarea">, "aria-invalid" | "aria-label" | "aria-labelledby" | "children" | "className" | "defaultValue" | "value"> {
   readonly label: ReactNode;
   readonly labelHidden?: boolean | undefined;
   readonly description?: ReactNode | undefined;
   readonly error?: ReactNode | undefined;
+  readonly "aria-describedby"?: string | undefined;
   readonly value?: string | undefined;
   readonly defaultValue?: string | undefined;
   readonly onValueChange?: ((value: string) => void) | undefined;
@@ -956,25 +959,25 @@ interface ToggleButtonBaseProps extends Omit<ComponentProps<"button">, "aria-lab
   readonly label: string;
   readonly icon?: ReactNode | undefined;
   readonly labelHidden?: boolean | undefined;
+  readonly shortcut?: string | undefined;
   readonly pressed: boolean;
   readonly onPressedChange: (pressed: boolean) => void;
   readonly size?: ToggleButtonSize | undefined;
   readonly busy?: boolean | undefined;
-  readonly shortcut?: string | undefined;
   readonly disabled?: boolean | undefined;
   readonly className?: string | undefined;
 }
 type ToggleButtonLabelProps = {
   readonly labelHidden?: false | undefined;
+  readonly shortcut?: undefined;
 } | {
   readonly icon: ReactNode;
   readonly labelHidden: true;
+  readonly shortcut?: string | undefined;
 };
-  readonly shortcut?: undefined;
 type ToggleButtonProps = ToggleButtonBaseProps & ToggleButtonLabelProps;
 declare function ToggleButton(props: ToggleButtonProps): ReactNode;
 export { ToggleButton, type ToggleButtonBaseProps, type ToggleButtonLabelProps, type ToggleButtonProps };
-  readonly shortcut?: string | undefined;
 
 // @lynstack/gom-react/toolbar
 import { Toolbar, ToolbarProps } from "./toolbar.js";
