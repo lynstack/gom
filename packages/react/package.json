@@ -62,6 +62,10 @@
       "types": "./dist/icon-button/icon-button.entry.d.ts",
       "default": "./dist/icon-button/icon-button.entry.js"
     },
+    "./kbd": {
+      "types": "./dist/kbd/kbd.entry.d.ts",
+      "default": "./dist/kbd/kbd.entry.js"
+    },
     "./menu": {
       "types": "./dist/menu/menu.entry.d.ts",
       "default": "./dist/menu/menu.entry.js"

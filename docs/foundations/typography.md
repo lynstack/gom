@@ -36,7 +36,7 @@ app one family.
   description the same at weight 400, in `muted-foreground`.
 - A badge's text is 12 px on an 18 px line, at weight 500. The ink of
   the same letters is 16.6 px tall at 12 px. A tooltip's text is the
-  same.
+  same, and so is a key's (`Kbd`), in a box of its own height.
 - The text of a text field, and its placeholder, are 14 px on a 24 px
   line at weight 400: what a user types is not the label of a control.
   On touch screens (`pointer: coarse`) they are 16 px on a 28 px line.

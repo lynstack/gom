@@ -10,6 +10,7 @@ import Card from "@docs/components/card.md";
 import Checkbox from "@docs/components/checkbox.md";
 import Dialog from "@docs/components/dialog.md";
 import IconButton from "@docs/components/icon-button.md";
+import Kbd from "@docs/components/kbd.md";
 import Menu from "@docs/components/menu.md";
 import PasswordField from "@docs/components/password-field.md";
 import Popover from "@docs/components/popover.md";
@@ -84,6 +85,7 @@ const COMPONENT_GROUPS: readonly DocGroup[] = [
       { Content: Avatar, slug: "components/avatar" },
       { Content: Badge, slug: "components/badge" },
       { Content: Card, slug: "components/card" },
+      { Content: Kbd, slug: "components/kbd" },
     ],
   },
   {

@@ -27,6 +27,8 @@ const SURFACES = ["background", "card", "popover"] as const;
 
 /** How opaque a token is laid under text, its own color or the page's: `hover:bg-primary/10`. */
 const UNDER_TEXT = 0.1;
+/** How opaque `background` is laid on a tooltip, under text of its own color: `bg-background/20`. */
+const UNDER_INVERTED_TEXT = 0.2;
 /** How opaque a fill is laid when hovered, under its foreground: `hover:bg-primary/90`. */
 const HOVERED_FILL = 0.9;
 /** How opaque `primary` is laid under its own text when what it tints is hovered: `hover:bg-primary/15`. */
@@ -87,6 +89,17 @@ const PAIRINGS: readonly Pairing[] = [
   { drawn: "foreground", least: TEXT, on: plain([...SURFACES, "muted"]) },
   // A tooltip turns the page: its fill is the page's text.
   { drawn: "background", least: TEXT, on: plain(["foreground"]) },
+  // A key in a tooltip is a tint of the page on that fill.
+  {
+    drawn: "background",
+    least: TEXT,
+    on: [
+      {
+        surface: "foreground",
+        tint: { alpha: UNDER_INVERTED_TEXT, token: "background" },
+      },
+    ],
+  },
   {
     drawn: "muted-foreground",
     least: TEXT,

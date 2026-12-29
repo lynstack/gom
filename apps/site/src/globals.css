@@ -27,10 +27,11 @@
 
 /*
  * A key of the keyboard, which a page writes as <kbd>: Markdown hands it
- * on as it is, so it is drawn here, as a key.
+ * on as it is, so it is drawn here, as the library's Kbd is. A Kbd has
+ * classes of its own and is left alone.
  */
 @layer base {
-  kbd {
-    @apply inline-block min-w-7 rounded-md border border-b-2 border-border bg-card px-1.5 text-center font-mono text-xs/5.5 whitespace-nowrap;
+  kbd:not([class]) {
+    @apply inline-flex h-5 min-w-5 items-center justify-center rounded-sm border-x border-t border-b-2 border-border bg-card px-1 font-sans text-xs/none font-medium whitespace-nowrap text-foreground;
   }
 }

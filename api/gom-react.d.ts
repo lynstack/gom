@@ -243,7 +243,7 @@ import { ComponentProps, ReactNode } from "react";
 import { IconButtonSize, IconButtonVariant } from "@lynstack/gom-core/icon-button";
 interface IconButtonProps extends Omit<ComponentProps<"button">, "aria-label" | "aria-labelledby" | "children" | "title"> {
   readonly label: string;
-  readonly shortcut?: string | undefined;
+  readonly shortcut?: readonly string[] | undefined;
   readonly children: ReactNode;
   readonly variant?: IconButtonVariant | undefined;
   readonly size?: IconButtonSize | undefined;
@@ -254,6 +254,40 @@ interface IconButtonProps extends Omit<ComponentProps<"button">, "aria-label" | 
 }
 declare function IconButton(props: IconButtonProps): ReactNode;
 export { IconButton, type IconButtonProps };
+
+// @lynstack/gom-react/kbd
+import { Kbd, KbdProps } from "./kbd.js";
+import { KbdGroup, KbdGroupProps } from "./kbd-group.js";
+import { kbdGroupRecipe, kbdRecipe } from "@lynstack/gom-core/kbd";
+export { Kbd, KbdGroup, type KbdGroupProps, type KbdProps, kbdGroupRecipe, kbdRecipe };
+
+// ./kbd
+import { ReactNode, Ref } from "react";
+import { DataAttributes } from "../shared/data-attributes.js";
+interface KbdProps extends DataAttributes {
+  readonly children: ReactNode;
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLElement> | undefined;
+}
+declare function Kbd(props: KbdProps): ReactNode;
+export { Kbd, type KbdProps };
+
+// ./kbd-group
+import { ReactNode, Ref } from "react";
+import { DataAttributes } from "../shared/data-attributes.js";
+interface KbdGroupProps extends DataAttributes {
+  readonly children: ReactNode;
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLSpanElement> | undefined;
+}
+declare function KbdGroup(props: KbdGroupProps): ReactNode;
+export { KbdGroup, type KbdGroupProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
 
 // @lynstack/gom-react/menu
 import { ContextMenu, ContextMenuProps } from "./context-menu.js";
@@ -959,7 +993,7 @@ interface ToggleButtonBaseProps extends Omit<ComponentProps<"button">, "aria-lab
   readonly label: string;
   readonly icon?: ReactNode | undefined;
   readonly labelHidden?: boolean | undefined;
-  readonly shortcut?: string | undefined;
+  readonly shortcut?: readonly string[] | undefined;
   readonly pressed: boolean;
   readonly onPressedChange: (pressed: boolean) => void;
   readonly size?: ToggleButtonSize | undefined;
@@ -973,7 +1007,7 @@ type ToggleButtonLabelProps = {
 } | {
   readonly icon: ReactNode;
   readonly labelHidden: true;
-  readonly shortcut?: string | undefined;
+  readonly shortcut?: readonly string[] | undefined;
 };
 type ToggleButtonProps = ToggleButtonBaseProps & ToggleButtonLabelProps;
 declare function ToggleButton(props: ToggleButtonProps): ReactNode;

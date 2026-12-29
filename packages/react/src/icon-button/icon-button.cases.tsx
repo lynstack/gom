@@ -110,7 +110,7 @@ const cases: Cases = [
     <IconButton
       aria-keyshortcuts="Control+S"
       label="Tải xuống"
-      shortcut="Ctrl+S"
+      shortcut={["Ctrl", "S"]}
     >
       {icon()}
     </IconButton>,

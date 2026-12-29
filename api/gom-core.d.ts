@@ -129,6 +129,15 @@ interface IconButtonRecipeProps {
 declare const iconButtonRecipe: Recipe<IconButtonRecipeProps>;
 export { type IconButtonRecipeProps, type IconButtonSize, type IconButtonVariant, iconButtonRecipe };
 
+// @lynstack/gom-core/kbd
+import { Recipe } from "@lynstack/class-recipe";
+interface KbdRecipeProps {
+  readonly className?: string | undefined;
+}
+declare const kbdRecipe: Recipe<KbdRecipeProps>;
+declare const kbdGroupRecipe: Recipe<KbdRecipeProps>;
+export { type KbdRecipeProps, kbdGroupRecipe, kbdRecipe };
+
 // @lynstack/gom-core/menu
 import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
 type MenuPart = "positioner" | "content" | "itemGroupLabel" | "item" | "itemIndicator" | "indicator" | "separator";

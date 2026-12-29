@@ -6,16 +6,18 @@ import { SHORTCUT, isShortcut } from "@/search/shortcut.ts";
 import { useEffect, useState } from "react";
 import { Button } from "@lynstack/gom-react/button";
 import { IconButton } from "@lynstack/gom-react/icon-button";
+import { Kbd } from "@lynstack/gom-react/kbd";
 import type { ReactNode } from "react";
 import { searchIcon } from "@/chrome/icons.tsx";
 
-/** The key of the shortcut, as each kind of machine names it: the document says which kind it is on. */
+/** The keys of the shortcut, as each kind of machine names it: the document says which kind it is on. */
 function shortcut(): ReactNode {
   return (
-    <kbd aria-hidden="true">
-      <span className="hidden in-data-apple:inline">⌘K</span>
-      <span className="in-data-apple:hidden">Ctrl K</span>
-    </kbd>
+    <span aria-hidden="true" className="flex gap-1">
+      <Kbd className="not-in-data-apple:hidden">⌘</Kbd>
+      <Kbd className="in-data-apple:hidden">Ctrl</Kbd>
+      <Kbd>K</Kbd>
+    </span>
   );
 }
 

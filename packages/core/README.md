@@ -79,6 +79,7 @@ One entry point for each recipe and each utility, and no root entry.
 | `@lynstack/gom-core/dialog`            | `dialogRecipe`                                                       |
 | `@lynstack/gom-core/focus`             | `takeLostFocus`                                                      |
 | `@lynstack/gom-core/icon-button`       | `iconButtonRecipe`                                                   |
+| `@lynstack/gom-core/kbd`               | `kbdGroupRecipe`, `kbdRecipe`                                        |
 | `@lynstack/gom-core/menu`              | `menuRecipe`                                                         |
 | `@lynstack/gom-core/password-field`    | `passwordFieldRecipe`                                                |
 | `@lynstack/gom-core/popover`           | `popoverRecipe`                                                      |

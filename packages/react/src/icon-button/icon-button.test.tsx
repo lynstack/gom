@@ -6,6 +6,7 @@ import { setupUser } from "@gom/vitest-config/user";
 
 import { IconButton, iconButtonRecipe } from "./icon-button.entry.ts";
 import { Menu, MenuItem } from "#src/menu/menu.entry.ts";
+import { kbdRecipe } from "#src/kbd/kbd.entry.ts";
 
 // Where the tooltip stands and how the button looks are tested in a
 // browser (`apps/site/browser/icon-button.test.ts`): jsdom lays nothing
@@ -174,7 +175,7 @@ describe(IconButton, () => {
       vi.useFakeTimers();
       const user = setupUser();
       render(
-        <IconButton label="Tải xuống" shortcut="Ctrl+S">
+        <IconButton label="Tải xuống" shortcut={["Ctrl", "S"]}>
           {icon()}
         </IconButton>,
       );
@@ -182,8 +183,8 @@ describe(IconButton, () => {
       await user.tab();
       await pass(50);
 
-      expect(tooltip()).toHaveTextContent(/^Tải xuốngCtrl\+S$/u);
-      expect(screen.getByText("Ctrl+S")).toHaveClass("whitespace-nowrap");
+      expect(tooltip()).toHaveTextContent(/^Tải xuốngCtrlS$/u);
+      expect(screen.getByText("Ctrl")).toHaveClass(kbdRecipe());
       expect(screen.getByRole("button")).toHaveAccessibleName("Tải xuống");
     });
 

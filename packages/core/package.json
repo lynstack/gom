@@ -70,6 +70,10 @@
       "types": "./dist/icon-button/icon-button.d.ts",
       "default": "./dist/icon-button/icon-button.js"
     },
+    "./kbd": {
+      "types": "./dist/kbd/kbd.d.ts",
+      "default": "./dist/kbd/kbd.js"
+    },
     "./menu": {
       "types": "./dist/menu/menu.d.ts",
       "default": "./dist/menu/menu.js"

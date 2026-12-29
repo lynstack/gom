@@ -11,6 +11,7 @@ import type {
 } from "./toggle-button.entry.ts";
 import { Popover } from "#src/popover/popover.entry.ts";
 import { Tooltip } from "#src/tooltip/tooltip.entry.ts";
+import { kbdRecipe } from "#src/kbd/kbd.entry.ts";
 
 // Where the tooltip stands and how the button looks are tested in a
 // browser (`apps/site/browser/toggle-button.test.ts`): jsdom lays
@@ -333,15 +334,15 @@ describe(ToggleButton, () => {
           labelHidden
           onPressedChange={vi.fn<(pressed: boolean) => void>()}
           pressed
-          shortcut="Ctrl+B"
+          shortcut={["Ctrl", "B"]}
         />,
       );
 
       await user.tab();
       await pass(50);
 
-      expect(tooltip()).toHaveTextContent(/^Chữ đậmCtrl\+B$/u);
-      expect(screen.getByText("Ctrl+B")).toHaveClass("whitespace-nowrap");
+      expect(tooltip()).toHaveTextContent(/^Chữ đậmCtrlB$/u);
+      expect(screen.getByText("Ctrl")).toHaveClass(kbdRecipe());
       expect(screen.getByRole("button")).toHaveAccessibleName("Chữ đậm");
     });
 

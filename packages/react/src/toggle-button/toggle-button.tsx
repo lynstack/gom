@@ -52,13 +52,14 @@ interface ToggleButtonBaseProps extends Omit<
    */
   readonly labelHidden?: boolean | undefined;
   /**
-   * The keyboard shortcut that does the same, as the user reads it, such
-   * as "⌘B" or "Ctrl+B": the tooltip shows it after the label. Your
-   * app listens for the keys. A screen reader does not read the tooltip:
+   * The keys that do the same when pressed together, each as it is
+   * printed on the keyboard: `["Ctrl", "B"]`, or `["⌘", "B"]` on a Mac.
+   * The tooltip shows them after the label, each as a Kbd. Your app
+   * listens for the keys. A screen reader does not read the tooltip:
    * expose the same keys with `aria-keyshortcuts`. Only with
    * `labelHidden`: a button with a visible label has no tooltip.
    */
-  readonly shortcut?: string | undefined;
+  readonly shortcut?: readonly string[] | undefined;
   /** Whether the button is on. It is controlled: the button renders what this prop says. */
   readonly pressed: boolean;
   /**
@@ -107,7 +108,7 @@ type ToggleButtonLabelProps =
   | {
       readonly icon: ReactNode;
       readonly labelHidden: true;
-      readonly shortcut?: string | undefined;
+      readonly shortcut?: readonly string[] | undefined;
     };
 
 /**

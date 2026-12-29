@@ -100,6 +100,7 @@ components and re-exports the stylesheet, the themes and the recipes of
 | [Avatar](../components/avatar.md)                      | A person's picture or initials                                         |
 | [Badge](../components/badge.md)                        | A short status, kind or count                                          |
 | [Card](../components/card.md)                          | A surface that sets one thing apart                                    |
+| [Kbd](../components/kbd.md)                            | A key of the keyboard, and `KbdGroup` for the keys of a shortcut       |
 | [Tabs](../components/tabs.md)                          | Several views in one place, one shown at a time                        |
 
 Each component has one page, with two views:

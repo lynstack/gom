@@ -11,6 +11,7 @@ import {
   open,
   standsStill,
   test,
+  tintOf,
   violationsOf,
 } from "./site.ts";
 import { forceColors, pressTab } from "./engines.ts";
@@ -66,6 +67,9 @@ const UNDER_A_FINGER = [
 ] as const;
 
 const TRANSPARENT = "rgba(0, 0, 0, 0)";
+
+/** How opaque a key in a tooltip lays `background` on it, in percent. */
+const KEY_TINT = 20;
 
 /** The width and the height of what `locator` finds, in px. */
 async function sidesOf(
@@ -174,7 +178,7 @@ for (const [theme, scheme] of PAGES) {
       expect(await violationsOf(page)).toStrictEqual([]);
     });
 
-    test("the keys of its shortcut are read on the tooltip's own fill, in the color of its name", async ({
+    test("each key of its shortcut is drawn as a key, in the color of its name", async ({
       page,
     }: Fixtures) => {
       await open(page, addressOf(theme, scheme, "icon-button/shortcut"));
@@ -182,10 +186,17 @@ for (const [theme, scheme] of PAGES) {
       await pressTab(page);
       const tooltip = tooltipOf(page);
       await standsStill(tooltip);
-      const keys = tooltip.getByText("Ctrl+S", { exact: true });
+      const keys = tooltip.locator("kbd");
 
-      await expect(keys).toHaveCSS("background-color", TRANSPARENT);
-      await expect(keys).toHaveCSS("color", await colorOf(page, "background"));
+      await expect(keys).toHaveText(["Ctrl", "S"]);
+      await expect(keys.first()).toHaveCSS(
+        "background-color",
+        await tintOf(page, "background", KEY_TINT),
+      );
+      await expect(keys.first()).toHaveCSS(
+        "color",
+        await colorOf(page, "background"),
+      );
       await expect(page.getByRole("button")).toHaveAccessibleName("Tải xuống");
     });
   });

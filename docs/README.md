@@ -74,6 +74,7 @@ tokens and measurements).
 [Avatar](components/avatar.md) ·
 [Badge](components/badge.md) ·
 [Card](components/card.md) ·
+[Kbd](components/kbd.md) ·
 [Tabs](components/tabs.md)
 
 <!-- /components -->

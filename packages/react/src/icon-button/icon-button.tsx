@@ -22,12 +22,13 @@ interface IconButtonProps extends Omit<
    */
   readonly label: string;
   /**
-   * The keyboard shortcut that does the same, as the user reads it, such
-   * as "⌘B" or "Ctrl+B": the tooltip shows it after the label. Your
-   * app listens for the keys. A screen reader does not read the tooltip:
+   * The keys that do the same when pressed together, each as it is
+   * printed on the keyboard: `["Ctrl", "B"]`, or `["⌘", "B"]` on a Mac.
+   * The tooltip shows them after the label, each as a Kbd. Your app
+   * listens for the keys. A screen reader does not read the tooltip:
    * expose the same keys with `aria-keyshortcuts`.
    */
-  readonly shortcut?: string | undefined;
+  readonly shortcut?: readonly string[] | undefined;
   /** The icon, which your app supplies and sizes: 14 px in `xs`, 16 px in
    * `sm`, 20 px in `md` and `lg`. */
   readonly children: ReactNode;

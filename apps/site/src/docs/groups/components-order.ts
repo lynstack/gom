@@ -47,7 +47,7 @@ const COMPONENT_GROUPS: readonly ComponentGroup[] = [
     components: ["dialog", "sheet", "popover", "menu", "tooltip"],
     name: "Overlays",
   },
-  { components: ["avatar", "badge", "card"], name: "Data display" },
+  { components: ["avatar", "badge", "card", "kbd"], name: "Data display" },
   { components: ["tabs"], name: "Navigation" },
 ];
 

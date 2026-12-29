@@ -94,6 +94,7 @@ describe(themeProblems, () => {
 
     expect(themeProblems(themeOf(css), TOKENS)).toStrictEqual([
       "dark: foreground on muted is 3.44:1, under 4.5:1",
+      "dark: background on background at 20% over foreground is 3.40:1, under 4.5:1",
     ]);
   });
 

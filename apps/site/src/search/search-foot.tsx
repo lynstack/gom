@@ -1,4 +1,5 @@
 import type { Found } from "@/search/use-found.ts";
+import { Kbd } from "@lynstack/gom-react/kbd";
 import type { ReactNode } from "react";
 
 /** How many results the list holds, as a person reads it: nothing while the index is on its way. */
@@ -17,10 +18,10 @@ function keys(): ReactNode {
       aria-hidden="true"
       className="flex items-center gap-1.5 pointer-coarse:hidden"
     >
-      <kbd>↑</kbd>
-      <kbd>↓</kbd>
+      <Kbd>↑</Kbd>
+      <Kbd>↓</Kbd>
       to move
-      <kbd className="ms-2">Enter</kbd>
+      <Kbd className="ms-2">Enter</Kbd>
       to open
     </p>
   );

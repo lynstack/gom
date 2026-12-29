@@ -2,9 +2,9 @@
  * The site as a person reads it: the pages of the docs, with their
  * examples running, the navigation, and the switches of theme and scheme.
  */
+import type { Locator, Page } from "@playwright/test";
 import { PAGES, colorOf, open, test, violationsOf } from "./site.ts";
 import { docAddresses, docOf, readOnEach } from "./pages.ts";
-import type { Page } from "@playwright/test";
 import { expect } from "@playwright/test";
 
 /** What Playwright hands a test. */
@@ -55,6 +55,33 @@ function laidOutByGround(at: string): readonly string[] {
       alone.remove();
       return found;
     });
+}
+
+/** How a key is drawn: what `locator` finds, by each property that Kbd sets. */
+async function lookOf(
+  locator: Readonly<Locator>,
+): Promise<Readonly<Record<string, string>>> {
+  const look = await locator.evaluate((node: Element) => {
+    const style = getComputedStyle(node);
+    return Object.fromEntries(
+      [
+        "align-items",
+        "background-color",
+        "border-bottom-color",
+        "border-bottom-width",
+        "border-radius",
+        "color",
+        "display",
+        "font",
+        "height",
+        "justify-content",
+        "min-width",
+        "padding",
+        "white-space",
+      ].map((name: string) => [name, style.getPropertyValue(name)]),
+    );
+  });
+  return look;
 }
 
 /** The link of the navigation beside the page that is named `name`. */
@@ -628,7 +655,9 @@ test.describe("the two views of a component's page", () => {
 });
 
 test.describe("the keys of a component", () => {
-  test("are drawn as keys, each one alone", async ({ page }: Fixtures) => {
+  test("are drawn as the library's Kbd draws one, each one alone", async ({
+    page,
+  }: Fixtures) => {
     await open(page, docOf("jade", "components/tabs"));
     const keys = page
       .getByRole("row")
@@ -636,7 +665,13 @@ test.describe("the keys of a component", () => {
       .locator("kbd");
 
     await expect(keys).toHaveText(["Home", "End"]);
-    await expect(keys.first()).toHaveCSS("border-bottom-width", "2px");
+
+    const written = await lookOf(keys.first());
+    await open(page, docOf("jade", "components/kbd"));
+
+    expect(await lookOf(page.locator("p > kbd[class]").first())).toStrictEqual(
+      written,
+    );
   });
 });
 
