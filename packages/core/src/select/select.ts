@@ -95,7 +95,7 @@ const selectRecipe: SlotRecipe<SelectPart, SelectRecipeProps> = sva({
     root: `${COLUMN} min-w-0 has-[button:disabled]:opacity-50 has-aria-disabled:opacity-50`,
     // The box of a text field: 40 px tall by its line and its padding,
     // and 44 px on a coarse pointer.
-    trigger: `${BOX} flex w-full cursor-pointer items-center gap-2 text-start disabled:cursor-default aria-disabled:cursor-default`,
+    trigger: `${BOX} px-3 flex w-full cursor-pointer items-center gap-2 text-start disabled:cursor-default aria-disabled:cursor-default`,
     // One line, as tall as its line also while it holds nothing: a value
     // too long for the trigger ends in an ellipsis.
     valueText:

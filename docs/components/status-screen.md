@@ -291,8 +291,8 @@ takes it whole. The field is your own, with its own label.
 
 import type { ReactElement, ReactNode, SyntheticEvent } from "react";
 import { Button } from "@lynstack/gom-react/button";
+import { PasswordField } from "@lynstack/gom-react/password-field";
 import { StatusScreen } from "@lynstack/gom-react/status-screen";
-import { TextField } from "@lynstack/gom-react/text-field";
 import { useState } from "react";
 
 /** A lock, your own icon, 24 px. */
@@ -325,10 +325,12 @@ function StatusScreenLocked(): ReactNode {
             event.preventDefault();
           }}
         >
-          <TextField
+          <PasswordField
+            autoComplete="off"
+            hideLabel="Hide passphrase"
             label="Passphrase"
             onValueChange={setPassphrase}
-            type="password"
+            showLabel="Show passphrase"
             value={passphrase}
           />
           <Button type="submit" variant="primary">

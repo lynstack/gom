@@ -1,4 +1,4 @@
-import { BOX, HIDDEN_LABEL, WORDS } from "#src/parts/field-parts.ts";
+import { HIDDEN_LABEL, LINE_BOX, WORDS } from "#src/parts/field-parts.ts";
 import type { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
 import { sva } from "@lynstack/class-recipe";
 
@@ -39,12 +39,7 @@ const textFieldRecipe: SlotRecipe<TextFieldPart, TextFieldRecipeProps> = sva({
   base: {
     errorText: WORDS.errorText,
     helperText: WORDS.helperText,
-    // 40 px tall by its line and its padding, and 44 px on a coarse
-    // pointer. A value too long for it ends in an ellipsis. Chromium
-    // and WebKit cut the placeholder at a box of its own, as tall as its
-    // letters and no taller: it is cut at its sides alone, so that the
-    // upper mark of Ễ is whole. WebKit gives that box no padding.
-    input: `${BOX} text-ellipsis placeholder:overflow-x-clip placeholder:overflow-y-visible`,
+    input: `${LINE_BOX} px-3`,
     root: WORDS.root,
   },
   defaultVariants: { labelHidden: false },

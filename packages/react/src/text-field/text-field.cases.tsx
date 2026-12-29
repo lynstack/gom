@@ -11,7 +11,6 @@ import { TextFieldBesideAButton } from "./examples/beside-a-button.tsx";
 import { TextFieldInAForm } from "./examples/in-a-form.tsx";
 import { TextFieldInvalid } from "./examples/invalid.tsx";
 import { TextFieldLabelHidden } from "./examples/label-hidden.tsx";
-import { TextFieldPassword } from "./examples/password.tsx";
 import { TextFieldPlaceholderAsLabel } from "./examples/placeholder-as-label.tsx";
 import { TextFieldWithDescription } from "./examples/with-description.tsx";
 
@@ -66,7 +65,6 @@ const cases: Cases = [
       <Held disabled holds="bao-cao-thang-12.pdf" label="Tên tệp đã khóa" />
     </div>,
   ),
-  exampleOf("password", <TextFieldPassword />),
   caseOf(
     "stacked-accents",
     <div className={COLUMN}>

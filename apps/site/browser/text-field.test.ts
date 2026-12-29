@@ -265,16 +265,6 @@ test.describe("its size", () => {
     await expect(input).toHaveCSS("font-size", "16px");
     await expect(input).toHaveCSS("line-height", "28px");
   });
-
-  test("a password is as tall as any text field", async ({
-    page,
-  }: Fixtures) => {
-    await open(page, addressOf("jade", "light", "text-field/password"));
-    const input = page.getByLabel("Password", { exact: true });
-
-    await expect(input).toHaveAttribute("type", "password");
-    await expect(input).toHaveCSS("height", "40px");
-  });
 });
 
 test.describe("beside a button", () => {

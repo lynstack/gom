@@ -140,6 +140,17 @@ interface MenuRecipeProps {
 declare const menuRecipe: SlotRecipe<MenuPart, MenuRecipeProps>;
 export { type MenuItemVariant, type MenuPart, type MenuRecipeProps, menuRecipe };
 
+// @lynstack/gom-core/password-field
+import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
+type PasswordFieldPart = "root" | "text" | "label" | "helperText" | "control" | "input" | "visibilityTrigger" | "indicator" | "errorText";
+interface PasswordFieldRecipeProps {
+  readonly labelHidden?: boolean | undefined;
+  readonly classNames?: SlotClasses<PasswordFieldPart> | undefined;
+}
+type PasswordFieldRecipe = SlotRecipe<PasswordFieldPart, PasswordFieldRecipeProps>;
+declare const passwordFieldRecipe: PasswordFieldRecipe;
+export { type PasswordFieldPart, type PasswordFieldRecipeProps, passwordFieldRecipe };
+
 // @lynstack/gom-core/popover
 import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
 type PopoverPart = "positioner" | "content" | "arrow" | "arrowTip" | "heading" | "title" | "description" | "body";

@@ -49,6 +49,11 @@ const DRAWERS: Readonly<Record<string, Drawer>> = {
     const { cases } = await import("@cases/menu/menu.cases.tsx");
     return drawerOf(cases);
   }),
+  "password-field": dynamic(async () => {
+    const { cases } =
+      await import("@cases/password-field/password-field.cases.tsx");
+    return drawerOf(cases);
+  }),
   popover: dynamic(async () => {
     const { cases } = await import("@cases/popover/popover.cases.tsx");
     return drawerOf(cases);

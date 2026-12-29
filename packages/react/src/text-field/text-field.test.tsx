@@ -280,7 +280,6 @@ describe(TextField, () => {
   it.each<[TextFieldType]>([
     ["text"],
     ["email"],
-    ["password"],
     ["search"],
     ["tel"],
     ["url"],

@@ -1,5 +1,6 @@
 import { checkboxAnatomy } from "@ark-ui/react/checkbox";
 import { fieldAnatomy } from "@ark-ui/react/field";
+import { passwordInputAnatomy } from "@ark-ui/react/password-input";
 import { radioGroupAnatomy } from "@ark-ui/react/radio-group";
 import { segmentGroupAnatomy } from "@ark-ui/react/segment-group";
 import { selectAnatomy } from "@ark-ui/react/select";
@@ -53,6 +54,10 @@ const CHECKBOX_NAMES: Names = {
   own: OF_THE_WORDS,
 };
 const FIELD_NAMES: Names = { ark: fieldAnatomy.keys(), own: OF_THE_WORDS };
+const PASSWORD_FIELD_NAMES: Names = {
+  ark: [...passwordInputAnatomy.keys(), ...WORDS_OF_A_FIELD],
+  own: OF_THE_WORDS,
+};
 const RADIO_GROUP_NAMES: Names = {
   ark: [
     ...radioGroupAnatomy.keys(),
@@ -79,6 +84,7 @@ export {
   CHECKBOX_GROUP_NAMES,
   CHECKBOX_NAMES,
   FIELD_NAMES,
+  PASSWORD_FIELD_NAMES,
   RADIO_GROUP_NAMES,
   SEGMENTED_CONTROL_NAMES,
   SELECT_NAMES,

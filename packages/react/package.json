@@ -66,6 +66,10 @@
       "types": "./dist/menu/menu.entry.d.ts",
       "default": "./dist/menu/menu.entry.js"
     },
+    "./password-field": {
+      "types": "./dist/password-field/password-field.entry.d.ts",
+      "default": "./dist/password-field/password-field.entry.js"
+    },
     "./popover": {
       "types": "./dist/popover/popover.entry.d.ts",
       "default": "./dist/popover/popover.entry.js"

@@ -38,14 +38,27 @@ const HIDDEN_LABEL = {
 } as const;
 
 /**
- * The box that takes typing: its edge, its corner, its padding and its
- * text. It is as tall as its lines and its padding, and takes no height:
+ * The box that takes typing: its edge, its corner, its padding above and
+ * under and its text. The padding at its sides is its recipe's, 12 px
+ * where nothing stands in the box. It is as tall as its lines and its padding, and takes no height:
  * a browser cuts the upper mark of a capital with stacked accents, such
  * as Ễ, in an input that is taller than its line. On a coarse pointer its
  * text is 16 px, below which iOS zooms the page in.
  */
 const BOX =
-  "rounded-lg border border-input bg-card px-3 py-1.75 text-sm/6 font-normal text-foreground [transition:border-color_150ms] placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-ring aria-invalid:border-destructive pointer-coarse:text-base/7";
+  "rounded-lg border border-input bg-card py-1.75 text-sm/6 font-normal text-foreground [transition:border-color_150ms] placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-ring aria-invalid:border-destructive pointer-coarse:text-base/7";
+
+/**
+ * A box of one line, an input: 40 px tall by its line and its padding,
+ * and 44 px on a coarse pointer. A value too long for it ends in an
+ * ellipsis. Chromium and WebKit cut the placeholder at a box of its own,
+ * as tall as its letters and no taller: it is cut at its sides alone, so
+ * that the upper mark of Ễ is whole. WebKit gives that box no padding.
+ */
+const LINE_BOX: string = [
+  BOX,
+  "text-ellipsis placeholder:overflow-x-clip placeholder:overflow-y-visible",
+].join(" ");
 
 /**
  * Half as opaque inside a group that is disabled as a whole, for the
@@ -53,4 +66,4 @@ const BOX =
  */
 const DIMMED = "in-disabled:opacity-50";
 
-export { BOX, COLUMN, DIMMED, HIDDEN_LABEL, WORDS };
+export { BOX, COLUMN, DIMMED, HIDDEN_LABEL, LINE_BOX, WORDS };

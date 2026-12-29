@@ -12,6 +12,10 @@ const RING_HOLDERS: Readonly<Record<string, Holders>> = {
   checkboxRecipe: { control: ["root"] },
   dialogRecipe: { body: ["content"], closeTrigger: ["header", "content"] },
   menuRecipe: { item: ["content"] },
+  passwordFieldRecipe: {
+    input: ["root"],
+    visibilityTrigger: ["input", "root"],
+  },
   popoverRecipe: { body: ["content"] },
   radioGroupRecipe: {
     item: ["list", "root"],

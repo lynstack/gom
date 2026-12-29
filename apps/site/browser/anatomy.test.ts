@@ -57,6 +57,7 @@ async function classesByPart(
 const COMPONENTS: readonly (readonly [string, number, number])[] = [
   ["tabs", 5, 5],
   ["text-field", 6, 6],
+  ["password-field", 9, 9],
   ["textarea", 6, 6],
   ["switch", 7, 6],
   ["dialog", 11, 11],

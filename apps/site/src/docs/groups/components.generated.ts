@@ -11,6 +11,7 @@ import Checkbox from "@docs/components/checkbox.md";
 import Dialog from "@docs/components/dialog.md";
 import IconButton from "@docs/components/icon-button.md";
 import Menu from "@docs/components/menu.md";
+import PasswordField from "@docs/components/password-field.md";
 import Popover from "@docs/components/popover.md";
 import RadioGroup from "@docs/components/radio-group.md";
 import SegmentedControl from "@docs/components/segmented-control.md";
@@ -46,6 +47,7 @@ const COMPONENT_GROUPS: readonly DocGroup[] = [
     name: "Forms",
     pages: [
       { Content: TextField, slug: "components/text-field" },
+      { Content: PasswordField, slug: "components/password-field" },
       { Content: Textarea, slug: "components/textarea" },
       { Content: Checkbox, slug: "components/checkbox" },
       { Content: RadioGroup, slug: "components/radio-group" },

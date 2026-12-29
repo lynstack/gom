@@ -74,11 +74,12 @@ components and re-exports the stylesheet, the themes and the recipes of
 
 | Component                                              | What it is                                                             |
 | ------------------------------------------------------ | ---------------------------------------------------------------------- |
-| [Button](../components/button.md)                      | An action, in seven variants and four sizes, with a loading state      |
+| [Button](../components/button.md)                      | An action, in ten variants and four sizes, with a loading state        |
 | [IconButton](../components/icon-button.md)             | A button that shows an icon alone, with its name in a tooltip          |
 | [ToggleButton](../components/toggle-button.md)         | A button that stays pressed: bold, a grid, a filter                    |
 | [Toolbar](../components/toolbar.md)                    | A row of tools that is one Tab stop, moved through with the arrow keys |
 | [TextField](../components/text-field.md)               | A one-line input with its label, description and error                 |
+| [PasswordField](../components/password-field.md)       | A field that hides a secret, with a button that shows it               |
 | [Textarea](../components/textarea.md)                  | A multi-line input with its label, description and error               |
 | [Checkbox](../components/checkbox.md)                  | One choice, on or off, and `CheckboxGroup` for several                 |
 | [RadioGroup](../components/radio-group.md)             | One choice of a few, as a list or as cards                             |
@@ -93,7 +94,7 @@ components and re-exports the stylesheet, the themes and the recipes of
 | [Dialog](../components/dialog.md)                      | A modal window, also as an alert dialog                                |
 | [Sheet](../components/sheet.md)                        | A modal that comes up from the bottom of the screen, for phones        |
 | [Popover](../components/popover.md)                    | A small non-modal box beside its trigger, for your own content         |
-| [Menu](../components/menu.md)                          | A list of actions or choices beside its trigger, with submenus         |
+| [Menu](../components/menu.md)                          | A list of actions or choices beside its trigger or at a point          |
 | [Tooltip](../components/tooltip.md)                    | A short description of a control, on hover and on focus                |
 | [Avatar](../components/avatar.md)                      | A person's picture or initials                                         |
 | [Badge](../components/badge.md)                        | A short status, kind or count                                          |

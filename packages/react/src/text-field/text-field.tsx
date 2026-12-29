@@ -11,18 +11,11 @@ import { textFieldRecipe } from "@lynstack/gom-core/text-field";
  * of a phone, what the browser autofills, and for a date or a time the
  * browser's native picker. `number` is for a count or an amount, with
  * the browser's spin buttons: for a code or a card number, use `text`
- * with `inputMode="numeric"`.
+ * with `inputMode="numeric"`. A password has a component of its own, a
+ * PasswordField.
  */
 type TextFieldType =
-  | "text"
-  | "email"
-  | "password"
-  | "search"
-  | "tel"
-  | "url"
-  | "number"
-  | "date"
-  | "time";
+  "text" | "email" | "search" | "tel" | "url" | "number" | "date" | "time";
 
 /** Every native `<input>` attribute, plus the label, the description, the error and the value of a TextField. */
 interface TextFieldProps extends Omit<

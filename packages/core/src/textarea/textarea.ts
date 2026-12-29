@@ -42,7 +42,7 @@ const textareaRecipe: SlotRecipe<TextareaPart, TextareaRecipeProps> = sva({
     // As tall as its rows, and never under two, which are 64 px, and
     // 72 px on a coarse pointer: a person drags its corner to make it
     // taller, never wider.
-    textarea: `${BOX} min-h-16 resize-y pointer-coarse:min-h-18`,
+    textarea: `${BOX} px-3 min-h-16 resize-y pointer-coarse:min-h-18`,
   },
   defaultVariants: { labelHidden: false },
   slots: ["root", "text", "label", "helperText", "textarea", "errorText"],

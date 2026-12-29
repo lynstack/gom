@@ -102,6 +102,7 @@ is no root entry.
 | `@lynstack/gom-react/dialog`            | `Dialog`, `DialogBody`, `DialogFooter`, `dialogRecipe`                                                                      |
 | `@lynstack/gom-react/icon-button`       | `IconButton`, `iconButtonRecipe`                                                                                            |
 | `@lynstack/gom-react/menu`              | `ContextMenu`, `Menu`, `MenuGroup`, `MenuItem`, `MenuRadioGroup`, `MenuRadioItem`, `menuRecipe`, `MenuSeparator`, `MenuSub` |
+| `@lynstack/gom-react/password-field`    | `PasswordField`, `passwordFieldRecipe`                                                                                      |
 | `@lynstack/gom-react/popover`           | `Popover`, `popoverRecipe`                                                                                                  |
 | `@lynstack/gom-react/radio-group`       | `RadioGroup`, `radioGroupRecipe`                                                                                            |
 | `@lynstack/gom-react/segmented-control` | `SegmentedControl`, `segmentedControlRecipe`                                                                                |

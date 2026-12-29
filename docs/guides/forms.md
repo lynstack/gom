@@ -36,7 +36,8 @@ export function ProfileForm() {
 
 ## Controlled and uncontrolled
 
-[TextField](../components/text-field.md) and
+[TextField](../components/text-field.md),
+[PasswordField](../components/password-field.md) and
 [Textarea](../components/textarea.md) work both ways. Keep to one for as
 long as the field is on the page.
 
@@ -88,6 +89,7 @@ on does. A disabled control submits nothing.
 | Control            | Submits under `name`                                                                                 |
 | ------------------ | ---------------------------------------------------------------------------------------------------- |
 | `TextField`        | Its text                                                                                             |
+| `PasswordField`    | Its text, shown or hidden                                                                            |
 | `Textarea`         | Its text                                                                                             |
 | `Checkbox`         | `on` while it is checked. Nothing while it is unchecked or indeterminate                             |
 | `CheckboxGroup`    | One entry for each checked option, with the option's `value`: read them with `formData.getAll(name)` |
@@ -401,7 +403,7 @@ not install React Hook Form.
 ## Reset
 
 - A `<Button type="reset">`, or `form.reset()`, puts each uncontrolled
-  `TextField` and `Textarea` back to its `defaultValue`.
+  `TextField`, `PasswordField` and `Textarea` back to its `defaultValue`.
 - React resets the uncontrolled fields of a form after its `action`
   function succeeds
   ([`<form>`](https://react.dev/reference/react-dom/components/form)).

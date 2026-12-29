@@ -22,6 +22,7 @@ const COMPONENT_GROUPS: readonly ComponentGroup[] = [
   {
     components: [
       "text-field",
+      "password-field",
       "textarea",
       "checkbox",
       "radio-group",

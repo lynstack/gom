@@ -2,7 +2,8 @@
 
 A text field is a single-line text input with its label, an optional
 description and an error message. Use it for a name, an email address, a
-password, a number or a date.
+number or a date. A password has its own component,
+[PasswordField](password-field.md).
 
 <Import of="text-field">
 
@@ -116,13 +117,15 @@ function EmailField() {
 
 ### When to use
 
-- For one line of free text: a name, an email address, a password, a
-  search query.
+- For one line of free text: a name, an email address, a search query.
 - For a number, a date or a time, with the browser's native control
   ([Input types](#input-types)).
 
 ### When not to use
 
+- For a password or another secret, use
+  [PasswordField](password-field.md), which hides what is typed and has
+  a button that shows it.
 - For more than one line, such as a note or a message, use
   [Textarea](textarea.md).
 - For one choice out of a few, use [RadioGroup](radio-group.md) or
@@ -200,8 +203,7 @@ export { TextFieldInvalid };
 ### Input types
 
 `type` sets the kind of value, which picks the on-screen keyboard of a
-phone and what the browser autofills: `text`, `email`, `password`,
-`search`, `tel`, `url`, `number`, `date` or `time`. Native attributes
+phone and what the browser autofills: `text`, `email`, `search`, `tel`, `url`, `number`, `date` or `time`. Native attributes
 such as `autoComplete` go to the input.
 
 - `date` and `time` are typed segment by segment, and open the browser's
@@ -211,37 +213,6 @@ such as `autoComplete` go to the input.
   buttons, and the arrow keys step the value up and down. For a code or
   a card number, use `text` with `inputMode="numeric"`, which has no
   spin buttons to change the value by mistake.
-
-<Example name="text-field/password">
-
-```tsx
-"use client";
-
-import type { ReactNode } from "react";
-import { TextField } from "@lynstack/gom-react/text-field";
-import { useState } from "react";
-
-/** A password: `type` masks the value, and `autoComplete` tells the browser to suggest a new one. It starts filled here, to show the dots. */
-function TextFieldPassword(): ReactNode {
-  const [password, setPassword] = useState("a-secret-password");
-  return (
-    <div className="grid w-full max-w-80 gap-4">
-      <TextField
-        autoComplete="new-password"
-        description="At least 12 characters."
-        label="Password"
-        onValueChange={setPassword}
-        type="password"
-        value={password}
-      />
-    </div>
-  );
-}
-
-export { TextFieldPassword };
-```
-
-</Example>
 
 ### Beside a button
 
@@ -438,21 +409,21 @@ does not run react-hook-form itself.
 
 <Props of="TextFieldProps">
 
-| Prop            | Type                                                                                            | Default  | Description                                                                                                                                                                                                                                                                        |
-| --------------- | ----------------------------------------------------------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `label`         | `ReactNode`                                                                                     | Required | The label: the accessible name of the input, and the visible text above it. A click on it moves focus to the input.                                                                                                                                                                |
-| `labelHidden`   | `boolean`                                                                                       | `false`  | Hides the label visually. It is still the accessible name of the input. Use it only where visible text already names the field: a heading above it, the header of its column, the button beside it. Pass that same text as `label`.                                                |
-| `description`   | `ReactNode`                                                                                     | —        | Help text, shown under the label. A screen reader reads it after the label, through `aria-describedby`.                                                                                                                                                                            |
-| `error`         | `ReactNode`                                                                                     | —        | The error message, shown under the input and read after the description. Any truthy value sets `aria-invalid="true"`; `undefined`, `null`, `false` and `""` do not. It is not announced when it appears: move focus to the input for it to be read.                                |
-| `value`         | `string`                                                                                        | —        | The value of a controlled text field: the input shows this, and you update it in `onValueChange`. Without it the text field is uncontrolled: the input keeps its own value, which a form reads under the field's `name`. Do not switch between the two while the field is mounted. |
-| `defaultValue`  | `string`                                                                                        | —        | The initial value of an uncontrolled text field, which a form reset restores. Without it the field starts empty. Do not pass it together with `value`.                                                                                                                             |
-| `onValueChange` | `(value: string) => void`                                                                       | —        | Called with the new value after each change, after `onChange`. For a controlled text field, set `value` here.                                                                                                                                                                      |
-| `onChange`      | `ComponentProps<"input">["onChange"]`                                                           | —        | The native change event of the input, called before `onValueChange`. It is what a form library expects, such as `register` of react-hook-form.                                                                                                                                     |
-| `type`          | `"text" \| "email" \| "password" \| "search" \| "tel" \| "url" \| "number" \| "date" \| "time"` | `"text"` | The kind of value the input takes.                                                                                                                                                                                                                                                 |
-| `disabled`      | `boolean`                                                                                       | `false`  | The native `disabled` attribute. The input cannot be focused or typed in, and a form submits nothing for it.                                                                                                                                                                       |
-| `className`     | `string`                                                                                        | —        | Classes for layout only, on the root element: margin, width, grid placement.                                                                                                                                                                                                       |
-| `id`            | `string`                                                                                        | —        | The id of the input. The label points at it, and the ids of the description and of the error derive from it, with the suffixes `-description` and `-error`. Without it, React generates one (`useId`).                                                                             |
-| `ref`           | `Ref<HTMLInputElement>`                                                                         | —        | A ref to the `<input>`, to move focus to it or to read it.                                                                                                                                                                                                                         |
+| Prop            | Type                                                                              | Default  | Description                                                                                                                                                                                                                                                                        |
+| --------------- | --------------------------------------------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `label`         | `ReactNode`                                                                       | Required | The label: the accessible name of the input, and the visible text above it. A click on it moves focus to the input.                                                                                                                                                                |
+| `labelHidden`   | `boolean`                                                                         | `false`  | Hides the label visually. It is still the accessible name of the input. Use it only where visible text already names the field: a heading above it, the header of its column, the button beside it. Pass that same text as `label`.                                                |
+| `description`   | `ReactNode`                                                                       | —        | Help text, shown under the label. A screen reader reads it after the label, through `aria-describedby`.                                                                                                                                                                            |
+| `error`         | `ReactNode`                                                                       | —        | The error message, shown under the input and read after the description. Any truthy value sets `aria-invalid="true"`; `undefined`, `null`, `false` and `""` do not. It is not announced when it appears: move focus to the input for it to be read.                                |
+| `value`         | `string`                                                                          | —        | The value of a controlled text field: the input shows this, and you update it in `onValueChange`. Without it the text field is uncontrolled: the input keeps its own value, which a form reads under the field's `name`. Do not switch between the two while the field is mounted. |
+| `defaultValue`  | `string`                                                                          | —        | The initial value of an uncontrolled text field, which a form reset restores. Without it the field starts empty. Do not pass it together with `value`.                                                                                                                             |
+| `onValueChange` | `(value: string) => void`                                                         | —        | Called with the new value after each change, after `onChange`. For a controlled text field, set `value` here.                                                                                                                                                                      |
+| `onChange`      | `ComponentProps<"input">["onChange"]`                                             | —        | The native change event of the input, called before `onValueChange`. It is what a form library expects, such as `register` of react-hook-form.                                                                                                                                     |
+| `type`          | `"text" \| "email" \| "search" \| "tel" \| "url" \| "number" \| "date" \| "time"` | `"text"` | The kind of value the input takes.                                                                                                                                                                                                                                                 |
+| `disabled`      | `boolean`                                                                         | `false`  | The native `disabled` attribute. The input cannot be focused or typed in, and a form submits nothing for it.                                                                                                                                                                       |
+| `className`     | `string`                                                                          | —        | Classes for layout only, on the root element: margin, width, grid placement.                                                                                                                                                                                                       |
+| `id`            | `string`                                                                          | —        | The id of the input. The label points at it, and the ids of the description and of the error derive from it, with the suffixes `-description` and `-error`. Without it, React generates one (`useId`).                                                                             |
+| `ref`           | `Ref<HTMLInputElement>`                                                           | —        | A ref to the `<input>`, to move focus to it or to read it.                                                                                                                                                                                                                         |
 
 </Props>
 
@@ -524,11 +495,11 @@ every component, and what is not.
 ### Limitations
 
 - Nothing renders inside the input: no leading icon, no prefix or
-  suffix, no clear button, no button that shows a password.
+  suffix, no clear button.
 - There is one size, and no `size` prop.
 - TextField has no `aria-label` and no `aria-labelledby`: its types
   reject both. Pass `label`, with `labelHidden` to hide it visually.
-- `type` takes the nine values above. There is no `file`, `color`,
+- `type` takes the eight values above, and no `password`. There is no `file`, `color`,
   `range`, `datetime-local`, `month` or `week`.
 - A `date` and a `time` use the browser's native picker, in the
   browser's language. There is no calendar component, no date range and
@@ -557,7 +528,8 @@ recipe is `@lynstack/gom-core/text-field`, and the component
 The control is the native `<input>`, so the component uses no part of
 Ark UI ([TypeScript and React](../conventions.md#typescript-and-react)).
 
-What a text field shares with a [Textarea](textarea.md) is in one place:
+What a text field shares with a [Textarea](textarea.md) and a
+[PasswordField](password-field.md) is in one place:
 the classes of the text and of the box (`field-parts.ts` of the core),
 and the column that wires a label, a description and an error to a
 control (`field-frame.tsx` of the React package).
@@ -677,7 +649,7 @@ in [Vietnamese](../foundations/language.md#vietnamese):
 
 - the examples of this page: `text-field/with-description`,
   `text-field/invalid`, with a description and an error,
-  `text-field/password`, `text-field/beside-a-button`, two text fields
+  `text-field/beside-a-button`, two text fields
   and a button in one row, aligned at the bottom,
   `text-field/label-hidden`, a text field with no visible label beside
   the button that names it, and `text-field/placeholder-as-label`, what

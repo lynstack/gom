@@ -378,6 +378,54 @@ export { MenuSub, type MenuSubProps };
 type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
 export type { DataAttributes };
 
+// @lynstack/gom-react/password-field
+import { PasswordField, PasswordFieldProps } from "./password-field.js";
+import { passwordFieldRecipe } from "@lynstack/gom-core/password-field";
+export { PasswordField, type PasswordFieldProps, passwordFieldRecipe };
+
+// ./password-field
+import { ReactNode } from "react";
+import { TextFieldProps } from "../text-field/text-field.js";
+interface PasswordFieldBaseProps extends Omit<TextFieldProps, "type"> {
+  readonly showLabel: string;
+  readonly hideLabel: string;
+  readonly visible?: boolean | undefined;
+  readonly onVisibleChange?: ((visible: boolean) => void) | undefined;
+}
+type PasswordFieldVisibleProps = {
+  readonly visible: boolean;
+  readonly onVisibleChange: (visible: boolean) => void;
+} | {
+  readonly visible?: undefined;
+  readonly onVisibleChange?: undefined;
+};
+type PasswordFieldProps = PasswordFieldBaseProps & PasswordFieldVisibleProps;
+declare function PasswordField(props: PasswordFieldProps): ReactNode;
+export { PasswordField, type PasswordFieldProps };
+
+// ./../text-field/text-field
+import { ComponentProps, ReactNode, Ref } from "react";
+type TextFieldType = "text" | "email" | "search" | "tel" | "url" | "number" | "date" | "time";
+interface TextFieldProps extends Omit<ComponentProps<"input">, "aria-describedby" | "aria-invalid" | "aria-label" | "aria-labelledby" | "children" | "className" | "defaultValue" | "type" | "value"> {
+  readonly label: ReactNode;
+  readonly labelHidden?: boolean | undefined;
+  readonly description?: ReactNode | undefined;
+  readonly error?: ReactNode | undefined;
+  readonly value?: string | undefined;
+  readonly defaultValue?: string | undefined;
+  readonly onValueChange?: ((value: string) => void) | undefined;
+  readonly onChange?: ComponentProps<"input">["onChange"];
+  readonly type?: TextFieldType | undefined;
+  readonly disabled?: boolean | undefined;
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLInputElement> | undefined;
+  readonly "aria-label"?: never;
+  readonly "aria-labelledby"?: never;
+}
+declare function TextField(props: TextFieldProps): ReactNode;
+export { TextField, type TextFieldProps, type TextFieldType };
+
 // @lynstack/gom-react/popover
 import { Popover, PopoverBaseProps, PopoverOpenProps, PopoverProps } from "./popover.js";
 import { PopoverSize, popoverRecipe } from "@lynstack/gom-core/popover";
@@ -781,7 +829,7 @@ export { TextField, type TextFieldProps, type TextFieldType, textFieldRecipe };
 
 // ./text-field
 import { ComponentProps, ReactNode, Ref } from "react";
-type TextFieldType = "text" | "email" | "password" | "search" | "tel" | "url" | "number" | "date" | "time";
+type TextFieldType = "text" | "email" | "search" | "tel" | "url" | "number" | "date" | "time";
 interface TextFieldProps extends Omit<ComponentProps<"input">, "aria-describedby" | "aria-invalid" | "aria-label" | "aria-labelledby" | "children" | "className" | "defaultValue" | "type" | "value"> {
   readonly label: ReactNode;
   readonly labelHidden?: boolean | undefined;
