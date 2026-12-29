@@ -1106,6 +1106,9 @@ test.describe("the time of a toast", () => {
     await expect(opener).toBeEnabled();
 
     await opener.click();
+    // A button that still slides in moves from under the pointer between
+    // its press and its release, which is then no click on it.
+    await allStill(page);
     await toastsOf(page).getByRole("button", { name: "Close" }).click();
 
     await expect(toastsOf(page)).toHaveCount(0);
@@ -1458,6 +1461,7 @@ test.describe("the button that closes every toast", () => {
 
     await toastsOf(page).first().hover();
     await page.clock.runFor(400);
+    await allStill(page);
     await clearOf(page).click();
     await page.clock.runFor(400);
     await page.clock.runFor(400);
