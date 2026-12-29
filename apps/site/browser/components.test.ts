@@ -6,6 +6,7 @@
 import type { Locator, Page } from "@playwright/test";
 import { PAGES, open, overflowOf, test, violationsOf } from "./site.ts";
 import { expect } from "@playwright/test";
+import { readdirSync } from "node:fs";
 import { saidOn } from "./pages.ts";
 
 /** What Playwright hands a test. */
@@ -22,6 +23,11 @@ const GROUPS = [
   "Data display",
   "Navigation",
 ];
+
+/** How many components there are: each has a page of docs of its own. */
+const COMPONENTS = readdirSync(
+  new URL("../../../docs/components", import.meta.url),
+).filter((file: string) => file.endsWith(".md")).length;
 
 /** The cards that are in sight: the links of their names, in their order. */
 function cardsOn(page: Page): Locator {
@@ -133,7 +139,9 @@ test.describe("the filter of the overview", () => {
     await open(page, "/jade/components");
     const main = page.getByRole("main");
 
-    await expect(main.locator("[data-count]")).toHaveText("25 components");
+    await expect(main.locator("[data-count]")).toHaveText(
+      `${COMPONENTS} components`,
+    );
 
     await filterOf(page).fill("button");
 
@@ -175,7 +183,7 @@ test.describe("the filter of the overview", () => {
 
     await page.getByRole("button", { name: "Clear the filter" }).click();
 
-    await expect(cardsOn(page)).toHaveCount(25);
+    await expect(cardsOn(page)).toHaveCount(COMPONENTS);
     await expect(filterOf(page)).toHaveValue("");
   });
 
