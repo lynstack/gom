@@ -132,6 +132,27 @@ describe(Popover, () => {
     expect(box).toHaveTextContent("Người nhận chỉ nghe được.");
   });
 
+  it.each([
+    ["its label", {}, "Người nghe"],
+    [
+      "its title, over a label",
+      { title: "Chia sẻ giọng đọc" },
+      "Chia sẻ giọng đọc",
+    ],
+  ])(
+    "is named by %s, and not by its button",
+    async (_name: string, given: Given, name: string) => {
+      expect.assertions(1);
+
+      const user = setupUser();
+      render(shared({ ...given, label: "Người nghe" }));
+
+      await user.click(opener());
+
+      await expect(opened()).resolves.toHaveAccessibleName(name);
+    },
+  );
+
   it("with a title and a description, is named by the title, a heading, and described by the description", async () => {
     expect.assertions(3);
 

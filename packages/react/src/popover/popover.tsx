@@ -29,9 +29,17 @@ interface PopoverBaseProps extends DataAttributes {
   /**
    * The title of the popover, rendered at its top as an `<h2>`. It is
    * the popover's accessible name. When omitted, the accessible name is
-   * the text of the trigger, or the `label` of an icon button.
+   * `label`.
    */
   readonly title?: ReactNode | undefined;
+  /**
+   * The accessible name of a popover with no `title`: what the popover is
+   * for. It is not shown, and a `title` takes its place. When both are
+   * omitted, the accessible name is the text of the trigger, or the
+   * `label` of an icon button: pass one when that text changes or does
+   * not say what the popover holds.
+   */
+  readonly label?: string | undefined;
   /**
    * What the user must know before they act, rendered under the title.
    * It is the popover's accessible description.
@@ -178,6 +186,7 @@ function Popover(props: PopoverProps): ReactNode {
         button={button}
         classNames={classNames}
         description={props.description}
+        label={props.label}
         title={props.title}
       >
         {props.children}

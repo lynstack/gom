@@ -111,8 +111,9 @@ export function CharacterCount() {
   about it in development.
 - The content is your own: text, links, controls. The body is a column
   with a 12 px gap. An arrow on the box points at the trigger.
-- `title` is the popover's accessible name. Without one, the name is
-  the text of the trigger, or the `label` of an icon button.
+- `title` is the popover's accessible name. Without one, pass `label`,
+  which is not shown. Without either, the name is the text of the
+  trigger, or the `label` of an icon button.
 - A popover is uncontrolled by default: it opens from its trigger and
   closes itself. To close it from your code, after a save for example,
   make it controlled with `open` and `onOpenChange`. `open` without
@@ -174,7 +175,8 @@ outside it closes it, with no answer: use a [Dialog](dialog.md).
 
 ### A note with a link
 
-A popover with no title takes its accessible name from its trigger.
+A popover with no `title` and no `label` takes its accessible name from
+its trigger.
 Focus moves to the link, the first focusable element in it.
 
 <Example name="popover/note">
@@ -421,7 +423,8 @@ export { PopoverSizes };
 | Prop              | Type                             | Default    | Description                                                                                                                                                                                                                                                                                                                                                                                          |
 | ----------------- | -------------------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `trigger`         | `Readonly<ReactElement>`         | Required   | The button that opens the popover: a `Button`, or an `IconButton` for a button that shows only an icon. The popover sets `aria-haspopup="dialog"`, `aria-expanded` and `aria-controls` on it. Do not give it an `id`: the popover sets its own. Pass one element, or a component that spreads the props it receives on its button: the popover warns in development when it cannot find its trigger. |
-| `title`           | `ReactNode`                      | —          | The title of the popover, rendered at its top as an `<h2>`. It is the popover's accessible name. When omitted, the accessible name is the text of the trigger, or the `label` of an icon button.                                                                                                                                                                                                     |
+| `title`           | `ReactNode`                      | —          | The title of the popover, rendered at its top as an `<h2>`. It is the popover's accessible name. When omitted, the accessible name is `label`.                                                                                                                                                                                                                                                       |
+| `label`           | `string`                         | —          | The accessible name of a popover with no `title`: what the popover is for. It is not shown, and a `title` takes its place. When both are omitted, the accessible name is the text of the trigger, or the `label` of an icon button: pass one when that text changes or does not say what the popover holds.                                                                                          |
 | `description`     | `ReactNode`                      | —          | What the user must know before they act, rendered under the title. It is the popover's accessible description.                                                                                                                                                                                                                                                                                       |
 | `align`           | `"end" \| "start"`               | `"start"`  | The edge of the trigger that the popover aligns with. In left-to-right text, `start` is the left edge and `end` the right edge.                                                                                                                                                                                                                                                                      |
 | `side`            | `"bottom" \| "top"`              | `"bottom"` | The side of the trigger that the popover opens on. Use `top` for a trigger in a bar at the bottom of the viewport. When that side has no room, the popover opens on the other side.                                                                                                                                                                                                                  |
@@ -483,8 +486,8 @@ Accessibility (a11y) of the popover:
   [Dialog (Modal) pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/),
   which a [Dialog](dialog.md) follows.
 - **Role and name.** The box has `role="dialog"` and no `aria-modal`.
-  Its accessible name is `title`, an `<h2>`, or the name of its trigger
-  when it has no title. Its accessible description is `description`.
+  Its accessible name is `title`, an `<h2>`, or else `label`, or else
+  the name of its trigger. Its accessible description is `description`.
 - **Trigger.** The popover sets `aria-haspopup="dialog"`,
   `aria-expanded` and, while it is open, `aria-controls` on its
   trigger.
@@ -574,7 +577,7 @@ is, or the prop changes: which of the two is not decided.
   `aria-haspopup="dialog"` and `aria-expanded` on it.
 - The title and the description are at the top of the box, and are its
   accessible name and description. With no title, the box is named by
-  its trigger.
+  its `label`, or else by its trigger.
 - The arrow is rendered by the component, in the fill of the box and
   with its border. It shows which trigger the box belongs to, where
   buttons are close together and where the box has shifted away from

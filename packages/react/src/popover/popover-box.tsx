@@ -53,6 +53,7 @@ interface PopoverBoxProps {
   readonly children: ReactNode;
   readonly classNames: ClassNames;
   readonly description: ReactNode;
+  readonly label: string | undefined;
   readonly title: ReactNode;
 }
 
@@ -62,11 +63,13 @@ interface PopoverBoxProps {
  * takes the app's data attributes under Ark UI's own.
  */
 function contentOf(props: PopoverBoxProps): ReactNode {
-  const { classNames, title } = props;
+  const { button, classNames, label, title } = props;
   const titled = Boolean(title);
+  const named = titled || label !== undefined;
   return (
     <ArkPopover.Content
-      aria-labelledby={titled ? undefined : props.button}
+      aria-label={titled ? undefined : label}
+      aria-labelledby={named ? undefined : button}
       asChild
       className={classNames.content}
       ref={props.boxRef}
@@ -83,7 +86,8 @@ function contentOf(props: PopoverBoxProps): ReactNode {
 /**
  * The box of a Popover where the screen places it, at the end of the
  * page, while it is open. With a title, Ark UI names it by the title;
- * with none, it is named by its button, whose `id` is `button`.
+ * with none, it is named by its label, or else by its button, whose `id`
+ * is `button`.
  */
 function PopoverBox(props: PopoverBoxProps): ReactNode {
   return (

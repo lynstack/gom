@@ -440,6 +440,7 @@ interface PopoverBaseProps extends DataAttributes {
   readonly trigger: Readonly<ReactElement>;
   readonly title?: ReactNode | undefined;
   readonly description?: ReactNode | undefined;
+  readonly label?: string | undefined;
   readonly align?: "end" | "start" | undefined;
   readonly side?: "bottom" | "top" | undefined;
   readonly size?: PopoverSize | undefined;
