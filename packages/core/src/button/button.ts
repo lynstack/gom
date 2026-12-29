@@ -11,7 +11,10 @@ type ButtonVariant =
   | "ghost"
   | "destructive"
   | "destructive-ghost"
-  | "link";
+  | "link"
+  | "active"
+  | "success"
+  | "warning";
 
 /** A button's minimum height: 28, 32, 40 or 48 px, and at least 44 px on touch screens (`pointer: coarse`). */
 type ButtonSize = "xs" | "sm" | "md" | "lg";

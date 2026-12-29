@@ -24,6 +24,9 @@ const VARIANTS = [
   "outline",
   "ghost",
   "destructive",
+  "active",
+  "success",
+  "warning",
 ] as const;
 
 describe("the recipe of an icon button", () => {

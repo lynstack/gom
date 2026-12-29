@@ -78,7 +78,7 @@ test.describe("the playground of a component", () => {
     await expect(frame).toHaveAttribute("data-playground", "Button");
     await expect(
       controls.getByRole("radiogroup", { name: "variant" }).getByRole("radio"),
-    ).toHaveCount(7);
+    ).toHaveCount(10);
     await expect(
       controls.getByRole("radiogroup", { name: "size" }).getByRole("radio"),
     ).toHaveCount(4);

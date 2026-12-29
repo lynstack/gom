@@ -5,7 +5,14 @@ import { LOOKS, PRESSABLE, SQUARES } from "#src/parts/button-parts.ts";
 
 /** The look of an icon button, which tells the user what its action is for. */
 type IconButtonVariant =
-  "primary" | "secondary" | "outline" | "ghost" | "destructive";
+  | "primary"
+  | "secondary"
+  | "outline"
+  | "ghost"
+  | "destructive"
+  | "active"
+  | "success"
+  | "warning";
 
 /** The side of an icon button's square: 28, 32, 40 or 48 px, and at least 44 px on touch screens (`pointer: coarse`). */
 type IconButtonSize = "xs" | "sm" | "md" | "lg";

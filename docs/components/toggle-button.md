@@ -143,6 +143,7 @@ function BoldToggle({ icon }: { icon: ReactNode }) {
   an [IconButton](icon-button.md).
 - For the trigger of a [Menu](menu.md), use a Button or an IconButton: a
   menu trigger exposes that it opens a menu, not that it is pressed.
+  While a choice of that menu holds, give it `variant="active"`.
 
 ### Do and don't
 

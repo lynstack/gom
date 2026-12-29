@@ -52,6 +52,8 @@ const SQUARES = {
  * one as a button.
  */
 const LOOKS = {
+  // The tint of a selected item, and a step more of it when hovered.
+  active: "border-transparent bg-primary/10 text-primary hover:bg-primary/15",
   destructive:
     "border-transparent bg-destructive text-destructive-foreground hover:bg-destructive/90",
   ghost:
@@ -62,6 +64,10 @@ const LOOKS = {
     "border-transparent bg-primary text-primary-foreground hover:bg-primary/90",
   secondary:
     "border-transparent bg-secondary text-secondary-foreground hover:bg-accent hover:text-accent-foreground",
+  success:
+    "border-transparent bg-success text-success-foreground hover:bg-success/80",
+  warning:
+    "border-transparent bg-warning text-warning-foreground hover:bg-warning/80",
 } as const;
 
 export { LOOKS, PRESSABLE, PRESSED, SIZES, SQUARES, WORDS };

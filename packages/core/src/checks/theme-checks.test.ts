@@ -133,6 +133,7 @@ describe(themeProblems, () => {
     ).toStrictEqual([
       "light: primary-foreground on primary at 90% over background is 3.01:1, under 4.5:1",
       "light: primary on primary at 10% over background is 3.10:1, under 4.5:1",
+      "light: primary on primary at 15% over background is 2.94:1, under 4.5:1",
     ]);
   });
 });
@@ -194,6 +195,7 @@ describe("a token written with an alpha", () => {
     ).toStrictEqual([
       "dark: primary-foreground on primary at 90% over background is 2.14:1, under 4.5:1",
       "dark: primary at 50% on primary at 10% over background is 2.29:1, under 4.5:1",
+      "dark: primary at 50% on primary at 15% over background is 2.25:1, under 4.5:1",
     ]);
   });
 });

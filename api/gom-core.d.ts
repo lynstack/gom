@@ -42,7 +42,7 @@ export { type BannerLayout, type BannerPart, type BannerRecipeProps, type Banner
 
 // @lynstack/gom-core/button
 import { Recipe } from "@lynstack/class-recipe";
-type ButtonVariant = "primary" | "secondary" | "outline" | "ghost" | "destructive" | "destructive-ghost" | "link";
+type ButtonVariant = "primary" | "secondary" | "outline" | "ghost" | "destructive" | "destructive-ghost" | "link" | "active" | "success" | "warning";
 type ButtonSize = "xs" | "sm" | "md" | "lg";
 interface ButtonRecipeProps {
   readonly variant?: ButtonVariant | undefined;
@@ -119,7 +119,7 @@ export { type Focusable, takeLostFocus };
 
 // @lynstack/gom-core/icon-button
 import { Recipe } from "@lynstack/class-recipe";
-type IconButtonVariant = "primary" | "secondary" | "outline" | "ghost" | "destructive";
+type IconButtonVariant = "primary" | "secondary" | "outline" | "ghost" | "destructive" | "active" | "success" | "warning";
 type IconButtonSize = "xs" | "sm" | "md" | "lg";
 interface IconButtonRecipeProps {
   readonly variant?: IconButtonVariant | undefined;

@@ -18,6 +18,8 @@ const FILLED = [
   ["secondary", "Hủy", "secondary", "secondary-foreground"],
   ["outline", "Xuất tệp", "card", "foreground"],
   ["destructive", "Xóa vĩnh viễn", "destructive", "destructive-foreground"],
+  ["success", "2 thiết bị", "success", "success-foreground"],
+  ["warning", "Mất kết nối", "warning", "warning-foreground"],
 ] as const;
 
 /** Each variant with no fill: the name of its case's button, and the token of its text. */
@@ -42,6 +44,16 @@ const EDGELESS = [
   ["destructive", "Xóa vĩnh viễn"],
   ["destructive-ghost", "Gỡ mã hóa"],
   ["link", "Xem tất cả"],
+  ["active", "Mật khẩu"],
+  ["success", "2 thiết bị"],
+  ["warning", "Mất kết nối"],
+] as const;
+
+/** Each variant that says a state: its button, its token, how opaque that is hovered, in percent, and the token of its text. */
+const STATES = [
+  ["active", "Mật khẩu", "primary", 15, "primary"],
+  ["success", "2 thiết bị", "success", 80, "success-foreground"],
+  ["warning", "Mất kết nối", "warning", 80, "warning-foreground"],
 ] as const;
 
 const SIZES = [
@@ -51,7 +63,7 @@ const SIZES = [
   ["button/lg", "Tiếp tục", "48px", "12px", "16px"],
 ] as const;
 
-/** The opacity of `destructive` under the words of a quiet destructive button that is hovered, in percent. */
+/** The opacity of `destructive` under a quiet destructive button that is hovered, and of `primary` under an active one at rest, in percent. */
 const TINT = 10;
 
 const TRANSPARENT = "rgba(0, 0, 0, 0)";
@@ -148,6 +160,36 @@ for (const [theme, scheme] of PAGES) {
         await colorOf(page, "destructive"),
       );
     });
+
+    test("active has the tint of a selected item, and its text is in primary", async ({
+      page,
+    }: Fixtures) => {
+      await open(page, addressOf(theme, scheme, "button/active"));
+      const button = page.getByRole("button", { name: "Mật khẩu" });
+
+      await expect(button).toHaveCSS(
+        "background-color",
+        await tintOf(page, "primary", TINT),
+      );
+      await expect(button).toHaveCSS("color", await colorOf(page, "primary"));
+    });
+
+    for (const [variant, name, token, opacity, text] of STATES) {
+      test(`hovered, ${variant} takes ${token} at ${opacity}%, and keeps its text`, async ({
+        page,
+      }: Fixtures) => {
+        await open(page, addressOf(theme, scheme, `button/${variant}`));
+        const button = page.getByRole("button", { name });
+
+        await button.hover();
+
+        await expect(button).toHaveCSS(
+          "background-color",
+          await tintOf(page, token, opacity),
+        );
+        await expect(button).toHaveCSS("color", await colorOf(page, text));
+      });
+    }
 
     for (const [variant, name] of NEUTRAL) {
       test(`hovered, ${variant} takes the fill of accent`, async ({

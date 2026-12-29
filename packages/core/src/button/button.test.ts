@@ -52,6 +52,15 @@ describe("the recipe of a button", () => {
     ],
     ["destructive-ghost", ["text-destructive", "hover:bg-destructive/10"]],
     ["link", ["text-primary", "hover:bg-primary/10"]],
+    ["active", ["bg-primary/10", "text-primary", "hover:bg-primary/15"]],
+    [
+      "success",
+      ["bg-success", "text-success-foreground", "hover:bg-success/80"],
+    ],
+    [
+      "warning",
+      ["bg-warning", "text-warning-foreground", "hover:bg-warning/80"],
+    ],
   ])(
     "%s is drawn, and hovers, with %j",
     (variant: ButtonVariant, drawn: readonly string[]) => {
@@ -71,6 +80,9 @@ describe("the recipe of a button", () => {
         "destructive",
         "destructive-ghost",
         "link",
+        "active",
+        "success",
+        "warning",
       ] as const
     ).map((variant: ButtonVariant) =>
       classesOf({ variant }).filter((name: string) =>
@@ -82,6 +94,9 @@ describe("the recipe of a button", () => {
       ["border-transparent"],
       ["border-transparent"],
       ["border-input"],
+      ["border-transparent"],
+      ["border-transparent"],
+      ["border-transparent"],
       ["border-transparent"],
       ["border-transparent"],
       ["border-transparent"],

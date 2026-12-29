@@ -12,6 +12,9 @@ function ButtonVariants(): ReactNode {
       <Button variant="destructive">Delete forever</Button>
       <Button variant="destructive-ghost">Delete…</Button>
       <Button variant="link">View all</Button>
+      <Button variant="active">Password on</Button>
+      <Button variant="success">2 devices</Button>
+      <Button variant="warning">Offline</Button>
     </div>
   );
 }

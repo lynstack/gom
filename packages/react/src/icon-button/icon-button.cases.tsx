@@ -58,6 +58,24 @@ const cases: Cases = [
     </IconButton>,
   ),
   caseOf(
+    "active",
+    <IconButton label="Tiêu đề" variant="active">
+      {icon()}
+    </IconButton>,
+  ),
+  caseOf(
+    "success",
+    <IconButton label="Đang đồng bộ" variant="success">
+      {icon()}
+    </IconButton>,
+  ),
+  caseOf(
+    "warning",
+    <IconButton label="Mất kết nối" variant="warning">
+      {icon()}
+    </IconButton>,
+  ),
+  caseOf(
     "xs",
     <IconButton label="Tải bản nhỏ nhất" size="xs" variant="outline">
       {icon("size-3.5")}

@@ -26,6 +26,9 @@ const MORE =
   "M2.5 8a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0ZM7.5 8a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0ZM12.5 8a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0Z";
 const TRASH =
   "M2.5 4.5h11M6.5 4.5V3h3v1.5M4 4.5l.6 8.5h6.8l.6-8.5M6.75 7v3.5M9.25 7v3.5";
+const HEADING = "M4 3v10M12 3v10M4 8h8";
+const CHECK = "M3 8.5l3.5 3.5L13 4.5";
+const ALERT = "M8 2.5L14.5 13.5h-13L8 2.5ZM8 6.5v3M8 11.5h.01";
 
 /** Each variant. The variant tells the user what the action is for, and the default is `ghost`. */
 function IconButtonVariants(): ReactNode {
@@ -43,6 +46,15 @@ function IconButtonVariants(): ReactNode {
       <IconButton label="More options">{icon(MORE)}</IconButton>
       <IconButton label="Delete forever" variant="destructive">
         {icon(TRASH)}
+      </IconButton>
+      <IconButton label="Heading" variant="active">
+        {icon(HEADING)}
+      </IconButton>
+      <IconButton label="Synced" variant="success">
+        {icon(CHECK)}
+      </IconButton>
+      <IconButton label="Offline" variant="warning">
+        {icon(ALERT)}
       </IconButton>
     </div>
   );

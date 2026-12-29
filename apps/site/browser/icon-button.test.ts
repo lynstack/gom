@@ -27,6 +27,8 @@ const FILLED = [
   ["secondary", "Đổi tên", "secondary", "secondary-foreground"],
   ["outline", "Tải xuống", "card", "foreground"],
   ["destructive", "Xóa vĩnh viễn", "destructive", "destructive-foreground"],
+  ["success", "Đang đồng bộ", "success", "success-foreground"],
+  ["warning", "Mất kết nối", "warning", "warning-foreground"],
 ] as const;
 
 /** Each variant that hovers to the fill of `accent`. */
@@ -42,6 +44,9 @@ const EDGELESS = [
   ["secondary", "Đổi tên"],
   ["ghost", "Tùy chọn khác"],
   ["destructive", "Xóa vĩnh viễn"],
+  ["active", "Tiêu đề"],
+  ["success", "Đang đồng bộ"],
+  ["warning", "Mất kết nối"],
 ] as const;
 
 /** Each size: its case, the name of its button, its side and its corner. */

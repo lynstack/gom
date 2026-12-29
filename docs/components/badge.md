@@ -67,7 +67,7 @@ import { Badge } from "@lynstack/gom-react/badge";
 ### When not to use
 
 - For a status that the user can click to open something, use a
-  [Button](button.md).
+  [Button](button.md#variants).
 - For a sentence, or for a message the user must read before they
   continue, use a [Banner](banner.md). A badge is a word or two.
 - For something the user removes or selects, such as a filter or an
@@ -302,8 +302,9 @@ every component, and what is not.
 ### Limitations
 
 - **One size.** A badge is 24 px tall. There is no `size` prop.
-- **No chip.** A badge cannot be removed, selected or clicked. This
-  version has no chip component.
+- **No chip.** A badge cannot be removed, selected or clicked. For a
+  state that opens its details, use a [Button](button.md#variants) with
+  `variant="success"` or `variant="warning"`.
 - **No truncation.** A label too long for its line wraps and the badge
   grows. It is never cut short, because a word lost from a status
   changes its meaning.

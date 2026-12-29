@@ -48,6 +48,9 @@ const MORE =
   "M2.5 8a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0ZM7.5 8a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0ZM12.5 8a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0Z";
 const TRASH =
   "M2.5 4.5h11M6.5 4.5V3h3v1.5M4 4.5l.6 8.5h6.8l.6-8.5M6.75 7v3.5M9.25 7v3.5";
+const HEADING = "M4 3v10M12 3v10M4 8h8";
+const CHECK = "M3 8.5l3.5 3.5L13 4.5";
+const ALERT = "M8 2.5L14.5 13.5h-13L8 2.5ZM8 6.5v3M8 11.5h.01";
 
 /** Each variant. The variant tells the user what the action is for, and the default is `ghost`. */
 function IconButtonVariants(): ReactNode {
@@ -65,6 +68,15 @@ function IconButtonVariants(): ReactNode {
       <IconButton label="More options">{icon(MORE)}</IconButton>
       <IconButton label="Delete forever" variant="destructive">
         {icon(TRASH)}
+      </IconButton>
+      <IconButton label="Heading" variant="active">
+        {icon(HEADING)}
+      </IconButton>
+      <IconButton label="Synced" variant="success">
+        {icon(CHECK)}
+      </IconButton>
+      <IconButton label="Offline" variant="warning">
+        {icon(ALERT)}
       </IconButton>
     </div>
   );
@@ -349,16 +361,16 @@ export { IconButtonSaving };
 
 <Props of="IconButtonProps">
 
-| Prop        | Type                                                                | Default    | Description                                                                                                                                                                     |
-| ----------- | ------------------------------------------------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `label`     | `string`                                                            | Required   | The accessible name, which is also the text of the tooltip. It says what the button does: "Delete the voice", not "Trash".                                                      |
-| `children`  | `ReactNode`                                                         | Required   | The icon, which your app supplies and sizes: 14 px in `xs`, 16 px in `sm`, 20 px in `md` and `lg`.                                                                              |
-| `variant`   | `"primary" \| "secondary" \| "outline" \| "ghost" \| "destructive"` | `"ghost"`  | What the action is for.                                                                                                                                                         |
-| `size`      | `"xs" \| "sm" \| "md" \| "lg"`                                      | `"md"`     | The side of the square: 28, 32, 40 or 48 px.                                                                                                                                    |
-| `busy`      | `boolean`                                                           | `false`    | The loading state: an action is in progress. The button ignores clicks, submits nothing and is exposed as `aria-disabled`. Unlike `disabled`, it keeps focus.                   |
-| `disabled`  | `boolean`                                                           | `false`    | The native `disabled` attribute, for an action that is not available yet. The button cannot be clicked or focused, and shows no tooltip. For an action in progress, use `busy`. |
-| `type`      | `"button" \| "reset" \| "submit"`                                   | `"button"` | The native button type. Only `"submit"` submits a form.                                                                                                                         |
-| `className` | `string`                                                            | —          | Classes for layout only: margin, grid placement.                                                                                                                                |
+| Prop        | Type                                                                                                      | Default    | Description                                                                                                                                                                     |
+| ----------- | --------------------------------------------------------------------------------------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `label`     | `string`                                                                                                  | Required   | The accessible name, which is also the text of the tooltip. It says what the button does: "Delete the voice", not "Trash".                                                      |
+| `children`  | `ReactNode`                                                                                               | Required   | The icon, which your app supplies and sizes: 14 px in `xs`, 16 px in `sm`, 20 px in `md` and `lg`.                                                                              |
+| `variant`   | `"primary" \| "secondary" \| "outline" \| "ghost" \| "destructive" \| "active" \| "success" \| "warning"` | `"ghost"`  | What the action is for.                                                                                                                                                         |
+| `size`      | `"xs" \| "sm" \| "md" \| "lg"`                                                                            | `"md"`     | The side of the square: 28, 32, 40 or 48 px.                                                                                                                                    |
+| `busy`      | `boolean`                                                                                                 | `false`    | The loading state: an action is in progress. The button ignores clicks, submits nothing and is exposed as `aria-disabled`. Unlike `disabled`, it keeps focus.                   |
+| `disabled`  | `boolean`                                                                                                 | `false`    | The native `disabled` attribute, for an action that is not available yet. The button cannot be clicked or focused, and shows no tooltip. For an action in progress, use `busy`. |
+| `type`      | `"button" \| "reset" \| "submit"`                                                                         | `"button"` | The native button type. Only `"submit"` submits a form.                                                                                                                         |
+| `className` | `string`                                                                                                  | —          | Classes for layout only: margin, grid placement.                                                                                                                                |
 
 </Props>
 
@@ -494,7 +506,8 @@ page have their text in English, and every other case in
   `icon-button/sizes`, `icon-button/toolbar`, `icon-button/saving` and
   `icon-button/main-action`;
 - one for each variant, at `md`: `icon-button/primary` to
-  `icon-button/destructive`;
+  `icon-button/destructive`, then `icon-button/active`,
+  `icon-button/success` and `icon-button/warning`;
 - `icon-button/xs`, `icon-button/sm` and `icon-button/lg`;
 - `icon-button/ghost-busy` and `icon-button/ghost-disabled`;
 - `icon-button/stacked-accents`, whose label has Ấ, Ễ, ỗ and ự, read in

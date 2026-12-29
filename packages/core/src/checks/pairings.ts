@@ -29,6 +29,10 @@ const SURFACES = ["background", "card", "popover"] as const;
 const UNDER_TEXT = 0.1;
 /** How opaque a fill is laid when hovered, under its foreground: `hover:bg-primary/90`. */
 const HOVERED_FILL = 0.9;
+/** How opaque `primary` is laid under its own text when what it tints is hovered: `hover:bg-primary/15`. */
+const HOVERED_TINT = 0.15;
+/** How opaque a pale fill is laid when hovered, under its foreground: `hover:bg-success/80`. */
+const HOVERED_PALE_FILL = 0.8;
 
 function plain(surfaces: readonly string[]): readonly Ground[] {
   return surfaces.map((surface: string): Ground => ({ surface }));
@@ -94,6 +98,13 @@ const PAIRINGS: readonly Pairing[] = [
   ...["success", "warning", "highlight"].map((fill: string) => filled(fill)),
   ...["primary", "destructive"].flatMap((token: string) => fillAndText(token)),
   { drawn: "primary", least: TEXT, on: plain(["muted"]) },
+  // The buttons that say a state, hovered.
+  { drawn: "primary", least: TEXT, on: tinted("primary", HOVERED_TINT) },
+  ...["success", "warning"].map((fill: string): Pairing => ({
+    drawn: `${fill}-foreground`,
+    least: TEXT,
+    on: tinted(fill, HOVERED_PALE_FILL),
+  })),
   // The words of a choice that holds, on its tint: `has-checked:bg-primary/10`.
   ...["foreground", "muted-foreground"].map((drawn: string): Pairing => ({
     drawn,
