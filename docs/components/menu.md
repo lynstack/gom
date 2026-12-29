@@ -9,6 +9,7 @@ dropdown menu.
 
 ```tsx
 import {
+  ContextMenu,
   Menu,
   MenuGroup,
   MenuItem,
@@ -152,6 +153,12 @@ export function VoiceOptions(props: VoiceOptionsProps) {
   `label` is the menu's accessible name.
 - Menu ships no built-in text: every visible or announced string is a
   prop or your own content, so localization (i18n) stays in your app.
+
+- For a menu that opens where the user right-clicks, use `ContextMenu`
+  ([At a point](#at-a-point)). It takes the same items.
+- While an option of the menu holds, such as the heading level of the
+  text, give the trigger `variant="active"`
+  ([Button](button.md#variants)).
 
 ### When to use
 
@@ -414,6 +421,117 @@ export { MenuAtTheEnd };
 
 </Example>
 
+### At a point
+
+`ContextMenu` is a menu with no button: it opens at a point of the
+viewport, on a right click, a long press or the menu key. Your app hears
+the `contextmenu` event, calls its `preventDefault()` so that the
+browser's own menu stays away, and sets `point`. It is hidden until the
+user tries it, so offer the same items from a button as well.
+
+It has no trigger to return to: when it closes, focus goes back to the
+element that had it, or to the one that `finalFocus` returns.
+
+<Example name="menu/at-a-point">
+
+```tsx
+"use client";
+
+import {
+  ContextMenu,
+  Menu,
+  MenuItem,
+  MenuSeparator,
+} from "@lynstack/gom-react/menu";
+import type { MouseEvent, ReactNode } from "react";
+import { IconButton } from "@lynstack/gom-react/icon-button";
+import { useState } from "react";
+
+function rename(): void {
+  // Your app asks for the voice's new name here.
+}
+
+function duplicate(): void {
+  // Your app duplicates the voice here.
+}
+
+function remove(): void {
+  // Your app deletes the voice here, after a confirmation.
+}
+
+/** The items of the voice, the same from its button and at a point. */
+function items(): ReactNode {
+  return (
+    <>
+      <MenuItem onSelect={rename}>Rename</MenuItem>
+      <MenuItem onSelect={duplicate}>Duplicate</MenuItem>
+      <MenuSeparator />
+      <MenuItem onSelect={remove} variant="destructive">
+        Delete the voice
+      </MenuItem>
+    </>
+  );
+}
+
+/** Three dots, the icon of "more", 16 px. */
+function dots(): ReactNode {
+  return (
+    <svg
+      aria-hidden="true"
+      className="size-4"
+      fill="currentColor"
+      viewBox="0 0 16 16"
+    >
+      <path d="M2 8a1 1 0 1 0 2 0 1 1 0 0 0-2 0Zm5 0a1 1 0 1 0 2 0 1 1 0 0 0-2 0Zm5 0a1 1 0 1 0 2 0 1 1 0 0 0-2 0Z" />
+    </svg>
+  );
+}
+
+/** The button of the row, which opens the same items: a right click is never the only way. */
+function button(): ReactNode {
+  const trigger = (
+    <IconButton label="Options of Tâm’s voice" size="sm">
+      {dots()}
+    </IconButton>
+  );
+  return (
+    <Menu align="end" trigger={trigger}>
+      {items()}
+    </Menu>
+  );
+}
+
+/** A row whose items open where the user right-clicks it, and from its button. */
+function MenuAtAPoint(): ReactNode {
+  const [point, setPoint] = useState<DOMPoint>();
+  return (
+    <div
+      className="flex w-full max-w-72 items-center justify-between rounded-lg border border-border py-2 ps-4 pe-2 text-sm"
+      onContextMenu={(event: MouseEvent) => {
+        event.preventDefault();
+        setPoint(new DOMPoint(event.clientX, event.clientY));
+      }}
+    >
+      Tâm’s voice
+      {button()}
+      <ContextMenu
+        label="Tâm’s voice"
+        onClose={() => {
+          setPoint(undefined);
+        }}
+        point={point}
+      >
+        {items()}
+      </ContextMenu>
+    </div>
+  );
+}
+
+export { MenuAtAPoint };
+```
+
+</Example>
+
 ### A long menu
 
 A list is never taller than the space the viewport leaves it. Past
@@ -532,6 +650,24 @@ export { MenuGroups };
 | `id`           | `string`                      | —         | The `id` of the list. When omitted, the menu generates one. The trigger's `aria-controls` points at the list either way.                                                                                                                                                                                                                                                                                                                            |
 | `ref`          | `Ref<HTMLDivElement>`         | —         | A ref to the list, a `<div>`. It is `null` while the menu is closed.                                                                                                                                                                                                                                                                                                                                                                                |
 | `data-*`       | `boolean \| number \| string` | —         | Any `data-*` attribute, such as `data-testid`. It is set on the component's root element (for an overlay, the element that holds its content), and never replaces an attribute the component sets itself.                                                                                                                                                                                                                                           |
+
+</Props>
+
+### Props of ContextMenu
+
+<Props of="ContextMenuProps">
+
+| Prop         | Type                                                      | Default  | Description                                                                                                                                                                                                                                                            |
+| ------------ | --------------------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `point`      | `Pick<DOMPointReadOnly, "x" \| "y"> \| null \| undefined` | Required | Where the menu is open, in px from the top left corner of the viewport, as `clientX` and `clientY` of a `contextmenu` event give it, or `null` or `undefined` while it is closed. The menu is controlled: it renders what this says, and has no state of its own.      |
+| `onClose`    | `() => void`                                              | Required | Called when the user closes the menu, by selecting an item, with Escape or with a click outside it. Take `point` away from it.                                                                                                                                         |
+| `label`      | `string`                                                  | Required | The accessible name of the menu: what its items act on. It is not shown.                                                                                                                                                                                               |
+| `finalFocus` | `() => HTMLElement \| null`                               | —        | Returns the element that receives focus when the menu closes, such as the text its items apply to. When it is omitted or returns `null`, focus returns to the element that had it when the menu opened. After a click on another focusable element, focus stays there. |
+| `children`   | `ReactNode`                                               | Required | The items, groups and separators of the menu: the same components a Menu takes.                                                                                                                                                                                        |
+| `className`  | `string`                                                  | —        | Classes for layout only, on the list: a width (`w-56`) between its minimum of 176 px and its maximum of 320 px.                                                                                                                                                        |
+| `id`         | `string`                                                  | —        | The `id` of the list. When omitted, the menu generates one.                                                                                                                                                                                                            |
+| `ref`        | `Ref<HTMLDivElement>`                                     | —        | A ref to the list, a `<div>`. It is `null` while the menu is closed.                                                                                                                                                                                                   |
+| `data-*`     | `boolean \| number \| string`                             | —        | Any `data-*` attribute, such as `data-testid`. It is set on the component's root element (for an overlay, the element that holds its content), and never replaces an attribute the component sets itself.                                                              |
 
 </Props>
 
@@ -705,13 +841,14 @@ every component, and what is not.
 
 ### Limitations
 
-- **No context menu.** A menu opens from its trigger, not on a right
-  click or a long press.
+- **A context menu does not listen by itself.** Your app hears the
+  `contextmenu` event, and Safari on an iPhone or an iPad sends none on a
+  long press: there, only the button opens the items.
 - **No checkbox items.** An item cannot be toggled on and off on its
   own. A `MenuRadioGroup` selects one option among several.
 - **No link items.** An item is not an `<a>`: `onSelect` runs your
   code. For navigation, use links.
-- **Uncontrolled only.** A menu takes no `open` and no `defaultOpen`.
+- **Uncontrolled only.** A `Menu` takes no `open` and no `defaultOpen`.
   `onOpenChange` reports the change.
 - **A selection always closes the menu.** There is no way to keep it
   open after a selection.
@@ -741,7 +878,10 @@ structure, and every value it is rendered with.
 
 [Parts](../architecture.md#props-or-parts): a menu holds the app's own
 items. The trigger, which every menu has, is not a part but a prop, so
-that a menu with nothing to open it fails to compile. The recipe is
+that a menu with nothing to open it fails to compile. A menu with no
+trigger is a component of its own, `ContextMenu`, and not a `Menu`
+without one: what is required of each differs, and so does where focus
+returns. It hangs from an element of no size at its point. The recipe is
 `@lynstack/gom-core/menu`, and the component
 `@lynstack/gom-react/menu`.
 
@@ -864,6 +1004,9 @@ An item's:
 - **When it opens with a key, the first item is active**, or the last
   with the up arrow. Opened with a click, no item is active until the
   pointer or a key moves to one.
+- **A context menu** shows the same states. It opens 4 px under its
+  point, stays there while it fades out, and moves when the user
+  right-clicks elsewhere.
 - **It closes** when an item is selected, with <kbd>Escape</kbd>, with
   a click on its trigger, and with a click outside it. After a click
   on another focusable element, focus stays there.
@@ -896,9 +1039,9 @@ An open menu covers part of the page, so each
 [case](../development.md#what-checks-a-components-styles) renders the
 trigger that opens it, as a dialog's do, and the contract test clicks
 that trigger (`apps/site/browser/menu.test.ts`). Each is rendered in
-both themes and both color schemes. All but `menu/stacked-accents` and
-`menu/same-value` are the examples of this page, in English. Those two
-are in [Vietnamese](../foundations/language.md#vietnamese):
+both themes and both color schemes. All but `menu/stacked-accents`,
+`menu/same-value` and `menu/context` are the examples of this page, in
+English. Those three are in [Vietnamese](../foundations/language.md#vietnamese):
 
 - `menu/actions`, actions: one disabled, a separator, and one that
   deletes;
@@ -916,7 +1059,11 @@ are in [Vietnamese](../foundations/language.md#vietnamese):
 - `menu/one-item`, the menu with one action that the guide warns
   against;
 - `menu/same-value`, two groups of options that each contain the same
-  value.
+  value;
+- `menu/at-a-point`, a row with a context menu and a button that opens
+  the same items;
+- `menu/context`, a context menu with a submenu, which gives focus to
+  the page's text when it closes.
 
 How a menu animates and the layer of the overlays, which a menu shares
 with a dialog and a sheet, are stated in

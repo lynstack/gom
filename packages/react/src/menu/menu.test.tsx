@@ -6,6 +6,7 @@ import { expectLogged } from "@gom/vitest-config/log";
 import { setupUser } from "@gom/vitest-config/user";
 
 import {
+  ContextMenu,
   Menu,
   MenuGroup,
   MenuItem,
@@ -1058,4 +1059,93 @@ describe(Menu, () => {
       expect(screen.queryByRole("menu")).not.toBeInTheDocument();
     },
   );
+});
+
+type OnClose = () => void;
+
+/** A point, as an event of the browser gives one: jsdom has no DOMPoint. */
+const POINT = new DOMRect(10, 20);
+
+/** What `contextMenuOf` takes. */
+interface ContextMenuCase {
+  readonly onClose?: OnClose;
+  readonly onSelect?: OnSelect;
+  readonly point?: DOMRect;
+}
+
+/** A context menu of the three things to do, open at `point` when it has one. */
+function contextMenuOf(given: ContextMenuCase): ReactNode {
+  return (
+    <ContextMenu
+      className="w-56"
+      data-testid="bang"
+      id="bang"
+      label="Bảng"
+      onClose={given.onClose ?? vi.fn<OnClose>()}
+      point={given.point}
+    >
+      {actions(given.onSelect)}
+    </ContextMenu>
+  );
+}
+
+// Where its list stands, and where the focus goes, are tested in a browser.
+describe(ContextMenu, () => {
+  it("draws nothing while it has no point", () => {
+    const { baseElement } = render(contextMenuOf({}));
+
+    expect(baseElement).toHaveTextContent("");
+    expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+  });
+
+  it("is a menu named by its label while it has one, and by no button", async () => {
+    expect.hasAssertions();
+
+    render(contextMenuOf({ point: POINT }));
+    const menu = await screen.findByRole("menu", { name: "Bảng" });
+
+    expect(menu).not.toHaveAttribute("aria-labelledby");
+  });
+
+  it("puts the app's id, data and classes on the list", async () => {
+    expect.hasAssertions();
+
+    render(contextMenuOf({ point: POINT }));
+    const menu = await screen.findByTestId("bang");
+
+    expect(menu).toHaveAttribute("id", "bang");
+    expect(menu).toHaveAttribute("data-part", "content");
+    expect(menu).toHaveClass(
+      ...menuRecipe({ classNames: { content: "w-56" } }).content.split(" "),
+    );
+  });
+
+  it("tells the app once of a choice and once of its close, and stays while the app keeps its point", async () => {
+    expect.hasAssertions();
+
+    const onClose = vi.fn<OnClose>();
+    const onSelect = vi.fn<OnSelect>();
+    render(contextMenuOf({ onClose, onSelect, point: POINT }));
+
+    await setupUser().click(
+      await screen.findByRole("menuitem", { name: "Đổi tên" }),
+    );
+
+    expect(onSelect).toHaveBeenCalledOnce();
+    expect(onClose).toHaveBeenCalledOnce();
+    expect(screen.getByRole("menu")).toHaveAttribute("data-state", "open");
+  });
+
+  it("leaves the page once the app takes its point away", async () => {
+    expect.hasAssertions();
+
+    const { rerender } = render(contextMenuOf({ point: POINT }));
+    await screen.findByRole("menu", { name: "Bảng" });
+
+    rerender(contextMenuOf({}));
+
+    await waitFor(() => {
+      expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+    });
+  });
 });

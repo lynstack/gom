@@ -1,8 +1,10 @@
 /**
- * What your app imports as `@lynstack/gom-react/menu`: Menu, a client
- * component, and its recipe, which a Server Component can call too. This
+ * What your app imports as `@lynstack/gom-react/menu`: Menu and
+ * ContextMenu, client components, and their recipe, which a Server Component can call too. This
  * module has no `"use client"`, which would make the recipe client-only.
  */
+export { ContextMenu } from "./context-menu.tsx";
+export type { ContextMenuProps } from "./context-menu.tsx";
 export { Menu } from "./menu.tsx";
 export type { MenuProps } from "./menu.tsx";
 export { MenuGroup } from "./menu-group.tsx";

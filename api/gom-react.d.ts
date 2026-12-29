@@ -255,6 +255,7 @@ declare function IconButton(props: IconButtonProps): ReactNode;
 export { IconButton, type IconButtonProps };
 
 // @lynstack/gom-react/menu
+import { ContextMenu, ContextMenuProps } from "./context-menu.js";
 import { Menu, MenuProps } from "./menu.js";
 import { MenuGroup, MenuGroupProps } from "./menu-group.js";
 import { MenuItem, MenuItemProps } from "./menu-item.js";
@@ -263,7 +264,23 @@ import { MenuRadioItem, MenuRadioItemProps } from "./menu-radio-item.js";
 import { MenuSeparator, MenuSeparatorProps } from "./menu-separator.js";
 import { MenuSub, MenuSubProps } from "./menu-sub.js";
 import { MenuItemVariant, menuRecipe } from "@lynstack/gom-core/menu";
-export { Menu, MenuGroup, type MenuGroupProps, MenuItem, type MenuItemProps, type MenuItemVariant, type MenuProps, MenuRadioGroup, type MenuRadioGroupProps, MenuRadioItem, type MenuRadioItemProps, MenuSeparator, type MenuSeparatorProps, MenuSub, type MenuSubProps, menuRecipe };
+export { ContextMenu, type ContextMenuProps, Menu, MenuGroup, type MenuGroupProps, MenuItem, type MenuItemProps, type MenuItemVariant, type MenuProps, MenuRadioGroup, type MenuRadioGroupProps, MenuRadioItem, type MenuRadioItemProps, MenuSeparator, type MenuSeparatorProps, MenuSub, type MenuSubProps, menuRecipe };
+
+// ./context-menu
+import { ReactNode, Ref } from "react";
+import { DataAttributes } from "../shared/data-attributes.js";
+interface ContextMenuProps extends DataAttributes {
+  readonly point: Pick<DOMPointReadOnly, "x" | "y"> | null | undefined;
+  readonly onClose: () => void;
+  readonly label: string;
+  readonly finalFocus?: (() => HTMLElement | null) | undefined;
+  readonly children: ReactNode;
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLDivElement> | undefined;
+}
+declare function ContextMenu(props: ContextMenuProps): ReactNode;
+export { ContextMenu, type ContextMenuProps };
 
 // ./menu
 import { ReactElement, ReactNode, Ref } from "react";
