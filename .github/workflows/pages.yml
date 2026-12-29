@@ -41,6 +41,11 @@ jobs:
         env:
           SITE_OUTPUT: export
           NEXT_PUBLIC_BASE_PATH: /gom
+          # What proves to each search engine who owns the site: variables
+          # of the repository. One that is not set writes no tag.
+          BING_SITE_VERIFICATION: ${{ vars.BING_SITE_VERIFICATION }}
+          GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
+          YANDEX_SITE_VERIFICATION: ${{ vars.YANDEX_SITE_VERIFICATION }}
       # Pages hands a folder that starts with an underscore to Jekyll,
       # which drops it, unless this file says there is no Jekyll: the
       # scripts and the styles of the site are in `_next`.

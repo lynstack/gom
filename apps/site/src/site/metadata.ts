@@ -7,6 +7,7 @@ import {
   urlOf,
 } from "@/site/site.ts";
 import type { Metadata } from "next";
+import { VERIFICATION } from "@/site/verification.ts";
 
 /** What a page says of itself to a search engine and to what shows a shared link. */
 interface Said {
@@ -35,8 +36,8 @@ const CARD = {
 /**
  * What every document of the site says of itself: where the site is
  * read, its title and what frames the title of a page, its icon in a
- * tab, which is `icon.svg` beside the routes, and its icon on the home
- * screen of a phone.
+ * tab, which is `icon.svg` beside the routes, its icon on the home
+ * screen of a phone, and what proves to a search engine who owns it.
  */
 const SITE_METADATA: Metadata = {
   applicationName: SITE_NAME,
@@ -47,6 +48,7 @@ const SITE_METADATA: Metadata = {
   },
   metadataBase: new URL(`${SITE_URL}/`),
   title: { default: SITE_TITLE, template: `%s · ${SITE_NAME}` },
+  verification: VERIFICATION,
 };
 
 /**

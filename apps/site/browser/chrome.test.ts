@@ -413,6 +413,18 @@ test.describe("what a page says of itself", () => {
     expect(await saidAs(page, "description")).toContain("Tokens, themes");
   });
 
+  test("names no search engine that the build was given no code of", async ({
+    page,
+  }: Fixtures) => {
+    await open(page, "/jade");
+
+    await expect(
+      page.locator(
+        "meta:is([name='google-site-verification'], [name='msvalidate.01'], [name='yandex-verification'])",
+      ),
+    ).toHaveCount(0);
+  });
+
   test("the pictures of the card and of the icon are drawn, each at its size", async ({
     page,
   }: Fixtures) => {

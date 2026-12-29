@@ -381,6 +381,14 @@ is what a person reads, and what the browser tests drive.
   `main`: `SITE_OUTPUT=export` writes them into `apps/site/out`, and
   `NEXT_PUBLIC_BASE_PATH=/gom` names the folder that Pages serves them
   from (`apps/site/next.config.ts`).
+- **Who owns the site** is proven to a search engine by a `<meta>` on
+  every page (`apps/site/src/site/verification.ts`), from a variable of
+  the build: `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION` or
+  `YANDEX_SITE_VERIFICATION`. Each holds the `content` of the tag that
+  the search engine gives, not the tag. For GitHub Pages each is a
+  variable of the repository (Settings, Secrets and variables, Actions,
+  Variables), read at the next deploy. One that is not set writes no
+  tag.
 
 What it costs:
 
