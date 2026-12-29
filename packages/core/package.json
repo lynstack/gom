@@ -82,6 +82,10 @@
       "types": "./dist/popover/popover.d.ts",
       "default": "./dist/popover/popover.js"
     },
+    "./progress-bar": {
+      "types": "./dist/progress-bar/progress-bar.d.ts",
+      "default": "./dist/progress-bar/progress-bar.js"
+    },
     "./radio-group": {
       "types": "./dist/radio-group/radio-group.d.ts",
       "default": "./dist/radio-group/radio-group.js"

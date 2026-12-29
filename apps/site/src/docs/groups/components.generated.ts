@@ -13,6 +13,7 @@ import IconButton from "@docs/components/icon-button.md";
 import Menu from "@docs/components/menu.md";
 import PasswordField from "@docs/components/password-field.md";
 import Popover from "@docs/components/popover.md";
+import ProgressBar from "@docs/components/progress-bar.md";
 import RadioGroup from "@docs/components/radio-group.md";
 import SegmentedControl from "@docs/components/segmented-control.md";
 import Select from "@docs/components/select.md";
@@ -61,6 +62,7 @@ const COMPONENT_GROUPS: readonly DocGroup[] = [
     pages: [
       { Content: Banner, slug: "components/banner" },
       { Content: Toast, slug: "components/toast" },
+      { Content: ProgressBar, slug: "components/progress-bar" },
       { Content: Spinner, slug: "components/spinner" },
       { Content: Skeleton, slug: "components/skeleton" },
       { Content: StatusScreen, slug: "components/status-screen" },

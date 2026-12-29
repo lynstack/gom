@@ -104,6 +104,7 @@ is no root entry.
 | `@lynstack/gom-react/menu`              | `ContextMenu`, `Menu`, `MenuGroup`, `MenuItem`, `MenuRadioGroup`, `MenuRadioItem`, `menuRecipe`, `MenuSeparator`, `MenuSub` |
 | `@lynstack/gom-react/password-field`    | `PasswordField`, `passwordFieldRecipe`                                                                                      |
 | `@lynstack/gom-react/popover`           | `Popover`, `popoverRecipe`                                                                                                  |
+| `@lynstack/gom-react/progress-bar`      | `ProgressBar`, `progressBarRecipe`                                                                                          |
 | `@lynstack/gom-react/radio-group`       | `RadioGroup`, `radioGroupRecipe`                                                                                            |
 | `@lynstack/gom-react/segmented-control` | `SegmentedControl`, `segmentedControlRecipe`                                                                                |
 | `@lynstack/gom-react/select`            | `Select`, `selectRecipe`                                                                                                    |

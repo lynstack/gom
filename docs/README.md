@@ -62,6 +62,7 @@ tokens and measurements).
 [Switch](components/switch.md) ·
 [Banner](components/banner.md) ·
 [Toast](components/toast.md) ·
+[ProgressBar](components/progress-bar.md) ·
 [Spinner](components/spinner.md) ·
 [Skeleton](components/skeleton.md) ·
 [StatusScreen](components/status-screen.md) ·

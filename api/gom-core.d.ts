@@ -162,6 +162,18 @@ interface PopoverRecipeProps {
 declare const popoverRecipe: SlotRecipe<PopoverPart, PopoverRecipeProps>;
 export { type PopoverPart, type PopoverRecipeProps, type PopoverSize, popoverRecipe };
 
+// @lynstack/gom-core/progress-bar
+import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
+type ProgressBarPart = "root" | "range" | "progress";
+type ProgressBarVariant = "primary" | "neutral";
+interface ProgressBarRecipeProps {
+  readonly variant?: ProgressBarVariant | undefined;
+  readonly classNames?: SlotClasses<ProgressBarPart> | undefined;
+}
+type ProgressBarRecipe = SlotRecipe<ProgressBarPart, ProgressBarRecipeProps>;
+declare const progressBarRecipe: ProgressBarRecipe;
+export { type ProgressBarPart, type ProgressBarRecipeProps, type ProgressBarVariant, progressBarRecipe };
+
 // @lynstack/gom-core/radio-group
 import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
 type RadioGroupPart = "root" | "text" | "label" | "helperText" | "list" | "item" | "itemHiddenInput" | "itemControl" | "indicator" | "itemContent" | "itemText" | "itemDescription" | "errorText";

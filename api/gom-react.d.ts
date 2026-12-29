@@ -466,6 +466,25 @@ export { Popover, type PopoverBaseProps, type PopoverOpenProps, type PopoverProp
 type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
 export type { DataAttributes };
 
+// @lynstack/gom-react/progress-bar
+import { ReactNode, Ref } from "react";
+import { ProgressBarVariant, ProgressBarVariant as ProgressBarVariant$1, progressBarRecipe } from "@lynstack/gom-core/progress-bar";
+import { DataAttributes } from "../shared/data-attributes.js";
+interface ProgressBarProps extends DataAttributes {
+  readonly label: string;
+  readonly value: number;
+  readonly variant?: ProgressBarVariant$1 | undefined;
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLDivElement> | undefined;
+}
+declare function ProgressBar(props: ProgressBarProps): ReactNode;
+export { ProgressBar, type ProgressBarProps, type ProgressBarVariant, progressBarRecipe };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
 // @lynstack/gom-react/radio-group
 import { RadioGroup, RadioGroupProps } from "./radio-group.js";
 import { RadioOption } from "./radio-option.js";

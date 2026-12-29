@@ -124,6 +124,7 @@ compares Gốm with shadcn/ui and with using Ark UI directly.
 [Switch](docs/components/switch.md) ·
 [Banner](docs/components/banner.md) ·
 [Toast](docs/components/toast.md) ·
+[ProgressBar](docs/components/progress-bar.md) ·
 [Spinner](docs/components/spinner.md) ·
 [Skeleton](docs/components/skeleton.md) ·
 [StatusScreen](docs/components/status-screen.md) ·

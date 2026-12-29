@@ -82,6 +82,7 @@ One entry point for each recipe and each utility, and no root entry.
 | `@lynstack/gom-core/menu`              | `menuRecipe`                                                         |
 | `@lynstack/gom-core/password-field`    | `passwordFieldRecipe`                                                |
 | `@lynstack/gom-core/popover`           | `popoverRecipe`                                                      |
+| `@lynstack/gom-core/progress-bar`      | `progressBarRecipe`                                                  |
 | `@lynstack/gom-core/radio-group`       | `radioGroupRecipe`                                                   |
 | `@lynstack/gom-core/roving-focus`      | `roveFocus`                                                          |
 | `@lynstack/gom-core/scroll`            | `scrollsUnreached`, `tabStopsOf`                                     |

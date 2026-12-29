@@ -88,6 +88,7 @@ components and re-exports the stylesheet, the themes and the recipes of
 | [Switch](../components/switch.md)                      | A setting that applies at once                                         |
 | [Banner](../components/banner.md)                      | A message that stays in the page, beside what it is about              |
 | [Toast](../components/toast.md)                        | A short message over the page that leaves by itself                    |
+| [ProgressBar](../components/progress-bar.md)           | How far an upload or an import is, in percent                          |
 | [Spinner](../components/spinner.md)                    | An indeterminate loading indicator                                     |
 | [Skeleton](../components/skeleton.md)                  | A placeholder with the size of the content that is loading             |
 | [StatusScreen](../components/status-screen.md)         | A whole page's message: not found, no access, failed to load           |
@@ -112,7 +113,7 @@ page cannot describe what the code does not do.
 
 ## What is not in it yet
 
-- **No Combobox, Slider, Progress, Accordion, Pagination, Table or
+- **No Combobox, Slider, Accordion, Pagination, Table or
   DatePicker.** For these, use another library beside Gốm, or build on
   [Ark UI with the tokens](../guides/styling.md).
 - **No icons.** You bring your own: [Icons](../guides/icons.md).

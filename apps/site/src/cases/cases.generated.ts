@@ -58,6 +58,11 @@ const DRAWERS: Readonly<Record<string, Drawer>> = {
     const { cases } = await import("@cases/popover/popover.cases.tsx");
     return drawerOf(cases);
   }),
+  "progress-bar": dynamic(async () => {
+    const { cases } =
+      await import("@cases/progress-bar/progress-bar.cases.tsx");
+    return drawerOf(cases);
+  }),
   "radio-group": dynamic(async () => {
     const { cases } = await import("@cases/radio-group/radio-group.cases.tsx");
     return drawerOf(cases);

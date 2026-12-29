@@ -19,6 +19,7 @@ running layout again.
 | A toast exits                                               | 140 ms                                                      |
 | A status screen enters                                      | 200 ms, as it fades in                                      |
 | A sheet slides out                                          | 200 ms                                                      |
+| A progress bar fills to its new value                       | 200 ms, `ease-out`                                          |
 | A spinner turns                                             | 800 ms a turn, at a linear speed, in an infinite loop       |
 | A skeleton pulses                                           | 2 s a pulse, to half its fill and back, in an infinite loop |
 

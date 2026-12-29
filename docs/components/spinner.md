@@ -92,8 +92,8 @@ function SaveButton({
 
 - For content that is loading in place, use a [Skeleton](skeleton.md),
   which keeps the layout of the content.
-- For work whose duration or progress is known, show the progress. This
-  version has no progress bar ([Limitations](#limitations)).
+- For work whose progress is known, such as an upload, use a
+  [ProgressBar](progress-bar.md).
 - Without text. A spinner alone says nothing to a screen reader, and
   nothing on screen when motion is reduced.
 
@@ -332,7 +332,8 @@ text next to it.
   asks for a way to pause or stop such motion unless it is essential,
   and its note accepts the animation of a loading phase as essential
   when no interaction can happen during that phase. Reduced motion
-  stops the spinner. A wait that long is better shown as progress.
+  stops the spinner. A wait that long is better shown as progress, in a
+  [ProgressBar](progress-bar.md).
 - **Testing.** Tested in Chromium, WebKit and Firefox with Playwright and axe: the spinner
   is absent from the accessibility tree, <kbd>Tab</kbd> skips it, it is
   static with reduced motion, and every state passes axe in both themes
@@ -345,8 +346,8 @@ every component, and what is not.
 
 - **No accessible name.** A spinner cannot stand alone: there is no
   `label` prop. Put text next to it.
-- **No progress bar.** A spinner is indeterminate. This version has no
-  component for work whose progress is known.
+- **Indeterminate only.** A spinner shows no progress: a
+  [ProgressBar](progress-bar.md) does.
 - **No page-level spinner.** The largest size is 20 px. A page that is
   loading shows its layout, with [Skeleton](skeleton.md)s.
 - **No color prop.** A spinner takes the color of the text around it.

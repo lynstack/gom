@@ -46,7 +46,11 @@ function boxOn(
 function partOn(specimen: Element, part: string): Element | undefined {
   return [
     ...specimen.querySelectorAll(`[data-part="${nameOnPage(part)}"]`),
-  ].find((element: Element) => boxOn(element, new DOMRect()) !== undefined);
+  ].find(
+    (element: Element) =>
+      boxOn(element, new DOMRect()) !== undefined &&
+      getComputedStyle(element).opacity !== "0",
+  );
 }
 
 /** The marks of the component drawn on `stage`, whose parts are `parts`, or nothing before it is drawn. */

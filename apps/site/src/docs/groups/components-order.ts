@@ -33,7 +33,14 @@ const COMPONENT_GROUPS: readonly ComponentGroup[] = [
     name: "Forms",
   },
   {
-    components: ["banner", "toast", "spinner", "skeleton", "status-screen"],
+    components: [
+      "banner",
+      "toast",
+      "progress-bar",
+      "spinner",
+      "skeleton",
+      "status-screen",
+    ],
     name: "Feedback",
   },
   {
