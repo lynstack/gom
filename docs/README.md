@@ -19,7 +19,7 @@ these files.
 | [Dark mode](guides/dark-mode.md)                    | The `dark` class, the script that sets it, and a toggle                 |
 | [Forms](guides/forms.md)                            | Controlled and uncontrolled fields, form data, errors, form libraries   |
 | [Styling](guides/styling.md)                        | What `className` is for, and the recipes                                |
-| [Icons](guides/icons.md)                            | Bringing your own icons, and the size for each component                |
+| [Icons](guides/icons.md)                            | The set of icons, and the size for each component                       |
 | [Accessibility](guides/accessibility.md)            | What the components do, what is tested, and what is not                 |
 | [Browser support](guides/browser-support.md)        | The baseline, and what is tested where                                  |
 | [Server-side rendering](guides/server-rendering.md) | `"use client"`, recipes on the server, hydration                        |

@@ -1,5 +1,5 @@
 /**
- * The two modules of the site that name every component, as text: what
+ * The modules of the site that name every component and every icon, as text: what
  * draws the cases of each, and the page of each, which its navigation
  * lists under the heading of its group. The site is bundled, so it cannot read the disk for
  * them as it runs: a script writes them from what is on disk, and
@@ -148,5 +148,43 @@ function orderProblems(
   ];
 }
 
-export { casesModule, orderProblems, pagesModule };
+/**
+ * The module that holds each of `icons`, after the name of its module, for
+ * the page that shows them all.
+ */
+function iconsModule(icons: readonly string[]): string {
+  const names = sorted(icons);
+  const imports = new Map([
+    ["ReactNode", 'import type { ReactNode } from "react";'],
+    [
+      "IconProps",
+      `import type { IconProps } from "@lynstack/gom-react/icons/${names[0] ?? ""}";`,
+    ],
+    ...names.map((name: string): readonly [string, string] => {
+      const component = `${pascalCase(name)}Icon`;
+      return [
+        component,
+        `import { ${component} } from "@lynstack/gom-react/icons/${name}";`,
+      ];
+    }),
+  ]);
+  const lines = sorted([...imports.keys()]).map(
+    (imported: string) => imports.get(imported) ?? "",
+  );
+  const entries = names.map(
+    (name: string) => `  ["${name}", ${pascalCase(name)}Icon],`,
+  );
+  return `${WRITTEN_BY}
+${lines.join("\n")}
+
+/** Each icon of the React binding, after the name of its module, in the order of the alphabet. */
+const ICONS: readonly (readonly [string, (props: IconProps) => ReactNode])[] = [
+${entries.join("\n")}
+];
+
+export { ICONS };
+`;
+}
+
+export { casesModule, iconsModule, orderProblems, pagesModule };
 export type { ComponentGroup };

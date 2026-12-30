@@ -102,8 +102,8 @@ function MoreButton({ icon, onOpen }: { icon: ReactNode; onOpen: () => void }) {
 }
 ```
 
-- The children are the icon, which your app supplies. The library ships
-  no icons.
+- The children are the icon: one of the [set](../guides/icons.md), or
+  your own.
 - `label` is the accessible name. It is required, because an icon gives
   a screen reader nothing to read.
 - The label also shows in a tooltip, on hover and on keyboard focus. Do

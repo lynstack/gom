@@ -12,6 +12,9 @@ const CORE = "packages/core/src";
 /** The sources of the React binding, which hold the components, their cases and their examples. */
 const BINDING = "packages/react/src";
 
+/** The icons of the React binding: a module for each, named for its icon. */
+const ICONS = `${BINDING}/icons`;
+
 /** The pages of the components: one for each. */
 const COMPONENT_PAGES = "docs/components";
 
@@ -49,6 +52,11 @@ function exampleFileOf(name: string, example: string): string {
   return `${examplesFolderOf(name)}/${example}.tsx`;
 }
 
+/** The module of the icon `name`, `chevron-down`. */
+function iconFileOf(name: string): string {
+  return `${ICONS}/${name}.tsx`;
+}
+
 /** The page of the component `name` in the docs. */
 function pageFileOf(name: string): string {
   return `${COMPONENT_PAGES}/${name}.md`;
@@ -69,11 +77,13 @@ export {
   BINDING,
   COMPONENT_PAGES,
   CORE,
+  ICONS,
   casesFileOf,
   componentFileOf,
   entryFilesOf,
   exampleFileOf,
   examplesFolderOf,
+  iconFileOf,
   pageFileOf,
   recipeFileOf,
   sourceFilesOf,

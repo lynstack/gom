@@ -503,8 +503,7 @@ every component, and what is not.
   There is no heading-level prop, so a status screen is not an empty
   state for a section of a page.
 - **Three variants.** There is no `success` or `warning` variant.
-- **Your own icon, always.** `icon` is required, and the library
-  exports no icons.
+- **An icon, always.** `icon` is required, and no variant brings one.
 - **No ids on the title and the description.** A field in `actions`
   cannot reference them with `aria-describedby`: use the field's own
   label and description. The `id` you pass goes to the root.

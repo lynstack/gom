@@ -54,12 +54,13 @@
       }
     },
     {
-      // The two modules that `pnpm registry --update` writes each import
-      // every component, which is what they are for: the limit on what
+      // The modules that `pnpm registry --update` writes each import every
+      // component or every icon, which is what they are for: the limit on what
       // one module imports is for a module that a person writes.
       "files": [
         "src/cases/cases.generated.ts",
-        "src/docs/groups/components.generated.ts"
+        "src/docs/groups/components.generated.ts",
+        "src/icons/icons.generated.ts"
       ],
       "rules": { "import/max-dependencies": "off" }
     },

@@ -1,5 +1,6 @@
 /**
- * Checks that the two modules of the site that name every component are
+ * Checks that the modules of the site that name every component and every
+ * icon are
  * what the disk says: the cases of each folder of the binding that holds
  * a `<name>.cases.tsx`, and the page of each component, under the
  * heading of its group, in the order of the site's navigation. A page of
@@ -7,18 +8,28 @@
  * page.
  *
  * Options:
- * - `--update`: writes the two modules, instead of comparing them.
+ * - `--update`: writes the modules, instead of comparing them.
  */
 import { parseArgs } from "node:util";
 import path from "node:path";
 import { writeFileSync } from "node:fs";
 
-import { BINDING, COMPONENT_PAGES, casesFileOf } from "../shared/layout.ts";
+import {
+  BINDING,
+  COMPONENT_PAGES,
+  ICONS,
+  casesFileOf,
+} from "../shared/layout.ts";
 import {
   COMPONENT_GROUPS,
   COMPONENT_ORDER,
 } from "../../apps/site/src/docs/groups/components-order.ts";
-import { casesModule, orderProblems, pagesModule } from "./registry.ts";
+import {
+  casesModule,
+  iconsModule,
+  orderProblems,
+  pagesModule,
+} from "./registry.ts";
 import { exists, filesOf, foldersOf, readIfThere } from "../shared/files.ts";
 import { formattedAs } from "../shared/format.ts";
 import { root } from "../shared/workspace.ts";
@@ -33,6 +44,9 @@ const CASES_MODULE = "apps/site/src/cases/cases.generated.ts";
 /** The module of the site that holds the page of each component. */
 const PAGES_MODULE = "apps/site/src/docs/groups/components.generated.ts";
 
+/** The module of the site that holds each icon. */
+const ICONS_MODULE = "apps/site/src/icons/icons.generated.ts";
+
 /** Where the groups of the components, and their order, are written by hand. */
 const ORDER = "apps/site/src/docs/groups/components-order.ts";
 
@@ -45,6 +59,11 @@ const withCases = foldersOf(BINDING).filter((name: string) =>
 const withPage = filesOf(COMPONENT_PAGES, ".md")
   .filter((file: string) => !file.includes("/"))
   .map((file: string) => file.slice(0, -".md".length));
+
+/** The icons of the binding, each by the name of its module. */
+const icons = filesOf(ICONS, ".tsx").map((file: string) =>
+  file.slice(0, -".tsx".length),
+);
 
 const unordered = orderProblems(COMPONENT_ORDER, withPage);
 if (unordered.length > 0) {
@@ -73,11 +92,12 @@ async function staleAt(
 const checked = await Promise.all([
   staleAt(CASES_MODULE, casesModule(withCases)),
   staleAt(PAGES_MODULE, pagesModule(COMPONENT_GROUPS)),
+  staleAt(ICONS_MODULE, iconsModule(icons)),
 ]);
 const stale = checked.filter((file: string | undefined) => file !== undefined);
 
 if (stale.length > 0) {
   throw new Error(
-    `What the site names of the components is not what the disk holds, in ${stale.join(" and ")}. Run pnpm registry --update.`,
+    `What the site names of the components and the icons is not what the disk holds, in ${stale.join(" and ")}. Run pnpm registry --update.`,
   );
 }

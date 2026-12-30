@@ -43,14 +43,45 @@ function holdsOf(entry: PackageEntry): string {
     : entry.values.map((name: string) => `\`${name}\``).join(", ");
 }
 
-/** The table of `entries` of the package `name` in Markdown, a row for each, in their order. */
+/** What the subpath of every icon starts with: `./icons/copy`. */
+const ICONS_PATH = "./icons/";
+
+/**
+ * The table of `entries` of the package `name` in Markdown, a row for
+ * each, in their order. The icons have one row for them all, where the
+ * first of them stands: the page of the icons lists each.
+ */
 function entriesTable(name: string, entries: readonly PackageEntry[]): string {
-  const rows = entries.map(
-    (entry: PackageEntry) =>
-      `| \`${name}${entry.subpath.slice(1)}\` | ${holdsOf(entry)} |`,
+  const icons = entries.filter((entry: PackageEntry) =>
+    entry.subpath.startsWith(ICONS_PATH),
   );
+  const rows = entries
+    .filter(
+      (entry: PackageEntry) => !icons.includes(entry) || entry === icons[0],
+    )
+    .map((entry: PackageEntry) =>
+      entry.subpath.startsWith(ICONS_PATH)
+        ? `| \`${name}/icons/<name>\` | One icon each, ${icons.length} in all, such as ${holdsOf(entry)} |`
+        : `| \`${name}${entry.subpath.slice(1)}\` | ${holdsOf(entry)} |`,
+    );
   return ["| Entry | Holds |", "| --- | --- |", ...rows].join("\n");
 }
 
-export { componentLinks, entriesTable };
-export type { Listed, PackageEntry };
+/** One icon: the name of its module, `chevron-down`, that of its component, and what it shows. */
+interface ListedIcon {
+  readonly name: string;
+  readonly component: string;
+  readonly shows: string;
+}
+
+/** The table of `icons` in Markdown, a row for each, in their order. */
+function iconsTable(icons: readonly ListedIcon[]): string {
+  const rows = icons.map(
+    (icon: ListedIcon) =>
+      `| \`${icon.component}\` | \`icons/${icon.name}\` | ${icon.shows} |`,
+  );
+  return ["| Icon | Path | Shows |", "| --- | --- | --- |", ...rows].join("\n");
+}
+
+export { componentLinks, entriesTable, iconsTable };
+export type { Listed, ListedIcon, PackageEntry };

@@ -174,7 +174,8 @@ export { ButtonSizes };
 ### With an icon
 
 Put your own icon before or after the text, with `aria-hidden="true"`:
-the text is the accessible name. The library ships no icons.
+the text is the accessible name.
+[Icons](../guides/icons.md) lists those of the library.
 
 <Example name="button/with-icon">
 

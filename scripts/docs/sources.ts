@@ -8,12 +8,15 @@ import {
   BINDING,
   COMPONENT_PAGES,
   CORE,
+  ICONS,
   entryFilesOf,
   exampleFileOf,
+  iconFileOf,
   pageFileOf,
   sourceFilesOf,
 } from "../shared/layout.ts";
-import { componentLinks, entriesTable } from "./lists.ts";
+import type { ListedIcon, PackageEntry } from "./lists.ts";
+import { componentLinks, entriesTable, iconsTable } from "./lists.ts";
 import { exists, filesOf, read, readIfThere } from "../shared/files.ts";
 import {
   extendedBy,
@@ -26,7 +29,6 @@ import {
 import { importLine, valuesOf } from "./components.ts";
 import { COMPONENT_ORDER } from "../../apps/site/src/docs/groups/components-order.ts";
 import type { Heading } from "./markdown.ts";
-import type { PackageEntry } from "./lists.ts";
 import type { Prop } from "./props.ts";
 import type { Sources } from "./generated.ts";
 import { headingsIn } from "./markdown.ts";
@@ -100,6 +102,23 @@ function entriesOf(folder: string): readonly PackageEntry[] {
     });
 }
 
+/** The package that holds the icons. */
+const ICONS_PACKAGE = "@lynstack/gom-react";
+
+/** Each icon of the binding, in the order of the alphabet: what it shows is the comment of its component. */
+function iconsOf(): readonly ListedIcon[] {
+  return filesOf(ICONS, ".tsx")
+    .map((file: string) => file.slice(0, -".tsx".length))
+    .toSorted()
+    .map((name: string) => {
+      const source = read(iconFileOf(name));
+      const [component = ""] = valuesOf(source);
+      const { shows = "" } =
+        /\/\*\* (?<shows>.+) \*\/\nfunction /u.exec(source)?.groups ?? {};
+      return { component, name, shows };
+    });
+}
+
 /** What the Markdown file `file`, a path from the root, is written from. */
 function sourcesFor(file: string): Sources {
   return {
@@ -121,6 +140,8 @@ function sourcesFor(file: string): Sources {
       const [component = "", example = ""] = name.split("/");
       return readIfThere(exampleFileOf(component, example));
     },
+    icons: (name: string): string | undefined =>
+      name === ICONS_PACKAGE ? iconsTable(iconsOf()) : undefined,
     imported: (name: string): string | undefined => {
       const entry = entryOf(name);
       return entry === undefined ? undefined : importLine(read(entry), name);
