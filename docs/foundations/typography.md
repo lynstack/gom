@@ -31,7 +31,8 @@ app one family.
   on a 24 px line in `lg`, at weight 500. Measured in Be Vietnam Pro,
   the ink of "ẤỄỖỰ ấễỗự gjpqy" is 19.4 px tall at 14 px and 22.2 px at
   16 px, so two wrapped lines never touch. In `xs`, which only a button
-  has, it is a badge's: 12 px on an 18 px line.
+  has, it is a badge's: 12 px on an 18 px line. So is that of a
+  [segmented control](../components/segmented-control.md) in `sm`.
 - A control's label is 14 px on a 20 px line at weight 500, and its
   description the same at weight 400, in `muted-foreground`.
 - A badge's text is 12 px on an 18 px line, at weight 500. The ink of

@@ -43,9 +43,9 @@ interface SegmentedControlProps<
   /** The segments, in the order they are shown. */
   readonly options: readonly SegmentOption<Value>[];
   /**
-   * The height of the control: 32 or 40 px. On touch screens
-   * (`pointer: coarse`) each segment is at least 44 px tall in either
-   * size.
+   * The height of the control: 32 px, with text of 12 px, or 40 px,
+   * with text of 14 px. On touch screens (`pointer: coarse`) each
+   * segment is at least 44 px tall in either size.
    *
    * @default "md"
    */

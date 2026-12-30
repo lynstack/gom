@@ -99,22 +99,24 @@ const segmentedControlRecipe: SegmentedControlRecipe = sva({
       true: HIDDEN_LABEL,
     },
     // The corner of a segment is the track's less the gap between them.
+    // At `sm` its words are those of an `xs` button.
     size: {
       md: {
         item: "min-h-8 gap-2 px-3 py-1.5",
         list: "rounded-lg p-0.75",
       },
       sm: {
-        item: "min-h-7 gap-1.5 px-2.5 py-1",
+        item: "min-h-7 gap-1.5 px-2.5 py-1 text-xs/4.5",
         list: "rounded-md p-px",
       },
     },
     // What tells the segment that holds: its tint and the color of its
-    // words, or its fill with an edge that is seen on it. An edge that is
-    // transparent is one that forced colors alone draws.
+    // words, or its fill, raised from the track by a faint edge and a
+    // shadow. An edge that is transparent is one that forced colors alone
+    // draws.
     variant: {
       muted: {
-        item: "has-checked:bg-card has-checked:text-foreground has-checked:outline-input",
+        item: "has-checked:bg-card has-checked:text-foreground has-checked:shadow-sm has-checked:outline-border",
         list: "border-transparent bg-muted",
       },
       outline: {
