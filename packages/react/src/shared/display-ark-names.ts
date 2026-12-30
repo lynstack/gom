@@ -15,4 +15,19 @@ const AVATAR_NAMES: Names = { ark: avatarAnatomy.keys(), own: ["mark"] };
 /** A QR code takes the names of Ark UI's. */
 const QR_CODE_NAMES: Names = { ark: qrCodeAnatomy.keys(), own: [] };
 
-export { ACCORDION_NAMES, AVATAR_NAMES, QR_CODE_NAMES };
+/** A table is built on no part of Ark UI, which has none. Its parts are named for the elements that HTML has for them, but for `root`, the box that scrolls. */
+const TABLE_NAMES: Names = {
+  ark: ["root"],
+  own: [
+    "table",
+    "caption",
+    "label",
+    "header",
+    "body",
+    "footer",
+    "head",
+    "cell",
+  ],
+};
+
+export { ACCORDION_NAMES, AVATAR_NAMES, QR_CODE_NAMES, TABLE_NAMES };

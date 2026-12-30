@@ -1702,6 +1702,42 @@ export { MenuSub, type MenuSubProps };
 type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
 export type { DataAttributes };
 
+// @lynstack/gom-react/pagination
+import { Pagination, PaginationProps } from "./pagination.js";
+import { PaginationSize, paginationRecipe } from "@lynstack/gom-core/pagination";
+export { Pagination, type PaginationProps, type PaginationSize, paginationRecipe };
+
+// ./pagination
+import { ReactNode, Ref } from "react";
+import { PaginationSize } from "@lynstack/gom-core/pagination";
+import { DataAttributes } from "../shared/data-attributes.js";
+interface PaginationBaseProps extends DataAttributes {
+  readonly label: string;
+  readonly page: number;
+  readonly pageCount: number;
+  readonly onPageChange?: ((page: number) => void) | undefined;
+  readonly pageHref?: ((page: number) => string) | undefined;
+  readonly pageLabel: (page: number) => string;
+  readonly previousLabel: string;
+  readonly nextLabel: string;
+  readonly size?: PaginationSize | undefined;
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLElement> | undefined;
+}
+type PaginationMoveProps = {
+  readonly onPageChange: (page: number) => void;
+} | {
+  readonly pageHref: (page: number) => string;
+};
+type PaginationProps = PaginationBaseProps & PaginationMoveProps;
+declare function Pagination(props: PaginationProps): ReactNode;
+export { Pagination, type PaginationProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
 // @lynstack/gom-react/password-field
 import { PasswordField, PasswordFieldProps } from "./password-field.js";
 import { passwordFieldRecipe } from "@lynstack/gom-core/password-field";
@@ -2182,6 +2218,95 @@ interface SwitchProps extends DataAttributes {
 }
 declare function Switch(props: SwitchProps): ReactNode;
 export { Switch, type SwitchProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/table
+import { Table, TableProps } from "./table.js";
+import { TableBody, TableBodyProps } from "./table-body.js";
+import { TableCell, TableCellProps } from "./table-cell.js";
+import { TableFooter, TableFooterProps } from "./table-footer.js";
+import { TableHead, TableHeadProps } from "./table-head.js";
+import { TableHeader, TableHeaderProps } from "./table-header.js";
+import { TableRow, TableRowProps } from "./table-row.js";
+import { TableSize, TableVariant, tableRecipe } from "@lynstack/gom-core/table";
+export { Table, TableBody, type TableBodyProps, TableCell, type TableCellProps, TableFooter, type TableFooterProps, TableHead, type TableHeadProps, TableHeader, type TableHeaderProps, type TableProps, TableRow, type TableRowProps, type TableSize, type TableVariant, tableRecipe };
+
+// ./table
+import { ReactNode, Ref } from "react";
+import { TableSize, TableVariant } from "@lynstack/gom-core/table";
+import { DataAttributes } from "../shared/data-attributes.js";
+interface TableProps extends DataAttributes {
+  readonly label: ReactNode;
+  readonly labelHidden?: boolean | undefined;
+  readonly children: ReactNode;
+  readonly variant?: TableVariant | undefined;
+  readonly size?: TableSize | undefined;
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLDivElement> | undefined;
+}
+declare function Table(props: TableProps): ReactNode;
+export { Table, type TableProps };
+
+// ./table-body
+import { ComponentProps, ReactNode } from "react";
+interface TableBodyProps extends ComponentProps<"tbody"> {
+  readonly children: ReactNode;
+  readonly className?: string | undefined;
+}
+declare function TableBody(props: TableBodyProps): ReactNode;
+export { TableBody, type TableBodyProps };
+
+// ./table-cell
+import { ComponentProps, ReactNode } from "react";
+interface TableCellProps extends Omit<ComponentProps<"td">, "align" | "valign" | "width"> {
+  readonly children?: ReactNode;
+  readonly numeric?: boolean | undefined;
+  readonly className?: string | undefined;
+}
+declare function TableCell(props: TableCellProps): ReactNode;
+export { TableCell, type TableCellProps };
+
+// ./table-footer
+import { ComponentProps, ReactNode } from "react";
+interface TableFooterProps extends ComponentProps<"tfoot"> {
+  readonly children: ReactNode;
+  readonly className?: string | undefined;
+}
+declare function TableFooter(props: TableFooterProps): ReactNode;
+export { TableFooter, type TableFooterProps };
+
+// ./table-head
+import { ComponentProps, ReactNode } from "react";
+interface TableHeadProps extends Omit<ComponentProps<"th">, "align" | "scope"> {
+  readonly children: ReactNode;
+  readonly scope?: "col" | "colgroup" | "row" | "rowgroup" | undefined;
+  readonly numeric?: boolean | undefined;
+  readonly className?: string | undefined;
+}
+declare function TableHead(props: TableHeadProps): ReactNode;
+export { TableHead, type TableHeadProps };
+
+// ./table-header
+import { ComponentProps, ReactNode } from "react";
+interface TableHeaderProps extends ComponentProps<"thead"> {
+  readonly children: ReactNode;
+  readonly className?: string | undefined;
+}
+declare function TableHeader(props: TableHeaderProps): ReactNode;
+export { TableHeader, type TableHeaderProps };
+
+// ./table-row
+import { ComponentProps, ReactNode } from "react";
+interface TableRowProps extends ComponentProps<"tr"> {
+  readonly children: ReactNode;
+  readonly className?: string | undefined;
+}
+declare function TableRow(props: TableRowProps): ReactNode;
+export { TableRow, type TableRowProps };
 
 // ./../shared/data-attributes
 type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;

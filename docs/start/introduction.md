@@ -107,6 +107,8 @@ components and re-exports the stylesheet, the themes and the recipes of
 | [Card](../components/card.md)                          | A surface that sets one thing apart                                    |
 | [Kbd](../components/kbd.md)                            | A key of the keyboard, and `KbdGroup` for the keys of a shortcut       |
 | [QrCode](../components/qr-code.md)                     | A link to open on another device                                       |
+| [Table](../components/table.md)                        | Rows and columns of data, as a styled HTML table                       |
+| [Pagination](../components/pagination.md)              | The pages of a long list                                               |
 | [Tabs](../components/tabs.md)                          | Several views in one place, one shown at a time                        |
 
 Each component has one page, with two views:
@@ -120,8 +122,8 @@ page cannot describe what the code does not do.
 
 ## What is not in it yet
 
-- **No Pagination, Table or DatePicker.** For these, use
-  another library beside Gốm, or build on
+- **No DatePicker**, and no table that sorts, filters or selects its
+  rows. For these, use another library beside Gốm, or build on
   [Ark UI with the tokens](../guides/styling.md).
 - **No right-to-left support**, and no tests in Safari itself or on a
   real phone: the tests run in Chromium, WebKit and Firefox as

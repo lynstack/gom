@@ -21,6 +21,11 @@ const RING_HOLDERS: Readonly<Record<string, Holders>> = {
   dialogRecipe: { body: ["content"], closeTrigger: ["header", "content"] },
   fileUploadRecipe: { dropzone: ["root"] },
   menuRecipe: { item: ["content"] },
+  paginationRecipe: {
+    item: ["list", "body", "root"],
+    nextTrigger: ["body", "root"],
+    prevTrigger: ["body", "root"],
+  },
   passwordFieldRecipe: {
     input: ["root"],
     visibilityTrigger: ["input", "root"],
@@ -37,6 +42,7 @@ const RING_HOLDERS: Readonly<Record<string, Holders>> = {
   splitButtonRecipe: { actionTrigger: ["root"], trigger: ["root"] },
   statusScreenRecipe: { title: ["root"] },
   switchRecipe: { control: ["root"] },
+  tableRecipe: { root: [] },
   tabsRecipe: { content: ["root"], trigger: ["list", "root"] },
   textFieldRecipe: { input: ["root"] },
   textareaRecipe: { textarea: ["root"] },

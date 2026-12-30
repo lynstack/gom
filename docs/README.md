@@ -81,6 +81,8 @@ tokens and measurements).
 [Card](components/card.md) ·
 [Kbd](components/kbd.md) ·
 [QrCode](components/qr-code.md) ·
+[Table](components/table.md) ·
+[Pagination](components/pagination.md) ·
 [Tabs](components/tabs.md)
 
 <!-- /components -->

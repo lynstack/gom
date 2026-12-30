@@ -94,6 +94,10 @@
       "types": "./dist/menu/menu.d.ts",
       "default": "./dist/menu/menu.js"
     },
+    "./pagination": {
+      "types": "./dist/pagination/pagination.d.ts",
+      "default": "./dist/pagination/pagination.js"
+    },
     "./password-field": {
       "types": "./dist/password-field/password-field.d.ts",
       "default": "./dist/password-field/password-field.js"
@@ -157,6 +161,10 @@
     "./switch": {
       "types": "./dist/switch/switch.d.ts",
       "default": "./dist/switch/switch.js"
+    },
+    "./table": {
+      "types": "./dist/table/table.d.ts",
+      "default": "./dist/table/table.js"
     },
     "./tabs": {
       "types": "./dist/tabs/tabs.d.ts",

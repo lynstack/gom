@@ -774,7 +774,10 @@ test.describe("the components in the navigation", () => {
       "ToggleButton",
       "Toolbar",
     ]);
-    await expect(groups.last().getByRole("link")).toHaveText(["Tabs"]);
+    await expect(groups.last().getByRole("link")).toHaveText([
+      "Pagination",
+      "Tabs",
+    ]);
     // The last of one group leads to the first of the next.
     await expect(
       page

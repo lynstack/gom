@@ -108,6 +108,7 @@ is no root entry.
 | `@lynstack/gom-react/icons/<name>`      | One icon each, 53 in all, such as `AlertIcon`                                                                               |
 | `@lynstack/gom-react/kbd`               | `Kbd`, `KbdGroup`, `kbdGroupRecipe`, `kbdRecipe`                                                                            |
 | `@lynstack/gom-react/menu`              | `ContextMenu`, `Menu`, `MenuGroup`, `MenuItem`, `MenuRadioGroup`, `MenuRadioItem`, `menuRecipe`, `MenuSeparator`, `MenuSub` |
+| `@lynstack/gom-react/pagination`        | `Pagination`, `paginationRecipe`                                                                                            |
 | `@lynstack/gom-react/password-field`    | `PasswordField`, `passwordFieldRecipe`                                                                                      |
 | `@lynstack/gom-react/popover`           | `Popover`, `popoverRecipe`                                                                                                  |
 | `@lynstack/gom-react/progress-bar`      | `ProgressBar`, `progressBarRecipe`                                                                                          |
@@ -122,6 +123,7 @@ is no root entry.
 | `@lynstack/gom-react/split-button`      | `SplitButton`, `splitButtonRecipe`                                                                                          |
 | `@lynstack/gom-react/status-screen`     | `StatusScreen`, `statusScreenRecipe`                                                                                        |
 | `@lynstack/gom-react/switch`            | `Switch`, `switchRecipe`                                                                                                    |
+| `@lynstack/gom-react/table`             | `Table`, `TableBody`, `TableCell`, `TableFooter`, `TableHead`, `TableHeader`, `tableRecipe`, `TableRow`                     |
 | `@lynstack/gom-react/tabs`              | `Tab`, `TabList`, `TabPanel`, `Tabs`, `tabsRecipe`                                                                          |
 | `@lynstack/gom-react/text-field`        | `TextField`, `textFieldRecipe`                                                                                              |
 | `@lynstack/gom-react/textarea`          | `Textarea`, `textareaRecipe`                                                                                                |

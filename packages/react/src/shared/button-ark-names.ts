@@ -1,7 +1,18 @@
 import type { Names } from "./control-ark-names.ts";
 import { menuAnatomy } from "@ark-ui/react/menu";
+import { paginationAnatomy } from "@ark-ui/react/pagination";
 import { toastAnatomy } from "@ark-ui/react/toast";
 import { toggleGroupAnatomy } from "@ark-ui/react/toggle-group";
+
+/**
+ * A pagination is built on no part of Ark UI, and takes the names of its
+ * Pagination, which has none for the row, for the list of the pages, nor
+ * for the number that stands in their place where there is no room.
+ */
+const PAGINATION_NAMES: Names = {
+  ark: paginationAnatomy.keys(),
+  own: ["body", "list", "status", "total"],
+};
 
 /**
  * A split button is built on no part of Ark UI. Its parts take the names
@@ -24,4 +35,4 @@ const TOOLBAR_NAMES: Names = {
   own: [],
 };
 
-export { SPLIT_BUTTON_NAMES, TOOLBAR_NAMES };
+export { PAGINATION_NAMES, SPLIT_BUTTON_NAMES, TOOLBAR_NAMES };

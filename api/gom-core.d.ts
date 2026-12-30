@@ -247,6 +247,21 @@ interface MenuRecipeProps {
 declare const menuRecipe: SlotRecipe<MenuPart, MenuRecipeProps>;
 export { type MenuItemVariant, type MenuPart, type MenuRecipeProps, menuRecipe };
 
+// @lynstack/gom-core/pagination
+import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
+type PageSlot = number | "gap-before" | "gap-after";
+declare function pageWithin(page: number, pageCount: number): number;
+declare function pageSlots(page: number, pageCount: number): readonly PageSlot[];
+type PaginationPart = "root" | "body" | "prevTrigger" | "list" | "item" | "ellipsis" | "status" | "total" | "nextTrigger";
+type PaginationSize = "sm" | "md";
+interface PaginationRecipeProps {
+  readonly size?: PaginationSize | undefined;
+  readonly few?: boolean | undefined;
+  readonly classNames?: SlotClasses<PaginationPart> | undefined;
+}
+declare const paginationRecipe: SlotRecipe<PaginationPart, PaginationRecipeProps>;
+export { type PageSlot, type PaginationPart, type PaginationRecipeProps, type PaginationSize, pageSlots, pageWithin, paginationRecipe };
+
 // @lynstack/gom-core/password-field
 import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
 type PasswordFieldPart = "root" | "text" | "label" | "helperText" | "control" | "input" | "visibilityTrigger" | "indicator" | "errorText";
@@ -433,6 +448,21 @@ interface SwitchRecipeProps {
 }
 declare const switchRecipe: SlotRecipe<SwitchPart, SwitchRecipeProps>;
 export { type SwitchPart, type SwitchRecipeProps, switchRecipe };
+
+// @lynstack/gom-core/table
+import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
+type TablePart = "root" | "table" | "caption" | "label" | "header" | "body" | "footer" | "head" | "cell";
+type TableVariant = "plain" | "card";
+type TableSize = "sm" | "md";
+interface TableRecipeProps {
+  readonly variant?: TableVariant | undefined;
+  readonly labelHidden?: boolean | undefined;
+  readonly ofRow?: boolean | undefined;
+  readonly numeric?: boolean | undefined;
+  readonly classNames?: SlotClasses<TablePart> | undefined;
+}
+declare const tableRecipe: SlotRecipe<TablePart, TableRecipeProps>;
+export { type TablePart, type TableRecipeProps, type TableSize, type TableVariant, tableRecipe };
 
 // @lynstack/gom-core/tabs
 import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";

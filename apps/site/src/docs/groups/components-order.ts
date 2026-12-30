@@ -57,10 +57,18 @@ const COMPONENT_GROUPS: readonly ComponentGroup[] = [
     name: "Overlays",
   },
   {
-    components: ["accordion", "avatar", "badge", "card", "kbd", "qr-code"],
+    components: [
+      "accordion",
+      "avatar",
+      "badge",
+      "card",
+      "kbd",
+      "qr-code",
+      "table",
+    ],
     name: "Data display",
   },
-  { components: ["tabs"], name: "Navigation" },
+  { components: ["pagination", "tabs"], name: "Navigation" },
 ];
 
 /** Every component, in the order of the groups: what a list of them all follows. */

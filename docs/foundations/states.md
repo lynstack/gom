@@ -33,7 +33,8 @@ is around the box. On a radio group it is around the circle of the
 option that has focus, or around its card, and on a segmented control
 around the whole track: focus is on the selected segment. On a slider it
 is around the thumb, on a file upload around the area, and on an accordion around the row, or inside its
-edge where the rows are in a card. It shows for
+edge where the rows are in a card. A [table](../components/table.md) that
+scrolls has it around the whole table. It shows for
 the keyboard (`:focus-visible`), and is never removed without another
 focus indicator.
 

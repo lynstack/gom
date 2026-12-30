@@ -65,6 +65,10 @@ const DRAWERS: Readonly<Record<string, Drawer>> = {
     const { cases } = await import("@cases/menu/menu.cases.tsx");
     return drawerOf(cases);
   }),
+  pagination: dynamic(async () => {
+    const { cases } = await import("@cases/pagination/pagination.cases.tsx");
+    return drawerOf(cases);
+  }),
   "password-field": dynamic(async () => {
     const { cases } =
       await import("@cases/password-field/password-field.cases.tsx");
@@ -124,6 +128,10 @@ const DRAWERS: Readonly<Record<string, Drawer>> = {
   }),
   switch: dynamic(async () => {
     const { cases } = await import("@cases/switch/switch.cases.tsx");
+    return drawerOf(cases);
+  }),
+  table: dynamic(async () => {
+    const { cases } = await import("@cases/table/table.cases.tsx");
     return drawerOf(cases);
   }),
   tabs: dynamic(async () => {

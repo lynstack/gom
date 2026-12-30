@@ -2,6 +2,7 @@ import {
   ACCORDION_NAMES,
   AVATAR_NAMES,
   QR_CODE_NAMES,
+  TABLE_NAMES,
 } from "./display-ark-names.ts";
 import {
   BANNER_NAMES,
@@ -22,7 +23,11 @@ import {
   SLIDER_NAMES,
   SWITCH_NAMES,
 } from "./control-ark-names.ts";
-import { SPLIT_BUTTON_NAMES, TOOLBAR_NAMES } from "./button-ark-names.ts";
+import {
+  PAGINATION_NAMES,
+  SPLIT_BUTTON_NAMES,
+  TOOLBAR_NAMES,
+} from "./button-ark-names.ts";
 import type { Names } from "./control-ark-names.ts";
 import { dialogAnatomy } from "@ark-ui/react/dialog";
 import { drawerAnatomy } from "@ark-ui/react/drawer";
@@ -55,6 +60,7 @@ const ARK_NAMES: Readonly<Record<string, Names>> = {
   dialogRecipe: { ark: dialogAnatomy.keys(), own: OF_A_WINDOW },
   fileUploadRecipe: FILE_UPLOAD_NAMES,
   menuRecipe: { ark: menuAnatomy.keys(), own: [] },
+  paginationRecipe: PAGINATION_NAMES,
   passwordFieldRecipe: PASSWORD_FIELD_NAMES,
   popoverRecipe: { ark: popoverAnatomy.keys(), own: OF_A_BOX },
   progressBarRecipe: PROGRESS_BAR_NAMES,
@@ -67,6 +73,7 @@ const ARK_NAMES: Readonly<Record<string, Names>> = {
   splitButtonRecipe: SPLIT_BUTTON_NAMES,
   statusScreenRecipe: STATUS_SCREEN_NAMES,
   switchRecipe: SWITCH_NAMES,
+  tableRecipe: TABLE_NAMES,
   tabsRecipe: { ark: tabsAnatomy.keys(), own: [] },
   textFieldRecipe: FIELD_NAMES,
   textareaRecipe: FIELD_NAMES,

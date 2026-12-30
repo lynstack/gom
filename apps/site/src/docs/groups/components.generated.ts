@@ -15,6 +15,7 @@ import FileUpload from "@docs/components/file-upload.md";
 import IconButton from "@docs/components/icon-button.md";
 import Kbd from "@docs/components/kbd.md";
 import Menu from "@docs/components/menu.md";
+import Pagination from "@docs/components/pagination.md";
 import PasswordField from "@docs/components/password-field.md";
 import Popover from "@docs/components/popover.md";
 import ProgressBar from "@docs/components/progress-bar.md";
@@ -29,6 +30,7 @@ import Spinner from "@docs/components/spinner.md";
 import SplitButton from "@docs/components/split-button.md";
 import StatusScreen from "@docs/components/status-screen.md";
 import Switch from "@docs/components/switch.md";
+import Table from "@docs/components/table.md";
 import Tabs from "@docs/components/tabs.md";
 import TextField from "@docs/components/text-field.md";
 import Textarea from "@docs/components/textarea.md";
@@ -98,11 +100,15 @@ const COMPONENT_GROUPS: readonly DocGroup[] = [
       { Content: Card, slug: "components/card" },
       { Content: Kbd, slug: "components/kbd" },
       { Content: QrCode, slug: "components/qr-code" },
+      { Content: Table, slug: "components/table" },
     ],
   },
   {
     name: "Navigation",
-    pages: [{ Content: Tabs, slug: "components/tabs" }],
+    pages: [
+      { Content: Pagination, slug: "components/pagination" },
+      { Content: Tabs, slug: "components/tabs" },
+    ],
   },
 ];
 

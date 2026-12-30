@@ -85,6 +85,7 @@ One entry point for each recipe and each utility, and no root entry.
 | `@lynstack/gom-core/icon-button`       | `iconButtonRecipe`                                                   |
 | `@lynstack/gom-core/kbd`               | `kbdGroupRecipe`, `kbdRecipe`                                        |
 | `@lynstack/gom-core/menu`              | `menuRecipe`                                                         |
+| `@lynstack/gom-core/pagination`        | `pageSlots`, `pageWithin`, `paginationRecipe`                        |
 | `@lynstack/gom-core/password-field`    | `passwordFieldRecipe`                                                |
 | `@lynstack/gom-core/popover`           | `popoverRecipe`                                                      |
 | `@lynstack/gom-core/progress-bar`      | `progressBarRecipe`                                                  |
@@ -101,6 +102,7 @@ One entry point for each recipe and each utility, and no root entry.
 | `@lynstack/gom-core/split-button`      | `splitButtonRecipe`                                                  |
 | `@lynstack/gom-core/status-screen`     | `statusScreenRecipe`                                                 |
 | `@lynstack/gom-core/switch`            | `switchRecipe`                                                       |
+| `@lynstack/gom-core/table`             | `tableRecipe`                                                        |
 | `@lynstack/gom-core/tabs`              | `tabsRecipe`                                                         |
 | `@lynstack/gom-core/text-field`        | `textFieldRecipe`                                                    |
 | `@lynstack/gom-core/textarea`          | `textareaRecipe`                                                     |

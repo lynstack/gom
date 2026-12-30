@@ -79,6 +79,8 @@ const COMPONENTS: readonly (readonly [string, number, number])[] = [
   ["slider", 11, 10],
   ["accordion", 9, 9],
   ["file-upload", 24, 23],
+  ["pagination", 9, 7],
+  ["table", 9, 9],
 ];
 
 for (const [name, parts, seen] of COMPONENTS) {
