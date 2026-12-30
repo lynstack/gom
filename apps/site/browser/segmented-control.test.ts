@@ -78,6 +78,37 @@ const TRANSPARENT = "rgba(0, 0, 0, 0)";
 
 for (const [theme, scheme] of PAGES) {
   test.describe(`${theme} ${scheme}`, () => {
+    test("muted, the track is in muted with no edge that is seen, and the segment that holds is in card, edged in input, with its word in foreground", async ({
+      page,
+    }: Fixtures) => {
+      await open(page, addressOf(theme, scheme, "segmented-control/muted"));
+      const control = controlOf(page, "Layout");
+      const held = segmentOf(control.group, "List");
+      const other = segmentOf(control.group, "Grid");
+
+      await expect(control.track).toHaveCSS(
+        "background-color",
+        await colorOf(page, "muted"),
+      );
+      await expect(control.track).toHaveCSS("border-top-color", TRANSPARENT);
+      await expect(control.track).toHaveCSS("height", "40px");
+      await expect(held.item).toHaveCSS(
+        "background-color",
+        await colorOf(page, "card"),
+      );
+      await expect(held.item).toHaveCSS(
+        "color",
+        await colorOf(page, "foreground"),
+      );
+      await expect(held.item).toHaveCSS("outline-style", "solid");
+      await expect(held.item).toHaveCSS("outline-width", "1px");
+      await expect(held.item).toHaveCSS(
+        "outline-color",
+        await colorOf(page, "input"),
+      );
+      await expect(other.item).toHaveCSS("background-color", TRANSPARENT);
+    });
+
     test("the track is in card edged in input, the segment that holds has a tint of primary and its word in primary, and any other no fill and its word in muted-foreground", async ({
       page,
     }: Fixtures) => {

@@ -15,6 +15,9 @@ type SegmentedControlPart =
 /** The height of a segmented control: 32 or 40 px. On touch screens (`pointer: coarse`) each segment is at least 44 px tall. */
 type SegmentedControlSize = "sm" | "md";
 
+/** The look of a segmented control: a track with an edge and a selected segment in a tint of `primary`, or a gray track and a selected segment raised from it. */
+type SegmentedControlVariant = "outline" | "muted";
+
 /** The options of the segmented control recipe. */
 interface SegmentedControlRecipeProps {
   /**
@@ -23,6 +26,13 @@ interface SegmentedControlRecipeProps {
    * @default "md"
    */
   readonly size?: SegmentedControlSize | undefined;
+  /**
+   * The look of the control: `outline`, a track with the edge of a
+   * control, or `muted`, a gray track with no edge.
+   *
+   * @default "outline"
+   */
+  readonly variant?: SegmentedControlVariant | undefined;
   /**
    * Hides the label visually: only screen readers reach it, and it
    * takes no space.
@@ -58,8 +68,8 @@ const segmentedControlRecipe: SegmentedControlRecipe = sva({
     // A `<label>`, all of which takes the press. It shares the row by
     // the length of its words, and is never narrower than its longest
     // word: in a row that is short its words go on in a second line.
-    // The outline is its edge in forced colors, which drops its fill.
-    item: "relative flex flex-auto cursor-pointer items-center justify-center rounded-sm text-center font-medium text-muted-foreground [transition:color_150ms,background-color_150ms] not-has-checked:hover:text-foreground has-checked:bg-primary/10 has-checked:text-primary has-checked:outline-1 has-checked:-outline-offset-1 has-checked:outline-transparent has-disabled:pointer-events-none has-disabled:opacity-50 pointer-coarse:min-h-11 pointer-coarse:min-w-11",
+    // The outline is the edge of the segment that holds.
+    item: "relative flex flex-auto cursor-pointer items-center justify-center rounded-sm text-center font-medium text-muted-foreground [transition:color_150ms,background-color_150ms] not-has-checked:hover:text-foreground has-checked:outline-1 has-checked:-outline-offset-1 has-disabled:pointer-events-none has-disabled:opacity-50 pointer-coarse:min-h-11 pointer-coarse:min-w-11",
     // Hidden from the eye, and still what takes the focus and the keys.
     itemHiddenInput: "sr-only",
     // The track: the edge of a control, and the ring, since the focus
@@ -68,12 +78,12 @@ const segmentedControlRecipe: SegmentedControlRecipe = sva({
     // a line of its own, scrolls sideways in it, with no bar drawn:
     // `scrollbar-width` came to Safari in 18.2, and the pseudo-element
     // hides the bar in a WebKit before it.
-    list: "flex gap-0.5 overflow-x-auto border border-input bg-card [scrollbar-width:none] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring in-disabled:border-input/50 [&::-webkit-scrollbar]:hidden",
+    list: "flex gap-0.5 overflow-x-auto border [scrollbar-width:none] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring [&::-webkit-scrollbar]:hidden",
     // As wide as its words need, and never wider than its place: a
     // fieldset is never narrower than its content unless told so.
     root: "inline-flex max-w-full min-w-0 flex-col gap-1.5 text-sm",
   },
-  defaultVariants: { labelHidden: false, size: "md" },
+  defaultVariants: { labelHidden: false, size: "md", variant: "outline" },
   slots: [
     "root",
     "text",
@@ -99,6 +109,19 @@ const segmentedControlRecipe: SegmentedControlRecipe = sva({
         list: "rounded-md p-px",
       },
     },
+    // What tells the segment that holds: its tint and the color of its
+    // words, or its fill with an edge that is seen on it. An edge that is
+    // transparent is one that forced colors alone draws.
+    variant: {
+      muted: {
+        item: "has-checked:bg-card has-checked:text-foreground has-checked:outline-input",
+        list: "border-transparent bg-muted",
+      },
+      outline: {
+        item: "has-checked:bg-primary/10 has-checked:text-primary has-checked:outline-transparent",
+        list: "border-input bg-card in-disabled:border-input/50",
+      },
+    },
   },
 });
 
@@ -107,4 +130,5 @@ export type {
   SegmentedControlPart,
   SegmentedControlRecipeProps,
   SegmentedControlSize,
+  SegmentedControlVariant,
 };

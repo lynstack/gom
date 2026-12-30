@@ -1,12 +1,15 @@
 "use client";
 
 import type { ReactNode, Ref } from "react";
+import type {
+  SegmentedControlSize,
+  SegmentedControlVariant,
+} from "@lynstack/gom-core/segmented-control";
 import type { DataAttributes } from "#src/shared/data-attributes.ts";
 import { GroupFieldset } from "#src/shared/group-fieldset.tsx";
 import { NO_STOP } from "#src/shared/no-stop.ts";
 import { SegmentItem } from "./segment-item.tsx";
 import type { SegmentOption } from "./segment-option.ts";
-import type { SegmentedControlSize } from "@lynstack/gom-core/segmented-control";
 import { choiceTeller } from "#src/shared/radio-value.ts";
 import { dataAttributesOf } from "#src/shared/data-attributes.ts";
 import { radioReached } from "#src/shared/reached.ts";
@@ -47,6 +50,15 @@ interface SegmentedControlProps<
    * @default "md"
    */
   readonly size?: SegmentedControlSize | undefined;
+  /**
+   * The look of the control: `outline`, a track with a border and a
+   * selected segment in a tint of `primary`, or `muted`, a gray track
+   * and a selected segment in the color of a card, for a control beside
+   * bordered fields and buttons.
+   *
+   * @default "outline"
+   */
+  readonly variant?: SegmentedControlVariant | undefined;
   /**
    * The name the selected value is submitted under in a form. Without
    * one, the control uses a generated name, which a natively submitted
@@ -93,6 +105,7 @@ function SegmentedControl<Value extends string>(
     classNames: { root: props.className },
     labelHidden: props.labelHidden,
     size: props.size,
+    variant: props.variant,
   });
 
   return (

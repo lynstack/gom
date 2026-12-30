@@ -15,6 +15,13 @@ function classesOf(
   return segmentedControlRecipe({ size })[part].split(" ");
 }
 
+/** The classes of `one` that `other` has not. */
+function only(one: string, other: string): readonly string[] {
+  return one
+    .split(" ")
+    .filter((name: string) => !other.split(" ").includes(name));
+}
+
 const SIZES = ["sm", "md"] as const;
 
 describe("the recipe of a segmented control", () => {
@@ -142,6 +149,27 @@ describe("the recipe of a segmented control", () => {
         "has-checked:outline-transparent",
       ]),
     );
+  });
+
+  it("muted, draws the track in muted with an edge that only forced colors draws, and the segment that holds in card with an edge that is seen", () => {
+    const outline = segmentedControlRecipe({ variant: "outline" });
+    const muted = segmentedControlRecipe({ variant: "muted" });
+
+    expect(segmentedControlRecipe()).toStrictEqual(outline);
+    expect(only(muted.list, outline.list)).toStrictEqual([
+      "border-transparent",
+      "bg-muted",
+    ]);
+    expect(only(muted.item, outline.item)).toStrictEqual([
+      "has-checked:bg-card",
+      "has-checked:text-foreground",
+      "has-checked:outline-input",
+    ]);
+    expect({
+      ...muted,
+      item: outline.item,
+      list: outline.list,
+    }).toStrictEqual(outline);
   });
 
   it("lets each segment take the room its words need, and never less than its longest word, so that no word is cut or broken", () => {

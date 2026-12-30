@@ -8,4 +8,7 @@ export { SegmentedControl } from "./segmented-control.tsx";
 export type { SegmentedControlProps } from "./segmented-control.tsx";
 export type { SegmentOption } from "./segment-option.ts";
 export { segmentedControlRecipe } from "@lynstack/gom-core/segmented-control";
-export type { SegmentedControlSize } from "@lynstack/gom-core/segmented-control";
+export type {
+  SegmentedControlSize,
+  SegmentedControlVariant,
+} from "@lynstack/gom-core/segmented-control";

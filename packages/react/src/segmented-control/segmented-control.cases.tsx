@@ -3,6 +3,7 @@
 import type {
   SegmentOption,
   SegmentedControlSize,
+  SegmentedControlVariant,
 } from "@lynstack/gom-react/segmented-control";
 import { caseOf, exampleOf } from "#src/shared/cases.ts";
 import type { Cases } from "#src/shared/cases.ts";
@@ -11,6 +12,7 @@ import { SegmentedControl } from "@lynstack/gom-react/segmented-control";
 import { SegmentedControlFullWidth } from "./examples/full-width.tsx";
 import { SegmentedControlInAToolbar } from "./examples/in-a-toolbar.tsx";
 import { SegmentedControlLongWords } from "./examples/long-words.tsx";
+import { SegmentedControlMuted } from "./examples/muted.tsx";
 import { SegmentedControlTheme } from "./examples/theme.tsx";
 import { SegmentedControlWithIcons } from "./examples/with-icons.tsx";
 import { useState } from "react";
@@ -24,6 +26,7 @@ function Held(props: {
   readonly name?: string;
   readonly options: readonly SegmentOption[];
   readonly size?: SegmentedControlSize;
+  readonly variant?: SegmentedControlVariant;
 }): ReactNode {
   const [value, setValue] = useState(props.holds);
   return (
@@ -36,6 +39,7 @@ function Held(props: {
       options={props.options}
       size={props.size}
       value={value}
+      variant={props.variant}
     />
   );
 }
@@ -60,6 +64,27 @@ const cases: Cases = [
   caseOf(
     "small",
     <Held holds="toi" label="Giao diện" options={LOOKS} size="sm" />,
+  ),
+  exampleOf("muted", <SegmentedControlMuted />),
+  caseOf(
+    "muted-small",
+    <Held
+      holds="toi"
+      label="Giao diện"
+      options={LOOKS}
+      size="sm"
+      variant="muted"
+    />,
+  ),
+  caseOf(
+    "muted-disabled",
+    <Held
+      disabled
+      holds="toi"
+      label="Giao diện đã khóa"
+      options={LOOKS}
+      variant="muted"
+    />,
   ),
   exampleOf("in-a-toolbar", <SegmentedControlInAToolbar />),
   exampleOf("full-width", <SegmentedControlFullWidth />),

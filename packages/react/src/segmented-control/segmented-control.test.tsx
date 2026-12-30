@@ -1,8 +1,11 @@
 import type { ReactNode, Ref } from "react";
+import type {
+  SegmentedControlSize,
+  SegmentedControlVariant,
+} from "./segmented-control.entry.ts";
 import { createRef, useState } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, within } from "@testing-library/react";
-import type { SegmentedControlSize } from "./segmented-control.entry.ts";
 import { setupUser } from "@gom/vitest-config/user";
 
 import {
@@ -128,9 +131,13 @@ describe(SegmentedControl, () => {
     );
   });
 
-  it.each<SegmentedControlSize>(["sm", "md"])(
-    "at %s, wears exactly the classes of its recipe on each part, and the app's own on the group",
-    (size: SegmentedControlSize) => {
+  it.each<[SegmentedControlSize, SegmentedControlVariant]>([
+    ["sm", "outline"],
+    ["md", "outline"],
+    ["md", "muted"],
+  ])(
+    "at %s, %s, wears exactly the classes of its recipe on each part, and the app's own on the group",
+    (size: SegmentedControlSize, variant: SegmentedControlVariant) => {
       render(
         <SegmentedControl
           className="w-full"
@@ -139,6 +146,7 @@ describe(SegmentedControl, () => {
           options={LOOKS}
           size={size}
           value="toi"
+          variant={variant}
         />,
       );
       const input = radio("Tối");
@@ -153,9 +161,15 @@ describe(SegmentedControl, () => {
         root: screen.getByRole("radiogroup").className,
         text: label.parentElement?.className,
       }).toStrictEqual(
-        segmentedControlRecipe({ classNames: { root: "w-full" }, size }),
+        segmentedControlRecipe({
+          classNames: { root: "w-full" },
+          size,
+          variant,
+        }),
       );
-      expect(unnamedParts(segmentedControlRecipe({ size }))).toStrictEqual([]);
+      expect(
+        unnamedParts(segmentedControlRecipe({ size, variant })),
+      ).toStrictEqual([]);
     },
   );
 

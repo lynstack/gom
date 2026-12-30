@@ -1,11 +1,14 @@
 "use client";
 
+import type {
+  SegmentedControlSize,
+  SegmentedControlVariant,
+} from "@lynstack/gom-react/segmented-control";
 import { Playground } from "@/playground/playground.tsx";
 import type { PlaygroundProps } from "@/playground/control.ts";
 import type { PreviewProps } from "@/playground/playground.tsx";
 import type { ReactNode } from "react";
 import { SegmentedControl } from "@lynstack/gom-react/segmented-control";
-import type { SegmentedControlSize } from "@lynstack/gom-react/segmented-control";
 
 /** The props of a segmented control that its playground sets. `value` is set by the control itself. */
 type Shown = Readonly<{
@@ -14,6 +17,7 @@ type Shown = Readonly<{
   labelHidden: boolean;
   size: SegmentedControlSize;
   value: string;
+  variant: SegmentedControlVariant;
 }>;
 
 const OPENS: Shown = {
@@ -22,6 +26,7 @@ const OPENS: Shown = {
   labelHidden: false,
   size: "md",
   value: "normal",
+  variant: "outline",
 };
 
 const OPTIONS = [
@@ -31,7 +36,7 @@ const OPTIONS = [
 ];
 
 function preview(props: PreviewProps<Shown>): ReactNode {
-  const { disabled, label, labelHidden, size, value } = props.shown;
+  const { disabled, label, labelHidden, size, value, variant } = props.shown;
   return (
     <SegmentedControl
       disabled={disabled}
@@ -43,6 +48,7 @@ function preview(props: PreviewProps<Shown>): ReactNode {
       options={OPTIONS}
       size={size}
       value={value}
+      variant={variant}
     />
   );
 }

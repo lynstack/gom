@@ -220,14 +220,16 @@ export { type Scroller, scrollsUnreached, tabStopsOf };
 import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
 type SegmentedControlPart = "root" | "text" | "label" | "list" | "item" | "itemHiddenInput" | "itemText";
 type SegmentedControlSize = "sm" | "md";
+type SegmentedControlVariant = "outline" | "muted";
 interface SegmentedControlRecipeProps {
   readonly size?: SegmentedControlSize | undefined;
+  readonly variant?: SegmentedControlVariant | undefined;
   readonly labelHidden?: boolean | undefined;
   readonly classNames?: SlotClasses<SegmentedControlPart> | undefined;
 }
 type SegmentedControlRecipe = SlotRecipe<SegmentedControlPart, SegmentedControlRecipeProps>;
 declare const segmentedControlRecipe: SegmentedControlRecipe;
-export { type SegmentedControlPart, type SegmentedControlRecipeProps, type SegmentedControlSize, segmentedControlRecipe };
+export { type SegmentedControlPart, type SegmentedControlRecipeProps, type SegmentedControlSize, type SegmentedControlVariant, segmentedControlRecipe };
 
 // @lynstack/gom-core/select
 import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";

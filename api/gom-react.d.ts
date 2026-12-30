@@ -574,14 +574,14 @@ export type { DataAttributes };
 // @lynstack/gom-react/segmented-control
 import { SegmentedControl, SegmentedControlProps } from "./segmented-control.js";
 import { SegmentOption } from "./segment-option.js";
-import { SegmentedControlSize, segmentedControlRecipe } from "@lynstack/gom-core/segmented-control";
-export { type SegmentOption, SegmentedControl, type SegmentedControlProps, type SegmentedControlSize, segmentedControlRecipe };
+import { SegmentedControlSize, SegmentedControlVariant, segmentedControlRecipe } from "@lynstack/gom-core/segmented-control";
+export { type SegmentOption, SegmentedControl, type SegmentedControlProps, type SegmentedControlSize, type SegmentedControlVariant, segmentedControlRecipe };
 
 // ./segmented-control
 import { ReactNode, Ref } from "react";
+import { SegmentedControlSize, SegmentedControlVariant } from "@lynstack/gom-core/segmented-control";
 import { DataAttributes } from "../shared/data-attributes.js";
 import { SegmentOption } from "./segment-option.js";
-import { SegmentedControlSize } from "@lynstack/gom-core/segmented-control";
 interface SegmentedControlProps<Value extends string = string> extends DataAttributes {
   readonly label: ReactNode;
   readonly labelHidden?: boolean | undefined;
@@ -589,6 +589,7 @@ interface SegmentedControlProps<Value extends string = string> extends DataAttri
   readonly onValueChange: (value: Value) => void;
   readonly options: readonly SegmentOption<Value>[];
   readonly size?: SegmentedControlSize | undefined;
+  readonly variant?: SegmentedControlVariant | undefined;
   readonly name?: string | undefined;
   readonly disabled?: boolean | undefined;
   readonly className?: string | undefined;
