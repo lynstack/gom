@@ -42,9 +42,11 @@ async function stillOn(page: Page): Promise<readonly string[]> {
  * its name and its size. What a finger presses of a switch is its row,
  * the label that holds it, of a radio button its line or its card, the
  * label that holds it too, of a file input the area, the label that
- * holds it, and of a field its input, whatever is typed in it. A file
- * input that is `hidden` is pressed by a button, which is read as one.
- * Playwright gives a file input the role of a button.
+ * holds it, and of a field its input, whatever is typed in it. Of a
+ * combobox it is the box around its input, which hands on a press beside
+ * it. A button whose `::after` reaches past it takes a press there too. A
+ * file input that is `hidden` is pressed by a button, which is read as
+ * one. Playwright gives a file input the role of a button.
  */
 async function smallIn(page: Page, cases: string): Promise<readonly string[]> {
   const frames = page.locator(cases);
@@ -58,22 +60,43 @@ async function smallIn(page: Page, cases: string): Promise<readonly string[]> {
     .or(frames.locator("input[type='file']:not([hidden], label *)"))
     .or(
       frames.locator(
-        "input:not([type='checkbox'], [type='radio'], [type='file'])",
+        "input:not([type='checkbox'], [type='radio'], [type='file'], [type='hidden'], [role='combobox'])",
       ),
     )
+    .or(frames.locator("[data-part='control']:has(input[role='combobox'])"))
     .evaluateAll((controls: readonly Element[]) =>
       controls
-        .map((control: Element) => ({
-          box: control.getBoundingClientRect(),
-          name: `${control.tagName.toLowerCase()} ${control.textContent}`,
-        }))
+        .map((control: Element) => {
+          const box = control.getBoundingClientRect();
+          const after = getComputedStyle(control, "::after");
+          // It has a size in px only where it is drawn.
+          const reaches = after.position === "absolute";
+          const [width, height] = reaches
+            ? [
+                Number(after.width.replace("px", "")),
+                Number(after.height.replace("px", "")),
+              ]
+            : [0, 0];
+          return {
+            height: Math.max(box.height, height),
+            name: `${control.tagName.toLowerCase()} ${control.textContent}`,
+            width: Math.max(box.width, width),
+          };
+        })
         .filter(
-          ({ box }: { readonly box: DOMRect }) =>
-            box.width < 44 || box.height < 44,
+          ({ height, width }: Readonly<Record<"height" | "width", number>>) =>
+            width < 44 || height < 44,
         )
         .map(
-          ({ box, name }: { readonly box: DOMRect; readonly name: string }) =>
-            `${name}: ${box.width} by ${box.height}`,
+          ({
+            height,
+            name,
+            width,
+          }: {
+            readonly height: number;
+            readonly name: string;
+            readonly width: number;
+          }) => `${name}: ${width} by ${height}`,
         ),
     );
   return small;

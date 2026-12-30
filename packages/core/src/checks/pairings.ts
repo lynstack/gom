@@ -103,7 +103,7 @@ const PAIRINGS: readonly Pairing[] = [
   {
     drawn: "muted-foreground",
     least: TEXT,
-    on: plain([...SURFACES, "muted", "accent"]),
+    on: plain([...SURFACES, "muted", "accent", "secondary"]),
   },
   ...["card", "popover", "secondary", "accent"].map((fill: string) =>
     filled(fill),
@@ -130,11 +130,12 @@ const PAIRINGS: readonly Pairing[] = [
     on: plain(SURFACES),
   })),
   // The ring where a recipe draws it on a fill: around the button that
-  // closes a banner, and inside the item of a menu that the keys are on.
+  // closes a banner, inside the item of a menu that the keys are on, and
+  // inside the button that removes a chip.
   {
     drawn: "ring",
     least: EDGE,
-    on: plain(["success", "warning", "muted", "accent"]),
+    on: plain(["success", "warning", "muted", "accent", "secondary"]),
   },
   { drawn: "ring", least: EDGE, on: tinted("destructive", UNDER_TEXT) },
   { drawn: "success-foreground", least: EDGE, on: plain(["card", "popover"]) },

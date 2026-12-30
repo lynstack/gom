@@ -103,6 +103,17 @@ declare function sameColor(one: string, other: string): boolean;
 declare function contrast(one: string, other: string): number;
 export { alphaOf, contrast, inSrgbGamut, isColor, over, sameColor };
 
+// @lynstack/gom-core/combobox
+import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
+type ComboboxPart = "root" | "text" | "label" | "helperText" | "control" | "inputArea" | "chipGroup" | "chip" | "chipText" | "chipDeleteTrigger" | "chipDeleteIcon" | "input" | "actions" | "clearTrigger" | "clearIcon" | "trigger" | "indicator" | "positioner" | "content" | "itemGroup" | "itemGroupLabel" | "item" | "itemIcon" | "itemContent" | "itemText" | "itemMatch" | "itemDescription" | "itemIndicator" | "empty" | "errorText";
+interface ComboboxRecipeProps {
+  readonly labelHidden?: boolean | undefined;
+  readonly multiple?: boolean | undefined;
+  readonly classNames?: SlotClasses<ComboboxPart> | undefined;
+}
+declare const comboboxRecipe: SlotRecipe<ComboboxPart, ComboboxRecipeProps>;
+export { type ComboboxPart, type ComboboxRecipeProps, comboboxRecipe };
+
 // @lynstack/gom-core/dialog
 import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
 type DialogPart = "backdrop" | "positioner" | "content" | "header" | "heading" | "title" | "description" | "closeTrigger" | "icon" | "body" | "footer";

@@ -112,18 +112,18 @@ it a class. `size-3.5` is
 14 px, `size-4` is 16 px, `size-5` is 20 px and `size-6` is 24 px. These
 sizes fit each component.
 
-| Where                                   | Icon size                                                          |
-| --------------------------------------- | ------------------------------------------------------------------ |
-| `Button`, beside its text               | 14 px in `xs`, 16 px in the other sizes                            |
-| `IconButton`                            | 14 px in `xs`, 16 px in `sm` and `compact`, 20 px in `md` and `lg` |
-| `ToggleButton`, `icon` beside its label | 14 px in `xs`, 16 px in the other sizes                            |
-| `ToggleButton` with `labelHidden`       | 14 px in `xs`, 16 px in `sm` and `compact`, 20 px in `md`          |
-| `SplitButton`, beside its text          | 16 px                                                              |
-| `SegmentedControl`, an option's `icon`  | 16 px                                                              |
-| `Select`, an option's `icon`            | 16 px                                                              |
-| `Tab`, beside its text                  | 16 px                                                              |
-| `Banner`, `icon`                        | 20 px                                                              |
-| `StatusScreen`, `icon`                  | 24 px                                                              |
+| Where                                    | Icon size                                                          |
+| ---------------------------------------- | ------------------------------------------------------------------ |
+| `Button`, beside its text                | 14 px in `xs`, 16 px in the other sizes                            |
+| `IconButton`                             | 14 px in `xs`, 16 px in `sm` and `compact`, 20 px in `md` and `lg` |
+| `ToggleButton`, `icon` beside its label  | 14 px in `xs`, 16 px in the other sizes                            |
+| `ToggleButton` with `labelHidden`        | 14 px in `xs`, 16 px in `sm` and `compact`, 20 px in `md`          |
+| `SplitButton`, beside its text           | 16 px                                                              |
+| `SegmentedControl`, an option's `icon`   | 16 px                                                              |
+| `Select`, `Combobox`, an option's `icon` | 16 px                                                              |
+| `Tab`, beside its text                   | 16 px                                                              |
+| `Banner`, `icon`                         | 20 px                                                              |
+| `StatusScreen`, `icon`                   | 24 px                                                              |
 
 Beside text, add `shrink-0` so that a long label does not squeeze the
 icon.
@@ -140,7 +140,7 @@ says the same thing. Every icon of the set is hidden from screen readers
 (`aria-hidden="true"`), and takes no name.
 
 - **Beside text** (`Button`, `SplitButton`, `Tab`, `MenuItem`, an option
-  of a `SegmentedControl` or of a `Select`, the `icon` of a
+  of a `SegmentedControl`, a `Select` or a `Combobox`, the `icon` of a
   `ToggleButton`): the text says what the icon shows.
 - **Alone** (`IconButton`, a `ToggleButton` with `labelHidden`): the
   required `label` names the button and shows in a tooltip.

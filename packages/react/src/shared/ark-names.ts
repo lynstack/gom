@@ -12,6 +12,7 @@ import {
 import {
   CHECKBOX_GROUP_NAMES,
   CHECKBOX_NAMES,
+  COMBOBOX_NAMES,
   FIELD_NAMES,
   FILE_UPLOAD_NAMES,
   PASSWORD_FIELD_NAMES,
@@ -50,6 +51,7 @@ const ARK_NAMES: Readonly<Record<string, Names>> = {
   bannerRecipe: BANNER_NAMES,
   checkboxGroupRecipe: CHECKBOX_GROUP_NAMES,
   checkboxRecipe: CHECKBOX_NAMES,
+  comboboxRecipe: COMBOBOX_NAMES,
   dialogRecipe: { ark: dialogAnatomy.keys(), own: OF_A_WINDOW },
   fileUploadRecipe: FILE_UPLOAD_NAMES,
   menuRecipe: { ark: menuAnatomy.keys(), own: [] },

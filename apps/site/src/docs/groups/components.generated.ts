@@ -9,6 +9,7 @@ import Banner from "@docs/components/banner.md";
 import Button from "@docs/components/button.md";
 import Card from "@docs/components/card.md";
 import Checkbox from "@docs/components/checkbox.md";
+import Combobox from "@docs/components/combobox.md";
 import Dialog from "@docs/components/dialog.md";
 import FileUpload from "@docs/components/file-upload.md";
 import IconButton from "@docs/components/icon-button.md";
@@ -60,6 +61,7 @@ const COMPONENT_GROUPS: readonly DocGroup[] = [
       { Content: Checkbox, slug: "components/checkbox" },
       { Content: RadioGroup, slug: "components/radio-group" },
       { Content: Select, slug: "components/select" },
+      { Content: Combobox, slug: "components/combobox" },
       { Content: SegmentedControl, slug: "components/segmented-control" },
       { Content: Switch, slug: "components/switch" },
       { Content: Slider, slug: "components/slider" },

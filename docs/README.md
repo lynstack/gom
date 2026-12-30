@@ -59,6 +59,7 @@ tokens and measurements).
 [Checkbox](components/checkbox.md) ·
 [RadioGroup](components/radio-group.md) ·
 [Select](components/select.md) ·
+[Combobox](components/combobox.md) ·
 [SegmentedControl](components/segmented-control.md) ·
 [Switch](components/switch.md) ·
 [Slider](components/slider.md) ·

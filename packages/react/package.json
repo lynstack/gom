@@ -58,6 +58,10 @@
       "types": "./dist/checkbox/checkbox.entry.d.ts",
       "default": "./dist/checkbox/checkbox.entry.js"
     },
+    "./combobox": {
+      "types": "./dist/combobox/combobox.entry.d.ts",
+      "default": "./dist/combobox/combobox.entry.js"
+    },
     "./dialog": {
       "types": "./dist/dialog/dialog.entry.d.ts",
       "default": "./dist/dialog/dialog.entry.js"

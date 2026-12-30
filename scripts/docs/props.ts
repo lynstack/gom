@@ -50,11 +50,13 @@ function partsOf(text: string, separator: string): readonly string[] {
 /**
  * The interface whose props `type name` of `source` takes, where it is
  * one with a rule added, `type name = Base & Rule`: the first it names.
+ * Either may be generic, `type name<Value> = Base<Value> & Rule<Value>`.
  */
 function baseOf(source: string, name: string): string | undefined {
-  return new RegExp(String.raw`\btype ${name} =\s*(?<base>\w+)\s*&`, "u").exec(
-    source,
-  )?.groups?.["base"];
+  return new RegExp(
+    String.raw`\btype ${name}(?:<[^>]*>)? =\s*(?<base>\w+)(?:<[^>]*>)?\s*&`,
+    "u",
+  ).exec(source)?.groups?.["base"];
 }
 
 /**

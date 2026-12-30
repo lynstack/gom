@@ -85,6 +85,7 @@ components and re-exports the stylesheet, the themes and the recipes of
 | [Checkbox](../components/checkbox.md)                  | One choice, on or off, and `CheckboxGroup` for several                 |
 | [RadioGroup](../components/radio-group.md)             | One choice of a few, as a list or as cards                             |
 | [Select](../components/select.md)                      | One choice of a list too long to keep visible, behind a trigger        |
+| [Combobox](../components/combobox.md)                  | One choice, or several, of a long list, found by typing                |
 | [SegmentedControl](../components/segmented-control.md) | One choice of a few short ones, in a row                               |
 | [Switch](../components/switch.md)                      | A setting that applies at once                                         |
 | [Slider](../components/slider.md)                      | A number from a range, picked by feel: a speed, a volume               |
@@ -119,7 +120,7 @@ page cannot describe what the code does not do.
 
 ## What is not in it yet
 
-- **No Combobox, Pagination, Table or DatePicker.** For these, use
+- **No Pagination, Table or DatePicker.** For these, use
   another library beside Gốm, or build on
   [Ark UI with the tokens](../guides/styling.md).
 - **No right-to-left support**, and no tests in Safari itself or on a

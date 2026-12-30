@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { SpecimenCombobox } from "@/specimens/specimen-combobox.tsx";
 import { SpecimenDialog } from "@/specimens/specimen-dialog.tsx";
 import { SpecimenMenu } from "@/specimens/specimen-menu.tsx";
 import { SpecimenPopover } from "@/specimens/specimen-popover.tsx";
@@ -13,6 +14,7 @@ import { SpecimenTooltip } from "@/specimens/specimen-tooltip.tsx";
  * moment, so its anatomy draws it from its recipe, in its frame.
  */
 const SPECIMENS: Readonly<Record<string, () => ReactNode>> = {
+  combobox: () => <SpecimenCombobox />,
   dialog: () => <SpecimenDialog />,
   menu: () => <SpecimenMenu />,
   popover: () => <SpecimenPopover />,

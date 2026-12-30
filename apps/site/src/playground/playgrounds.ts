@@ -33,6 +33,10 @@ const PLAYGROUNDS: Readonly<Record<string, ComponentType<PlaygroundProps>>> = {
     const loaded = await import("@/playground/definitions/checkbox.tsx");
     return loaded.CheckboxPlayground;
   }),
+  combobox: dynamic(async () => {
+    const loaded = await import("@/playground/definitions/combobox.tsx");
+    return loaded.ComboboxPlayground;
+  }),
   dialog: dynamic(async () => {
     const loaded = await import("@/playground/definitions/dialog.tsx");
     return loaded.DialogPlayground;

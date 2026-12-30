@@ -76,6 +76,7 @@ a form library asks for.
 [Checkbox](../components/checkbox.md), `CheckboxGroup`,
 [RadioGroup](../components/radio-group.md),
 [Select](../components/select.md),
+[Combobox](../components/combobox.md),
 [SegmentedControl](../components/segmented-control.md),
 [Switch](../components/switch.md) and
 [Slider](../components/slider.md) are controlled only: you pass
@@ -91,18 +92,19 @@ app sends.
 A control submits under its `name`, as the native element it is built
 on does. A disabled control submits nothing.
 
-| Control            | Submits under `name`                                                                                 |
-| ------------------ | ---------------------------------------------------------------------------------------------------- |
-| `TextField`        | Its text                                                                                             |
-| `PasswordField`    | Its text, shown or hidden                                                                            |
-| `Textarea`         | Its text                                                                                             |
-| `Checkbox`         | `on` while it is checked. Nothing while it is unchecked or indeterminate                             |
-| `CheckboxGroup`    | One entry for each checked option, with the option's `value`: read them with `formData.getAll(name)` |
-| `RadioGroup`       | The `value` of the selected option. Nothing while none is selected                                   |
-| `Select`           | The `value` of the selected option. Nothing while none is selected, and nothing with no `name`       |
-| `SegmentedControl` | The `value` of the selected segment                                                                  |
-| `Switch`           | `on` while it is on. Nothing while it is off                                                         |
-| `Slider`           | Its number                                                                                           |
+| Control            | Submits under `name`                                                                                                       |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------- |
+| `TextField`        | Its text                                                                                                                   |
+| `PasswordField`    | Its text, shown or hidden                                                                                                  |
+| `Textarea`         | Its text                                                                                                                   |
+| `Checkbox`         | `on` while it is checked. Nothing while it is unchecked or indeterminate                                                   |
+| `CheckboxGroup`    | One entry for each checked option, with the option's `value`: read them with `formData.getAll(name)`                       |
+| `RadioGroup`       | The `value` of the selected option. Nothing while none is selected                                                         |
+| `Combobox`         | The `value` of the selected option, never the typed text. A `MultiCombobox` submits each of its values under the same name |
+| `Select`           | The `value` of the selected option. Nothing while none is selected, and nothing with no `name`                             |
+| `SegmentedControl` | The `value` of the selected segment                                                                                        |
+| `Switch`           | `on` while it is on. Nothing while it is off                                                                               |
+| `Slider`           | Its number                                                                                                                 |
 
 `RadioGroup` and `SegmentedControl` are groups of native radio buttons,
 which need a name to act as one group. With no `name` they use a
@@ -187,7 +189,7 @@ form needs it.
 
 `TextField` and `Textarea` take it as the native attribute, with
 `pattern`, `minLength` and the others. `Checkbox`, `CheckboxGroup` (one
-option at least), `RadioGroup` and `Select` take `required` too. With a
+option at least), `RadioGroup`, `Select` and `Combobox` take `required` too. With a
 `Select` the browser moves focus to its trigger. `Switch`,
 `SegmentedControl` and `Slider` do not: a switch is valid on or off, a
 segmented control always has a selection, and a slider a value.
@@ -420,10 +422,10 @@ not install React Hook Form.
 
 ## Limitations
 
-- `Checkbox`, `CheckboxGroup`, `RadioGroup`, `Select`,
+- `Checkbox`, `CheckboxGroup`, `RadioGroup`, `Select`, `Combobox`,
   `SegmentedControl`, `Switch` and `Slider` have no uncontrolled mode (`defaultChecked`, `defaultValue`).
 - There is no `Form` or `Fieldset` component, and no built-in validation
   beyond the browser's.
-- There is no Combobox or date picker component yet. A
+- There is no date picker component yet. A
   `TextField` with `type="date"` or `type="time"` uses the browser's own
   picker.

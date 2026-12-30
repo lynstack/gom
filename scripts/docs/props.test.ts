@@ -57,6 +57,12 @@ interface Marked extends DataAttributes, Record<Size, string> {
 }
 
 type MarkedAndRuled = Marked & ({ readonly id: "a" } | { readonly id?: "b" });
+
+interface Held<Value extends string = string> extends DataAttributes {
+  readonly value: Value;
+}
+
+type HeldAndRuled<Value extends string = string> = Held<Value> & Rule<Value>;
 `;
 
 const props = propsIn(
@@ -174,6 +180,16 @@ test("an interface extends each type it names, without what the type is given, a
     "DataAttributes",
     "Record",
   ]);
+});
+
+test("a generic type that adds a rule to a generic interface has the props of that one, and extends what it extends", () => {
+  assert.deepEqual(
+    propsIn(interfaceBody(SOURCE, "HeldAndRuled") ?? "", unionsIn(SOURCE)).map(
+      (prop) => prop.name,
+    ),
+    ["value"],
+  );
+  assert.deepEqual(extendedBy(SOURCE, "HeldAndRuled"), ["DataAttributes"]);
 });
 
 test("an interface that extends nothing, and one that a source does not declare, extend no type", () => {

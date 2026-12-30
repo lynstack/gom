@@ -62,6 +62,10 @@
       "types": "./dist/color/color.d.ts",
       "default": "./dist/color/color.js"
     },
+    "./combobox": {
+      "types": "./dist/combobox/combobox.d.ts",
+      "default": "./dist/combobox/combobox.js"
+    },
     "./dialog": {
       "types": "./dist/dialog/dialog.d.ts",
       "default": "./dist/dialog/dialog.js"

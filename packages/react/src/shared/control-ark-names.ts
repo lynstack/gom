@@ -1,4 +1,5 @@
 import { checkboxAnatomy } from "@ark-ui/react/checkbox";
+import { comboboxAnatomy } from "@ark-ui/react/combobox";
 import { fieldAnatomy } from "@ark-ui/react/field";
 import { fileUploadAnatomy } from "@ark-ui/react/file-upload";
 import { passwordInputAnatomy } from "@ark-ui/react/password-input";
@@ -54,6 +55,25 @@ const CHECKBOX_GROUP_NAMES: Names = {
 const CHECKBOX_NAMES: Names = {
   ark: [...checkboxAnatomy.keys(), ...WORDS_OF_A_FIELD, HIDDEN_INPUT],
   own: OF_THE_WORDS,
+};
+/** Ark UI has no name for a chip and for what a combobox holds of it, nor for what is marked in an option. */
+const COMBOBOX_NAMES: Names = {
+  ark: [...comboboxAnatomy.keys(), ...WORDS_OF_A_FIELD],
+  own: [
+    ...OF_THE_WORDS,
+    ...OF_A_CHOICE,
+    "inputArea",
+    "chipGroup",
+    "chip",
+    "chipText",
+    "chipDeleteTrigger",
+    "chipDeleteIcon",
+    "actions",
+    "clearIcon",
+    "indicator",
+    "itemIcon",
+    "itemMatch",
+  ],
 };
 const FIELD_NAMES: Names = { ark: fieldAnatomy.keys(), own: OF_THE_WORDS };
 /**
@@ -114,6 +134,7 @@ const SWITCH_NAMES: Names = {
 export {
   CHECKBOX_GROUP_NAMES,
   CHECKBOX_NAMES,
+  COMBOBOX_NAMES,
   FIELD_NAMES,
   FILE_UPLOAD_NAMES,
   PASSWORD_FIELD_NAMES,

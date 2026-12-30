@@ -198,10 +198,8 @@ import { Select } from "@lynstack/gom-react/select";
   [CheckboxGroup](checkbox.md). A select has one value.
 - For one setting that is on or off, use a [Switch](switch.md).
 - For more than about fifteen options, such as every country or every
-  time zone, the user needs a field that filters the list as they type
-  (a combobox). Gốm has no such component yet. A select still works
-  there: the list scrolls, and a typed letter moves to the option that
-  starts with it.
+  time zone, use a [Combobox](combobox.md): the user finds an option by
+  typing a part of its name.
 - For the navigation of a site, use links in a `<nav>`.
 
 ### Do and don't
@@ -755,9 +753,10 @@ every component, and what is not.
 ### Limitations
 
 - **One value.** A select has no multiple selection. For several
-  options, use a [CheckboxGroup](checkbox.md).
-- **No search.** The list has no field that filters it. A typed letter
-  moves to the option whose label starts with it.
+  options, use a [CheckboxGroup](checkbox.md), or a
+  [MultiCombobox](combobox.md#several-values) for a long list.
+- **No search.** A typed letter moves to the option whose label starts
+  with it. For a list to search in, use a [Combobox](combobox.md).
 - **Controlled only.** There is no `defaultValue`, and no `open`: the
   list opens and closes itself.
 - **No way back to "nothing selected".** There is no clear button, and

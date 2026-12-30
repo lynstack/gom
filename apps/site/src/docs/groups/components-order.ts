@@ -33,6 +33,7 @@ const COMPONENT_GROUPS: readonly ComponentGroup[] = [
       "checkbox",
       "radio-group",
       "select",
+      "combobox",
       "segmented-control",
       "switch",
       "slider",

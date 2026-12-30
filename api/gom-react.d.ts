@@ -230,6 +230,93 @@ export type { CheckboxOption };
 type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
 export type { DataAttributes };
 
+// @lynstack/gom-react/combobox
+import { Combobox, ComboboxProps } from "./combobox.js";
+import { MultiCombobox, MultiComboboxProps } from "./multi-combobox.js";
+import { ComboboxCreate, ComboboxOption, ComboboxOptionGroup } from "./combobox-option.js";
+import { comboboxRecipe } from "@lynstack/gom-core/combobox";
+export { Combobox, type ComboboxCreate, type ComboboxOption, type ComboboxOptionGroup, type ComboboxProps, MultiCombobox, type MultiComboboxProps, comboboxRecipe };
+
+// ./combobox
+import { ComboboxSharedProps } from "./combobox-props.js";
+import { ReactNode } from "react";
+interface ComboboxBaseProps<Value extends string = string> extends ComboboxSharedProps<Value> {
+  readonly value: Value | undefined;
+  readonly onValueChange: (value: Value) => void;
+}
+type ComboboxClearProps<Value extends string> = {
+  readonly clearLabel: string;
+  readonly onValueChange: (value: Value | undefined) => void;
+} | {
+  readonly clearLabel?: undefined;
+};
+type ComboboxProps<Value extends string = string> = ComboboxBaseProps<Value> & ComboboxClearProps<Value>;
+declare function Combobox<Value extends string>(props: ComboboxProps<Value>): ReactNode;
+export { Combobox, type ComboboxProps };
+
+// ./multi-combobox
+import { Dispatch, ReactNode } from "react";
+import { ComboboxSharedProps } from "./combobox-props.js";
+interface MultiComboboxProps<Value extends string = string> extends ComboboxSharedProps<Value> {
+  readonly value: readonly Value[];
+  readonly onValueChange: Dispatch<Value[]>;
+  readonly removeLabel: (label: string) => string;
+}
+declare function MultiCombobox<Value extends string>(props: MultiComboboxProps<Value>): ReactNode;
+export { MultiCombobox, type MultiComboboxProps };
+
+// ./combobox-option
+import { ReactNode } from "react";
+interface ComboboxOption<Value extends string = string> {
+  readonly value: Value;
+  readonly label: string;
+  readonly description?: string | undefined;
+  readonly keywords?: readonly string[] | undefined;
+  readonly icon?: ReactNode | undefined;
+  readonly disabled?: boolean | undefined;
+}
+interface ComboboxOptionGroup<Value extends string = string> {
+  readonly label: ReactNode;
+  readonly options: readonly ComboboxOption<Value>[];
+}
+interface ComboboxCreate {
+  readonly label: (text: string) => string;
+  readonly onCreate: (text: string) => void;
+}
+export type { ComboboxCreate, ComboboxOption, ComboboxOptionGroup };
+
+// ./combobox-props
+import { ComboboxCreate, ComboboxOption, ComboboxOptionGroup } from "./combobox-option.js";
+import { ReactNode, Ref } from "react";
+import { DataAttributes } from "../shared/data-attributes.js";
+interface ComboboxSharedProps<Value extends string = string> extends DataAttributes {
+  readonly label: ReactNode;
+  readonly labelHidden?: boolean | undefined;
+  readonly description?: ReactNode | undefined;
+  readonly error?: ReactNode | undefined;
+  readonly options: readonly (ComboboxOption<Value> | ComboboxOptionGroup<Value>)[];
+  readonly placeholder?: string | undefined;
+  readonly emptyText: string;
+  readonly resultsText: (count: number) => string;
+  readonly filter?: "contains" | "none" | undefined;
+  readonly onQueryChange?: ((text: string) => void) | undefined;
+  readonly loadingText?: string | undefined;
+  readonly create?: ComboboxCreate | undefined;
+  readonly clearLabel?: string | undefined;
+  readonly name?: string | undefined;
+  readonly required?: boolean | undefined;
+  readonly busy?: boolean | undefined;
+  readonly disabled?: boolean | undefined;
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLInputElement> | undefined;
+}
+export type { ComboboxSharedProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
 // @lynstack/gom-react/dialog
 import { Dialog, DialogProps } from "./dialog.js";
 import { DialogBody } from "./dialog-body.js";

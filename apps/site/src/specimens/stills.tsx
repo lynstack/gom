@@ -1,5 +1,6 @@
 import { Button } from "@lynstack/gom-react/button";
 import type { DialogWords } from "@/specimens/specimen-dialog.tsx";
+import { LIST_STILLS } from "@/specimens/list-stills.tsx";
 import type { MenuLine } from "@/specimens/specimen-menu-list.tsx";
 import type { ReactNode } from "react";
 import { ReadingSwitches } from "@/specimens/reading-switches.tsx";
@@ -7,7 +8,6 @@ import type { SheetWords } from "@/specimens/specimen-sheet.tsx";
 import { SpecimenDialog } from "@/specimens/specimen-dialog.tsx";
 import { SpecimenMenuList } from "@/specimens/specimen-menu-list.tsx";
 import { SpecimenPopover } from "@/specimens/specimen-popover.tsx";
-import { SpecimenSelect } from "@/specimens/specimen-select.tsx";
 import { SpecimenSheet } from "@/specimens/specimen-sheet.tsx";
 import { SpecimenToast } from "@/specimens/specimen-toast.tsx";
 import { SpecimenTooltip } from "@/specimens/specimen-tooltip.tsx";
@@ -53,32 +53,6 @@ const THINGS_TO_DO: readonly MenuLine[] = [
   { says: "Delete the voice", variant: "destructive" },
 ];
 
-/** More languages than a page keeps in sight, as a select should hold. */
-const MANY = {
-  groups: [
-    {
-      options: [
-        "Deutsch",
-        "English",
-        "Español",
-        "Français",
-        "Italiano",
-        "Nederlands",
-        "Polski",
-      ],
-    },
-  ],
-  label: "Language",
-  value: "English",
-};
-
-/** Three short choices, which a select should not hide. */
-const FEW = {
-  groups: [{ options: ["Slow", "Normal", "Fast"] }],
-  label: "Reading speed",
-  value: "Normal",
-};
-
 /** A few controls that apply at once, as a popover should hold. */
 function controls(): ReactNode {
   return (
@@ -116,14 +90,13 @@ function question(): ReactNode {
  * these, so that the rule is seen without a press.
  */
 const STILLS: Readonly<Record<string, () => ReactNode>> = {
+  ...LIST_STILLS,
   "dialog/question": () => <SpecimenDialog frame={FRAME} words={NAMED} />,
   "dialog/vague-actions": () => <SpecimenDialog frame={FRAME} words={VAGUE} />,
   "menu/actions": () => <SpecimenMenuList lines={THINGS_TO_DO} />,
   "menu/one-item": () => <SpecimenMenuList lines={[{ says: "Rename" }]} />,
   "popover/controls": controls,
   "popover/must-answer": question,
-  "select/few-options": () => <SpecimenSelect words={FEW} />,
-  "select/with-description": () => <SpecimenSelect words={MANY} />,
   "sheet/list": () => <SpecimenSheet frame={TALL} words={SHORT} />,
   "sheet/long-form": () => <SpecimenSheet frame={TALL} words={LONG} />,
   "toast/must-read": () => (

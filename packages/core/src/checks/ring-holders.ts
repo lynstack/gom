@@ -11,6 +11,13 @@ const RING_HOLDERS: Readonly<Record<string, Holders>> = {
   accordionRecipe: { itemTrigger: ["item", "root"] },
   bannerRecipe: { closeTrigger: ["root"] },
   checkboxRecipe: { control: ["root"] },
+  comboboxRecipe: {
+    chipDeleteTrigger: ["chip", "control"],
+    clearTrigger: ["control"],
+    control: ["root"],
+    item: ["content"],
+    trigger: ["control"],
+  },
   dialogRecipe: { body: ["content"], closeTrigger: ["header", "content"] },
   fileUploadRecipe: { dropzone: ["root"] },
   menuRecipe: { item: ["content"] },

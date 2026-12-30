@@ -23,7 +23,7 @@ been tested.
   [APG pattern](https://www.w3.org/WAI/ARIA/apg/patterns/) it follows.
 - **Focus management.** A dialog, a sheet, a menu, a popover and the
   list of a select move focus in when they open and back to their
-  trigger when they close. A
+  trigger when they close. In a combobox, focus stays in the input. A
   dialog and a sheet trap focus while open. Safari does not focus a
   button that is clicked, which changes where focus returns after a
   mouse click

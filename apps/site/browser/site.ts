@@ -111,6 +111,8 @@ const FLOATS_ALONE = ["menu", "listbox", "tooltip"] as const;
 /**
  * Whether what `selector` finds holds a menu, the list of a select or a
  * tooltip, and nothing else: what places one on the page while it shows.
+ * The list of a combobox is in a panel of its own, beside the line that
+ * stands for an empty one.
  */
 async function holdsWhatFloatsAlone(
   page: Page,
@@ -119,7 +121,10 @@ async function holdsWhatFloatsAlone(
   const alone = await page
     .locator(selector)
     .evaluate((node: Element, roles: readonly string[]) => {
-      const role = node.firstElementChild?.getAttribute("role") ?? "";
+      const box = node.firstElementChild;
+      const panel = box?.matches("[data-scope='combobox']") === true;
+      const holder = panel ? box.firstElementChild : box;
+      const role = holder?.getAttribute("role") ?? "";
       return node.childElementCount === 1 && roles.includes(role);
     }, FLOATS_ALONE);
   return alone;
