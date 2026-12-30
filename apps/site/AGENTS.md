@@ -57,7 +57,7 @@ The root `AGENTS.md` applies too, and
   gets, a card for a few components, and what the name means.
 - `src/components` is the overview of the components: a card for each
   (`component-card.tsx`, with what it shows of it, `thumbnail.tsx`),
-  under a field that filters them.
+  under the field of `src/filter`, which filters them.
 - `src/playground` is the playground of a component's page: what frames
   one (`playground.tsx`), the controls that a component's source gives
   (`controls.ts`, read by the parser of the props tables), the code it

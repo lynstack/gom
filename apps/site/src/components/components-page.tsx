@@ -1,12 +1,14 @@
 import type { DocGroup, DocPage } from "@/docs/doc-page.ts";
 import type {
+  FilterLook,
+  FilterWords,
   Filtered,
   FilteredGroup,
-} from "@/components/components-filter.tsx";
+} from "@/filter/group-filter.tsx";
 import { leadOf, titleOf } from "@/docs/doc-source.ts";
 import { COMPONENT_GROUPS } from "@/docs/groups/components.generated.ts";
 import { ComponentCard } from "@/components/component-card.tsx";
-import { ComponentsFilter } from "@/components/components-filter.tsx";
+import { GroupFilter } from "@/filter/group-filter.tsx";
 import type { ReactNode } from "react";
 import type { Theme } from "@/theme/themes.ts";
 import { thumbnailOf } from "@/components/thumbnail.tsx";
@@ -15,23 +17,38 @@ import { thumbnailOf } from "@/components/thumbnail.tsx";
 const OVERVIEW_SAYS =
   "Every component of the library, grouped by what it is for. Each card shows the component itself, rendered in the theme and color scheme of the page.";
 
+/** What the filter of the overview says. */
+const WORDS: FilterWords = {
+  hint: "Try a shorter word, or search the whole site from the header.",
+  many: "components",
+  one: "component",
+  placeholder: "Filter by name or by what it does",
+};
+
+/** How the overview draws a group: a heading of the page, over cards. */
+const LOOK: FilterLook = {
+  heading: "h2",
+  headingClass: "text-xl/8 tracking-tight",
+  listClass: "mt-5 gap-5 sm:grid-cols-2 xl:grid-cols-3",
+  sectionClass: "mt-12 first:mt-10",
+};
+
 /** The component of `page` as the filter knows it, with its card in `theme`. */
 function filteredOf(page: DocPage, theme: Theme): Filtered {
   const { slug } = page;
   return {
-    card: (
+    key: slug,
+    shown: (
       <ComponentCard slug={slug} theme={theme} thumbnail={thumbnailOf(slug)} />
     ),
-    says: leadOf(slug),
-    slug,
-    title: titleOf(slug),
+    words: `${titleOf(slug)} ${leadOf(slug)}`,
   };
 }
 
 /** The groups of the components, in the order of the navigation, each component with its card in `theme`. */
 function groupsIn(theme: Theme): readonly FilteredGroup[] {
   return COMPONENT_GROUPS.map((group: DocGroup) => ({
-    components: group.pages.map((page: DocPage) => filteredOf(page, theme)),
+    items: group.pages.map((page: DocPage) => filteredOf(page, theme)),
     name: group.name,
   }));
 }
@@ -51,7 +68,7 @@ function ComponentsPage(props: { readonly theme: Theme }): ReactNode {
       <p className="mt-4 max-w-2xl text-lg/8 text-muted-foreground">
         {OVERVIEW_SAYS}
       </p>
-      <ComponentsFilter groups={groupsIn(props.theme)} />
+      <GroupFilter groups={groupsIn(props.theme)} look={LOOK} words={WORDS} />
     </main>
   );
 }
