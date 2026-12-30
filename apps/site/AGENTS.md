@@ -56,8 +56,11 @@ The root `AGENTS.md` applies too, and
   (`sample-form.tsx`, which the page both runs and shows), what an app
   gets, a card for a few components, and what the name means.
 - `src/components` is the overview of the components: a card for each
-  (`component-card.tsx`, with what it shows of it, `thumbnail.tsx`),
-  under the field of `src/filter`, which filters them.
+  (`component-card.tsx`, with what it shows of it, `thumbnail.tsx`).
+  `src/icons` draws the set of icons on its page: a tile for each
+  (`icon-tile.tsx`), in the groups of `icon-groups.ts`, from the table
+  that the page holds. Both stand under the field of `src/filter`, which
+  filters them.
 - `src/playground` is the playground of a component's page: what frames
   one (`playground.tsx`), the controls that a component's source gives
   (`controls.ts`, read by the parser of the props tables), the code it
@@ -78,11 +81,13 @@ The root `AGENTS.md` applies too, and
 
 ## What is generated
 
-- `src/cases/cases.generated.ts` and
-  `src/docs/groups/components.generated.ts` are written by
-  `pnpm registry --update`, from the folders of the binding, the pages
-  of `docs/components`, and `src/docs/groups/components-order.ts`, which
-  is the one of the three written by hand. `pnpm check` compares them.
+- `src/cases/cases.generated.ts`,
+  `src/docs/groups/components.generated.ts` and
+  `src/icons/icons.generated.ts` are written by `pnpm registry --update`,
+  from the folders of the binding, the pages of `docs/components`, and
+  `src/docs/groups/components-order.ts`, which is written by hand, as
+  `src/icons/icon-groups.ts` is. `pnpm check` compares them, and fails
+  for a component or an icon that no group names.
 - `next-env.d.ts`, `.next`, and `out` after a build for a static host,
   are written by Next.js, and not committed. A build for a static host
   replaces the build that `next start` serves: build again before the

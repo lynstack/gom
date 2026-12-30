@@ -83,5 +83,21 @@ function iconsTable(icons: readonly ListedIcon[]): string {
   return ["| Icon | Path | Shows |", "| --- | --- | --- |", ...rows].join("\n");
 }
 
-export { componentLinks, entriesTable, iconsTable };
+/** A row of the table of the icons, as `iconsTable` writes it and Prettier lays it out. */
+const ICON_ROW =
+  /^\| `(?<component>\w+)` *\| `icons\/(?<name>[a-z0-9-]+)` *\| (?<shows>.*?) *\|$/gmu;
+
+/** The icons that the Markdown `page` lists in the table that `iconsTable` writes, in their order. */
+function iconsIn(page: string): readonly ListedIcon[] {
+  return [...page.matchAll(ICON_ROW)].map(
+    (row: {
+      readonly groups?: Readonly<Record<string, string>> | undefined;
+    }) => {
+      const { component = "", name = "", shows = "" } = row.groups ?? {};
+      return { component, name, shows };
+    },
+  );
+}
+
+export { componentLinks, entriesTable, iconsIn, iconsTable };
 export type { Listed, ListedIcon, PackageEntry };

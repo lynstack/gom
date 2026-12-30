@@ -1,11 +1,10 @@
 /**
  * Checks that the modules of the site that name every component and every
- * icon are
- * what the disk says: the cases of each folder of the binding that holds
- * a `<name>.cases.tsx`, and the page of each component, under the
- * heading of its group, in the order of the site's navigation. A page of
- * `docs/components` that no group names fails, as does a name with no
- * page.
+ * icon are what the disk says: the cases of each folder of the binding
+ * that holds a `<name>.cases.tsx`, the page of each component, under the
+ * heading of its group, in the order of the site's navigation, and each
+ * icon. A page of `docs/components` that no group names fails, as does a
+ * name with no page, and so does an icon that no group of its page names.
  *
  * Options:
  * - `--update`: writes the modules, instead of comparing them.
@@ -31,6 +30,7 @@ import {
   pagesModule,
 } from "./registry.ts";
 import { exists, filesOf, foldersOf, readIfThere } from "../shared/files.ts";
+import { ICON_GROUPS } from "../../apps/site/src/icons/icon-groups.ts";
 import { formattedAs } from "../shared/format.ts";
 import { root } from "../shared/workspace.ts";
 
@@ -50,6 +50,9 @@ const ICONS_MODULE = "apps/site/src/icons/icons.generated.ts";
 /** Where the groups of the components, and their order, are written by hand. */
 const ORDER = "apps/site/src/docs/groups/components-order.ts";
 
+/** Where the groups of the icons, and their order, are written by hand. */
+const ICON_ORDER = "apps/site/src/icons/icon-groups.ts";
+
 /** The components that have cases: each folder of the binding that holds its `<name>.cases.tsx`. */
 const withCases = foldersOf(BINDING).filter((name: string) =>
   exists(casesFileOf(name)),
@@ -65,10 +68,23 @@ const icons = filesOf(ICONS, ".tsx").map((file: string) =>
   file.slice(0, -".tsx".length),
 );
 
-const unordered = orderProblems(COMPONENT_ORDER, withPage);
+const unordered = orderProblems(COMPONENT_ORDER, withPage, "page");
 if (unordered.length > 0) {
   throw new Error(
     `The order of the components (${ORDER}) is not the pages of ${COMPONENT_PAGES}:\n${unordered.join("\n")}`,
+  );
+}
+
+const ungrouped = orderProblems(
+  ICON_GROUPS.flatMap(
+    (group: (typeof ICON_GROUPS)[number]): readonly string[] => group.icons,
+  ),
+  icons,
+  "icon",
+);
+if (ungrouped.length > 0) {
+  throw new Error(
+    `The groups of the icons (${ICON_ORDER}) are not the icons of ${ICONS}:\n${ungrouped.join("\n")}`,
   );
 }
 

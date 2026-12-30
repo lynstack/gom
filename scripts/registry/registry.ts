@@ -126,22 +126,24 @@ export { COMPONENT_GROUPS };
 }
 
 /**
- * What is wrong with `order`, the components as the groups of the
- * navigation list them, one group after another, beside `pages`, the
- * pages of the components that the docs hold: each page is named once,
- * and each name is a page. None when the two agree.
+ * What is wrong with `order`, the names that the groups of the site list
+ * by hand, one group after another, beside `held`, the names that the
+ * disk holds, each of a page of a component or of an icon, as `kind`
+ * says: each is named once, and each name is one of them. None when the
+ * two agree.
  */
 function orderProblems(
   order: readonly string[],
-  pages: readonly string[],
+  held: readonly string[],
+  kind: "icon" | "page",
 ): readonly string[] {
   return [
-    ...pages
-      .filter((page: string) => !order.includes(page))
-      .map((page: string) => `the page ${page} is not in the order`),
+    ...held
+      .filter((name: string) => !order.includes(name))
+      .map((name: string) => `the ${kind} ${name} is not in the order`),
     ...order
-      .filter((name: string) => !pages.includes(name))
-      .map((name: string) => `the order names ${name}, which has no page`),
+      .filter((name: string) => !held.includes(name))
+      .map((name: string) => `the order names ${name}, which has no ${kind}`),
     ...order
       .filter((name: string, at: number) => order.indexOf(name) !== at)
       .map((name: string) => `the order names ${name} twice`),

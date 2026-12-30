@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { componentLinks, entriesTable, iconsTable } from "./lists.ts";
+import { componentLinks, entriesTable, iconsIn, iconsTable } from "./lists.ts";
 
 const COMPONENTS = [
   { name: "button", title: "Button" },
@@ -69,4 +69,21 @@ test("the icons are a table with the component, the path and what each shows", (
       "| `ChevronDownIcon` | `icons/chevron-down` | An arrowhead down. |",
     ].join("\n"),
   );
+});
+
+test("the icons are read back from their table, however wide its columns are, and from no other table", () => {
+  const icons = [
+    { component: "Heading2Icon", name: "heading-2", shows: "An H: a title." },
+    {
+      component: "ChevronDownIcon",
+      name: "chevron-down",
+      shows: "An arrowhead down: more.",
+    },
+  ];
+  const wide = iconsTable(icons).replaceAll(" |", "    |");
+  const other = "| `Button` | 14 px in `xs` |\n";
+
+  assert.deepEqual(iconsIn(`${other}\n${iconsTable(icons)}\n`), icons);
+  assert.deepEqual(iconsIn(wide), icons);
+  assert.deepEqual(iconsIn(other), []);
 });

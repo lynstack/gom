@@ -71,8 +71,8 @@ function views(held: Holds): ReactNode {
 /**
  * What draws each tag that a page of the docs writes beside its
  * Markdown: an `<Example>`, a case drawn live over its code; the
- * `<Props>` of a component; the `<Icons>` of the library, each drawn over
- * their table; the `<Import>` of one, over what it is; the
+ * `<Props>` of a component; the `<Icons>` of the library, in the place
+ * of their table; the `<Import>` of one, over what it is; the
  * `<Anatomy>` of one, which the site draws from what the page of `slug`
  * lists; its `<Rules>`, each a `<Do>` or a `<Dont>` with its example; and
  * the `<Views>` of its page, `<Guide>` and `<Spec>`.
@@ -89,7 +89,7 @@ function tagsOf(slug: string, theme: Theme): MDXComponents {
     );
   }
   return {
-    ...pictureTags(theme),
+    ...pictureTags(slug, theme),
     Anatomy: anatomy,
     Do: doCard,
     Dont: dontCard,

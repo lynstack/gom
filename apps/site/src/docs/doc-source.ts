@@ -1,7 +1,9 @@
 import type { Anatomy } from "@scripts/docs/components.ts";
 import type { Heading } from "@scripts/docs/markdown.ts";
+import type { ListedIcon } from "@scripts/docs/lists.ts";
 import { anatomyIn } from "@scripts/docs/components.ts";
 import { headingsIn } from "@scripts/docs/markdown.ts";
+import { iconsIn } from "@scripts/docs/lists.ts";
 import path from "node:path";
 import { readFileSync } from "node:fs";
 
@@ -63,10 +65,16 @@ function anatomyOf(slug: string): Anatomy | undefined {
   return anatomyIn(sourceOf(slug));
 }
 
+/** The icons that the page `slug` lists in its table, in their order. */
+function iconsOf(slug: string): readonly ListedIcon[] {
+  return iconsIn(sourceOf(slug));
+}
+
 export {
   anatomyOf,
   firstExampleOf,
   headingsOf,
+  iconsOf,
   leadOf,
   plainOf,
   sourceOf,

@@ -58,18 +58,25 @@ test("the pages of the components are imported in the order of the alphabet, and
 });
 
 test("an order that names each page once has no problem", () => {
-  assert.deepEqual(orderProblems(["switch", "badge"], ["badge", "switch"]), []);
+  assert.deepEqual(
+    orderProblems(["switch", "badge"], ["badge", "switch"], "page"),
+    [],
+  );
 });
 
 test("a page that the order leaves out, a name with no page and a name written twice are each a problem", () => {
   assert.deepEqual(
-    orderProblems(["switch", "card", "switch"], ["badge", "switch"]),
+    orderProblems(["switch", "card", "switch"], ["badge", "switch"], "page"),
     [
       "the page badge is not in the order",
       "the order names card, which has no page",
       "the order names switch twice",
     ],
   );
+  assert.deepEqual(orderProblems(["x"], ["copy"], "icon"), [
+    "the icon copy is not in the order",
+    "the order names x, which has no icon",
+  ]);
 });
 
 test("each icon is imported by its own path, and held after the name of its module, in the order of the alphabet", () => {
