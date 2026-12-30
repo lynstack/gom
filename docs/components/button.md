@@ -32,6 +32,7 @@ function ButtonVariants(): ReactNode {
       <Button variant="ghost">Skip</Button>
       <Button variant="destructive">Delete forever</Button>
       <Button variant="destructive-ghost">Delete…</Button>
+      <Button variant="destructive-outline">Stop sharing</Button>
       <Button variant="link">View all</Button>
       <Button variant="active">Password on</Button>
       <Button variant="success">2 devices</Button>
@@ -115,18 +116,19 @@ which action is the main one.
 
 The `variant` prop says what the action is for.
 
-| Variant             | Use for                                                                    |
-| ------------------- | -------------------------------------------------------------------------- |
-| `primary`           | The main action of a view: one, rarely two                                 |
-| `secondary`         | A less prominent action beside a primary one                               |
-| `outline`           | An action that needs a visible border                                      |
-| `ghost`             | An action in a toolbar or a row, among others                              |
-| `destructive`       | An action that deletes, after the user has confirmed                       |
-| `destructive-ghost` | An action that offers to delete and confirms first; a retry after an error |
-| `link`              | An action that reads as text, beside a heading                             |
-| `active`            | Opening what is on now: a menu whose choice holds, a setting that is set   |
-| `success`           | Opening the details of what goes well: in sync, connected                  |
-| `warning`           | Opening the details of what needs a look: offline, about to expire         |
+| Variant               | Use for                                                                    |
+| --------------------- | -------------------------------------------------------------------------- |
+| `primary`             | The main action of a view: one, rarely two                                 |
+| `secondary`           | A less prominent action beside a primary one                               |
+| `outline`             | An action that needs a visible border                                      |
+| `ghost`               | An action in a toolbar or a row, among others                              |
+| `destructive`         | An action that deletes, after the user has confirmed                       |
+| `destructive-ghost`   | An action that offers to delete and confirms first; a retry after an error |
+| `destructive-outline` | The same, where the button needs a visible border, beside `outline` ones   |
+| `link`                | An action that reads as text, beside a heading                             |
+| `active`              | Opening what is on now: a menu whose choice holds, a setting that is set   |
+| `success`             | Opening the details of what goes well: in sync, connected                  |
+| `warning`             | Opening the details of what needs a look: offline, about to expire         |
 
 The last three say a state as well as an action. Their color is never
 the only sign of it: the label or the icon says it too. For a button
@@ -281,15 +283,15 @@ export { ButtonAsLink };
 
 <Props of="ButtonProps">
 
-| Prop        | Type                                                                                                                                       | Default       | Description                                                                                                                                                                                              |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `children`  | `ReactNode`                                                                                                                                | Required      | The label. It may include an icon before or after the text.                                                                                                                                              |
-| `variant`   | `"primary" \| "secondary" \| "outline" \| "ghost" \| "destructive" \| "destructive-ghost" \| "link" \| "active" \| "success" \| "warning"` | `"secondary"` | What the action is for.                                                                                                                                                                                  |
-| `size`      | `"xs" \| "sm" \| "md" \| "lg"`                                                                                                             | `"md"`        | The minimum height: 28, 32, 40 or 48 px.                                                                                                                                                                 |
-| `busy`      | `boolean`                                                                                                                                  | `false`       | The loading state: an action is in progress, the button's own or one started beside it. The button ignores clicks, submits nothing and is exposed as `aria-disabled`. Unlike `disabled`, it keeps focus. |
-| `disabled`  | `boolean`                                                                                                                                  | `false`       | The native `disabled` attribute, for an action that is not available yet. The button cannot be clicked or focused. For an action in progress, use `busy`.                                                |
-| `type`      | `"button" \| "reset" \| "submit"`                                                                                                          | `"button"`    | The native button type. Only `"submit"` submits a form.                                                                                                                                                  |
-| `className` | `string`                                                                                                                                   | —             | Classes for layout only: margin, width, grid placement.                                                                                                                                                  |
+| Prop        | Type                                                                                                                                                                | Default       | Description                                                                                                                                                                                              |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `children`  | `ReactNode`                                                                                                                                                         | Required      | The label. It may include an icon before or after the text.                                                                                                                                              |
+| `variant`   | `"primary" \| "secondary" \| "outline" \| "ghost" \| "destructive" \| "destructive-ghost" \| "destructive-outline" \| "link" \| "active" \| "success" \| "warning"` | `"secondary"` | What the action is for.                                                                                                                                                                                  |
+| `size`      | `"xs" \| "sm" \| "md" \| "lg"`                                                                                                                                      | `"md"`        | The minimum height: 28, 32, 40 or 48 px.                                                                                                                                                                 |
+| `busy`      | `boolean`                                                                                                                                                           | `false`       | The loading state: an action is in progress, the button's own or one started beside it. The button ignores clicks, submits nothing and is exposed as `aria-disabled`. Unlike `disabled`, it keeps focus. |
+| `disabled`  | `boolean`                                                                                                                                                           | `false`       | The native `disabled` attribute, for an action that is not available yet. The button cannot be clicked or focused. For an action in progress, use `busy`.                                                |
+| `type`      | `"button" \| "reset" \| "submit"`                                                                                                                                   | `"button"`    | The native button type. Only `"submit"` submits a form.                                                                                                                                                  |
+| `className` | `string`                                                                                                                                                            | —             | Classes for layout only: margin, width, grid placement.                                                                                                                                                  |
 
 </Props>
 
@@ -368,21 +370,23 @@ made of, and each value it renders with.
 
 ### Colors
 
-| Variant             | At rest                                           | Hovered                    |
-| ------------------- | ------------------------------------------------- | -------------------------- |
-| `primary`           | `primary`, with `primary-foreground`              | `primary` at 90%           |
-| `secondary`         | `secondary`, with `secondary-foreground`          | `accent`                   |
-| `outline`           | `card`, with `foreground` and a border in `input` | `accent`                   |
-| `ghost`             | No fill, with `muted-foreground`                  | `accent`, and `foreground` |
-| `destructive`       | `destructive`, with `destructive-foreground`      | `destructive` at 90%       |
-| `destructive-ghost` | No fill, with `destructive`                       | `destructive` at 10%       |
-| `link`              | No fill, with `primary`                           | `primary` at 10%           |
-| `active`            | `primary` at 10%, with `primary`                  | `primary` at 15%           |
-| `success`           | `success`, with `success-foreground`              | `success` at 80%           |
-| `warning`           | `warning`, with `warning-foreground`              | `warning` at 80%           |
+| Variant               | At rest                                                  | Hovered                                      |
+| --------------------- | -------------------------------------------------------- | -------------------------------------------- |
+| `primary`             | `primary`, with `primary-foreground`                     | `primary` at 90%                             |
+| `secondary`           | `secondary`, with `secondary-foreground`                 | `accent`                                     |
+| `outline`             | `card`, with `foreground` and a border in `input`        | `accent`                                     |
+| `ghost`               | No fill, with `muted-foreground`                         | `accent`, and `foreground`                   |
+| `destructive`         | `destructive`, with `destructive-foreground`             | `destructive` at 90%                         |
+| `destructive-ghost`   | No fill, with `destructive`                              | `destructive` at 10%                         |
+| `destructive-outline` | `card`, with `destructive` and a border in `destructive` | `destructive`, with `destructive-foreground` |
+| `link`                | No fill, with `primary`                                  | `primary` at 10%                             |
+| `active`              | `primary` at 10%, with `primary`                         | `primary` at 15%                             |
+| `success`             | `success`, with `success-foreground`                     | `success` at 80%                             |
+| `warning`             | `warning`, with `warning-foreground`                     | `warning` at 80%                             |
 
-Every variant has a 1 px border, transparent on all but `outline`, so
-that forced-colors mode renders each as a button.
+Every variant has a 1 px border, transparent on all but `outline` and
+`destructive-outline`, so that forced-colors mode renders each as a
+button.
 
 ### Measures
 

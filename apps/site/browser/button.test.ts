@@ -17,6 +17,7 @@ const FILLED = [
   ["primary", "Lưu thay đổi", "primary", "primary-foreground"],
   ["secondary", "Hủy", "secondary", "secondary-foreground"],
   ["outline", "Xuất tệp", "card", "foreground"],
+  ["destructive-outline", "Ngừng chia sẻ", "card", "destructive"],
   ["destructive", "Xóa vĩnh viễn", "destructive", "destructive-foreground"],
   ["success", "2 thiết bị", "success", "success-foreground"],
   ["warning", "Mất kết nối", "warning", "warning-foreground"],
@@ -108,6 +109,25 @@ for (const [theme, scheme] of PAGES) {
       await expect(button).toHaveCSS(
         "border-top-color",
         await colorOf(page, "input"),
+      );
+    });
+
+    test("destructive-outline has an edge in destructive, and hovered is filled with it", async ({
+      page,
+    }: Fixtures) => {
+      await open(page, addressOf(theme, scheme, "button/destructive-outline"));
+      const button = page.getByRole("button", { name: "Ngừng chia sẻ" });
+      const red = await colorOf(page, "destructive");
+
+      await expect(button).toHaveCSS("border-top-width", "1px");
+      await expect(button).toHaveCSS("border-top-color", red);
+
+      await button.hover();
+
+      await expect(button).toHaveCSS("background-color", red);
+      await expect(button).toHaveCSS(
+        "color",
+        await colorOf(page, "destructive-foreground"),
       );
     });
 

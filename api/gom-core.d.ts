@@ -43,7 +43,7 @@ export { type BannerLayout, type BannerPart, type BannerRecipeProps, type Banner
 
 // @lynstack/gom-core/button
 import { Recipe } from "@lynstack/class-recipe";
-type ButtonVariant = "primary" | "secondary" | "outline" | "ghost" | "destructive" | "destructive-ghost" | "link" | "active" | "success" | "warning";
+type ButtonVariant = "primary" | "secondary" | "outline" | "ghost" | "destructive" | "destructive-ghost" | "destructive-outline" | "link" | "active" | "success" | "warning";
 type ButtonSize = "xs" | "sm" | "md" | "lg";
 interface ButtonRecipeProps {
   readonly variant?: ButtonVariant | undefined;

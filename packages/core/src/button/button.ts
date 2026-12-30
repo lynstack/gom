@@ -11,6 +11,7 @@ type ButtonVariant =
   | "ghost"
   | "destructive"
   | "destructive-ghost"
+  | "destructive-outline"
   | "link"
   | "active"
   | "success"
@@ -53,6 +54,8 @@ const buttonRecipe: Recipe<ButtonRecipeProps> = cva({
       // takes, measured with it.
       "destructive-ghost":
         "border-transparent text-destructive hover:bg-destructive/10",
+      "destructive-outline":
+        "border-destructive bg-card text-destructive hover:bg-destructive hover:text-destructive-foreground",
       link: "border-transparent text-primary hover:bg-primary/10",
     },
   },

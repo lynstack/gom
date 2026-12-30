@@ -24,6 +24,10 @@ const cases: Cases = [
     "destructive-ghost",
     <Button variant="destructive-ghost">Gỡ mã hóa</Button>,
   ),
+  caseOf(
+    "destructive-outline",
+    <Button variant="destructive-outline">Ngừng chia sẻ</Button>,
+  ),
   caseOf("link", <Button variant="link">Xem tất cả</Button>),
   caseOf("active", <Button variant="active">Mật khẩu</Button>),
   caseOf("success", <Button variant="success">2 thiết bị</Button>),

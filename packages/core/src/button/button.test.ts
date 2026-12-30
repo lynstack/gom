@@ -51,6 +51,15 @@ describe("the recipe of a button", () => {
       ],
     ],
     ["destructive-ghost", ["text-destructive", "hover:bg-destructive/10"]],
+    [
+      "destructive-outline",
+      [
+        "bg-card",
+        "text-destructive",
+        "hover:bg-destructive",
+        "hover:text-destructive-foreground",
+      ],
+    ],
     ["link", ["text-primary", "hover:bg-primary/10"]],
     ["active", ["bg-primary/10", "text-primary", "hover:bg-primary/15"]],
     [
@@ -70,7 +79,7 @@ describe("the recipe of a button", () => {
     },
   );
 
-  it("gives outline alone an edge that is seen, in the color of a control's edge", () => {
+  it("gives the two outlines alone an edge that is seen: one in the color of a control's edge, one in destructive", () => {
     const edges = (
       [
         "primary",
@@ -79,6 +88,7 @@ describe("the recipe of a button", () => {
         "ghost",
         "destructive",
         "destructive-ghost",
+        "destructive-outline",
         "link",
         "active",
         "success",
@@ -97,6 +107,7 @@ describe("the recipe of a button", () => {
       ["border-transparent"],
       ["border-transparent"],
       ["border-transparent"],
+      ["border-destructive"],
       ["border-transparent"],
       ["border-transparent"],
       ["border-transparent"],
