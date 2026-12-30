@@ -779,6 +779,10 @@ What keeps it short:
   spare.
 - Each job has a time limit, so a run that hangs ends.
 
+CodeQL reads the code and the workflows for security faults on each push
+to `main` and on each pull request. It has no file here: GitHub's default
+setup runs it (Settings, Advanced Security).
+
 ## Looking at a component
 
 `pnpm site` builds the packages and the site, and serves it at
