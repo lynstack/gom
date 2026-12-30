@@ -6,7 +6,7 @@ import { Select as ArkSelect } from "@ark-ui/react/select";
 import { Portal } from "@ark-ui/react/portal";
 import { SelectItem } from "./select-item.tsx";
 import type { SelectPart } from "@lynstack/gom-core/select";
-import { isGroup } from "./select-option.ts";
+import { isGroup } from "#src/shared/option-groups.ts";
 
 /** The classes of each part of a select, as its recipe returns them. */
 type ClassNames = Readonly<Record<SelectPart, string>>;

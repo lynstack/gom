@@ -1,7 +1,8 @@
 /**
  * The classes that what floats beside a button or a control shares: the
  * box of a menu and of a popover, the arrow of a popover and of a
- * tooltip, and the items of a list that floats, a menu's and a select's.
+ * tooltip, the list of a select and of a combobox, and the items of a list
+ * that floats: a menu's, a select's and a combobox's.
  * They are written for Ark UI, which places the box and its arrow, and
  * says which item has the focus.
  */
@@ -21,6 +22,18 @@ const BOX =
 const PANEL: string = ["origin-(--transform-origin)", BOX, "outline-none"].join(
   " ",
 );
+
+/**
+ * The list of options that floats under a control, a select's and a
+ * combobox's: as wide as its control at least, and wider for a longer
+ * option, to 320 px. Never taller than 288 px: eight options and most of
+ * a ninth, which shows that the list scrolls. It appears and leaves by
+ * its `data-state`.
+ */
+const OPTIONS: string = [
+  PANEL,
+  "max-h-[min(18rem,var(--available-height))] max-w-[min(20rem,var(--available-width))] min-w-(--reference-width) overflow-y-auto overscroll-contain p-1 font-medium data-[state=closed]:animate-select-out data-[state=open]:animate-select-in",
+].join(" ");
 
 /** Where an arrow stands: a square of 8 px, as Ark UI reads its size. */
 const ARROW = "[--arrow-size:--spacing(2)]";
@@ -64,5 +77,6 @@ export {
   ITEM_END,
   ITEM_FOCUSED,
   ITEM_GROUP_LABEL,
+  OPTIONS,
   PANEL,
 };

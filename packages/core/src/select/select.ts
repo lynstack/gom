@@ -4,7 +4,7 @@ import {
   ITEM_END,
   ITEM_FOCUSED,
   ITEM_GROUP_LABEL,
-  PANEL,
+  OPTIONS,
 } from "#src/parts/float-parts.ts";
 import type { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
 import { LAYER } from "#src/parts/layer.ts";
@@ -72,10 +72,7 @@ interface SelectRecipeProps {
  */
 const selectRecipe: SlotRecipe<SelectPart, SelectRecipeProps> = sva({
   base: {
-    // As wide as the trigger at least, and wider for a longer option, to
-    // 320 px. Never taller than 288 px: eight options and most of a
-    // ninth, which shows that the list scrolls.
-    content: `${PANEL} max-h-[min(18rem,var(--available-height))] max-w-[min(20rem,var(--available-width))] min-w-(--reference-width) overflow-y-auto overscroll-contain p-1 font-medium data-[state=closed]:animate-select-out data-[state=open]:animate-select-in`,
+    content: OPTIONS,
     errorText: WORDS.errorText,
     helperText: WORDS.helperText,
     indicator: "size-4 shrink-0 text-muted-foreground",

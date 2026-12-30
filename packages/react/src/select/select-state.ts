@@ -3,7 +3,7 @@ import { useEffect, useMemo } from "react";
 import type { Held } from "./select-collection.ts";
 import type { ListCollection } from "@ark-ui/react/select";
 import { collectionOf } from "./select-collection.ts";
-import { optionsIn } from "./select-option.ts";
+import { optionsIn } from "#src/shared/option-groups.ts";
 import { warnInDevelopment } from "#src/shared/dev-warning.ts";
 
 /** What Ark UI says of a change: the values that hold, as text. */
@@ -55,7 +55,10 @@ function useSelectState<Value extends string>(
   value: Value | undefined,
   onValueChange: (value: Value) => void,
 ): SelectState<Value> {
-  const options = useMemo(() => optionsIn(entries), [entries]);
+  const options = useMemo(
+    () => optionsIn<SelectOption<Value>>(entries),
+    [entries],
+  );
   const collection = useMemo(() => collectionOf(options), [options]);
   const held = optionOf(options, value);
   useValueKnown(value, held !== undefined);

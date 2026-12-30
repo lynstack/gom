@@ -40,21 +40,4 @@ interface SelectOptionGroup<Value extends string = string> {
 type SelectEntry<Value extends string = string> =
   SelectOption<Value> | SelectOptionGroup<Value>;
 
-/** Whether `entry` is a group of options, and not an option. */
-function isGroup<Value extends string>(
-  entry: SelectEntry<Value>,
-): entry is SelectOptionGroup<Value> {
-  return "options" in entry;
-}
-
-/** Every option of `entries`, those of each group among them, in the order they are shown. */
-function optionsIn<Value extends string>(
-  entries: readonly SelectEntry<Value>[],
-): readonly SelectOption<Value>[] {
-  return entries.flatMap((entry: SelectEntry<Value>) =>
-    isGroup(entry) ? entry.options : [entry],
-  );
-}
-
-export { isGroup, optionsIn };
 export type { SelectEntry, SelectOption, SelectOptionGroup };
