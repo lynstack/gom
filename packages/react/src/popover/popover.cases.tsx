@@ -1,5 +1,6 @@
 import {
   busy,
+  fitLong,
   nested,
   nestedLast,
   stackedAccents,
@@ -10,6 +11,7 @@ import type { Cases } from "#src/shared/cases.ts";
 import { PopoverAbove } from "./examples/above.tsx";
 import { PopoverAtTheEnd } from "./examples/at-the-end.tsx";
 import { PopoverControls } from "./examples/controls.tsx";
+import { PopoverEdgeToEdge } from "./examples/edge-to-edge.tsx";
 import { PopoverMustAnswer } from "./examples/must-answer.tsx";
 import { PopoverNote } from "./examples/note.tsx";
 import { PopoverSizes } from "./examples/sizes.tsx";
@@ -28,6 +30,8 @@ const cases: Cases = [
   caseOf("nested-last", nestedLast),
   exampleOf("must-answer", <PopoverMustAnswer />),
   exampleOf("sizes", <PopoverSizes />),
+  exampleOf("edge-to-edge", <PopoverEdgeToEdge />),
+  caseOf("fit-long", fitLong),
 ];
 
 export { cases };

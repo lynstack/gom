@@ -45,9 +45,10 @@ function headingOf(
   );
 }
 
-/** What a PopoverBox takes: its classes, its words, what the app puts in it, the `id` of its button, and what the app gave the box. */
+/** What a PopoverBox takes: whether it has an arrow, its classes, its words, what the app puts in it, the `id` of its button, and what the app gave the box. */
 interface PopoverBoxProps {
   readonly app: DataAttributes;
+  readonly arrow: boolean;
   readonly boxRef: Ref<HTMLDivElement> | undefined;
   readonly button: string;
   readonly children: ReactNode;
@@ -58,9 +59,10 @@ interface PopoverBoxProps {
 }
 
 /**
- * The box itself: its arrow, its title and its description, then what the
- * app puts in it, which scrolls. It is drawn as an element of ours, which
- * takes the app's data attributes under Ark UI's own.
+ * The box itself: its arrow where it has one, its title and its
+ * description, then what the app puts in it, which scrolls. It is drawn
+ * as an element of ours, which takes the app's data attributes under
+ * Ark UI's own.
  */
 function contentOf(props: PopoverBoxProps): ReactNode {
   const { button, classNames, label, title } = props;
@@ -75,7 +77,7 @@ function contentOf(props: PopoverBoxProps): ReactNode {
       ref={props.boxRef}
     >
       <PartRoot app={props.app}>
-        {arrowOf(classNames)}
+        {props.arrow && arrowOf(classNames)}
         {headingOf(classNames, title, props.description)}
         <ScrollBody className={classNames.body}>{props.children}</ScrollBody>
       </PartRoot>

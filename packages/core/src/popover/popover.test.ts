@@ -52,6 +52,7 @@ describe("the recipe of a popover", () => {
     ["sm", "w-56"],
     ["md", "w-72"],
     ["lg", "w-96"],
+    ["fit", "w-max"],
   ] as const)(
     "%s makes the box %s, and sets no other width",
     (size: PopoverSize, width: string) => {
@@ -63,8 +64,32 @@ describe("the recipe of a popover", () => {
     },
   );
 
+  it("as wide as its content, stops at the width of lg, and at the room the screen leaves it", () => {
+    expect(popoverRecipe({ size: "fit" }).content.split(" ")).toContain(
+      "max-w-[min(24rem,var(--available-width))]",
+    );
+  });
+
   it("is md when no size is given", () => {
     expect(popoverRecipe()).toStrictEqual(popoverRecipe({ size: "md" }));
+  });
+
+  it("with no padding leaves the body no room of its own, around it or between two things in it, and keeps the heading 12 px over it", () => {
+    const md = popoverRecipe({ padding: "md" });
+    const none = popoverRecipe({ padding: "none" });
+
+    expect(popoverRecipe()).toStrictEqual(md);
+    expect(md.body.split(" ")).toContain("p-4");
+    expect(none.body.split(" ")).toStrictEqual(
+      md.body
+        .split(" ")
+        .filter((name: string) => !["gap-3", "p-4"].includes(name)),
+    );
+    expect(none.heading.split(" ")).toStrictEqual([
+      ...md.heading.split(" ").filter((name: string) => name !== "-mb-1"),
+      "pb-3",
+    ]);
+    expect({ ...none, body: md.body, heading: md.heading }).toStrictEqual(md);
   });
 
   it("gives a size's classes to the box alone", () => {
@@ -119,13 +144,13 @@ describe("the recipe of a popover", () => {
     expect(classesOf("title")).toStrictEqual(["font-semibold"]);
     expect(classesOf("description")).toStrictEqual(["text-muted-foreground"]);
     expect(classesOf("heading")).toStrictEqual([
-      "-mb-1",
       "flex",
       "shrink-0",
       "flex-col",
       "gap-1",
       "px-4",
       "pt-4",
+      "-mb-1",
     ]);
   });
 

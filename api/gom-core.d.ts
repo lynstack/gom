@@ -164,13 +164,15 @@ export { type PasswordFieldPart, type PasswordFieldRecipeProps, passwordFieldRec
 // @lynstack/gom-core/popover
 import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
 type PopoverPart = "positioner" | "content" | "arrow" | "arrowTip" | "heading" | "title" | "description" | "body";
-type PopoverSize = "sm" | "md" | "lg";
+type PopoverSize = "sm" | "md" | "lg" | "fit";
+type PopoverPadding = "none" | "md";
 interface PopoverRecipeProps {
   readonly size?: PopoverSize | undefined;
+  readonly padding?: PopoverPadding | undefined;
   readonly classNames?: SlotClasses<PopoverPart> | undefined;
 }
 declare const popoverRecipe: SlotRecipe<PopoverPart, PopoverRecipeProps>;
-export { type PopoverPart, type PopoverRecipeProps, type PopoverSize, popoverRecipe };
+export { type PopoverPadding, type PopoverPart, type PopoverRecipeProps, type PopoverSize, popoverRecipe };
 
 // @lynstack/gom-core/progress-bar
 import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";

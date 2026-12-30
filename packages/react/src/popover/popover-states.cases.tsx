@@ -90,4 +90,15 @@ const nestedLast: ReactNode = (
   </Popover>
 );
 
-export { busy, nested, nestedLast, stackedAccents, tall };
+/** A box as wide as its content, whose words are longer than it may be wide. */
+const fitLong: ReactNode = (
+  <Popover
+    description="Người nhận chỉ nghe được bản ghi này trong 30 ngày, sau đó Ễ, ỗ và ự trong tên bản ghi cũng bị xóa khỏi máy chủ."
+    size="fit"
+    trigger={<Button variant="outline">Thời hạn</Button>}
+  >
+    <p>Bạn có thể gia hạn bất cứ lúc nào.</p>
+  </Popover>
+);
+
+export { busy, fitLong, nested, nestedLast, stackedAccents, tall };

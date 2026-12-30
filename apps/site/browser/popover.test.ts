@@ -41,6 +41,8 @@ const CASES = [
   ["popover/stacked-accents", "Chia sẻ"],
   ["popover/tall", "Điều khoản"],
   ["popover/must-answer", "Delete the voice"],
+  ["popover/edge-to-edge", "3 visits"],
+  ["popover/fit-long", "Thời hạn"],
 ] as const;
 
 /** The button named `opens`, which opens the popover of a case. */
@@ -858,5 +860,62 @@ test.describe("at each size", () => {
       FROM_EDGE,
       320 - 2 * FROM_EDGE,
     ]);
+  });
+});
+
+test.describe("as wide as its content", () => {
+  test("with no arrow and no padding, is as wide as its list and its edges, 6 px from its button, with the list 12 px under the title and from edge to edge", async ({
+    page,
+  }: Fixtures) => {
+    const popover = await openPopover(
+      page,
+      addressOf("jade", "light", "popover/edge-to-edge"),
+      "3 visits",
+    );
+    const [box, list, title, button] = await Promise.all([
+      popover.boundingBox(),
+      popover.getByRole("list").boundingBox(),
+      popover.getByRole("heading").boundingBox(),
+      buttonOf(page, "3 visits").boundingBox(),
+    ]);
+
+    await expect(popover.locator("[data-part='arrow']")).toHaveCount(0);
+    expect([box?.width, list?.width]).toStrictEqual([258, 256]);
+    // A round corner would cut the ends of the line under the title.
+    await expect(popover.locator("[data-part='body']")).toHaveCSS(
+      "border-radius",
+      "0px 0px 12px 12px",
+    );
+    expect((list?.x ?? 0) - (box?.x ?? 0)).toBe(1);
+    expect((list?.y ?? 0) - (title?.y ?? 0) - (title?.height ?? 0)).toBe(12);
+    expect((box?.y ?? 0) - (button?.y ?? 0) - (button?.height ?? 0)).toBe(6);
+  });
+
+  test("wraps words longer than 384 px, and is no wider", async ({
+    page,
+  }: Fixtures) => {
+    const popover = await openPopover(
+      page,
+      addressOf("jade", "light", "popover/fit-long"),
+      "Thời hạn",
+    );
+
+    await expect(popover).toHaveCSS("width", "384px");
+  });
+
+  test("on a phone stays 8 px from each edge of the screen @coarse", async ({
+    page,
+  }: Fixtures) => {
+    const popover = await openPopover(
+      page,
+      addressOf("jade", "light", "popover/fit-long"),
+      "Thời hạn",
+    );
+    const box = await popover.boundingBox();
+
+    expect(box?.x).toBeGreaterThanOrEqual(FROM_EDGE);
+    expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThanOrEqual(
+      320 - FROM_EDGE,
+    );
   });
 });

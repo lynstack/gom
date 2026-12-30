@@ -110,7 +110,9 @@ export function CharacterCount() {
   its button, leaves the popover without a trigger: the popover warns
   about it in development.
 - The content is your own: text, links, controls. The body is a column
-  with a 12 px gap. An arrow on the box points at the trigger.
+  with a 12 px gap and 16 px of padding, or neither with
+  `padding="none"`. An arrow on the box points at the trigger, unless
+  you pass `arrow={false}`.
 - `title` is the popover's accessible name. Without one, pass `label`,
   which is not shown. Without either, the name is the text of the
   trigger, or the `label` of an icon button.
@@ -125,9 +127,10 @@ export function CharacterCount() {
 - A popover can hold another one, such as a short explanation beside a
   setting. The inner one closes alone, with <kbd>Escape</kbd> or with a
   click in the outer one, and a click outside both closes both.
-- `size` sets the width of the box: `sm`, `md` or `lg`. A class cannot
-  change the width: the recipe sets it, and
-  [`className` only adds what a recipe does not set](../guides/styling.md#classname-is-for-layout).
+- `size` sets the width of the box: `sm`, `md` or `lg`, or `fit` for the
+  width of your content. A class cannot change the width: the recipe
+  sets it, and [`className` only adds what a recipe does not
+  set](../guides/styling.md#classname-is-for-layout).
 - Popover ships no built-in text: every visible or announced string is
   a prop, so localization (i18n) stays in your app.
 
@@ -374,9 +377,10 @@ export { PopoverAbove };
 
 ### Sizes
 
-`size` is `sm`, `md` or `lg`: 224 px, 288 px or 384 px wide. The
-default is `md`. A box is never wider than the viewport less 8 px at
-each side.
+`size` is `sm`, `md` or `lg`: 224 px, 288 px or 384 px wide. The default
+is `md`. With `fit` the box is as wide as your content, up to 384 px:
+give your content a width, or its longest line decides. A box is never
+wider than the viewport less 8 px at each side.
 
 <Example name="popover/sizes">
 
@@ -416,6 +420,62 @@ export { PopoverSizes };
 
 </Example>
 
+### Rows from edge to edge
+
+With `padding="none"` your content brings its own padding, so its rows
+and the lines between them go from edge to edge. The box clips what
+passes its border: leave the focus ring of a control 4 px of room. Pass
+`arrow={false}` where the trigger is the only one near.
+
+<Example name="popover/edge-to-edge">
+
+```tsx
+import type { ReactElement, ReactNode } from "react";
+import { Button } from "@lynstack/gom-react/button";
+import { Popover } from "@lynstack/gom-react/popover";
+
+/** Who has opened the page, with when. */
+const VISITS = [
+  ["Lan", "2 minutes ago"],
+  ["Minh", "1 hour ago"],
+  ["Hoa", "Yesterday"],
+] as const;
+
+/** One row: a name, and when. The line over it goes from edge to edge. */
+function rowOf([name, when]: (typeof VISITS)[number]): ReactElement {
+  return (
+    <li
+      className="flex justify-between gap-3 border-t border-border px-4 py-2.5"
+      key={name}
+    >
+      {name}
+      <span className="text-muted-foreground">{when}</span>
+    </li>
+  );
+}
+
+/** A popover as wide as its content, with no arrow and no padding, so that the lines between its rows go from edge to edge. */
+function PopoverEdgeToEdge(): ReactNode {
+  return (
+    <Popover
+      arrow={false}
+      padding="none"
+      size="fit"
+      title="Opened by"
+      trigger={<Button variant="outline">3 visits</Button>}
+    >
+      <ul className="w-64">
+        {VISITS.map((visit: (typeof VISITS)[number]) => rowOf(visit))}
+      </ul>
+    </Popover>
+  );
+}
+
+export { PopoverEdgeToEdge };
+```
+
+</Example>
+
 ## Props
 
 <Props of="PopoverProps">
@@ -428,7 +488,9 @@ export { PopoverSizes };
 | `description`     | `ReactNode`                      | —          | What the user must know before they act, rendered under the title. It is the popover's accessible description.                                                                                                                                                                                                                                                                                       |
 | `align`           | `"end" \| "start"`               | `"start"`  | The edge of the trigger that the popover aligns with. In left-to-right text, `start` is the left edge and `end` the right edge.                                                                                                                                                                                                                                                                      |
 | `side`            | `"bottom" \| "top"`              | `"bottom"` | The side of the trigger that the popover opens on. Use `top` for a trigger in a bar at the bottom of the viewport. When that side has no room, the popover opens on the other side.                                                                                                                                                                                                                  |
-| `size`            | `"sm" \| "md" \| "lg"`           | `"md"`     | The width of the popover: 224 px for `sm`, 288 px for `md`, 384 px for `lg`. It is never wider than the viewport less 8 px at each side.                                                                                                                                                                                                                                                             |
+| `size`            | `"sm" \| "md" \| "lg" \| "fit"`  | `"md"`     | The width of the popover: 224 px for `sm`, 288 px for `md`, 384 px for `lg`. `fit` is as wide as your content, 384 px at most: a width on your content decides, or else its longest line. The popover is never wider than the viewport less 8 px at each side.                                                                                                                                       |
+| `padding`         | `"none" \| "md"`                 | `"md"`     | The padding around your content. Use `none` for content that brings its own, such as rows that go from edge to edge. The popover clips what passes its border, so leave a focus ring its room.                                                                                                                                                                                                       |
+| `arrow`           | `boolean`                        | `true`     | Whether the popover has an arrow that points at its trigger. Without one it is 6 px from the trigger, not 10 px.                                                                                                                                                                                                                                                                                     |
 | `open`            | `boolean`                        | —          | Whether the popover is open, for a controlled popover that your app closes itself. Pass it together with `onOpenChange`, never alone. When omitted, the popover is uncontrolled: it opens from its trigger and closes itself.                                                                                                                                                                        |
 | `onOpenChange`    | `(open: boolean) => void`        | —          | Called with `true` when the user opens the popover from its trigger, and with `false` when they close it, with the trigger, with Escape, with a click outside it, or by moving focus out of it. When the popover is controlled, set `open` from it.                                                                                                                                                  |
 | `onEscapeKeyDown` | `(event: KeyboardEvent) => void` | —          | Called with the `keydown` event of Escape before the popover closes on it, for a control inside that Escape cancels. Call its `preventDefault()` to keep the popover open.                                                                                                                                                                                                                           |
@@ -526,8 +588,8 @@ every component, and what is not.
   [Sheet](sheet.md) on a phone: your app chooses which to render.
 - **One popover in another.** A third one, inside the second, is not
   supported: <kbd>Tab</kbd> passes over its box.
-- **Three widths.** A width other than the three of `size` needs the
-  recipe on your own elements.
+- **At most 384 px wide.** Content that needs more is for a
+  [Dialog](dialog.md).
 - **A disabled trigger opens nothing.** A trigger that is `disabled`,
   or in the loading state (`busy`), does not open the popover.
 - **Right-to-left.** The library does not support right-to-left
@@ -588,15 +650,15 @@ is, or the prop changes: which of the two is not decided.
 
 ### Size
 
-| What        | Value                                                                                                                                                     |
-| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Box         | 288 px wide, with a 1 px border and 16 px of padding. By `size`: `sm` 224 px, `md` 288 px, `lg` 384 px                                                    |
-| Position    | 10 px under the trigger, its start edge aligned with the trigger's; or its end edge, with `align="end"`                                                   |
-| Corner      | 12 px, a menu's                                                                                                                                           |
-| Arrow       | A square of 8 px rotated by 45 degrees, half of it outside the box's border: a point 11 px wide and 5 px long, at the middle of the trigger, 5 px from it |
-| Title       | 14 px on a 20 px line, at weight 600                                                                                                                      |
-| Description | 14 px on a 20 px line, at weight 400, 4 px under the title                                                                                                |
-| Body        | 14 px on a 20 px line, at weight 400, 12 px under the heading; each child 12 px under the one before                                                      |
+| What        | Value                                                                                                                                                                                           |
+| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Box         | 288 px wide, with a 1 px border and 16 px of padding. By `size`: `sm` 224 px, `md` 288 px, `lg` 384 px, `fit` its content, 384 px at most. With `padding="none"`, no padding around the content |
+| Position    | 10 px under the trigger, its start edge aligned with the trigger's; or its end edge, with `align="end"`. With no arrow, 6 px under it                                                           |
+| Corner      | 12 px, a menu's                                                                                                                                                                                 |
+| Arrow       | A square of 8 px rotated by 45 degrees, half of it outside the box's border: a point 11 px wide and 5 px long, at the middle of the trigger, 5 px from it                                       |
+| Title       | 14 px on a 20 px line, at weight 600                                                                                                                                                            |
+| Description | 14 px on a 20 px line, at weight 400, 4 px under the title                                                                                                                                      |
+| Body        | 14 px on a 20 px line, at weight 400, 12 px under the heading; each child 12 px under the one before, or right under it with `padding="none"`                                                   |
 
 - The arrow's center is on the inner side of the box's border. Its
   point clears the [focus ring](../foundations/states.md#focus) of the
@@ -690,7 +752,9 @@ English, and the others in
 
 - the examples of this page: `popover/controls`, `popover/note`,
   `popover/with-field`, `popover/at-the-end`, `popover/above`,
-  `popover/sizes` and `popover/must-answer`;
+  `popover/sizes`, `popover/edge-to-edge` and `popover/must-answer`;
+- `popover/fit-long`, with `size="fit"` and a description longer than
+  the box may be wide, which wraps;
 - `popover/stacked-accents`, with the Vietnamese diacritics (stacked
   tone marks) Ấ, Ễ, ỗ and ự in a title that wraps and in a description;
 - `popover/tall`, taller than the space the viewport leaves it, which

@@ -1,9 +1,9 @@
 "use client";
 
+import type { PopoverPadding, PopoverSize } from "@lynstack/gom-core/popover";
 import type { ReactElement, ReactNode, Ref } from "react";
 import { useId, useState } from "react";
 import { Popover as ArkPopover } from "@ark-ui/react/popover";
-import type { PopoverSize } from "@lynstack/gom-core/popover";
 import { popoverRecipe } from "@lynstack/gom-core/popover";
 
 import { focusAfter, useNestedTab } from "./nested.ts";
@@ -63,12 +63,28 @@ interface PopoverBaseProps extends DataAttributes {
   readonly side?: "bottom" | "top" | undefined;
   /**
    * The width of the popover: 224 px for `sm`, 288 px for `md`, 384 px
-   * for `lg`. It is never wider than the viewport less 8 px at each
-   * side.
+   * for `lg`. `fit` is as wide as your content, 384 px at most: a width
+   * on your content decides, or else its longest line. The popover is
+   * never wider than the viewport less 8 px at each side.
    *
    * @default "md"
    */
   readonly size?: PopoverSize | undefined;
+  /**
+   * The padding around your content. Use `none` for content that brings
+   * its own, such as rows that go from edge to edge. The popover clips
+   * what passes its border, so leave a focus ring its room.
+   *
+   * @default "md"
+   */
+  readonly padding?: PopoverPadding | undefined;
+  /**
+   * Whether the popover has an arrow that points at its trigger. Without
+   * one it is 6 px from the trigger, not 10 px.
+   *
+   * @default true
+   */
+  readonly arrow?: boolean | undefined;
   /**
    * Whether the popover is open, for a controlled popover that your app
    * closes itself. Pass it together with `onOpenChange`, never alone.
@@ -136,10 +152,10 @@ type PopoverOpenProps =
 type PopoverProps = PopoverBaseProps & PopoverOpenProps;
 
 /**
- * The distance of the box from its trigger: 10 px, which is this gap and
- * half of the arrow. The box stays at least 8 px from the edge of the
- * viewport, and its arrow at least 12 px from a corner of the box, past
- * the corner's radius.
+ * The distance of the box from its trigger: 10 px, which is this gap
+ * and half of the arrow, or the gap alone with no arrow. The box stays
+ * at least 8 px from the edge of the viewport, and its arrow at least
+ * 12 px from a corner of the box, past the corner's radius.
  */
 const PLACE = { arrowPadding: 12, gutter: 6, overflowPadding: 8 } as const;
 
@@ -159,6 +175,7 @@ function Popover(props: PopoverProps): ReactNode {
   const [own, setOwn] = useState(false);
   const classNames = popoverRecipe({
     classNames: { content: props.className },
+    padding: props.padding,
     size: props.size,
   });
   useTriggerTaken(button, "Popover");
@@ -182,6 +199,7 @@ function Popover(props: PopoverProps): ReactNode {
       <ArkPopover.Trigger asChild>{props.trigger}</ArkPopover.Trigger>
       <PopoverBox
         app={dataAttributesOf(props)}
+        arrow={props.arrow ?? true}
         boxRef={props.ref}
         button={button}
         classNames={classNames}

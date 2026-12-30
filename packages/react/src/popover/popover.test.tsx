@@ -398,6 +398,26 @@ describe(Popover, () => {
     expect(unnamedParts(classNames)).toStrictEqual([]);
   });
 
+  it("has an arrow, and with arrow={false} none, and wears the classes of its padding", async () => {
+    expect.assertions(3);
+
+    const user = setupUser();
+    const { rerender } = render(shared({ title: "Chia sẻ giọng đọc" }));
+    await user.click(opener());
+    const box = await opened();
+
+    expect(box.querySelectorAll("[data-part='arrow']")).toHaveLength(1);
+
+    rerender(
+      shared({ arrow: false, padding: "none", title: "Chia sẻ giọng đọc" }),
+    );
+
+    expect(box.querySelectorAll("[data-part='arrow']")).toHaveLength(0);
+    expect(box.querySelector("[data-part='body']")?.className).toBe(
+      popoverRecipe({ padding: "none" }).body,
+    );
+  });
+
   it("with no title and no description, has no heading", async () => {
     expect.assertions(2);
 

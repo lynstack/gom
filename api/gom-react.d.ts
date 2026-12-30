@@ -466,12 +466,12 @@ export { TextField, type TextFieldProps, type TextFieldType };
 
 // @lynstack/gom-react/popover
 import { Popover, PopoverBaseProps, PopoverOpenProps, PopoverProps } from "./popover.js";
-import { PopoverSize, popoverRecipe } from "@lynstack/gom-core/popover";
-export { Popover, type PopoverBaseProps, type PopoverOpenProps, type PopoverProps, type PopoverSize, popoverRecipe };
+import { PopoverPadding, PopoverSize, popoverRecipe } from "@lynstack/gom-core/popover";
+export { Popover, type PopoverBaseProps, type PopoverOpenProps, type PopoverPadding, type PopoverProps, type PopoverSize, popoverRecipe };
 
 // ./popover
+import { PopoverPadding, PopoverSize } from "@lynstack/gom-core/popover";
 import { ReactElement, ReactNode, Ref } from "react";
-import { PopoverSize } from "@lynstack/gom-core/popover";
 import { DataAttributes } from "../shared/data-attributes.js";
 interface PopoverBaseProps extends DataAttributes {
   readonly trigger: Readonly<ReactElement>;
@@ -481,6 +481,8 @@ interface PopoverBaseProps extends DataAttributes {
   readonly align?: "end" | "start" | undefined;
   readonly side?: "bottom" | "top" | undefined;
   readonly size?: PopoverSize | undefined;
+  readonly padding?: PopoverPadding | undefined;
+  readonly arrow?: boolean | undefined;
   readonly open?: boolean | undefined;
   readonly onOpenChange?: ((open: boolean) => void) | undefined;
   readonly onEscapeKeyDown?: ((event: KeyboardEvent) => void) | undefined;

@@ -1,10 +1,10 @@
 "use client";
 
+import type { PopoverPadding, PopoverSize } from "@lynstack/gom-react/popover";
 import { Button } from "@lynstack/gom-react/button";
 import { Playground } from "@/playground/playground.tsx";
 import type { PlaygroundProps } from "@/playground/control.ts";
 import { Popover } from "@lynstack/gom-react/popover";
-import type { PopoverSize } from "@lynstack/gom-react/popover";
 import type { PreviewProps } from "@/playground/playground.tsx";
 import type { ReactNode } from "react";
 import { wordsOf } from "@/playground/words-of.ts";
@@ -12,7 +12,9 @@ import { wordsOf } from "@/playground/words-of.ts";
 /** The props of a popover that its playground sets. */
 type Shown = Readonly<{
   align: "end" | "start";
+  arrow: boolean;
   description: string;
+  padding: PopoverPadding;
   side: "bottom" | "top";
   size: PopoverSize;
   title: string;
@@ -20,18 +22,22 @@ type Shown = Readonly<{
 
 const OPENS: Shown = {
   align: "start",
+  arrow: true,
   description: "These apply at once.",
+  padding: "md",
   side: "bottom",
   size: "md",
   title: "Reading",
 };
 
 function preview(props: PreviewProps<Shown>): ReactNode {
-  const { align, description, side, size, title } = props.shown;
+  const { align, arrow, description, padding, side, size, title } = props.shown;
   return (
     <Popover
       align={align}
+      arrow={arrow}
       description={wordsOf(description)}
+      padding={padding}
       side={side}
       size={size}
       title={wordsOf(title)}

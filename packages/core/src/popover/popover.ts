@@ -21,18 +21,27 @@ type PopoverPart =
   | "description"
   | "body";
 
-/** The width of the box: 224 px, 288 px or 384 px. */
-type PopoverSize = "sm" | "md" | "lg";
+/** The width of the box: 224 px, 288 px, 384 px, or that of its content, 384 px at most. */
+type PopoverSize = "sm" | "md" | "lg" | "fit";
+
+/** The padding around the content of the box: none, or 16 px. */
+type PopoverPadding = "none" | "md";
 
 /** The options of the recipe of a popover. */
 interface PopoverRecipeProps {
   /**
-   * The width of `content`: 224 px for `sm`, 288 px for `md`, 384 px
-   * for `lg`.
+   * The width of `content`: 224 px for `sm`, 288 px for `md`, 384 px for
+   * `lg`, and as wide as its content, up to 384 px, for `fit`.
    *
    * @default "md"
    */
   readonly size?: PopoverSize | undefined;
+  /**
+   * The padding of `body`: 16 px, or none.
+   *
+   * @default "md"
+   */
+  readonly padding?: PopoverPadding | undefined;
   /**
    * Classes added to a part, for the properties the recipe does not
    * set: on `body`, the layout of its content. The width of `content`
@@ -60,19 +69,20 @@ const popoverRecipe: SlotRecipe<PopoverPart, PopoverRecipeProps> = sva({
     arrow: `[--arrow-background:var(--color-popover)] ${ARROW}`,
     // Its edge is the box's, which it covers where the two meet.
     arrowTip: `${ARROW_TIP} border-border`,
-    // What the app puts in the box, each thing 12 px under the one
-    // before. One that takes the focus to be scrolled shows the ring
-    // inside its edge.
-    body: "flex min-h-0 flex-col gap-3 overflow-y-auto overscroll-contain rounded-[inherit] p-4 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+    // What the app puts in the box. With room around it, each thing is
+    // 12 px under the one before. One that takes the focus to be scrolled
+    // shows the ring inside its edge. Its corners are the box's, and
+    // square under a heading, where a round one would cut the ends of a
+    // line that goes from edge to edge.
+    body: "flex min-h-0 flex-col overflow-y-auto overscroll-contain rounded-b-[inherit] not-[[data-part=heading]+*]:rounded-t-[inherit] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
     // The arrow is placed from the box. Its width is its size's.
-    content: `${PANEL} relative flex max-h-(--available-height) max-w-(--available-width) flex-col data-[state=closed]:animate-popover-out data-[state=open]:animate-popover-in`,
+    content: `${PANEL} relative flex max-h-(--available-height) flex-col data-[state=closed]:animate-popover-out data-[state=open]:animate-popover-in`,
     description: "text-muted-foreground",
-    // 12 px over the body, whose own room is 16 px.
-    heading: "-mb-1 flex shrink-0 flex-col gap-1 px-4 pt-4",
+    heading: "flex shrink-0 flex-col gap-1 px-4 pt-4",
     positioner: LAYER,
     title: "font-semibold",
   },
-  defaultVariants: { size: "md" },
+  defaultVariants: { padding: "md", size: "md" },
   slots: [
     "positioner",
     "content",
@@ -83,15 +93,21 @@ const popoverRecipe: SlotRecipe<PopoverPart, PopoverRecipeProps> = sva({
     "description",
     "body",
   ],
-  // The box is this wide, and never wider than the screen leaves it.
   variants: {
+    // The heading ends 12 px over the content, whatever room the body has.
+    padding: {
+      md: { body: "gap-3 p-4", heading: "-mb-1" },
+      none: { heading: "pb-3" },
+    },
+    // The box is this wide, and never wider than the screen leaves it.
     size: {
-      lg: { content: "w-96" },
-      md: { content: "w-72" },
-      sm: { content: "w-56" },
+      fit: { content: "w-max max-w-[min(24rem,var(--available-width))]" },
+      lg: { content: "w-96 max-w-(--available-width)" },
+      md: { content: "w-72 max-w-(--available-width)" },
+      sm: { content: "w-56 max-w-(--available-width)" },
     },
   },
 });
 
 export { popoverRecipe };
-export type { PopoverPart, PopoverRecipeProps, PopoverSize };
+export type { PopoverPadding, PopoverPart, PopoverRecipeProps, PopoverSize };
