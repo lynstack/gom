@@ -4,14 +4,23 @@
 
 ### Minor Changes
 
+- c95acfe: `Badge` takes `outlined`, which shows its edge in the color of its words, for a status among other text or on a fill of its own color.
+- 97531dd: `Banner` takes `column`, the width of your page's column, for a strip whose fill goes from edge to edge and whose content lines up with the page. A strip of every variant now ends in a visible line, and an icon of yours smaller than 20 px is centered in its place.
+- 727c270: `Button` takes `variant="destructive-outline"`, a red border and red words on the surface of a card.
 - 25ff1b9: `Button` and `IconButton` take three more variants: `active` for a button that opens what is on now, `success` and `warning` for one that opens the details of a state. Each hovers to a new tint, so a theme of your own must keep `primary` readable on 15% of itself, and `success-foreground` and `warning-foreground` on 80% of their fills.
+- b614859: `Button`, `IconButton` and `ToggleButton` take `size="compact"`, 36 px tall, between `sm` and `md`.
 - 1c79fb7: A new component, `Kbd`, for a key of the keyboard in a text or a tooltip, and `KbdGroup` for the keys of one shortcut.
 - 4d9e7ba: A `Popover` can hold another one: Escape, Tab and a click outside each close the right one. `@lynstack/gom-core/scroll` exports `tabStopsOf`, which lists what Tab stops at inside an element.
 - 1b4c812: A new component, `PasswordField`: a `TextField` with a button that shows and hides the password.
 
   **Breaking**: `TextField` no longer takes `type="password"`. Use `PasswordField` from `@lynstack/gom-react/password-field`, and name its button with `showLabel` and `hideLabel`.
 
+- 2b211df: `Popover` takes `size="fit"`, as wide as its content up to 384 px, `padding="none"`, for rows that go from edge to edge, and `arrow={false}`.
 - 0b9144d: A new component, `ProgressBar`, for work whose progress is known: an upload, a download, an import.
+- 5852574: `SegmentedControl` takes `variant="muted"`, a gray track with the selected segment in the color of a card.
+- 4cf1256: `SplitButton` is new: a main action joined to a button with an arrow, which opens a `Menu` or a `Popover` with the other ways to do it.
+- 33e57ff: `Toast` never truncates its text: a long title or description wraps, and the toast grows. A toast behind the front one of a stack no longer takes clicks on buttons that are not visible.
+- 2c5b871: `Toaster` takes `placement="bottom"`, for the bottom center of every viewport.
 
 ### Patch Changes
 
