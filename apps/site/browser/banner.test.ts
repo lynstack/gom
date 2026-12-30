@@ -233,7 +233,10 @@ test.describe("its size", () => {
     const root = partOf(page, "root");
 
     await expect(root).toHaveCSS("height", "45px");
-    await expect(root).toHaveCSS("padding", "12px 16px");
+    // Each side alone: Firefox gives the shorthand as it is written.
+    await expect(root).toHaveCSS("padding-block", "12px");
+    await expect(root).toHaveCSS("padding-left", "16px");
+    await expect(root).toHaveCSS("padding-right", "16px");
     await expect(root).toHaveCSS("border-radius", "0px");
     await expect(root).toHaveCSS("border-width", "0px 0px 1px");
   });
@@ -249,6 +252,41 @@ test.describe("its size", () => {
     expect([root.left - place.left, place.right - root.right]).toStrictEqual([
       1, 1,
     ]);
+  });
+
+  test("a strip told the width of the page's column fills its place, and the room at each of its sides ends where the column's does", async ({
+    page,
+  }: Fixtures) => {
+    await open(page, addressOf("jade", "light", "banner/strip-in-column"));
+    const root = partOf(page, "root");
+    const [strip, place, column, sign, end] = await Promise.all([
+      boxOf(root),
+      boxOf(root.locator("xpath=..")),
+      boxOf(root.locator("xpath=following-sibling::p")),
+      boxOf(partOf(page, "indicator")),
+      root.evaluate((node: Element) =>
+        Number(getComputedStyle(node).paddingInlineEnd.replace("px", "")),
+      ),
+    ]);
+
+    expect([strip.left, strip.right]).toStrictEqual([place.left, place.right]);
+    expect(column.right - column.left).toBe(448);
+    // The column has 16 px of room at each side.
+    expect([sign.left, strip.right - end]).toStrictEqual([
+      column.left + 16,
+      column.right - 16,
+    ]);
+  });
+
+  test("a strip narrower than the page's column has 16 px at each side @coarse", async ({
+    page,
+  }: Fixtures) => {
+    await open(page, addressOf("jade", "light", "banner/strip-in-column"));
+
+    const root = partOf(page, "root");
+
+    await expect(root).toHaveCSS("padding-left", "16px");
+    await expect(root).toHaveCSS("padding-right", "16px");
   });
 
   test("its words are 14 px on a 20 px line in Be Vietnam Pro: the title at weight 600, and the message at 400, 2 px under it", async ({
@@ -596,7 +634,7 @@ test.describe("the button that closes", () => {
 
 test.describe("in forced colors", () => {
   for (const variant of ["success", "warning", "destructive"] as const) {
-    test(`${variant}: the edge of a box, transparent at rest, is drawn, and so is the edge under a strip`, async ({
+    test(`${variant}: the edge of a box, transparent at rest, is drawn, and the edge under a strip still is`, async ({
       page,
     }: Fixtures) => {
       await open(page, addressOf("jade", "light", `banner/${variant}`));
@@ -613,7 +651,10 @@ test.describe("in forced colors", () => {
       await open(page, addressOf("jade", "light", `banner/strip-${variant}`));
       const strip = partOf(page, "root");
 
-      await expect(strip).toHaveCSS("border-bottom-color", TRANSPARENT);
+      await expect(strip).toHaveCSS(
+        "border-bottom-color",
+        await colorOf(page, "border"),
+      );
 
       await forceColors(page);
 

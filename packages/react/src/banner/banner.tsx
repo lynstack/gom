@@ -1,7 +1,7 @@
 "use client";
 
 import type { BannerLayout, BannerVariant } from "@lynstack/gom-core/banner";
-import type { ReactElement, ReactNode, Ref } from "react";
+import type { CSSProperties, ReactElement, ReactNode, Ref } from "react";
 import type { Politeness } from "@lynstack/gom-core/announce";
 import { bannerRecipe } from "@lynstack/gom-core/banner";
 
@@ -29,8 +29,16 @@ interface BannerBaseProps extends DataAttributes {
    */
   readonly layout?: BannerLayout | undefined;
   /**
-   * Your own icon, 20 px, in place of the icon of the variant. It is
-   * hidden from screen readers: the text carries the meaning. When
+   * For a `strip`: the width of the page's column, any CSS length, such
+   * as `72rem` or `var(--container-page)`. The fill still goes from edge
+   * to edge, and the content lines up with a centered column of that
+   * width that has 16 px of padding at each side. When omitted, the
+   * content goes from edge to edge too. A `box` does not use it.
+   */
+  readonly column?: string | undefined;
+  /**
+   * Your own icon, 20 px at most, in place of the icon of the variant.
+   * It is hidden from screen readers: the text carries the meaning. When
    * omitted, the banner renders the icon of its variant. A banner always
    * has an icon.
    */
@@ -97,6 +105,14 @@ type BannerCloseProps =
  */
 type BannerProps = BannerBaseProps & BannerCloseProps;
 
+/** The style of a banner that has a column. */
+type ColumnStyle = CSSProperties & { readonly "--banner-column": string };
+
+/** The style that tells the recipe the width of the page's column, or none. */
+function columnOf(column: string | undefined): ColumnStyle | undefined {
+  return column === undefined ? undefined : { "--banner-column": column };
+}
+
 /**
  * An inline message in the flow of the page, next to the content it is
  * about, which stays until your app removes it. It is a block as wide as
@@ -120,6 +136,7 @@ function Banner(props: BannerProps): ReactNode {
       data-part="root"
       id={props.id}
       ref={props.ref}
+      style={columnOf(props.column)}
     >
       <span
         aria-hidden="true"

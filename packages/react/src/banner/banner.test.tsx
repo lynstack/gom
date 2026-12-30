@@ -111,6 +111,23 @@ describe("a Banner", () => {
     },
   );
 
+  it("tells its recipe the width of the page's column that the app gives, and wears no style without one", () => {
+    const { rerender } = render(
+      <Banner column="var(--container-page)" layout="strip">
+        Ấn bản đã lưu
+      </Banner>,
+    );
+
+    expect(part("root")).toHaveAttribute(
+      "style",
+      "--banner-column: var(--container-page);",
+    );
+
+    rerender(<Banner layout="strip">Ấn bản đã lưu</Banner>);
+
+    expect(part("root")).toHaveStyle({ "--banner-column": "" });
+  });
+
   it("hands the app's ref its root, which wears the app's id", () => {
     const root = createRef<HTMLDivElement>();
     render(

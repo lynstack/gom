@@ -113,7 +113,8 @@ function SaveFailed({ onRetry }: { onRetry: () => void }) {
 - Place the banner above the content it is about: at the top of a card,
   a form or a list. It is as wide as its container.
 - For a message about the whole page, use `layout="strip"`: a band
-  from edge to edge, under the page header.
+  from edge to edge, under the page header. Pass the width of your
+  page's column as `column`, and its content lines up with the page.
 - An action is your own [Button](button.md) with `variant="outline"`
   and `size="sm"`, passed in `actions`. Usually one. Pass two or three
   when the user has more than one way forward, and never more.
@@ -393,10 +394,26 @@ export { BannerStrip };
 
 </Example>
 
+### A strip in a page with a column
+
+The fill of a strip goes from edge to edge. On a page whose content sits
+in a centered column, pass the width of that column as `column`, a CSS
+length: `"72rem"`, or a variable of your theme such as
+`"var(--container-page)"`. The content of the strip then starts where the
+content of the page does, in a column that has 16 px of padding at each
+side.
+
+```tsx
+<Banner column="72rem" layout="strip" variant="warning">
+  You have used 90% of your storage.
+</Banner>
+```
+
 ### With your own icon
 
-Pass your own icon as `icon` to replace the icon of the variant: 20 px,
-rendered in `currentColor`. It is hidden from screen readers, so the
+Pass your own icon as `icon` to replace the icon of the variant: 20 px
+at most, rendered in `currentColor`. A smaller one is centered in those
+20 px. It is hidden from screen readers, so the
 text must carry its meaning.
 
 <Example name="banner/with-icon">
@@ -486,21 +503,22 @@ export { BannerAnnounced };
 
 <Props of="BannerProps">
 
-| Prop         | Type                                                   | Default     | Description                                                                                                                                                                                                                                                                 |
-| ------------ | ------------------------------------------------------ | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `children`   | `ReactNode`                                            | Required    | The message: a sentence or two, which may contain a link.                                                                                                                                                                                                                   |
-| `variant`    | `"neutral" \| "success" \| "warning" \| "destructive"` | `"neutral"` | The meaning of the message, shown by its color and its icon.                                                                                                                                                                                                                |
-| `layout`     | `"box" \| "strip"`                                     | `"box"`     | Its shape: a `box` in the content, or a `strip` that spans its container from edge to edge, under a header.                                                                                                                                                                 |
-| `icon`       | `Readonly<ReactElement>`                               | —           | Your own icon, 20 px, in place of the icon of the variant. It is hidden from screen readers: the text carries the meaning. When omitted, the banner renders the icon of its variant. A banner always has an icon.                                                           |
-| `title`      | `ReactNode`                                            | —           | A few words that summarize the message, shown above it. It is a paragraph, not a heading. When it is omitted, or a value React renders nothing for, such as `false` or `""`, the banner has no title.                                                                       |
-| `actions`    | `ReactNode`                                            | —           | What the user can do about the message: your own `Button`s, each with `variant="outline"` and `size="sm"`. Usually one, and three at most. When it is omitted, or a value React renders nothing for, the banner has no actions.                                             |
-| `onClose`    | `() => void`                                           | —           | Called when the user clicks the close button, so that your app removes the banner: the banner does not hide itself. Pass it together with `closeLabel`, never alone. When omitted, the banner has no close button.                                                          |
-| `closeLabel` | `string`                                               | —           | The accessible name of the close button. Pass it together with `onClose`, never alone.                                                                                                                                                                                      |
-| `announce`   | `"assertive" \| "polite"`                              | —           | Announces the title and the message to screen readers when the banner appears and when they change: `polite` waits for the screen reader to finish speaking, `assertive` interrupts it. When omitted, nothing is announced: the banner is read where it stands in the page. |
-| `className`  | `string`                                               | —           | Classes for layout only: a margin, a width, or a position in a grid.                                                                                                                                                                                                        |
-| `id`         | `string`                                               | —           | The `id` of the banner's root element, a `<div>`. When omitted, it has none.                                                                                                                                                                                                |
-| `ref`        | `Ref<HTMLDivElement>`                                  | —           | A ref to the banner's root element, a `<div>`, to scroll it into view or to measure it. The banner itself never receives focus.                                                                                                                                             |
-| `data-*`     | `boolean \| number \| string`                          | —           | Any `data-*` attribute, such as `data-testid`. It is set on the component's root element (for an overlay, the element that holds its content), and never replaces an attribute the component sets itself.                                                                   |
+| Prop         | Type                                                   | Default     | Description                                                                                                                                                                                                                                                                                                                            |
+| ------------ | ------------------------------------------------------ | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `children`   | `ReactNode`                                            | Required    | The message: a sentence or two, which may contain a link.                                                                                                                                                                                                                                                                              |
+| `variant`    | `"neutral" \| "success" \| "warning" \| "destructive"` | `"neutral"` | The meaning of the message, shown by its color and its icon.                                                                                                                                                                                                                                                                           |
+| `layout`     | `"box" \| "strip"`                                     | `"box"`     | Its shape: a `box` in the content, or a `strip` that spans its container from edge to edge, under a header.                                                                                                                                                                                                                            |
+| `column`     | `string`                                               | —           | For a `strip`: the width of the page's column, any CSS length, such as `72rem` or `var(--container-page)`. The fill still goes from edge to edge, and the content lines up with a centered column of that width that has 16 px of padding at each side. When omitted, the content goes from edge to edge too. A `box` does not use it. |
+| `icon`       | `Readonly<ReactElement>`                               | —           | Your own icon, 20 px at most, in place of the icon of the variant. It is hidden from screen readers: the text carries the meaning. When omitted, the banner renders the icon of its variant. A banner always has an icon.                                                                                                              |
+| `title`      | `ReactNode`                                            | —           | A few words that summarize the message, shown above it. It is a paragraph, not a heading. When it is omitted, or a value React renders nothing for, such as `false` or `""`, the banner has no title.                                                                                                                                  |
+| `actions`    | `ReactNode`                                            | —           | What the user can do about the message: your own `Button`s, each with `variant="outline"` and `size="sm"`. Usually one, and three at most. When it is omitted, or a value React renders nothing for, the banner has no actions.                                                                                                        |
+| `onClose`    | `() => void`                                           | —           | Called when the user clicks the close button, so that your app removes the banner: the banner does not hide itself. Pass it together with `closeLabel`, never alone. When omitted, the banner has no close button.                                                                                                                     |
+| `closeLabel` | `string`                                               | —           | The accessible name of the close button. Pass it together with `onClose`, never alone.                                                                                                                                                                                                                                                 |
+| `announce`   | `"assertive" \| "polite"`                              | —           | Announces the title and the message to screen readers when the banner appears and when they change: `polite` waits for the screen reader to finish speaking, `assertive` interrupts it. When omitted, nothing is announced: the banner is read where it stands in the page.                                                            |
+| `className`  | `string`                                               | —           | Classes for layout only: a margin, a width, or a position in a grid.                                                                                                                                                                                                                                                                   |
+| `id`         | `string`                                               | —           | The `id` of the banner's root element, a `<div>`. When omitted, it has none.                                                                                                                                                                                                                                                           |
+| `ref`        | `Ref<HTMLDivElement>`                                  | —           | A ref to the banner's root element, a `<div>`, to scroll it into view or to measure it. The banner itself never receives focus.                                                                                                                                                                                                        |
+| `data-*`     | `boolean \| number \| string`                          | —           | Any `data-*` attribute, such as `data-testid`. It is set on the component's root element (for an overlay, the element that holds its content), and never replaces an attribute the component sets itself.                                                                                                                              |
 
 </Props>
 
@@ -590,9 +608,9 @@ every component, and what is not.
   banner holds no form.
 - **Four variants.** There is no variant in your app's `primary` color.
 - **One size.** There is no `size` prop.
-- **A strip does not align to a page column.** Its content has 16 px of
-  padding at each side of its container. On a page whose column is
-  narrower than the screen, place the strip inside that column.
+- **A strip aligns to a centered column only**, one with 16 px of
+  padding at each side. For another layout, place the strip inside the
+  column of your page.
 - **No role on the root.** Assistive technology that looks for
   `role="alert"` or `role="status"` on the banner itself does not find
   one.
@@ -672,6 +690,11 @@ One size, with no `size` prop.
 - A strip spans its container from edge to edge: the app places it
   directly under a header, with no margin around it. Its text starts at
   the start, 16 px in, and is not centered.
+- With `column` the padding at each side of a strip is what the column
+  leaves of its width, and 16 px more: the content is as wide as that of
+  a column of that width. The component passes the width as the variable
+  `--banner-column`, which the recipe reads. In a strip narrower than
+  the column the padding is 16 px.
 - The layout follows the banner's own width, by a container query
   (`@md:`), and not the viewport's: a banner in a narrow card on a wide
   page has its action below its text. So it is a block, as wide as its
@@ -705,12 +728,12 @@ One size, with no `size` prop.
 
 The default is `neutral`, so that a color is an explicit choice.
 
-| Variant       | Fill of a box                   | Fill of a strip                           | Text, icon and cross                              |
-| ------------- | ------------------------------- | ----------------------------------------- | ------------------------------------------------- |
-| `neutral`     | None, with a border in `border` | `muted`, with a bottom border in `border` | `foreground`, with the icon in `muted-foreground` |
-| `success`     | `success`                       | `success`                                 | `success-foreground`                              |
-| `warning`     | `warning`                       | `warning`                                 | `warning-foreground`                              |
-| `destructive` | `destructive` at 10%            | `destructive` at 10%                      | `destructive`                                     |
+| Variant       | Fill of a box                   | Fill of a strip                            | Text, icon and cross                              |
+| ------------- | ------------------------------- | ------------------------------------------ | ------------------------------------------------- |
+| `neutral`     | None, with a border in `border` | `muted`, with a bottom border in `border`  | `foreground`, with the icon in `muted-foreground` |
+| `success`     | `success`                       | `success`, with the same border            | `success-foreground`                              |
+| `warning`     | `warning`                       | `warning`, with the same border            | `warning-foreground`                              |
+| `destructive` | `destructive` at 10%            | `destructive` at 10%, with the same border | `destructive`                                     |
 
 | What           | Value                                           |
 | -------------- | ----------------------------------------------- |
@@ -734,9 +757,11 @@ The default is `neutral`, so that a color is an explicit choice.
   color functions, the lowest of them is 5.60:1, in jade light on the
   tint over the page.
 - `neutral` has a border and no fill, and the other three a fill and no
-  visible border, as a badge has. Their border is present and
-  transparent, so that forced-colors mode renders every box as a box,
-  and every strip with its bottom border.
+  visible border, as a badge has. The border of their box is present
+  and transparent, so that forced-colors mode renders every box as a
+  box.
+- The bottom border of a strip is in `border` on every variant: a pale
+  fill next to a pale page would else end in no line.
 - A banner is not an overlay, so it has no shadow
   ([Design principles](../foundations/design-principles.md)).
 - Color is not the only signal: each variant has its icon, and a banner
@@ -839,6 +864,7 @@ page are in English, and the others in
   `banner/neutral` to `banner/destructive`;
 - one strip for each variant, the same: `banner/strip-neutral` to
   `banner/strip-destructive`;
+- `banner/strip-in-column`, a strip over a page with a narrower column;
 - `banner/stacked-accents`, with the Vietnamese diacritics (stacked
   tone marks) Ấ, Ễ, ỗ and ự in a title and in a message that wraps;
 - `banner/long-word`, in a narrow column, with a word longer than its

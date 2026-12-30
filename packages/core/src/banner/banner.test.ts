@@ -96,7 +96,7 @@ describe("the recipe of a banner", () => {
     },
   );
 
-  it("gives neutral alone an edge that is seen, and the others one that forced colors draws", () => {
+  it("gives a neutral box alone an edge that is seen, and the others one that forced colors draws", () => {
     const edges = VARIANTS.map((variant: BannerVariant) =>
       classesOf("root", { variant }).filter((name: string) =>
         /^border-[a-z]{3,}/u.test(name),
@@ -108,6 +108,26 @@ describe("the recipe of a banner", () => {
       ["border-transparent"],
       ["border-transparent"],
       ["border-transparent"],
+    ]);
+  });
+
+  it("gives a strip of every variant a line under it that is seen, in border", () => {
+    const edges = VARIANTS.map((variant: BannerVariant) =>
+      classesOf("root", { layout: "strip", variant }).filter((name: string) =>
+        /^border-[a-z]{3,}/u.test(name),
+      ),
+    );
+
+    expect(edges).toStrictEqual(VARIANTS.map(() => ["border-border"]));
+  });
+
+  it("stands the content of a strip in the page's column, whose width a variable gives, 16 px from its edges at least", () => {
+    expect(
+      classesOf("root", { layout: "strip" }).filter((name: string) =>
+        name.startsWith("px-"),
+      ),
+    ).toStrictEqual([
+      "px-[max(1rem,calc(50%-var(--banner-column,100%)/2+1rem))]",
     ]);
   });
 
@@ -177,17 +197,14 @@ describe("the recipe of a banner", () => {
     ]);
   });
 
-  it("draws the sign at 20 px, quieter than the words on neutral alone", () => {
+  it("draws the sign at 20 px, a smaller icon at its middle, quieter than the words on neutral alone", () => {
+    const sign = ["grid", "size-5", "shrink-0", "place-items-center"];
+
     expect(
       VARIANTS.map((variant: BannerVariant) =>
         classesOf("indicator", { variant }),
       ),
-    ).toStrictEqual([
-      ["size-5", "shrink-0", "text-muted-foreground"],
-      ["size-5", "shrink-0"],
-      ["size-5", "shrink-0"],
-      ["size-5", "shrink-0"],
-    ]);
+    ).toStrictEqual([[...sign, "text-muted-foreground"], sign, sign, sign]);
   });
 
   it("puts the message 2 px under the title, at weight 600 over weight 400, and breaks a word longer than its line", () => {

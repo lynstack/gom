@@ -77,11 +77,11 @@ const bannerRecipe: SlotRecipe<BannerPart, BannerRecipeProps> = sva({
     // on a coarse pointer, where it fills the height of one line.
     closeTrigger: `${CLOSES} -my-1.5 -me-2 size-8 rounded-md pointer-coarse:-my-3 pointer-coarse:-ms-1 pointer-coarse:-me-3`,
     icon: "size-4",
-    // 20 px, level with the first line.
-    indicator: "size-5 shrink-0",
+    // 20 px, level with the first line, with a smaller icon in its middle.
+    indicator: "grid size-5 shrink-0 place-items-center",
     message: "font-normal",
     // The sign, the words with the action, and the button that closes.
-    root: "@container grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-x-3 px-4 py-3 text-sm",
+    root: "@container grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-x-3 py-3 text-sm",
     title: "font-semibold",
     // The message is 2 px under the title. A word longer than its line
     // breaks.
@@ -90,7 +90,7 @@ const bannerRecipe: SlotRecipe<BannerPart, BannerRecipeProps> = sva({
   compoundVariants: [
     ...VARIANTS.map((variant: BannerVariant) => ({
       classNames: { root: EDGES[variant] },
-      variants: { variant },
+      variants: { layout: "box" as const, variant },
     })),
     // A neutral strip alone has a fill, which tells the band from the
     // page: an edge under it alone would read as a line of the page.
@@ -112,11 +112,15 @@ const bannerRecipe: SlotRecipe<BannerPart, BannerRecipeProps> = sva({
     "icon",
   ],
   variants: {
-    // The edge is there on every variant, so that forced colors draws a
-    // box as a box, and a strip with the edge under it.
+    // The fill of a strip goes from edge to edge, with a line under it
+    // that parts it from the page. Its content stands in the page's
+    // column, as wide as `--banner-column`: the rest of the width is its
+    // padding, 16 px at least.
     layout: {
-      box: { root: "rounded-xl border" },
-      strip: { root: "border-b" },
+      box: { root: "rounded-xl border px-4" },
+      strip: {
+        root: "border-b border-border px-[max(1rem,calc(50%-var(--banner-column,100%)/2+1rem))]",
+      },
     },
     // The sign is in the color of the words, but on `neutral`, where it
     // is quieter than they are.

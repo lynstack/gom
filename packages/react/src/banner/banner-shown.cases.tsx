@@ -186,12 +186,30 @@ function atLoad(): ReactNode {
   );
 }
 
+/** A strip over a page whose content stands in a column narrower than the page. */
+function stripInColumn(): ReactNode {
+  return (
+    <div className="w-full">
+      <Banner
+        actions={actionOf("Nâng cấp")}
+        column="28rem"
+        layout="strip"
+        variant="warning"
+      >
+        Bạn đã dùng 90% dung lượng.
+      </Banner>
+      <p className="mx-auto max-w-[28rem] p-4">Trang bắt đầu từ đây.</p>
+    </div>
+  );
+}
+
 export {
   Shown,
   atLoad,
   inACard,
   longWord,
   stackedAccents,
+  stripInColumn,
   threeActions,
   threeActionsInACard,
   twoActions,

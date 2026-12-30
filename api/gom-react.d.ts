@@ -54,6 +54,7 @@ interface BannerBaseProps extends DataAttributes {
   readonly children: ReactNode;
   readonly variant?: BannerVariant | undefined;
   readonly layout?: BannerLayout | undefined;
+  readonly column?: string | undefined;
   readonly icon?: Readonly<ReactElement> | undefined;
   readonly title?: ReactNode | undefined;
   readonly actions?: ReactNode | undefined;
