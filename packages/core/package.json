@@ -90,6 +90,10 @@
       "types": "./dist/progress-bar/progress-bar.d.ts",
       "default": "./dist/progress-bar/progress-bar.js"
     },
+    "./qr-code": {
+      "types": "./dist/qr-code/qr-code.d.ts",
+      "default": "./dist/qr-code/qr-code.js"
+    },
     "./radio-group": {
       "types": "./dist/radio-group/radio-group.d.ts",
       "default": "./dist/radio-group/radio-group.js"

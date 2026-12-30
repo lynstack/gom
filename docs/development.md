@@ -486,14 +486,14 @@ What a component named `<name>` adds:
 
 What it edits by hand:
 
-| File                                            | For                                                                                                                                                           |
-| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `packages/core/package.json`                    | Its entry in `exports`                                                                                                                                        |
-| `packages/react/package.json`                   | Its entry in `exports`                                                                                                                                        |
-| `apps/site/src/docs/groups/components-order.ts` | Its place in the navigation                                                                                                                                   |
-| `packages/react/src/shared/ark-names.ts`        | The names of its parts, when its recipe has parts: `control-ark-names.ts` for a control with words, `feedback-ark-names.ts` for what tells the user something |
-| `packages/core/src/checks/ring-holders.ts`      | The parts that hold one that draws a focus ring, when it has one                                                                                              |
-| `.oxlintrc.json`                                | The type of its props, in the list of the rule on read-only parameters, when they are those of its element                                                    |
+| File                                            | For                                                                                                                                                                                                       |
+| ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/core/package.json`                    | Its entry in `exports`                                                                                                                                                                                    |
+| `packages/react/package.json`                   | Its entry in `exports`                                                                                                                                                                                    |
+| `apps/site/src/docs/groups/components-order.ts` | Its place in the navigation                                                                                                                                                                               |
+| `packages/react/src/shared/ark-names.ts`        | The names of its parts, when its recipe has parts: `control-ark-names.ts` for a control with words, `feedback-ark-names.ts` for what tells the user something, `display-ark-names.ts` for what only shows |
+| `packages/core/src/checks/ring-holders.ts`      | The parts that hold one that draws a focus ring, when it has one                                                                                                                                          |
+| `.oxlintrc.json`                                | The type of its props, in the list of the rule on read-only parameters, when they are those of its element                                                                                                |
 
 What a command writes, to be read in the diff: `api/gom-core.d.ts` and
 `api/gom-react.d.ts` (`pnpm api --update`), the two modules of the site

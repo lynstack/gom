@@ -76,6 +76,7 @@ tokens and measurements).
 [Badge](components/badge.md) ·
 [Card](components/card.md) ·
 [Kbd](components/kbd.md) ·
+[QrCode](components/qr-code.md) ·
 [Tabs](components/tabs.md)
 
 <!-- /components -->

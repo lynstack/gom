@@ -15,6 +15,7 @@ import Menu from "@docs/components/menu.md";
 import PasswordField from "@docs/components/password-field.md";
 import Popover from "@docs/components/popover.md";
 import ProgressBar from "@docs/components/progress-bar.md";
+import QrCode from "@docs/components/qr-code.md";
 import RadioGroup from "@docs/components/radio-group.md";
 import SegmentedControl from "@docs/components/segmented-control.md";
 import Select from "@docs/components/select.md";
@@ -88,6 +89,7 @@ const COMPONENT_GROUPS: readonly DocGroup[] = [
       { Content: Badge, slug: "components/badge" },
       { Content: Card, slug: "components/card" },
       { Content: Kbd, slug: "components/kbd" },
+      { Content: QrCode, slug: "components/qr-code" },
     ],
   },
   {

@@ -138,6 +138,7 @@ compares Gốm with shadcn/ui and with using Ark UI directly.
 [Badge](docs/components/badge.md) ·
 [Card](docs/components/card.md) ·
 [Kbd](docs/components/kbd.md) ·
+[QrCode](docs/components/qr-code.md) ·
 [Tabs](docs/components/tabs.md)
 
 <!-- /components -->
