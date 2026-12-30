@@ -317,6 +317,8 @@ export { roveFocus };
 interface Scroller {
   readonly clientHeight: number;
   readonly scrollHeight: number;
+  readonly clientWidth?: number;
+  readonly scrollWidth?: number;
   readonly querySelectorAll: (selectors: string) => {
     readonly length: number;
   };

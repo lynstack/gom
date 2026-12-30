@@ -254,6 +254,41 @@ describe(ScrollBody, () => {
     expect(body).toHaveAttribute("tabindex", "0");
   });
 
+  it("is a region with the name it is given while it takes the focus, and only then", async () => {
+    expect.assertions(4);
+
+    render(
+      <ScrollBody
+        app={{ "data-testid": "thân" }}
+        className="thân"
+        namedBy="ten"
+        part="root"
+      >
+        <p id="ten">Chi phí</p>
+      </ScrollBody>,
+    );
+    const body = screen.getByTestId("thân");
+
+    expect(body).toHaveAttribute("data-part", "root");
+    expect(body).not.toHaveAttribute("role");
+
+    measured(body, 300);
+    body.append(document.createElement("p"));
+    await reached(body, true);
+
+    expect(screen.getByRole("region", { name: "Chi phí" })).toBe(body);
+
+    measured(body, 100);
+    body.append(document.createElement("p"));
+    await reached(body, false);
+
+    expect(
+      ["role", "aria-labelledby"].filter((name: string) =>
+        body.hasAttribute(name),
+      ),
+    ).toStrictEqual([]);
+  });
+
   it("hands the app's ref, id and data attributes to its element, which keeps its own name", () => {
     const ref = createRef<HTMLDivElement>();
     render(

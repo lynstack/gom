@@ -13,6 +13,10 @@ interface Scroller {
   readonly clientHeight: number;
   /** How tall what it holds is, in px. */
   readonly scrollHeight: number;
+  /** How wide it is, in px. Left out, it is not asked whether it scrolls sideways. */
+  readonly clientWidth?: number;
+  /** How wide what it holds is, in px. */
+  readonly scrollWidth?: number;
   /** What it holds that matches `selectors`. */
   readonly querySelectorAll: (selectors: string) => { readonly length: number };
 }
@@ -50,9 +54,17 @@ const TAKES_FOCUS = FOCUSABLE.map(
   (what: string) => `${what}:not(${UNREACHED})`,
 ).join(", ");
 
+/** Whether `element` scrolls, up and down or sideways. */
+function scrolls(element: Scroller): boolean {
+  const { clientHeight, clientWidth = 0, scrollHeight, scrollWidth } = element;
+  return (
+    scrollHeight > clientHeight || (scrollWidth ?? clientWidth) > clientWidth
+  );
+}
+
 /**
- * Whether `element` scrolls and holds nothing that takes the focus by
- * Tab. The keys scroll what has the focus, so such an element must take
+ * Whether `element` scrolls, up and down or sideways, and holds nothing
+ * that takes the focus by Tab. The keys scroll what has the focus, so such an element must take
  * it itself, with `tabindex="0"`: one that holds a control is scrolled as
  * the focus moves to that control. Read it before the element has that
  * tabindex, which is not counted as its own content.
@@ -62,10 +74,7 @@ const TAKES_FOCUS = FOCUSABLE.map(
  * one that takes the focus. Hide such a part with `hidden` or `inert`.
  */
 function scrollsUnreached(element: Scroller): boolean {
-  return (
-    element.scrollHeight > element.clientHeight &&
-    element.querySelectorAll(TAKES_FOCUS).length === 0
-  );
+  return scrolls(element) && element.querySelectorAll(TAKES_FOCUS).length === 0;
 }
 
 /** The name and the form of the group that `control` is a radio button of, or nothing when it is of none. */
