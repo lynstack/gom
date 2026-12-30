@@ -2,8 +2,8 @@
 
 import { createToaster } from "@ark-ui/react/toast";
 
+import type { ToastOptions, ToasterPlacement } from "./toast-options.ts";
 import { draw, forget, timeOfDrawn } from "./toast-drawn.ts";
-import type { ToastOptions } from "./toast-options.ts";
 import { warnInDevelopment } from "#src/shared/dev-warning.ts";
 
 /** The toasts as Ark UI holds them, with the time of each. */
@@ -70,21 +70,30 @@ function empty(): void {
   leaving.clear();
 }
 
+/** The place of Ark UI for `placement`: `auto` is the bottom, at the end, of a screen 640 px wide or more, and the top of a narrower one. */
+function placeFor(
+  placement: ToasterPlacement,
+): "bottom" | "bottom-end" | "top" {
+  if (placement === "bottom") {
+    return "bottom";
+  }
+  return matchMedia(WIDE).matches ? "bottom-end" : "top";
+}
+
 /**
- * The toasts of a page that has its first `Toaster`: at the bottom, at
- * the end, of a screen 640 px wide or more, and at the top of a narrower
- * one, as the screen is now. More than one stand in a pile, which Ark UI
- * spreads under the pointer and the focus, and closes up when both have
- * left. None when another copy of the library has drawn its place in the
- * page: that copy shows its own.
+ * The toasts of a page that has its first `Toaster`, which stand where
+ * its `placement` says, as the screen is now. More than one stand in a
+ * pile, which Ark UI spreads under the pointer and the focus, and
+ * closes up when both have left. None when another copy of the library
+ * has drawn its place in the page: that copy shows its own.
  */
-function toastsOfPage(): Toasts | undefined {
+function toastsOfPage(placement: ToasterPlacement): Toasts | undefined {
   return placeInPage() === undefined
     ? createToaster({
         gap: GAP_PX,
         max: OPEN_AT_MOST,
         overlap: true,
-        placement: matchMedia(WIDE).matches ? "bottom-end" : "top",
+        placement: placeFor(placement),
         removeDelay: LEAVES_MS,
       })
     : undefined;
@@ -106,13 +115,14 @@ const NO_TOASTER =
   "Gốm: toast() was called with no Toaster of this copy of the library in the page, so nothing shows. Draw one Toaster, in the layout.";
 
 /**
- * Says that `toaster`, a `Toaster`, is in the page, and gives what says
+ * Says that `toaster`, a `Toaster`, is in the page, with the `placement`
+ * its toasts take when it is the first, and gives what says
  * that it has left. The first one in the page shows the toasts; when it
  * leaves, the next one does; when the last one leaves, so do the toasts.
  */
-function claim(toaster: object): () => void {
+function claim(toaster: object, placement: ToasterPlacement): () => void {
   if (toasters.length === 0) {
-    page.toasts = toastsOfPage();
+    page.toasts = toastsOfPage(placement);
   } else {
     warnInDevelopment(SECOND_TOASTER);
   }

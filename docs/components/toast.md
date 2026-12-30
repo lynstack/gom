@@ -149,6 +149,11 @@ export function CopyLink() {
 - **Text is never truncated.** A title or a description too long for its
   line wraps, and the toast grows. So keep a title to a few words: a
   tall toast covers more of the page.
+- `placement="bottom"` on the `Toaster` puts the toasts at the bottom
+  center of every viewport. By default they are at the bottom end
+  corner, and at the top of a viewport narrower than 640 px. When your
+  app keeps a bar at that edge, move them clear of it with a margin in
+  `className`.
 - A `neutral` or a `success` toast auto-dismisses after 6 seconds. A
   `warning` toast, a `destructive` toast, and any toast with an action
   stay until the user closes them: a toast with something to notice or
@@ -457,14 +462,15 @@ export { ToastPile };
 
 <Props of="ToasterProps">
 
-| Prop         | Type                          | Default  | Description                                                                                                                                                                                                  |
-| ------------ | ----------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `label`      | `string`                      | Required | The accessible name of the toast region, a landmark: "Notifications".                                                                                                                                        |
-| `closeLabel` | `string`                      | Required | The accessible name of the close button of each toast: "Close".                                                                                                                                              |
-| `clearLabel` | `string`                      | Required | The label of the button that dismisses every visible toast, rendered after the oldest toast of an expanded stack: "Clear all".                                                                               |
-| `className`  | `string`                      | —        | Classes for layout only, on the toast region: a margin that moves it clear of a bar your app keeps at that edge of the viewport.                                                                             |
-| `ref`        | `Ref<HTMLDivElement>`         | —        | A ref to the toast region, a `<div>`. It is `null` on the server and until the component has mounted in the browser. A Toaster takes no `id`: Ark UI sets its own on the region, and finds the region by it. |
-| `data-*`     | `boolean \| number \| string` | —        | Any `data-*` attribute, such as `data-testid`. It is set on the component's root element (for an overlay, the element that holds its content), and never replaces an attribute the component sets itself.    |
+| Prop         | Type                          | Default  | Description                                                                                                                                                                                                                                                                                                    |
+| ------------ | ----------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `label`      | `string`                      | Required | The accessible name of the toast region, a landmark: "Notifications".                                                                                                                                                                                                                                          |
+| `closeLabel` | `string`                      | Required | The accessible name of the close button of each toast: "Close".                                                                                                                                                                                                                                                |
+| `clearLabel` | `string`                      | Required | The label of the button that dismisses every visible toast, rendered after the oldest toast of an expanded stack: "Clear all".                                                                                                                                                                                 |
+| `placement`  | `"auto" \| "bottom"`          | `"auto"` | Where the toasts are. `auto` is the bottom end corner of a viewport 640 px wide or more, and the top of a narrower one. `bottom` is the bottom center of any viewport, for an app whose header must stay clear on a phone. It is read when the first Toaster of the page mounts: a later change moves nothing. |
+| `className`  | `string`                      | —        | Classes for layout only, on the toast region: a margin that moves it clear of a bar your app keeps at that edge of the viewport.                                                                                                                                                                               |
+| `ref`        | `Ref<HTMLDivElement>`         | —        | A ref to the toast region, a `<div>`. It is `null` on the server and until the component has mounted in the browser. A Toaster takes no `id`: Ark UI sets its own on the region, and finds the region by it.                                                                                                   |
+| `data-*`     | `boolean \| number \| string` | —        | Any `data-*` attribute, such as `data-testid`. It is set on the component's root element (for an overlay, the element that holds its content), and never replaces an attribute the component sets itself.                                                                                                      |
 
 </Props>
 
@@ -595,10 +601,11 @@ every component, and what is not.
 
 - **No custom duration.** A toast stays 6 seconds, or until the user
   closes it: your app does not choose how long.
-- **No custom position.** The toasts are at the bottom end corner of a
-  viewport 640 px wide or more, and at the top of a narrower one. The
-  `Toaster` reads the width once, when it mounts: resizing the window
-  across 640 px does not move the toasts.
+- **Two placements.** The toasts are at the bottom end corner of a
+  viewport 640 px wide or more, and at the top of a narrower one, or
+  with `placement="bottom"` at the bottom center of any. The `Toaster`
+  reads the placement and the width once, when it mounts: a later
+  change does not move the toasts.
 - **No promise or loading toast.** A toast is not created from a
   promise and shows no progress. Show an action in progress with the
   loading state (`busy`) of its button, then report how it ended, and
@@ -709,7 +716,8 @@ shows them all.
 - **When the first unmounts, the next one mounted shows them**: a
   layout that is replaced by another keeps its toast region. The
   visible toasts are rendered again there, each with its whole
-  duration, and none is announced again.
+  duration, at the `placement` of the first, and none is announced
+  again.
 - **A second copy of the library in the page**, as a separately built
   and shipped part of a page has, holds toasts of its own and does not
   share: its `toast` shows in its own `Toaster`. A `Toaster` that finds
@@ -726,17 +734,17 @@ once; and once the first is unmounted, the second shows the next toast.
 An app that keeps its notices in the state of a page, and passes them
 to a component as a list, does each of these with `toast`:
 
-| With a list in state                                                                                   | With `toast`                                                                                                                                                                         |
-| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Shows a notice from a class of its model, which is not React                                           | That method calls `toast`, a plain function, and returns its id                                                                                                                      |
-| Passes text that is looked up at render time, so a notice follows a change of language                 | `title` is a `ReactNode`: the app passes its own element that looks the text up. The text is announced to screen readers as it is rendered when the toast appears                    |
-| Two tones: an error, which stays, and information, which goes after 6 s                                | `destructive` and `neutral`, with the same durations. `success` and `warning` are there too                                                                                          |
-| Dismisses a notice by its id                                                                           | `dismissToast(id)`. To dismiss one when it is no longer true, the app keeps the id, or sets the `id` of the toast itself                                                             |
-| Its notices unmount with the page that holds them                                                      | The toasts outlive a page. A page that unmounts calls `dismissToast()` for all of them, or `dismissToast(id)` for its own                                                            |
-| Lifts the notices over its bar at the bottom of a narrow viewport                                      | Under 640 px the toasts are at the top, clear of the bar. From 640 px, where the bar still shows, the app gives the `Toaster` a margin by `className` while the bar is there         |
-| Moves the notices into a modal sheet while it is open, so they are announced and not over its controls | A toast is above the backdrop, on its own layer, and is announced through the announcer whatever the sheet hides. On a phone it is at the top, and the sheet's actions at the bottom |
-| Announces each notice once, also when its page is hidden and shown again                               | A toast is announced when it appears, by the module, which a page hidden and shown again does not run again                                                                          |
-| Renders errors above the other notices                                                                 | Not done: toasts keep the order they came in. A queued failure shows before the other queued toasts                                                                                  |
+| With a list in state                                                                                   | With `toast`                                                                                                                                                                                               |
+| ------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Shows a notice from a class of its model, which is not React                                           | That method calls `toast`, a plain function, and returns its id                                                                                                                                            |
+| Passes text that is looked up at render time, so a notice follows a change of language                 | `title` is a `ReactNode`: the app passes its own element that looks the text up. The text is announced to screen readers as it is rendered when the toast appears                                          |
+| Two tones: an error, which stays, and information, which goes after 6 s                                | `destructive` and `neutral`, with the same durations. `success` and `warning` are there too                                                                                                                |
+| Dismisses a notice by its id                                                                           | `dismissToast(id)`. To dismiss one when it is no longer true, the app keeps the id, or sets the `id` of the toast itself                                                                                   |
+| Its notices unmount with the page that holds them                                                      | The toasts outlive a page. A page that unmounts calls `dismissToast()` for all of them, or `dismissToast(id)` for its own                                                                                  |
+| Lifts the notices over its bar at the bottom of a narrow viewport                                      | Under 640 px the toasts are at the top, clear of the bar. From 640 px, where the bar still shows, or with `placement="bottom"`, the app gives the `Toaster` a margin by `className` while the bar is there |
+| Moves the notices into a modal sheet while it is open, so they are announced and not over its controls | A toast is above the backdrop, on its own layer, and is announced through the announcer whatever the sheet hides. On a phone it is at the top, and the sheet's actions at the bottom                       |
+| Announces each notice once, also when its page is hidden and shown again                               | A toast is announced when it appears, by the module, which a page hidden and shown again does not run again                                                                                                |
+| Renders errors above the other notices                                                                 | Not done: toasts keep the order they came in. A queued failure shows before the other queued toasts                                                                                                        |
 
 ### Over a dialog or a sheet
 
@@ -787,13 +795,15 @@ Tested in a browser:
 | Position      | 16 px from the edges of the viewport, and from the device's safe area. Expanded, each toast 8 px from the next                                                |
 | Touch screens | Each button is 44 px, and the text has 12 px above and under it: a toast is 62 px tall at least, 50 px otherwise                                              |
 
-- **On a viewport 640 px wide or more** the toasts are at the bottom,
-  at the end. **On a narrower one** they are at the top, as wide as the
+- **On a viewport 640 px wide or more** the toasts are at the bottom, at
+  the end. **On a narrower one** they are at the top, as wide as the
   viewport less 16 px at each side: the bottom of a phone holds the
   actions of a [Sheet](sheet.md), the app's own bar and the on-screen
   keyboard. The `Toaster` reads which it is once, when the first one
-  mounts. A toast is never wider than the viewport less 16 px at each
-  side.
+  mounts. **With `placement="bottom"`** they are at the bottom, at the
+  center, whatever the width, and the button that dismisses them all
+  ends where they do. A toast is never wider than the viewport less
+  16 px at each side.
 - The newest toast is nearest the edge, and the others move away from
   it.
 - **Several toasts form a stack.** The newest is in front, in full.
@@ -1009,10 +1019,12 @@ A toast is rendered over the page, so each
 button that shows the toast, and the contract test clicks that button
 (`apps/site/browser/toast.test.ts`). No case and no example renders a
 `Toaster`: the site renders the one in its layout, as an app does, with
-its three strings in English, and a test of the sources fails for a
-case that renders another. Each is rendered in both themes and both
-color schemes. The examples of this page are in English, and the others
-in [Vietnamese](../foundations/language.md#vietnamese):
+its three strings in English, and a test of the sources fails for a case
+that renders another. So the bottom center has no case: the component's
+test asserts where Ark UI puts the region, and the recipe's test where
+the button that dismisses them all ends. Each is rendered in both themes
+and both color schemes. The examples of this page are in English, and
+the others in [Vietnamese](../foundations/language.md#vietnamese):
 
 - the examples of this page: `toast/saved`, `toast/failed`,
   `toast/warned`, `toast/with-action`, `toast/one-for-one`,

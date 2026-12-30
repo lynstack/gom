@@ -95,9 +95,10 @@ const toastRecipe: SlotRecipe<ToastPart, ToastRecipeProps> = sva({
     // The action is 8 px under the words, or 12 px after them.
     body: `flex min-w-0 flex-1 flex-col items-start gap-2 @2xs:flex-row @2xs:gap-3 ${FADE} ${BEHIND}`,
     // An outline button of 32 px with the shadow of what floats, 8 px
-    // beyond the oldest toast, at the end. It slides with the toasts,
-    // and fades in and out with the pile.
-    clearTrigger: `${PRESSED} ${WORDS} ${SIZES.sm} ${LOOKS.outline} end-0 z-(--z-index) whitespace-nowrap shadow-lg [transition:color_150ms,background-color_150ms,border-color_150ms,scale_120ms_ease-out,opacity_200ms_cubic-bezier(0.32,0.72,0,1),translate_200ms_cubic-bezier(0.32,0.72,0,1)] [translate:0_calc(var(--lift)*(var(--offset)+var(--initial-height)+var(--gap)))] peer-data-overlap:pointer-events-none peer-data-overlap:opacity-0 data-[state=closed]:pointer-events-none data-[state=closed]:opacity-0`,
+    // beyond the oldest toast, at its end: the end of the place, or where
+    // the toasts are at its middle, half of their 360 px from there. It
+    // slides with the toasts, and fades in and out with the pile.
+    clearTrigger: `${PRESSED} ${WORDS} ${SIZES.sm} ${LOOKS.outline} end-0 in-data-[placement=bottom]:end-[max(0px,calc(50%-11.25rem))] z-(--z-index) whitespace-nowrap shadow-lg [transition:color_150ms,background-color_150ms,border-color_150ms,scale_120ms_ease-out,opacity_200ms_cubic-bezier(0.32,0.72,0,1),translate_200ms_cubic-bezier(0.32,0.72,0,1)] [translate:0_calc(var(--lift)*(var(--offset)+var(--initial-height)+var(--gap)))] peer-data-overlap:pointer-events-none peer-data-overlap:opacity-0 data-[state=closed]:pointer-events-none data-[state=closed]:opacity-0`,
     closeTrigger: `${iconButtonRecipe({ size: "sm", variant: "ghost" })} ${BEHIND}`,
     // 2 px under the title.
     description: "mt-0.5 text-muted-foreground",

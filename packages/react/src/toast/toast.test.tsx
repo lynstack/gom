@@ -177,6 +177,30 @@ describe(Toaster, () => {
     },
   );
 
+  it.each([[false], [true]])(
+    "with placement bottom, stands the toasts at the bottom, at the middle, whether the screen is wide, %s, or not",
+    async (wide: boolean) => {
+      expect.assertions(2);
+
+      vi.stubGlobal("matchMedia", (query: string) =>
+        Object.assign(new EventTarget(), { matches: wide, media: query }),
+      );
+      faked();
+      render(
+        <Toaster
+          clearLabel="Xóa tất cả"
+          closeLabel="Đóng"
+          label="Thông báo"
+          placement="bottom"
+        />,
+      );
+      await pass(0);
+
+      expect(place()).toHaveAttribute("data-placement", "bottom");
+      expect(place()).toHaveAttribute("data-align", "center");
+    },
+  );
+
   it("hands the app's ref and data attributes to the place, which keeps each attribute of its own", async () => {
     expect.assertions(3);
 

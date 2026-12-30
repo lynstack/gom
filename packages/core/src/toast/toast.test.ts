@@ -279,6 +279,7 @@ describe("the recipe of a toast", () => {
       ),
     ).toStrictEqual([
       "end-0",
+      "in-data-[placement=bottom]:end-[max(0px,calc(50%-11.25rem))]",
       "z-(--z-index)",
       "whitespace-nowrap",
       "shadow-lg",

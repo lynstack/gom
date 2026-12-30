@@ -8,6 +8,10 @@
 export { Toaster } from "./toast.tsx";
 export type { ToasterProps } from "./toast.tsx";
 export { dismissToast, toast } from "./toast-calls.ts";
-export type { ToastAction, ToastOptions } from "./toast-options.ts";
+export type {
+  ToastAction,
+  ToastOptions,
+  ToasterPlacement,
+} from "./toast-options.ts";
 export { toastRecipe } from "@lynstack/gom-core/toast";
 export type { ToastVariant } from "@lynstack/gom-core/toast";

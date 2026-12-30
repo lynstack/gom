@@ -940,17 +940,19 @@ export { Textarea, type TextareaProps };
 // @lynstack/gom-react/toast
 import { Toaster, ToasterProps } from "./toast.js";
 import { dismissToast, toast } from "./toast-calls.js";
-import { ToastAction, ToastOptions } from "./toast-options.js";
+import { ToastAction, ToastOptions, ToasterPlacement } from "./toast-options.js";
 import { ToastVariant, toastRecipe } from "@lynstack/gom-core/toast";
-export { type ToastAction, type ToastOptions, type ToastVariant, Toaster, type ToasterProps, dismissToast, toast, toastRecipe };
+export { type ToastAction, type ToastOptions, type ToastVariant, Toaster, type ToasterPlacement, type ToasterProps, dismissToast, toast, toastRecipe };
 
 // ./toast
 import { ReactNode, Ref } from "react";
 import { DataAttributes } from "../shared/data-attributes.js";
+import { ToasterPlacement } from "./toast-options.js";
 interface ToasterProps extends DataAttributes {
   readonly label: string;
   readonly closeLabel: string;
   readonly clearLabel: string;
+  readonly placement?: ToasterPlacement | undefined;
   readonly className?: string | undefined;
   readonly ref?: Ref<HTMLDivElement> | undefined;
 }
@@ -977,7 +979,8 @@ interface ToastOptions {
   readonly action?: ToastAction | undefined;
   readonly id?: string | undefined;
 }
-export type { ToastAction, ToastOptions };
+type ToasterPlacement = "auto" | "bottom";
+export type { ToastAction, ToastOptions, ToasterPlacement };
 
 // ./../shared/data-attributes
 type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;

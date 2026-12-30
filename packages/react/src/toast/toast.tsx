@@ -16,10 +16,11 @@ import { toastRecipe } from "@lynstack/gom-core/toast";
 
 import type { DataAttributes } from "#src/shared/data-attributes.ts";
 import { ToastBox } from "./toast-box.tsx";
+import type { ToasterPlacement } from "./toast-options.ts";
 import { dataAttributesOf } from "#src/shared/data-attributes.ts";
 import { keepWhereFocusWas } from "./toast-clear.tsx";
 
-/** The props of a Toaster: the three strings that every toast shares, and classes for the toast region. */
+/** The props of a Toaster: the three strings that every toast shares, and the place of the toast region. */
 interface ToasterProps extends DataAttributes {
   /** The accessible name of the toast region, a landmark: "Notifications". */
   readonly label: string;
@@ -30,6 +31,16 @@ interface ToasterProps extends DataAttributes {
    * after the oldest toast of an expanded stack: "Clear all".
    */
   readonly clearLabel: string;
+  /**
+   * Where the toasts are. `auto` is the bottom end corner of a viewport
+   * 640 px wide or more, and the top of a narrower one. `bottom` is the
+   * bottom center of any viewport, for an app whose header must stay
+   * clear on a phone. It is read when the first Toaster of the page
+   * mounts: a later change moves nothing.
+   *
+   * @default "auto"
+   */
+  readonly placement?: ToasterPlacement | undefined;
   /**
    * Classes for layout only, on the toast region: a margin that moves it
    * clear of a bar your app keeps at that edge of the viewport.
@@ -117,8 +128,7 @@ interface Shown {
 
 /**
  * The toast region, which your app renders once, in its layout: every
- * toast that `toast` shows appears in it, at the bottom end corner of a
- * viewport 640 px wide or more, and at the top of a narrower one. It is
+ * toast that `toast` shows appears in it, where `placement` says. It is
  * a landmark (`role="region"`) named by `label`, in a portal at the end
  * of `<body>`, and contains a toast only while that toast is visible. A
  * second Toaster renders nothing while the first is mounted, warns about
@@ -126,13 +136,14 @@ interface Shown {
  * It renders nothing on the server.
  */
 function Toaster(props: ToasterProps): ReactNode {
-  const { clearLabel, closeLabel } = props;
+  const { clearLabel, closeLabel, placement = "auto" } = props;
   const self = useRef({});
+  const first = useRef(placement);
   const toasts = useSyncExternalStore(watch, () => toastsOf(self), nothing);
   const place = useAppOnPlace(props);
 
   // Before any effect of the page, so that one of them can show a toast.
-  useLayoutEffect(() => claim(self), []);
+  useLayoutEffect(() => claim(self, first.current), []);
 
   // A screen reader can miss words put in a region it has only just met.
   useEffect(mountAnnouncer, []);

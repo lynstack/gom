@@ -44,4 +44,7 @@ interface ToastOptions {
   readonly id?: string | undefined;
 }
 
-export type { ToastAction, ToastOptions };
+/** Where an app puts the toasts: where the width of the screen says, or at the bottom, at the middle, of any screen. */
+type ToasterPlacement = "auto" | "bottom";
+
+export type { ToastAction, ToastOptions, ToasterPlacement };
