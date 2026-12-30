@@ -2,6 +2,7 @@
 
 import type { MouseEvent, ReactNode, Ref } from "react";
 import { Select as ArkSelect } from "@ark-ui/react/select";
+import { DownIcon } from "#src/shared/down-icon.tsx";
 import type { SelectOption } from "./select-option.ts";
 import { Spinner } from "#src/spinner/spinner.tsx";
 
@@ -25,23 +26,6 @@ interface SelectTriggerProps {
   readonly triggerRef: Ref<HTMLButtonElement> | undefined;
 }
 
-/** The arrow at the end of the trigger, which says that a list opens: a shape, which the trigger's state names. */
-function arrow(): ReactNode {
-  return (
-    <svg
-      aria-hidden="true"
-      fill="none"
-      stroke="currentColor"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth="1.5"
-      viewBox="0 0 16 16"
-    >
-      <path d="m4 6 4 4 4-4" />
-    </svg>
-  );
-}
-
 /**
  * The arrow at the end of the trigger, which gives way to a spinner in
  * the loading state. Ark UI draws its part as a `<div>`, which a button
@@ -50,7 +34,7 @@ function arrow(): ReactNode {
 function indicatorOf(className: string, busy: boolean): ReactNode {
   return (
     <ArkSelect.Indicator asChild className={className}>
-      <span>{busy ? <Spinner /> : arrow()}</span>
+      <span>{busy ? <Spinner /> : <DownIcon />}</span>
     </ArkSelect.Indicator>
   );
 }

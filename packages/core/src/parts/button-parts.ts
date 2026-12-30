@@ -8,33 +8,56 @@
  */
 
 /**
- * A control that is pressed, but for what changes over time: its edge,
- * its focus ring, how it gives under a press and how it shows as
- * disabled, for the attribute and for `aria-disabled="true"`. It is
- * 44 px wide at least on a coarse pointer. A part that moves as well
- * takes it with a transition of its own.
+ * What changes over time on a control that is pressed: its colors over
+ * 150 ms, and how it gives under a press over 120 ms.
  */
-const PRESSED =
-  "inline-flex cursor-pointer items-center justify-center border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 motion-safe:not-aria-disabled:active:scale-97 pointer-coarse:min-w-11";
+const CHANGES =
+  "[transition:color_150ms,background-color_150ms,border-color_150ms,scale_120ms_ease-out]";
+
+/**
+ * A control that is pressed, but for its edge and for what changes over
+ * time: its focus ring, how it gives under a press and how it shows as
+ * disabled, for the attribute and for `aria-disabled="true"`. It is
+ * 44 px wide at least on a coarse pointer. A part that shares an edge
+ * with the one beside it takes it with the edges that are its own.
+ */
+const EDGELESS =
+  "inline-flex cursor-pointer items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 motion-safe:not-aria-disabled:active:scale-97 pointer-coarse:min-w-11";
+
+/**
+ * A control that is pressed, with its edge, but for what changes over
+ * time. A part that moves as well takes it with a transition of its own.
+ */
+const PRESSED: string = [EDGELESS, "border"].join(" ");
 
 /** A control that is pressed: its colors change over 150 ms, and it gives under a press over 120 ms. */
-const PRESSABLE: string = [
-  PRESSED,
-  "[transition:color_150ms,background-color_150ms,border-color_150ms,scale_120ms_ease-out]",
-].join(" ");
+const PRESSABLE: string = [PRESSED, CHANGES].join(" ");
 
 /** The words of a button: in the middle, at weight 500. */
 const WORDS = "text-center font-medium";
 
-/** The measures of a button of each size: 28, 32, 36, 40 or 48 px at least, and 44 px at least on a coarse pointer. */
-const SIZES = {
-  compact:
-    "min-h-9 gap-1.5 rounded-md px-3 py-1.5 text-sm pointer-coarse:min-h-11",
-  lg: "min-h-12 gap-2 rounded-xl px-5 py-2.5 text-base",
-  md: "min-h-10 gap-2 rounded-lg px-4 py-2 text-sm pointer-coarse:min-h-11",
-  sm: "min-h-8 gap-1.5 rounded-md px-3 py-1 text-sm pointer-coarse:min-h-11",
-  xs: "min-h-7 gap-1 rounded-sm px-2 py-1 text-xs/4.5 pointer-coarse:min-h-11",
+/**
+ * The measures of a button of each size but for its corners: 28, 32, 36,
+ * 40 or 48 px at least, and 44 px at least on a coarse pointer. A part
+ * that is joined to the one beside it takes them with the corners that
+ * are its own.
+ */
+const MEASURES = {
+  compact: "min-h-9 gap-1.5 px-3 py-1.5 text-sm pointer-coarse:min-h-11",
+  lg: "min-h-12 gap-2 px-5 py-2.5 text-base",
+  md: "min-h-10 gap-2 px-4 py-2 text-sm pointer-coarse:min-h-11",
+  sm: "min-h-8 gap-1.5 px-3 py-1 text-sm pointer-coarse:min-h-11",
+  xs: "min-h-7 gap-1 px-2 py-1 text-xs/4.5 pointer-coarse:min-h-11",
 } as const;
+
+/** The measures of a button of each size, with its corners. */
+const SIZES: Readonly<Record<keyof typeof MEASURES, string>> = {
+  compact: `${MEASURES.compact} rounded-md`,
+  lg: `${MEASURES.lg} rounded-xl`,
+  md: `${MEASURES.md} rounded-lg`,
+  sm: `${MEASURES.sm} rounded-md`,
+  xs: `${MEASURES.xs} rounded-sm`,
+};
 
 /**
  * The measures of a button that shows an icon alone, of each size: a
@@ -73,4 +96,14 @@ const LOOKS = {
     "border-transparent bg-warning text-warning-foreground hover:bg-warning/80",
 } as const;
 
-export { LOOKS, PRESSABLE, PRESSED, SIZES, SQUARES, WORDS };
+export {
+  CHANGES,
+  EDGELESS,
+  LOOKS,
+  MEASURES,
+  PRESSABLE,
+  PRESSED,
+  SIZES,
+  SQUARES,
+  WORDS,
+};
