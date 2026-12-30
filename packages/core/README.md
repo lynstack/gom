@@ -78,6 +78,8 @@ One entry point for each recipe and each utility, and no root entry.
 | `@lynstack/gom-core/checkbox`          | `checkboxGroupRecipe`, `checkboxRecipe`                              |
 | `@lynstack/gom-core/color`             | `alphaOf`, `contrast`, `inSrgbGamut`, `isColor`, `over`, `sameColor` |
 | `@lynstack/gom-core/dialog`            | `dialogRecipe`                                                       |
+| `@lynstack/gom-core/file-drop`         | `takeDroppedFiles`, `tellFiles`                                      |
+| `@lynstack/gom-core/file-upload`       | `fileUploadRecipe`                                                   |
 | `@lynstack/gom-core/focus`             | `takeLostFocus`                                                      |
 | `@lynstack/gom-core/icon-button`       | `iconButtonRecipe`                                                   |
 | `@lynstack/gom-core/kbd`               | `kbdGroupRecipe`, `kbdRecipe`                                        |

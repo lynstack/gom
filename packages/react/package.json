@@ -62,6 +62,14 @@
       "types": "./dist/dialog/dialog.entry.d.ts",
       "default": "./dist/dialog/dialog.entry.js"
     },
+    "./file-drop": {
+      "types": "./dist/file-drop/file-drop.entry.d.ts",
+      "default": "./dist/file-drop/file-drop.entry.js"
+    },
+    "./file-upload": {
+      "types": "./dist/file-upload/file-upload.entry.d.ts",
+      "default": "./dist/file-upload/file-upload.entry.js"
+    },
     "./icon-button": {
       "types": "./dist/icon-button/icon-button.entry.d.ts",
       "default": "./dist/icon-button/icon-button.entry.js"
@@ -269,6 +277,10 @@
     "./icons/unlink": {
       "types": "./dist/icons/unlink.d.ts",
       "default": "./dist/icons/unlink.js"
+    },
+    "./icons/upload": {
+      "types": "./dist/icons/upload.d.ts",
+      "default": "./dist/icons/upload.js"
     },
     "./icons/x": {
       "types": "./dist/icons/x.d.ts",

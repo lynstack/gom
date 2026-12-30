@@ -10,6 +10,7 @@ import Button from "@docs/components/button.md";
 import Card from "@docs/components/card.md";
 import Checkbox from "@docs/components/checkbox.md";
 import Dialog from "@docs/components/dialog.md";
+import FileUpload from "@docs/components/file-upload.md";
 import IconButton from "@docs/components/icon-button.md";
 import Kbd from "@docs/components/kbd.md";
 import Menu from "@docs/components/menu.md";
@@ -62,6 +63,7 @@ const COMPONENT_GROUPS: readonly DocGroup[] = [
       { Content: SegmentedControl, slug: "components/segmented-control" },
       { Content: Switch, slug: "components/switch" },
       { Content: Slider, slug: "components/slider" },
+      { Content: FileUpload, slug: "components/file-upload" },
     ],
   },
   {

@@ -114,6 +114,80 @@ interface DialogRecipeProps {
 declare const dialogRecipe: SlotRecipe<DialogPart, DialogRecipeProps>;
 export { type DialogPart, type DialogRecipeProps, type DialogSize, dialogRecipe };
 
+// @lynstack/gom-core/file-drop
+interface FileRules {
+  readonly accept?: string | undefined;
+  readonly maxSize?: number | undefined;
+  readonly multiple?: boolean | undefined;
+}
+type RejectedFileReason = "count" | "folder" | "size" | "type";
+interface RejectedFile {
+  readonly file: Readonly<File>;
+  readonly reason: RejectedFileReason;
+}
+interface FileHandlers {
+  readonly onFilesSelect: (files: readonly Readonly<File>[]) => void;
+  readonly onFilesReject: (files: readonly RejectedFile[]) => void;
+}
+interface OfferedFile {
+  readonly file: Readonly<File>;
+  readonly folder: boolean;
+}
+declare function tellFiles(offered: readonly OfferedFile[], options: FileHandlers & FileRules): void;
+interface FileDropOptions extends FileHandlers, FileRules {
+  readonly onDraggingChange?: ((dragging: boolean) => void) | undefined;
+}
+interface DraggedItem {
+  readonly getAsFile: () => Readonly<File> | null;
+  readonly kind: string;
+  readonly webkitGetAsEntry: () => {
+    readonly isDirectory: boolean;
+    readonly name: string;
+  } | null;
+}
+interface Listed<Item> {
+  readonly [Symbol.iterator]: () => Iterator<Item>;
+}
+interface Carried {
+  readonly dropEffect: string;
+  readonly files: Listed<Readonly<File>>;
+  readonly items?: Listed<DraggedItem> | undefined;
+  readonly types: readonly string[];
+}
+interface Drag {
+  readonly composedPath: () => readonly unknown[];
+  readonly dataTransfer: Carried | null;
+  readonly defaultPrevented: boolean;
+  readonly preventDefault: () => void;
+  readonly target: unknown;
+}
+type DragTold = "dragenter" | "dragleave" | "dragover" | "drop";
+interface DragTeller {
+  readonly addEventListener: (type: DragTold, tell: (event: Drag) => void, options: {
+    readonly signal: Readonly<AbortSignal>;
+  }) => void;
+}
+interface DropTarget extends DragTeller {
+  readonly ownerDocument: DragTeller;
+}
+declare function takeDroppedFiles(element: DropTarget, options: FileDropOptions): () => void;
+export { type DropTarget, type FileDropOptions, type FileHandlers, type FileRules, type OfferedFile, type RejectedFile, type RejectedFileReason, takeDroppedFiles, tellFiles };
+
+// @lynstack/gom-core/file-upload
+import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
+type FileUploadPart = "root" | "label" | "dropzone" | "hiddenInput" | "edge" | "icon" | "arrow" | "text" | "trigger" | "dropText" | "helperText" | "errorText" | "itemGroup" | "item" | "itemPreview" | "itemContent" | "itemName" | "itemNameStart" | "itemNameEnd" | "itemText" | "itemIndicator" | "itemDetail" | "itemErrorText" | "itemActions";
+type FileUploadSize = "sm" | "md";
+interface FileUploadRecipeProps {
+  readonly size?: FileUploadSize | undefined;
+  readonly labelHidden?: boolean | undefined;
+  readonly disabled?: boolean | undefined;
+  readonly invalid?: boolean | undefined;
+  readonly failed?: boolean | undefined;
+  readonly classNames?: SlotClasses<FileUploadPart> | undefined;
+}
+declare const fileUploadRecipe: SlotRecipe<FileUploadPart, FileUploadRecipeProps>;
+export { type FileUploadPart, type FileUploadRecipeProps, type FileUploadSize, fileUploadRecipe };
+
 // @lynstack/gom-core/focus
 interface Focusable {
   readonly focus: (options: {

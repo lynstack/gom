@@ -85,6 +85,7 @@ own, or come from another package: [Other icons](#other-icons).
 | `TrashIcon`         | `icons/trash`         | A jar with a lid: delete.                                                     |
 | `UndoIcon`          | `icons/undo`          | An arrow that turns back: undo the last change.                               |
 | `UnlinkIcon`        | `icons/unlink`        | A chain that has come apart: a link taken away.                               |
+| `UploadIcon`        | `icons/upload`        | An arrow that rises from a bowl: send from the device.                        |
 | `XIcon`             | `icons/x`             | A cross: close, or take away.                                                 |
 
 </Icons>

@@ -101,8 +101,10 @@ is no root entry.
 | `@lynstack/gom-react/card`              | `Card`, `cardRecipe`                                                                                                        |
 | `@lynstack/gom-react/checkbox`          | `Checkbox`, `CheckboxGroup`, `checkboxGroupRecipe`, `checkboxRecipe`                                                        |
 | `@lynstack/gom-react/dialog`            | `Dialog`, `DialogBody`, `DialogFooter`, `dialogRecipe`                                                                      |
+| `@lynstack/gom-react/file-drop`         | `takeDroppedFiles`                                                                                                          |
+| `@lynstack/gom-react/file-upload`       | `FileUpload`, `FileUploadButton`, `FileUploadItem`, `fileUploadRecipe`                                                      |
 | `@lynstack/gom-react/icon-button`       | `IconButton`, `iconButtonRecipe`                                                                                            |
-| `@lynstack/gom-react/icons/<name>`      | One icon each, 52 in all, such as `AlertIcon`                                                                               |
+| `@lynstack/gom-react/icons/<name>`      | One icon each, 53 in all, such as `AlertIcon`                                                                               |
 | `@lynstack/gom-react/kbd`               | `Kbd`, `KbdGroup`, `kbdGroupRecipe`, `kbdRecipe`                                                                            |
 | `@lynstack/gom-react/menu`              | `ContextMenu`, `Menu`, `MenuGroup`, `MenuItem`, `MenuRadioGroup`, `MenuRadioItem`, `menuRecipe`, `MenuSeparator`, `MenuSub` |
 | `@lynstack/gom-react/password-field`    | `PasswordField`, `passwordFieldRecipe`                                                                                      |

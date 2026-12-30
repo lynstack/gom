@@ -45,6 +45,10 @@ const DRAWERS: Readonly<Record<string, Drawer>> = {
     const { cases } = await import("@cases/dialog/dialog.cases.tsx");
     return drawerOf(cases);
   }),
+  "file-upload": dynamic(async () => {
+    const { cases } = await import("@cases/file-upload/file-upload.cases.tsx");
+    return drawerOf(cases);
+  }),
   "icon-button": dynamic(async () => {
     const { cases } = await import("@cases/icon-button/icon-button.cases.tsx");
     return drawerOf(cases);

@@ -36,6 +36,7 @@ const COMPONENT_GROUPS: readonly ComponentGroup[] = [
       "segmented-control",
       "switch",
       "slider",
+      "file-upload",
     ],
     name: "Forms",
   },

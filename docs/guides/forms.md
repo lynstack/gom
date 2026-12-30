@@ -82,6 +82,10 @@ a form library asks for.
 `checked` or `value`, and set it in `onCheckedChange` or
 `onValueChange`. They still submit with a native form, under `name`.
 
+[FileUpload](../components/file-upload.md) keeps no value: it hands your
+app the files, and submits nothing. Add them to the `FormData` that your
+app sends.
+
 ## What each control submits
 
 A control submits under its `name`, as the native element it is built

@@ -11,6 +11,7 @@ running layout again.
 | The thumb of a switch slides                                | 150 ms                                                      |
 | A control scales down while it is pressed                   | 120 ms, to a scale of 0.97                                  |
 | The thumb of a slider grows while it is held                | 120 ms, to a scale of 1.2, `ease-out`                       |
+| The arrow of a file upload rises while files are over it    | 150 ms, `ease-out`                                          |
 | An item of an accordion opens and closes                    | 200 ms, `ease-out`, by its height, as its content fades     |
 | The arrow of an accordion turns                             | 150 ms, `ease-out`                                          |
 | A menu, and the list of a select, enters and exits          | 140 ms, with a scale from 0.97, from its trigger            |

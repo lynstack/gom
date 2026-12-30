@@ -124,6 +124,7 @@ compares Gốm with shadcn/ui and with using Ark UI directly.
 [SegmentedControl](docs/components/segmented-control.md) ·
 [Switch](docs/components/switch.md) ·
 [Slider](docs/components/slider.md) ·
+[FileUpload](docs/components/file-upload.md) ·
 [Banner](docs/components/banner.md) ·
 [Toast](docs/components/toast.md) ·
 [ProgressBar](docs/components/progress-bar.md) ·

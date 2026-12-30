@@ -66,6 +66,14 @@
       "types": "./dist/dialog/dialog.d.ts",
       "default": "./dist/dialog/dialog.js"
     },
+    "./file-drop": {
+      "types": "./dist/file-drop/file-drop.d.ts",
+      "default": "./dist/file-drop/file-drop.js"
+    },
+    "./file-upload": {
+      "types": "./dist/file-upload/file-upload.d.ts",
+      "default": "./dist/file-upload/file-upload.js"
+    },
     "./focus": {
       "types": "./dist/focus/focus.d.ts",
       "default": "./dist/focus/focus.js"

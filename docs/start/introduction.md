@@ -88,6 +88,7 @@ components and re-exports the stylesheet, the themes and the recipes of
 | [SegmentedControl](../components/segmented-control.md) | One choice of a few short ones, in a row                               |
 | [Switch](../components/switch.md)                      | A setting that applies at once                                         |
 | [Slider](../components/slider.md)                      | A number from a range, picked by feel: a speed, a volume               |
+| [FileUpload](../components/file-upload.md)             | Files that the user picks or drops, with how far each upload is        |
 | [Banner](../components/banner.md)                      | A message that stays in the page, beside what it is about              |
 | [Toast](../components/toast.md)                        | A short message over the page that leaves by itself                    |
 | [ProgressBar](../components/progress-bar.md)           | How far an upload or an import is, in percent                          |

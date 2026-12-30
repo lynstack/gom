@@ -53,6 +53,7 @@ import { TransferIcon } from "@lynstack/gom-react/icons/transfer";
 import { TrashIcon } from "@lynstack/gom-react/icons/trash";
 import { UndoIcon } from "@lynstack/gom-react/icons/undo";
 import { UnlinkIcon } from "@lynstack/gom-react/icons/unlink";
+import { UploadIcon } from "@lynstack/gom-react/icons/upload";
 import { XIcon } from "@lynstack/gom-react/icons/x";
 
 /** Each icon of the React binding, after the name of its module, in the order of the alphabet. */
@@ -108,6 +109,7 @@ const ICONS: readonly (readonly [string, (props: IconProps) => ReactNode])[] = [
   ["trash", TrashIcon],
   ["undo", UndoIcon],
   ["unlink", UnlinkIcon],
+  ["upload", UploadIcon],
   ["x", XIcon],
 ];
 

@@ -137,7 +137,7 @@ const PAIRINGS: readonly Pairing[] = [
     on: plain(["success", "warning", "muted", "accent"]),
   },
   { drawn: "ring", least: EDGE, on: tinted("destructive", UNDER_TEXT) },
-  { drawn: "success-foreground", least: EDGE, on: plain(["popover"]) },
+  { drawn: "success-foreground", least: EDGE, on: plain(["card", "popover"]) },
   { drawn: "warning-foreground", least: EDGE, on: plain(["popover"]) },
   // The ring of an avatar, between its own fill, `card`, and the surface
   // around it.

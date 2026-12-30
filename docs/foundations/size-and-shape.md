@@ -53,7 +53,7 @@ up, because shadcn/ui's give 14, 18, 22 and 26 px. `xs` takes the factor
 
 - A control's radius follows its height: 6 px at 28 px, 8 px at 32 and
   36 px, 10 px at 40 px, 12 px at 48 px.
-- A card's radius is 16 px, a dialog's 20 px, and a sheet's 24 px at the
+- A card's radius is 16 px, as the area of a file upload has, a dialog's 20 px, and a sheet's 24 px at the
   top.
 - An inner radius is the outer one minus the gap between them. A
   segmented control takes a control's radius, and each segment the inner

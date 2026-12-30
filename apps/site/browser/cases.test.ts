@@ -41,17 +41,26 @@ async function stillOn(page: Page): Promise<readonly string[]> {
  * In `page`: each control of a case that is smaller than a finger, as
  * its name and its size. What a finger presses of a switch is its row,
  * the label that holds it, of a radio button its line or its card, the
- * label that holds it too, and of a field its input, whatever is typed
- * in it.
+ * label that holds it too, of a file input the area, the label that
+ * holds it, and of a field its input, whatever is typed in it. A file
+ * input that is `hidden` is pressed by a button, which is read as one.
+ * Playwright gives a file input the role of a button.
  */
 async function smallIn(page: Page, cases: string): Promise<readonly string[]> {
   const frames = page.locator(cases);
   const small = await frames
     .getByRole("button")
+    .and(frames.locator(":not(input[type='file'])"))
     .or(frames.getByRole("tab"))
     .or(frames.locator("label").filter({ has: page.getByRole("switch") }))
     .or(frames.locator("label").filter({ has: page.getByRole("radio") }))
-    .or(frames.locator("input:not([type='checkbox'], [type='radio'])"))
+    .or(frames.locator("label:has(> input[type='file'])"))
+    .or(frames.locator("input[type='file']:not([hidden], label *)"))
+    .or(
+      frames.locator(
+        "input:not([type='checkbox'], [type='radio'], [type='file'])",
+      ),
+    )
     .evaluateAll((controls: readonly Element[]) =>
       controls
         .map((control: Element) => ({

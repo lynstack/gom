@@ -1,13 +1,12 @@
 import { checkboxAnatomy } from "@ark-ui/react/checkbox";
 import { fieldAnatomy } from "@ark-ui/react/field";
-import { menuAnatomy } from "@ark-ui/react/menu";
+import { fileUploadAnatomy } from "@ark-ui/react/file-upload";
 import { passwordInputAnatomy } from "@ark-ui/react/password-input";
 import { radioGroupAnatomy } from "@ark-ui/react/radio-group";
 import { segmentGroupAnatomy } from "@ark-ui/react/segment-group";
 import { selectAnatomy } from "@ark-ui/react/select";
 import { sliderAnatomy } from "@ark-ui/react/slider";
 import { switchAnatomy } from "@ark-ui/react/switch";
-import { toastAnatomy } from "@ark-ui/react/toast";
 
 /** The names that the parts of one recipe may have: those Ark UI gives, and those that are our own. */
 interface Names {
@@ -57,6 +56,30 @@ const CHECKBOX_NAMES: Names = {
   own: OF_THE_WORDS,
 };
 const FIELD_NAMES: Names = { ark: fieldAnatomy.keys(), own: OF_THE_WORDS };
+/**
+ * Ark UI has no name for the edge of the area, for its icon, for the
+ * words to drop, nor for what stands in a file beside its name and its
+ * preview. The sign that a file is done takes the name of that of its
+ * Checkbox, `indicator`, as a part of an item.
+ */
+const FILE_UPLOAD_NAMES: Names = {
+  ark: [...fileUploadAnatomy.keys(), ...WORDS_OF_A_FIELD, HIDDEN_INPUT],
+  own: [
+    ...OF_THE_WORDS,
+    "edge",
+    "icon",
+    "arrow",
+    "dropText",
+    "itemContent",
+    "itemNameStart",
+    "itemNameEnd",
+    "itemText",
+    "itemIndicator",
+    "itemDetail",
+    "itemErrorText",
+    "itemActions",
+  ],
+};
 const PASSWORD_FIELD_NAMES: Names = {
   ark: [...passwordInputAnatomy.keys(), ...WORDS_OF_A_FIELD],
   own: OF_THE_WORDS,
@@ -78,15 +101,6 @@ const SELECT_NAMES: Names = {
   ark: [...selectAnatomy.keys(), ...WORDS_OF_A_FIELD],
   own: OF_THE_WORDS,
 };
-/**
- * A split button is built on no part of Ark UI. Its parts take the names
- * of its Menu, a trigger with an arrow in it, and `actionTrigger`, which
- * it gives the button of an action in its Toast.
- */
-const SPLIT_BUTTON_NAMES: Names = {
-  ark: [...menuAnatomy.keys(), ...toastAnatomy.keys()],
-  own: [],
-};
 /** Ark UI has no name for what carries the thumb of a slider along its track. */
 const SLIDER_NAMES: Names = {
   ark: [...sliderAnatomy.keys(), ...WORDS_OF_A_FIELD, HIDDEN_INPUT],
@@ -101,12 +115,12 @@ export {
   CHECKBOX_GROUP_NAMES,
   CHECKBOX_NAMES,
   FIELD_NAMES,
+  FILE_UPLOAD_NAMES,
   PASSWORD_FIELD_NAMES,
   RADIO_GROUP_NAMES,
   SEGMENTED_CONTROL_NAMES,
   SELECT_NAMES,
   SLIDER_NAMES,
-  SPLIT_BUTTON_NAMES,
   SWITCH_NAMES,
 };
 export type { Names };

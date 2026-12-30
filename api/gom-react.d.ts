@@ -289,6 +289,92 @@ export type { DialogPartProps };
 type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
 export type { DataAttributes };
 
+// @lynstack/gom-react/file-drop
+import { FileDropOptions, RejectedFile, RejectedFileReason, takeDroppedFiles } from "@lynstack/gom-core/file-drop";
+export { type FileDropOptions, type RejectedFile, type RejectedFileReason, takeDroppedFiles };
+
+// @lynstack/gom-react/file-upload
+import { FileUpload, FileUploadProps } from "./file-upload.js";
+import { FileUploadButton, FileUploadButtonProps } from "./file-upload-button.js";
+import { FileUploadItem, FileUploadItemProps } from "./file-upload-item.js";
+import { FilePickProps } from "./file-pick.js";
+import { FileUploadSize, fileUploadRecipe } from "@lynstack/gom-core/file-upload";
+import { RejectedFile, RejectedFileReason } from "@lynstack/gom-core/file-drop";
+export { type FilePickProps, FileUpload, FileUploadButton, type FileUploadButtonProps, FileUploadItem, type FileUploadItemProps, type FileUploadProps, type FileUploadSize, type RejectedFile, type RejectedFileReason, fileUploadRecipe };
+
+// ./file-upload
+import { ReactNode, Ref } from "react";
+import { FileUploadSize } from "@lynstack/gom-core/file-upload";
+import { DataAttributes } from "../shared/data-attributes.js";
+import { FilePickProps } from "./file-pick.js";
+interface FileUploadProps extends DataAttributes, FilePickProps {
+  readonly label: ReactNode;
+  readonly labelHidden?: boolean | undefined;
+  readonly action: ReactNode;
+  readonly dropText?: ReactNode | undefined;
+  readonly description?: ReactNode | undefined;
+  readonly error?: ReactNode | undefined;
+  readonly size?: FileUploadSize | undefined;
+  readonly disabled?: boolean | undefined;
+  readonly children?: ReactNode | undefined;
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLInputElement> | undefined;
+}
+declare function FileUpload(props: FileUploadProps): ReactNode;
+export { FileUpload, type FileUploadProps };
+
+// ./file-upload-button
+import { ButtonSize, ButtonVariant } from "@lynstack/gom-core/button";
+import { ReactNode, Ref } from "react";
+import { DataAttributes } from "../shared/data-attributes.js";
+import { FilePickProps } from "./file-pick.js";
+interface FileUploadButtonProps extends DataAttributes, FilePickProps {
+  readonly children: ReactNode;
+  readonly variant?: ButtonVariant | undefined;
+  readonly size?: ButtonSize | undefined;
+  readonly disabled?: boolean | undefined;
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLButtonElement> | undefined;
+}
+declare function FileUploadButton(props: FileUploadButtonProps): ReactNode;
+export { FileUploadButton, type FileUploadButtonProps };
+
+// ./file-upload-item
+import { ReactNode, Ref } from "react";
+import { DataAttributes } from "../shared/data-attributes.js";
+interface FileUploadItemProps extends DataAttributes {
+  readonly name: string;
+  readonly detail?: ReactNode | undefined;
+  readonly progress?: number | undefined;
+  readonly done?: boolean | undefined;
+  readonly error?: ReactNode | undefined;
+  readonly picture?: ReactNode | undefined;
+  readonly actions?: ReactNode | undefined;
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLLIElement> | undefined;
+}
+declare function FileUploadItem(props: FileUploadItemProps): ReactNode;
+export { FileUploadItem, type FileUploadItemProps };
+
+// ./file-pick
+import { RejectedFile } from "@lynstack/gom-core/file-drop";
+import "react";
+interface FilePickProps {
+  readonly onFilesSelect: (files: readonly Readonly<File>[]) => void;
+  readonly onFilesReject: (files: readonly RejectedFile[]) => void;
+  readonly accept?: string | undefined;
+  readonly maxSize?: number | undefined;
+  readonly multiple?: boolean | undefined;
+}
+export type { FilePickProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
 // @lynstack/gom-react/icon-button
 import { IconButton, IconButtonProps } from "./icon-button.js";
 import { IconButtonSize, IconButtonVariant, iconButtonRecipe } from "@lynstack/gom-core/icon-button";
@@ -1316,6 +1402,26 @@ import { IconProps } from "../shared/icon-frame.js";
 import { ReactNode } from "react";
 declare function UnlinkIcon(props: IconProps): ReactNode;
 export { type IconProps, UnlinkIcon };
+
+// ./../shared/icon-frame
+import { Ref } from "react";
+import { DataAttributes } from "./data-attributes.js";
+interface IconProps extends DataAttributes {
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<SVGSVGElement> | undefined;
+}
+export type { IconProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/icons/upload
+import { IconProps } from "../shared/icon-frame.js";
+import { ReactNode } from "react";
+declare function UploadIcon(props: IconProps): ReactNode;
+export { type IconProps, UploadIcon };
 
 // ./../shared/icon-frame
 import { Ref } from "react";
