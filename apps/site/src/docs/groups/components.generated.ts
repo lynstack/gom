@@ -21,6 +21,7 @@ import SegmentedControl from "@docs/components/segmented-control.md";
 import Select from "@docs/components/select.md";
 import Sheet from "@docs/components/sheet.md";
 import Skeleton from "@docs/components/skeleton.md";
+import Slider from "@docs/components/slider.md";
 import Spinner from "@docs/components/spinner.md";
 import SplitButton from "@docs/components/split-button.md";
 import StatusScreen from "@docs/components/status-screen.md";
@@ -59,6 +60,7 @@ const COMPONENT_GROUPS: readonly DocGroup[] = [
       { Content: Select, slug: "components/select" },
       { Content: SegmentedControl, slug: "components/segmented-control" },
       { Content: Switch, slug: "components/switch" },
+      { Content: Slider, slug: "components/slider" },
     ],
   },
   {

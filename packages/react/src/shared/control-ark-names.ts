@@ -5,6 +5,7 @@ import { passwordInputAnatomy } from "@ark-ui/react/password-input";
 import { radioGroupAnatomy } from "@ark-ui/react/radio-group";
 import { segmentGroupAnatomy } from "@ark-ui/react/segment-group";
 import { selectAnatomy } from "@ark-ui/react/select";
+import { sliderAnatomy } from "@ark-ui/react/slider";
 import { switchAnatomy } from "@ark-ui/react/switch";
 import { toastAnatomy } from "@ark-ui/react/toast";
 
@@ -86,6 +87,11 @@ const SPLIT_BUTTON_NAMES: Names = {
   ark: [...menuAnatomy.keys(), ...toastAnatomy.keys()],
   own: [],
 };
+/** Ark UI has no name for what carries the thumb of a slider along its track. */
+const SLIDER_NAMES: Names = {
+  ark: [...sliderAnatomy.keys(), ...WORDS_OF_A_FIELD, HIDDEN_INPUT],
+  own: [...OF_THE_WORDS, "rail"],
+};
 const SWITCH_NAMES: Names = {
   ark: [...switchAnatomy.keys(), ...WORDS_OF_A_FIELD, HIDDEN_INPUT],
   own: OF_THE_WORDS,
@@ -99,6 +105,7 @@ export {
   RADIO_GROUP_NAMES,
   SEGMENTED_CONTROL_NAMES,
   SELECT_NAMES,
+  SLIDER_NAMES,
   SPLIT_BUTTON_NAMES,
   SWITCH_NAMES,
 };

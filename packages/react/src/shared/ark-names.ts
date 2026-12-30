@@ -13,6 +13,7 @@ import {
   RADIO_GROUP_NAMES,
   SEGMENTED_CONTROL_NAMES,
   SELECT_NAMES,
+  SLIDER_NAMES,
   SPLIT_BUTTON_NAMES,
   SWITCH_NAMES,
 } from "./control-ark-names.ts";
@@ -65,6 +66,7 @@ const ARK_NAMES: Readonly<Record<string, Names>> = {
   segmentedControlRecipe: SEGMENTED_CONTROL_NAMES,
   selectRecipe: SELECT_NAMES,
   sheetRecipe: { ark: drawerAnatomy.keys(), own: OF_A_WINDOW },
+  sliderRecipe: SLIDER_NAMES,
   splitButtonRecipe: SPLIT_BUTTON_NAMES,
   statusScreenRecipe: STATUS_SCREEN_NAMES,
   switchRecipe: SWITCH_NAMES,

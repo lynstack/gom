@@ -76,8 +76,9 @@ a form library asks for.
 [Checkbox](../components/checkbox.md), `CheckboxGroup`,
 [RadioGroup](../components/radio-group.md),
 [Select](../components/select.md),
-[SegmentedControl](../components/segmented-control.md) and
-[Switch](../components/switch.md) are controlled only: you pass
+[SegmentedControl](../components/segmented-control.md),
+[Switch](../components/switch.md) and
+[Slider](../components/slider.md) are controlled only: you pass
 `checked` or `value`, and set it in `onCheckedChange` or
 `onValueChange`. They still submit with a native form, under `name`.
 
@@ -97,6 +98,7 @@ on does. A disabled control submits nothing.
 | `Select`           | The `value` of the selected option. Nothing while none is selected, and nothing with no `name`       |
 | `SegmentedControl` | The `value` of the selected segment                                                                  |
 | `Switch`           | `on` while it is on. Nothing while it is off                                                         |
+| `Slider`           | Its number                                                                                           |
 
 `RadioGroup` and `SegmentedControl` are groups of native radio buttons,
 which need a name to act as one group. With no `name` they use a
@@ -182,9 +184,9 @@ form needs it.
 `TextField` and `Textarea` take it as the native attribute, with
 `pattern`, `minLength` and the others. `Checkbox`, `CheckboxGroup` (one
 option at least), `RadioGroup` and `Select` take `required` too. With a
-`Select` the browser moves focus to its trigger. `Switch` and
-`SegmentedControl` do not: a switch is valid on or off, and a segmented
-control always has a selection.
+`Select` the browser moves focus to its trigger. `Switch`,
+`SegmentedControl` and `Slider` do not: a switch is valid on or off, a
+segmented control always has a selection, and a slider a value.
 
 For messages in your own words, add `noValidate` to the form and show
 errors yourself, as below.
@@ -415,9 +417,9 @@ not install React Hook Form.
 ## Limitations
 
 - `Checkbox`, `CheckboxGroup`, `RadioGroup`, `Select`,
-  `SegmentedControl` and `Switch` have no uncontrolled mode (`defaultChecked`, `defaultValue`).
+  `SegmentedControl`, `Switch` and `Slider` have no uncontrolled mode (`defaultChecked`, `defaultValue`).
 - There is no `Form` or `Fieldset` component, and no built-in validation
   beyond the browser's.
-- There is no Combobox, Slider or date picker component yet. A
+- There is no Combobox or date picker component yet. A
   `TextField` with `type="date"` or `type="time"` uses the browser's own
   picker.

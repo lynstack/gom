@@ -113,6 +113,7 @@ is no root entry.
 | `@lynstack/gom-react/select`            | `Select`, `selectRecipe`                                                                                                    |
 | `@lynstack/gom-react/sheet`             | `Sheet`, `SheetBody`, `SheetFooter`, `sheetRecipe`                                                                          |
 | `@lynstack/gom-react/skeleton`          | `Skeleton`, `skeletonRecipe`                                                                                                |
+| `@lynstack/gom-react/slider`            | `Slider`, `sliderRecipe`                                                                                                    |
 | `@lynstack/gom-react/spinner`           | `Spinner`, `spinnerRecipe`                                                                                                  |
 | `@lynstack/gom-react/split-button`      | `SplitButton`, `splitButtonRecipe`                                                                                          |
 | `@lynstack/gom-react/status-screen`     | `StatusScreen`, `statusScreenRecipe`                                                                                        |

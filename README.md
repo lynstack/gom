@@ -99,7 +99,7 @@ it works.
   <TextField description="Mọi người sẽ thấy tên này." label="Tên hiển thị" />;
   ```
 
-What it does not do yet: there is no Combobox, Slider or DatePicker, no
+What it does not do yet: there is no Combobox or DatePicker, no
 right-to-left support, and the browser tests run in Chromium, WebKit
 and Firefox as Playwright builds them, not in Safari itself or on a
 phone. The
@@ -123,6 +123,7 @@ compares Gốm with shadcn/ui and with using Ark UI directly.
 [Select](docs/components/select.md) ·
 [SegmentedControl](docs/components/segmented-control.md) ·
 [Switch](docs/components/switch.md) ·
+[Slider](docs/components/slider.md) ·
 [Banner](docs/components/banner.md) ·
 [Toast](docs/components/toast.md) ·
 [ProgressBar](docs/components/progress-bar.md) ·

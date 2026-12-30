@@ -314,6 +314,10 @@
       "types": "./dist/skeleton/skeleton.d.ts",
       "default": "./dist/skeleton/skeleton.js"
     },
+    "./slider": {
+      "types": "./dist/slider/slider.entry.d.ts",
+      "default": "./dist/slider/slider.entry.js"
+    },
     "./spinner": {
       "types": "./dist/spinner/spinner.d.ts",
       "default": "./dist/spinner/spinner.js"

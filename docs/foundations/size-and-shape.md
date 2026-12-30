@@ -63,4 +63,4 @@ up, because shadcn/ui's give 14, 18, 22 and 26 px. `xs` takes the factor
   button.
 - A pill is for a chip, a badge, the track of a switch, and a control
   that sits in a pill-shaped bar. A circle is for a single-icon
-  transport button, and for the thumb of a switch.
+  transport button, and for the thumb of a switch or of a slider.

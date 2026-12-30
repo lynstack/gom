@@ -77,6 +77,10 @@ exceptions, which come from the browser:
   is disabled, Tab skips the group in WebKit.** In Chromium and Firefox
   it goes to the first option that is not disabled.
 
+- **In Safari on an iPhone or an iPad, a drag of a
+  [Slider](../components/slider.md) starts on its thumb.** A tap
+  anywhere on the track moves the thumb there, as in every browser.
+
 ## What needs a newer browser
 
 `StatusScreen` balances the lines of its title and avoids a short last

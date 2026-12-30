@@ -1808,6 +1808,37 @@ export { Skeleton, type SkeletonBaseProps, type SkeletonProps, type SkeletonShap
 type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
 export type { DataAttributes };
 
+// @lynstack/gom-react/slider
+import { Slider, SliderProps } from "./slider.js";
+import { sliderRecipe } from "@lynstack/gom-core/slider";
+export { Slider, type SliderProps, sliderRecipe };
+
+// ./slider
+import { ReactNode, Ref } from "react";
+import { DataAttributes } from "../shared/data-attributes.js";
+interface SliderProps extends DataAttributes {
+  readonly label: ReactNode;
+  readonly labelHidden?: boolean | undefined;
+  readonly description?: ReactNode | undefined;
+  readonly value: number;
+  readonly valueText: string;
+  readonly onValueChange: (value: number) => void;
+  readonly min?: number | undefined;
+  readonly max?: number | undefined;
+  readonly step?: number | undefined;
+  readonly name?: string | undefined;
+  readonly disabled?: boolean | undefined;
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLInputElement> | undefined;
+}
+declare function Slider(props: SliderProps): ReactNode;
+export { Slider, type SliderProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
 // @lynstack/gom-react/spinner
 import { ReactNode, Ref } from "react";
 import { SpinnerSize, SpinnerSize as SpinnerSize$1, spinnerRecipe } from "@lynstack/gom-core/spinner";

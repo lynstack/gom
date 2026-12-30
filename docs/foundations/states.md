@@ -31,7 +31,8 @@ holds, and on a menu item, on an option of a select and on a tab inside
 its edge. On a checkbox it
 is around the box. On a radio group it is around the circle of the
 option that has focus, or around its card, and on a segmented control
-around the whole track: focus is on the selected segment. It shows for
+around the whole track: focus is on the selected segment. On a slider it
+is around the thumb. It shows for
 the keyboard (`:focus-visible`), and is never removed without another
 focus indicator.
 

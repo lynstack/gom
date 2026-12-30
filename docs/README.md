@@ -61,6 +61,7 @@ tokens and measurements).
 [Select](components/select.md) ·
 [SegmentedControl](components/segmented-control.md) ·
 [Switch](components/switch.md) ·
+[Slider](components/slider.md) ·
 [Banner](components/banner.md) ·
 [Toast](components/toast.md) ·
 [ProgressBar](components/progress-bar.md) ·

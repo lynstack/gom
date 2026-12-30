@@ -280,6 +280,16 @@ type SkeletonRecipeProps = LineRecipeProps | BlockRecipeProps;
 declare const skeletonRecipe: Recipe<SkeletonRecipeProps>;
 export { type SkeletonRecipeProps, type SkeletonShape, type SkeletonSize, skeletonRecipe };
 
+// @lynstack/gom-core/slider
+import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
+type SliderPart = "root" | "text" | "label" | "valueText" | "helperText" | "control" | "track" | "range" | "rail" | "thumb" | "hiddenInput";
+interface SliderRecipeProps {
+  readonly labelHidden?: boolean | undefined;
+  readonly classNames?: SlotClasses<SliderPart> | undefined;
+}
+declare const sliderRecipe: SlotRecipe<SliderPart, SliderRecipeProps>;
+export { type SliderPart, type SliderRecipeProps, sliderRecipe };
+
 // @lynstack/gom-core/spinner
 import { Recipe } from "@lynstack/class-recipe";
 type SpinnerSize = "sm" | "md" | "lg";

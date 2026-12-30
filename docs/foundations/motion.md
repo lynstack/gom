@@ -10,6 +10,7 @@ running layout again.
 | A color changes                                             | 150 ms                                                      |
 | The thumb of a switch slides                                | 150 ms                                                      |
 | A control scales down while it is pressed                   | 120 ms, to a scale of 0.97                                  |
+| The thumb of a slider grows while it is held                | 120 ms, to a scale of 1.2, `ease-out`                       |
 | A menu, and the list of a select, enters and exits          | 140 ms, with a scale from 0.97, from its trigger            |
 | A tooltip enters, and exits                                 | 140 ms, with a scale from 0.97, from its arrow              |
 | A popover enters, and exits                                 | 140 ms, with a scale from 0.97, from its arrow              |
@@ -33,6 +34,9 @@ running layout again. A color may change over its 150 ms. Nothing else
 is animated: no size, no position, no shadow. With
 `prefers-reduced-motion` each animation and each transition ends at
 once, and still ends: whatever waits for it carries on.
+
+What follows a finger has no transition: the thumb of a
+[slider](../components/slider.md) is where the finger is.
 
 ## Continuous animation
 

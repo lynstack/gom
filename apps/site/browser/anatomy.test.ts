@@ -75,6 +75,7 @@ const COMPONENTS: readonly (readonly [string, number, number])[] = [
   ["status-screen", 6, 6],
   ["progress-bar", 3, 2],
   ["qr-code", 3, 3],
+  ["slider", 11, 10],
 ];
 
 for (const [name, parts, seen] of COMPONENTS) {

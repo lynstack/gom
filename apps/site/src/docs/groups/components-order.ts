@@ -35,6 +35,7 @@ const COMPONENT_GROUPS: readonly ComponentGroup[] = [
       "select",
       "segmented-control",
       "switch",
+      "slider",
     ],
     name: "Forms",
   },
