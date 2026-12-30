@@ -22,51 +22,39 @@ function italicIcon(size: "size-3.5" | "size-4" | "size-5"): ReactNode {
   );
 }
 
-/** The three sizes, with only an icon and with a visible label: 28, 32 and 40 px tall. */
+/** Each size, with the size of its icon where the icon stands alone. */
+const SIZES = [
+  ["xs", "size-3.5"],
+  ["sm", "size-4"],
+  ["compact", "size-4"],
+  ["md", "size-5"],
+] as const;
+
+/** The four sizes, with only an icon and with a visible label: 28, 32, 36 and 40 px tall. */
 function ToggleButtonSizes(): ReactNode {
   const [slanted, setSlanted] = useState(true);
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <ToggleButton
-        icon={italicIcon("size-3.5")}
-        label="Italic"
-        labelHidden
-        onPressedChange={setSlanted}
-        pressed={slanted}
-        size="xs"
-      />
-      <ToggleButton
-        icon={italicIcon("size-4")}
-        label="Italic"
-        labelHidden
-        onPressedChange={setSlanted}
-        pressed={slanted}
-        size="sm"
-      />
-      <ToggleButton
-        icon={italicIcon("size-5")}
-        label="Italic"
-        labelHidden
-        onPressedChange={setSlanted}
-        pressed={slanted}
-      />
-      <ToggleButton
-        label="Italic"
-        onPressedChange={setSlanted}
-        pressed={slanted}
-        size="xs"
-      />
-      <ToggleButton
-        label="Italic"
-        onPressedChange={setSlanted}
-        pressed={slanted}
-        size="sm"
-      />
-      <ToggleButton
-        label="Italic"
-        onPressedChange={setSlanted}
-        pressed={slanted}
-      />
+      {SIZES.map(([size, icon]: (typeof SIZES)[number]) => (
+        <ToggleButton
+          icon={italicIcon(icon)}
+          key={size}
+          label="Italic"
+          labelHidden
+          onPressedChange={setSlanted}
+          pressed={slanted}
+          size={size}
+        />
+      ))}
+      {SIZES.map(([size]: (typeof SIZES)[number]) => (
+        <ToggleButton
+          key={size}
+          label="Italic"
+          onPressedChange={setSlanted}
+          pressed={slanted}
+          size={size}
+        />
+      ))}
     </div>
   );
 }

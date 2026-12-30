@@ -45,6 +45,12 @@ const cases: Cases = [
     </Button>,
   ),
   caseOf(
+    "compact",
+    <Button size="compact" variant="primary">
+      Chia sẻ
+    </Button>,
+  ),
+  caseOf(
     "lg",
     <Button size="lg" variant="primary">
       Tiếp tục
@@ -68,6 +74,7 @@ const cases: Cases = [
     <div className="flex flex-wrap items-center gap-3">
       <Button size="xs">ẤỄỖỰ ấễỗự</Button>
       <Button size="sm">ẤỄỖỰ ấễỗự</Button>
+      <Button size="compact">ẤỄỖỰ ấễỗự</Button>
       <Button size="md">ẤỄỖỰ ấễỗự</Button>
       <Button size="lg">ẤỄỖỰ ấễỗự</Button>
     </div>,

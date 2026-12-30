@@ -238,12 +238,13 @@ export { ToggleButtonWithWords };
 
 ### Sizes
 
-The `size` prop takes `xs`, `sm` and `md`, which are 28, 32 and 40 px
-tall, as on a [Button](button.md#sizes). With `labelHidden` the button
-is a square of that side: render the icon at 14 px in `xs`, 16 px in
-`sm` and 20 px in `md`. Before a visible label the icon is 14 px in `xs`
-and 16 px in the other sizes. On touch screens (`pointer: coarse`) every
-toggle button is at least 44 px in each direction.
+The `size` prop takes `xs`, `sm`, `compact` and `md`, which are 28, 32,
+36 and 40 px tall, as on a [Button](button.md#sizes). With `labelHidden`
+the button is a square of that side: render the icon at 14 px in `xs`,
+16 px in `sm` and `compact`, and 20 px in `md`. Before a visible label
+the icon is 14 px in `xs` and 16 px in the other sizes. On touch screens
+(`pointer: coarse`) every toggle button is at least 44 px in each
+direction.
 
 <Example name="toggle-button/sizes">
 
@@ -272,51 +273,39 @@ function italicIcon(size: "size-3.5" | "size-4" | "size-5"): ReactNode {
   );
 }
 
-/** The three sizes, with only an icon and with a visible label: 28, 32 and 40 px tall. */
+/** Each size, with the size of its icon where the icon stands alone. */
+const SIZES = [
+  ["xs", "size-3.5"],
+  ["sm", "size-4"],
+  ["compact", "size-4"],
+  ["md", "size-5"],
+] as const;
+
+/** The four sizes, with only an icon and with a visible label: 28, 32, 36 and 40 px tall. */
 function ToggleButtonSizes(): ReactNode {
   const [slanted, setSlanted] = useState(true);
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <ToggleButton
-        icon={italicIcon("size-3.5")}
-        label="Italic"
-        labelHidden
-        onPressedChange={setSlanted}
-        pressed={slanted}
-        size="xs"
-      />
-      <ToggleButton
-        icon={italicIcon("size-4")}
-        label="Italic"
-        labelHidden
-        onPressedChange={setSlanted}
-        pressed={slanted}
-        size="sm"
-      />
-      <ToggleButton
-        icon={italicIcon("size-5")}
-        label="Italic"
-        labelHidden
-        onPressedChange={setSlanted}
-        pressed={slanted}
-      />
-      <ToggleButton
-        label="Italic"
-        onPressedChange={setSlanted}
-        pressed={slanted}
-        size="xs"
-      />
-      <ToggleButton
-        label="Italic"
-        onPressedChange={setSlanted}
-        pressed={slanted}
-        size="sm"
-      />
-      <ToggleButton
-        label="Italic"
-        onPressedChange={setSlanted}
-        pressed={slanted}
-      />
+      {SIZES.map(([size, icon]: (typeof SIZES)[number]) => (
+        <ToggleButton
+          icon={italicIcon(icon)}
+          key={size}
+          label="Italic"
+          labelHidden
+          onPressedChange={setSlanted}
+          pressed={slanted}
+          size={size}
+        />
+      ))}
+      {SIZES.map(([size]: (typeof SIZES)[number]) => (
+        <ToggleButton
+          key={size}
+          label="Italic"
+          onPressedChange={setSlanted}
+          pressed={slanted}
+          size={size}
+        />
+      ))}
     </div>
   );
 }
@@ -373,18 +362,18 @@ button, as it must be.
 
 <Props of="ToggleButtonProps">
 
-| Prop              | Type                         | Default  | Description                                                                                                                                                                                                                                                                                                                                                                               |
-| ----------------- | ---------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `label`           | `string`                     | Required | The accessible name. It says what the button turns on: "Bold", not "Turn bold on". Keep it the same on and off: a screen reader announces the pressed state.                                                                                                                                                                                                                              |
-| `icon`            | `ReactNode`                  | —        | The icon before the label, which your app supplies and sizes: 14 px in `xs`, 16 px in `sm` and `md`. With `labelHidden`, it is all the button shows: 14 px in `xs`, 16 px in `sm`, 20 px in `md`.                                                                                                                                                                                         |
-| `labelHidden`     | `boolean`                    | `false`  | Hides the label visually: the button shows only its icon, in a square. The label stays the accessible name, and shows in a tooltip on hover and on keyboard focus. Requires `icon`.                                                                                                                                                                                                       |
-| `shortcut`        | `readonly string[]`          | —        | The keys that do the same when pressed together, each as it is printed on the keyboard: `["Ctrl", "B"]`, or `["⌘", "B"]` on a Mac. The tooltip shows them after the label, each as a Kbd. Your app listens for the keys. A screen reader does not read the tooltip: expose the same keys with `aria-keyshortcuts`. Only with `labelHidden`: a button with a visible label has no tooltip. |
-| `pressed`         | `boolean`                    | Required | Whether the button is on. It is controlled: the button renders what this prop says.                                                                                                                                                                                                                                                                                                       |
-| `onPressedChange` | `(pressed: boolean) => void` | Required | Called with the new state when the user clicks the button, `true` for on. Set `pressed` from it. Not called while `busy` or `disabled`.                                                                                                                                                                                                                                                   |
-| `size`            | `"xs" \| "sm" \| "md"`       | `"md"`   | The minimum height: 28, 32 or 40 px.                                                                                                                                                                                                                                                                                                                                                      |
-| `busy`            | `boolean`                    | `false`  | The loading state: an action is in progress. The button ignores clicks and is exposed as `aria-disabled`. Unlike `disabled`, it keeps focus.                                                                                                                                                                                                                                              |
-| `disabled`        | `boolean`                    | `false`  | The native `disabled` attribute, for a tool that is not available yet. The button cannot be clicked or focused, and shows no tooltip. For an action in progress, use `busy`.                                                                                                                                                                                                              |
-| `className`       | `string`                     | —        | Classes for layout only: margin, grid placement.                                                                                                                                                                                                                                                                                                                                          |
+| Prop              | Type                                | Default  | Description                                                                                                                                                                                                                                                                                                                                                                               |
+| ----------------- | ----------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `label`           | `string`                            | Required | The accessible name. It says what the button turns on: "Bold", not "Turn bold on". Keep it the same on and off: a screen reader announces the pressed state.                                                                                                                                                                                                                              |
+| `icon`            | `ReactNode`                         | —        | The icon before the label, which your app supplies and sizes: 14 px in `xs`, 16 px in the other sizes. With `labelHidden`, it is all the button shows: 14 px in `xs`, 16 px in `sm` and `compact`, 20 px in `md`.                                                                                                                                                                         |
+| `labelHidden`     | `boolean`                           | `false`  | Hides the label visually: the button shows only its icon, in a square. The label stays the accessible name, and shows in a tooltip on hover and on keyboard focus. Requires `icon`.                                                                                                                                                                                                       |
+| `shortcut`        | `readonly string[]`                 | —        | The keys that do the same when pressed together, each as it is printed on the keyboard: `["Ctrl", "B"]`, or `["⌘", "B"]` on a Mac. The tooltip shows them after the label, each as a Kbd. Your app listens for the keys. A screen reader does not read the tooltip: expose the same keys with `aria-keyshortcuts`. Only with `labelHidden`: a button with a visible label has no tooltip. |
+| `pressed`         | `boolean`                           | Required | Whether the button is on. It is controlled: the button renders what this prop says.                                                                                                                                                                                                                                                                                                       |
+| `onPressedChange` | `(pressed: boolean) => void`        | Required | Called with the new state when the user clicks the button, `true` for on. Set `pressed` from it. Not called while `busy` or `disabled`.                                                                                                                                                                                                                                                   |
+| `size`            | `"xs" \| "sm" \| "compact" \| "md"` | `"md"`   | The minimum height: 28, 32, 36 or 40 px.                                                                                                                                                                                                                                                                                                                                                  |
+| `busy`            | `boolean`                           | `false`  | The loading state: an action is in progress. The button ignores clicks and is exposed as `aria-disabled`. Unlike `disabled`, it keeps focus.                                                                                                                                                                                                                                              |
+| `disabled`        | `boolean`                           | `false`  | The native `disabled` attribute, for a tool that is not available yet. The button cannot be clicked or focused, and shows no tooltip. For an action in progress, use `busy`.                                                                                                                                                                                                              |
+| `className`       | `string`                            | —        | Classes for layout only: margin, grid placement.                                                                                                                                                                                                                                                                                                                                          |
 
 </Props>
 
@@ -513,11 +502,12 @@ With a visible label, those of a [Button](button.md#measures) of its
 size. With only its icon, those of an
 [IconButton](icon-button.md#measures):
 
-| Size | Square | Corner | Icon  | On touch screens (`pointer: coarse`) |
-| ---- | ------ | ------ | ----- | ------------------------------------ |
-| `xs` | 28 px  | 6 px   | 14 px | 44 px                                |
-| `sm` | 32 px  | 8 px   | 16 px | 44 px                                |
-| `md` | 40 px  | 10 px  | 20 px | 44 px                                |
+| Size      | Square | Corner | Icon  | On touch screens (`pointer: coarse`) |
+| --------- | ------ | ------ | ----- | ------------------------------------ |
+| `xs`      | 28 px  | 6 px   | 14 px | 44 px                                |
+| `sm`      | 32 px  | 8 px   | 16 px | 44 px                                |
+| `compact` | 36 px  | 8 px   | 16 px | 44 px                                |
+| `md`      | 40 px  | 10 px  | 20 px | 44 px                                |
 
 - The icon is supplied by the app: the recipe does not size it.
 - Toggle buttons in a row are 4 px apart.

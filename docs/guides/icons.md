@@ -50,17 +50,17 @@ A component does not size the icon: give it a size class. `size-3.5` is
 14 px, `size-4` is 16 px, `size-5` is 20 px and `size-6` is 24 px. These
 sizes fit each component.
 
-| Where                                   | Icon size                                            |
-| --------------------------------------- | ---------------------------------------------------- |
-| `Button`, beside its text               | 14 px in `xs`, 16 px in `sm`, `md` and `lg`          |
-| `IconButton`                            | 14 px in `xs`, 16 px in `sm`, 20 px in `md` and `lg` |
-| `ToggleButton`, `icon` beside its label | 14 px in `xs`, 16 px in `sm` and `md`                |
-| `ToggleButton` with `labelHidden`       | 14 px in `xs`, 16 px in `sm`, 20 px in `md`          |
-| `SegmentedControl`, an option's `icon`  | 16 px                                                |
-| `Select`, an option's `icon`            | 16 px                                                |
-| `Tab`, beside its text                  | 16 px                                                |
-| `Banner`, `icon`                        | 20 px                                                |
-| `StatusScreen`, `icon`                  | 24 px                                                |
+| Where                                   | Icon size                                                          |
+| --------------------------------------- | ------------------------------------------------------------------ |
+| `Button`, beside its text               | 14 px in `xs`, 16 px in the other sizes                            |
+| `IconButton`                            | 14 px in `xs`, 16 px in `sm` and `compact`, 20 px in `md` and `lg` |
+| `ToggleButton`, `icon` beside its label | 14 px in `xs`, 16 px in the other sizes                            |
+| `ToggleButton` with `labelHidden`       | 14 px in `xs`, 16 px in `sm` and `compact`, 20 px in `md`          |
+| `SegmentedControl`, an option's `icon`  | 16 px                                                              |
+| `Select`, an option's `icon`            | 16 px                                                              |
+| `Tab`, beside its text                  | 16 px                                                              |
+| `Banner`, `icon`                        | 20 px                                                              |
+| `StatusScreen`, `icon`                  | 24 px                                                              |
 
 Beside text, add `shrink-0` so that a long label does not squeeze the
 icon.

@@ -17,8 +17,8 @@ type ButtonVariant =
   | "success"
   | "warning";
 
-/** A button's minimum height: 28, 32, 40 or 48 px, and at least 44 px on touch screens (`pointer: coarse`). */
-type ButtonSize = "xs" | "sm" | "md" | "lg";
+/** A button's minimum height: 28, 32, 36, 40 or 48 px, and at least 44 px on touch screens (`pointer: coarse`). */
+type ButtonSize = "xs" | "sm" | "compact" | "md" | "lg";
 
 /** The options of the button recipe. */
 interface ButtonRecipeProps {
@@ -29,7 +29,8 @@ interface ButtonRecipeProps {
    */
   readonly variant?: ButtonVariant | undefined;
   /**
-   * The minimum height: 28, 32, 40 or 48 px.
+   * The minimum height: 28, 32, 36, 40 or 48 px. `compact`, 36 px, is
+   * for a row of buttons in a page's header, beside fields and chips.
    *
    * @default "md"
    */

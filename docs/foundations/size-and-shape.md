@@ -1,7 +1,8 @@
 # Size and shape
 
 A control has one of three heights, and its corner radius follows its
-height. A button has a fourth, the smallest.
+height. A button has two more: the smallest, and one between `sm` and
+`md`.
 
 ## Sizes
 
@@ -17,8 +18,10 @@ Only a [Button](../components/button.md), an
 [IconButton](../components/icon-button.md) and a
 [ToggleButton](../components/toggle-button.md) have `xs`, 28 px: for an
 action inside something that is itself small, a row of a list, a chip,
-the line under a text field. A text field, which a user types in, has no
-such size.
+the line under a text field. The same three have `compact`, 36 px: for
+the buttons of a row where `md` is too tall and `sm` too small, such as
+the header of a page. A text field, which a user types in, has neither
+size, so a row that holds a field takes `sm` or `md` throughout.
 
 On touch screens (`pointer: coarse`) every control is at least 44 px in
 each direction, and the text of a text field is 16 px, below which iOS
@@ -37,7 +40,7 @@ up, because shadcn/ui's give 14, 18, 22 and 26 px. `xs` takes the factor
 | ------------- | ------ | --------------------------------------------------- |
 | `rounded-xs`  | 4 px   | The box of a checkbox                               |
 | `rounded-sm`  | 6 px   | What sits inside a control, and a button 28 px tall |
-| `rounded-md`  | 8 px   | A control 32 px tall                                |
+| `rounded-md`  | 8 px   | A control 32 px tall, and a button 36 px tall       |
 | `rounded-lg`  | 10 px  | A control 40 px tall                                |
 | `rounded-xl`  | 12 px  | A control 48 px tall                                |
 | `rounded-2xl` | 16 px  | A card                                              |
@@ -46,8 +49,8 @@ up, because shadcn/ui's give 14, 18, 22 and 26 px. `xs` takes the factor
 
 <Corners />
 
-- A control's radius follows its height: 6 px at 28 px, 8 px at 32 px,
-  10 px at 40 px, 12 px at 48 px.
+- A control's radius follows its height: 6 px at 28 px, 8 px at 32 and
+  36 px, 10 px at 40 px, 12 px at 48 px.
 - A card's radius is 16 px, a dialog's 20 px, and a sheet's 24 px at the
   top.
 - An inner radius is the outer one minus the gap between them. A

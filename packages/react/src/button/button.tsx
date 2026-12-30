@@ -17,7 +17,8 @@ interface ButtonProps extends Omit<ComponentProps<"button">, "children"> {
    */
   readonly variant?: ButtonVariant | undefined;
   /**
-   * The minimum height: 28, 32, 40 or 48 px.
+   * The minimum height: 28, 32, 36, 40 or 48 px. `compact`, 36 px, is
+   * for a row of buttons in a page's header, beside fields and chips.
    *
    * @default "md"
    */

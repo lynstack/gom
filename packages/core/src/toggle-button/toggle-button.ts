@@ -3,13 +3,13 @@ import { cva } from "@lynstack/class-recipe";
 
 import { PRESSABLE, SIZES, SQUARES, WORDS } from "#src/parts/button-parts.ts";
 
-/** A toggle button's minimum height: 28, 32 or 40 px, and at least 44 px on touch screens (`pointer: coarse`). */
-type ToggleButtonSize = "xs" | "sm" | "md";
+/** A toggle button's minimum height: 28, 32, 36 or 40 px, and at least 44 px on touch screens (`pointer: coarse`). */
+type ToggleButtonSize = "xs" | "sm" | "compact" | "md";
 
 /** The options of the toggle button recipe. */
 interface ToggleButtonRecipeProps {
   /**
-   * The minimum height: 28, 32 or 40 px.
+   * The minimum height: 28, 32, 36 or 40 px.
    *
    * @default "md"
    */
@@ -41,15 +41,23 @@ const toggleButtonRecipe: Recipe<ToggleButtonRecipeProps> = cva({
   compoundVariants: [
     { className: SIZES.xs, variants: { labelHidden: false, size: "xs" } },
     { className: SIZES.sm, variants: { labelHidden: false, size: "sm" } },
+    {
+      className: SIZES.compact,
+      variants: { labelHidden: false, size: "compact" },
+    },
     { className: SIZES.md, variants: { labelHidden: false, size: "md" } },
     { className: SQUARES.xs, variants: { labelHidden: true, size: "xs" } },
     { className: SQUARES.sm, variants: { labelHidden: true, size: "sm" } },
+    {
+      className: SQUARES.compact,
+      variants: { labelHidden: true, size: "compact" },
+    },
     { className: SQUARES.md, variants: { labelHidden: true, size: "md" } },
   ],
   defaultVariants: { labelHidden: false, size: "md" },
   variants: {
     labelHidden: { false: "", true: "" },
-    size: { md: "", sm: "", xs: "" },
+    size: { compact: "", md: "", sm: "", xs: "" },
   },
 });
 

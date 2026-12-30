@@ -81,7 +81,7 @@ test.describe("the playground of a component", () => {
     ).toHaveCount(11);
     await expect(
       controls.getByRole("radiogroup", { name: "size" }).getByRole("radio"),
-    ).toHaveCount(4);
+    ).toHaveCount(5);
     await expect(controls.getByRole("switch")).toHaveCount(2);
     await expect(
       controls.getByRole("textbox", { name: "children" }),

@@ -60,6 +60,7 @@ const STATES = [
 const SIZES = [
   ["button/xs", "Thử lại", "28px", "6px", "12px"],
   ["button/sm", "Lưu", "32px", "8px", "14px"],
+  ["button/compact", "Chia sẻ", "36px", "8px", "14px"],
   ["button/primary", "Lưu thay đổi", "40px", "10px", "14px"],
   ["button/lg", "Tiếp tục", "48px", "12px", "16px"],
 ] as const;

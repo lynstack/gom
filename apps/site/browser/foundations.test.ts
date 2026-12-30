@@ -276,7 +276,7 @@ test.describe("the sizes and the corners", () => {
 
     expect(
       tall.map(([height = ""]: readonly string[]) => height),
-    ).toStrictEqual(["28 px", "32 px", "40 px", "48 px"]);
+    ).toStrictEqual(["28 px", "32 px", "36 px", "40 px", "48 px"]);
     expect(
       round.map(([radius = ""]: readonly string[]) => pxOf(radius)),
     ).toStrictEqual([4, 6, 8, 10, 12, 16, 20, 24]);

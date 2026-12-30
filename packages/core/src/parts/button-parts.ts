@@ -26,8 +26,10 @@ const PRESSABLE: string = [
 /** The words of a button: in the middle, at weight 500. */
 const WORDS = "text-center font-medium";
 
-/** The measures of a button of each size: 28, 32, 40 or 48 px at least, and 44 px at least on a coarse pointer. */
+/** The measures of a button of each size: 28, 32, 36, 40 or 48 px at least, and 44 px at least on a coarse pointer. */
 const SIZES = {
+  compact:
+    "min-h-9 gap-1.5 rounded-md px-3 py-1.5 text-sm pointer-coarse:min-h-11",
   lg: "min-h-12 gap-2 rounded-xl px-5 py-2.5 text-base",
   md: "min-h-10 gap-2 rounded-lg px-4 py-2 text-sm pointer-coarse:min-h-11",
   sm: "min-h-8 gap-1.5 rounded-md px-3 py-1 text-sm pointer-coarse:min-h-11",
@@ -36,10 +38,11 @@ const SIZES = {
 
 /**
  * The measures of a button that shows an icon alone, of each size: a
- * square of 28, 32, 40 or 48 px that never stretches, and 44 px at least
- * each way on a coarse pointer.
+ * square of 28, 32, 36, 40 or 48 px that never stretches, and 44 px at
+ * least each way on a coarse pointer.
  */
 const SQUARES = {
+  compact: "size-9 shrink-0 rounded-md pointer-coarse:size-11",
   lg: "size-12 shrink-0 rounded-xl",
   md: "size-10 shrink-0 rounded-lg pointer-coarse:size-11",
   sm: "size-8 shrink-0 rounded-md pointer-coarse:size-11",

@@ -39,8 +39,9 @@ interface ToggleButtonBaseProps extends Omit<
   readonly label: string;
   /**
    * The icon before the label, which your app supplies and sizes: 14 px
-   * in `xs`, 16 px in `sm` and `md`. With `labelHidden`, it is all the
-   * button shows: 14 px in `xs`, 16 px in `sm`, 20 px in `md`.
+   * in `xs`, 16 px in the other sizes. With `labelHidden`, it is all the
+   * button shows: 14 px in `xs`, 16 px in `sm` and `compact`, 20 px in
+   * `md`.
    */
   readonly icon?: ReactNode | undefined;
   /**
@@ -69,7 +70,7 @@ interface ToggleButtonBaseProps extends Omit<
    */
   readonly onPressedChange: (pressed: boolean) => void;
   /**
-   * The minimum height: 28, 32 or 40 px.
+   * The minimum height: 28, 32, 36 or 40 px.
    *
    * @default "md"
    */

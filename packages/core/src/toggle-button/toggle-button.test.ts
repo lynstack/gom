@@ -21,7 +21,7 @@ function measuresOf(classes: readonly string[]): readonly string[] {
   );
 }
 
-const SIZES = ["xs", "sm", "md"] as const;
+const SIZES = ["xs", "sm", "compact", "md"] as const;
 
 describe("the recipe of a toggle button", () => {
   it("is md, with its word, when nothing is chosen", () => {

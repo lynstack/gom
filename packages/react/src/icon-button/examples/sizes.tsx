@@ -19,7 +19,7 @@ function downloadIcon(size: "size-3.5" | "size-4" | "size-5"): ReactNode {
   );
 }
 
-/** The four sizes: squares of 28, 32, 40 and 48 px, with an icon of 14, 16, 20 and 20 px. */
+/** The five sizes: squares of 28, 32, 36, 40 and 48 px, with an icon of 14, 16, 16, 20 and 20 px. */
 function IconButtonSizes(): ReactNode {
   return (
     <div className="flex flex-wrap items-center gap-3">
@@ -27,6 +27,9 @@ function IconButtonSizes(): ReactNode {
         {downloadIcon("size-3.5")}
       </IconButton>
       <IconButton label="Download" size="sm" variant="outline">
+        {downloadIcon("size-4")}
+      </IconButton>
+      <IconButton label="Download" size="compact" variant="outline">
         {downloadIcon("size-4")}
       </IconButton>
       <IconButton label="Download" size="md" variant="outline">

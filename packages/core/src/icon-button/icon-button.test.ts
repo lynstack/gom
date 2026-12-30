@@ -49,6 +49,7 @@ describe("the recipe of an icon button", () => {
   it.each<[IconButtonSize, readonly string[]]>([
     ["xs", ["size-7", "rounded-sm", "pointer-coarse:size-11"]],
     ["sm", ["size-8", "rounded-md", "pointer-coarse:size-11"]],
+    ["compact", ["size-9", "rounded-md", "pointer-coarse:size-11"]],
     ["md", ["size-10", "rounded-lg", "pointer-coarse:size-11"]],
     ["lg", ["size-12", "rounded-xl"]],
   ])(

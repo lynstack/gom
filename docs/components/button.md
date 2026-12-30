@@ -138,9 +138,11 @@ that itself turns something on and off, use
 
 ### Sizes
 
-The `size` prop takes `xs`, `sm`, `md` and `lg`, which are 28, 32, 40
-and 48 px tall. Use `xs` for an action inside something small: a list
-row, a chip, the line under a field. On touch screens
+The `size` prop takes `xs`, `sm`, `compact`, `md` and `lg`, which are
+28, 32, 36, 40 and 48 px tall. Use `xs` for an action inside something
+small: a list row, a chip, the line under a field. Use `compact` where
+`md` is too tall and `sm` too small, such as the header of a page, and
+give every button of that row the same size. On touch screens
 (`pointer: coarse`) every button is at least 44 px in each direction.
 
 <Example name="button/sizes">
@@ -149,12 +151,13 @@ row, a chip, the line under a field. On touch screens
 import { Button } from "@lynstack/gom-react/button";
 import type { ReactNode } from "react";
 
-/** The four sizes: 28, 32, 40 and 48 px tall. */
+/** The five sizes: 28, 32, 36, 40 and 48 px tall. */
 function ButtonSizes(): ReactNode {
   return (
     <div className="flex flex-wrap items-center gap-3">
       <Button size="xs">Extra small</Button>
       <Button size="sm">Small</Button>
+      <Button size="compact">Compact</Button>
       <Button size="md">Medium</Button>
       <Button size="lg">Large</Button>
     </div>
@@ -287,7 +290,7 @@ export { ButtonAsLink };
 | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `children`  | `ReactNode`                                                                                                                                                         | Required      | The label. It may include an icon before or after the text.                                                                                                                                              |
 | `variant`   | `"primary" \| "secondary" \| "outline" \| "ghost" \| "destructive" \| "destructive-ghost" \| "destructive-outline" \| "link" \| "active" \| "success" \| "warning"` | `"secondary"` | What the action is for.                                                                                                                                                                                  |
-| `size`      | `"xs" \| "sm" \| "md" \| "lg"`                                                                                                                                      | `"md"`        | The minimum height: 28, 32, 40 or 48 px.                                                                                                                                                                 |
+| `size`      | `"xs" \| "sm" \| "compact" \| "md" \| "lg"`                                                                                                                         | `"md"`        | The minimum height: 28, 32, 36, 40 or 48 px. `compact`, 36 px, is for a row of buttons in a page's header, beside fields and chips.                                                                      |
 | `busy`      | `boolean`                                                                                                                                                           | `false`       | The loading state: an action is in progress, the button's own or one started beside it. The button ignores clicks, submits nothing and is exposed as `aria-disabled`. Unlike `disabled`, it keeps focus. |
 | `disabled`  | `boolean`                                                                                                                                                           | `false`       | The native `disabled` attribute, for an action that is not available yet. The button cannot be clicked or focused. For an action in progress, use `busy`.                                                |
 | `type`      | `"button" \| "reset" \| "submit"`                                                                                                                                   | `"button"`    | The native button type. Only `"submit"` submits a form.                                                                                                                                                  |
@@ -394,12 +397,13 @@ The heights and corners are those that
 [Sizes](../foundations/size-and-shape.md#sizes) and
 [Shape](../foundations/size-and-shape.md#shape) state.
 
-| Size | Text                   | Padding at each side | Gap between an icon and the text |
-| ---- | ---------------------- | -------------------- | -------------------------------- |
-| `xs` | 12 px on an 18 px line | 8 px                 | 4 px                             |
-| `sm` | 14 px on a 20 px line  | 12 px                | 6 px                             |
-| `md` | 14 px on a 20 px line  | 16 px                | 8 px                             |
-| `lg` | 16 px on a 24 px line  | 20 px                | 8 px                             |
+| Size      | Text                   | Padding at each side | Gap between an icon and the text |
+| --------- | ---------------------- | -------------------- | -------------------------------- |
+| `xs`      | 12 px on an 18 px line | 8 px                 | 4 px                             |
+| `sm`      | 14 px on a 20 px line  | 12 px                | 6 px                             |
+| `compact` | 14 px on a 20 px line  | 12 px                | 6 px                             |
+| `md`      | 14 px on a 20 px line  | 16 px                | 8 px                             |
+| `lg`      | 16 px on a 24 px line  | 20 px                | 8 px                             |
 
 - The font weight is 500 in every variant and size.
 - The height is a minimum. A label too long for its line wraps,
@@ -407,8 +411,8 @@ The heights and corners are those that
   lost from an action changes what the action says.
 - An icon beside the text is supplied by the app: 14 px in `xs`, and
   16 px in the other sizes.
-- On touch screens (`pointer: coarse`) `xs`, `sm` and `md` are 44 px
-  tall, and every button is at least 44 px wide.
+- On touch screens (`pointer: coarse`) `xs`, `sm`, `compact` and `md`
+  are 44 px tall, and every button is at least 44 px wide.
 - The width is the label's. An app that wants a button as wide as its
   column adds `w-full` with `className`, which
   [adds only layout](../conventions.md#classes).
@@ -440,7 +444,7 @@ in [Vietnamese](../foundations/language.md#vietnamese):
   `button/with-icon`, `button/saving`, `button/as-link`,
   `button/one-primary` and `button/two-primary`;
 - one for each variant, at `md`: `button/primary` to `button/warning`;
-- `button/xs`, `button/sm` and `button/lg`;
+- `button/xs`, `button/sm`, `button/compact` and `button/lg`;
 - `button/primary-busy` and `button/primary-disabled`;
 - `button/stacked-accents`, with Ấ, Ễ, ỗ and ự in each size;
 - `button/long-label`, in a narrow column.

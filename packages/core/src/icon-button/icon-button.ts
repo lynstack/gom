@@ -14,8 +14,8 @@ type IconButtonVariant =
   | "success"
   | "warning";
 
-/** The side of an icon button's square: 28, 32, 40 or 48 px, and at least 44 px on touch screens (`pointer: coarse`). */
-type IconButtonSize = "xs" | "sm" | "md" | "lg";
+/** The side of an icon button's square: 28, 32, 36, 40 or 48 px, and at least 44 px on touch screens (`pointer: coarse`). */
+type IconButtonSize = "xs" | "sm" | "compact" | "md" | "lg";
 
 /** The options of the icon button recipe. */
 interface IconButtonRecipeProps {
@@ -26,7 +26,7 @@ interface IconButtonRecipeProps {
    */
   readonly variant?: IconButtonVariant | undefined;
   /**
-   * The side of the square: 28, 32, 40 or 48 px.
+   * The side of the square: 28, 32, 36, 40 or 48 px.
    *
    * @default "md"
    */
@@ -41,7 +41,7 @@ interface IconButtonRecipeProps {
  * stretches, with the variants of a button. The element is styled as
  * disabled when it has the `disabled` attribute or
  * `aria-disabled="true"`. The caller supplies and sizes the icon: 14 px
- * in `xs`, 16 px in `sm`, 20 px in `md` and `lg`.
+ * in `xs`, 16 px in `sm` and `compact`, 20 px in `md` and `lg`.
  */
 const iconButtonRecipe: Recipe<IconButtonRecipeProps> = cva({
   base: PRESSABLE,

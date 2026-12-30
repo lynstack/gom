@@ -44,7 +44,7 @@ export { type BannerLayout, type BannerPart, type BannerRecipeProps, type Banner
 // @lynstack/gom-core/button
 import { Recipe } from "@lynstack/class-recipe";
 type ButtonVariant = "primary" | "secondary" | "outline" | "ghost" | "destructive" | "destructive-ghost" | "destructive-outline" | "link" | "active" | "success" | "warning";
-type ButtonSize = "xs" | "sm" | "md" | "lg";
+type ButtonSize = "xs" | "sm" | "compact" | "md" | "lg";
 interface ButtonRecipeProps {
   readonly variant?: ButtonVariant | undefined;
   readonly size?: ButtonSize | undefined;
@@ -121,7 +121,7 @@ export { type Focusable, takeLostFocus };
 // @lynstack/gom-core/icon-button
 import { Recipe } from "@lynstack/class-recipe";
 type IconButtonVariant = "primary" | "secondary" | "outline" | "ghost" | "destructive" | "active" | "success" | "warning";
-type IconButtonSize = "xs" | "sm" | "md" | "lg";
+type IconButtonSize = "xs" | "sm" | "compact" | "md" | "lg";
 interface IconButtonRecipeProps {
   readonly variant?: IconButtonVariant | undefined;
   readonly size?: IconButtonSize | undefined;
@@ -343,7 +343,7 @@ export { type ToastPart, type ToastRecipeProps, type ToastVariant, toastRecipe }
 
 // @lynstack/gom-core/toggle-button
 import { Recipe } from "@lynstack/class-recipe";
-type ToggleButtonSize = "xs" | "sm" | "md";
+type ToggleButtonSize = "xs" | "sm" | "compact" | "md";
 interface ToggleButtonRecipeProps {
   readonly size?: ToggleButtonSize | undefined;
   readonly labelHidden?: boolean | undefined;

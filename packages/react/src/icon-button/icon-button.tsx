@@ -29,8 +29,10 @@ interface IconButtonProps extends Omit<
    * expose the same keys with `aria-keyshortcuts`.
    */
   readonly shortcut?: readonly string[] | undefined;
-  /** The icon, which your app supplies and sizes: 14 px in `xs`, 16 px in
-   * `sm`, 20 px in `md` and `lg`. */
+  /**
+   * The icon, which your app supplies and sizes: 14 px in `xs`, 16 px in
+   * `sm` and `compact`, 20 px in `md` and `lg`.
+   */
   readonly children: ReactNode;
   /**
    * What the action is for.
@@ -39,7 +41,7 @@ interface IconButtonProps extends Omit<
    */
   readonly variant?: IconButtonVariant | undefined;
   /**
-   * The side of the square: 28, 32, 40 or 48 px.
+   * The side of the square: 28, 32, 36, 40 or 48 px.
    *
    * @default "md"
    */

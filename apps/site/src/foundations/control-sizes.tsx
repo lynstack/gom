@@ -5,6 +5,7 @@ import { Figure } from "@/foundations/figure.tsx";
 const HEIGHTS = [
   { box: "h-7 rounded-sm", name: "xs", px: 28 },
   { box: "h-8 rounded-md", name: "sm", px: 32 },
+  { box: "h-9 rounded-md", name: "compact", px: 36 },
   { box: "h-10 rounded-lg", name: "md", px: 40 },
   { box: "h-12 rounded-xl", name: "lg", px: 48 },
 ] as const;
@@ -31,11 +32,11 @@ function heightOf(height: (typeof HEIGHTS)[number]): ReactElement {
   );
 }
 
-/** The four heights of a control, drawn to scale: one CSS pixel of the page for each pixel. */
+/** The heights of a control, drawn to scale: one CSS pixel of the page for each pixel. */
 function ControlSizes(): ReactNode {
   return (
     <Figure
-      caption="The four heights, drawn to scale. xs is for a button alone; a text field starts at sm."
+      caption="The heights, drawn to scale. xs and compact are for buttons alone; a text field starts at sm."
       name="control-sizes"
     >
       <ul className="flex flex-wrap items-end justify-center gap-x-8 gap-y-6">

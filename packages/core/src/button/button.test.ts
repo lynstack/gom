@@ -123,6 +123,7 @@ describe("the recipe of a button", () => {
   it.each<[ButtonSize, readonly string[]]>([
     ["xs", ["min-h-7", "rounded-sm", "text-xs/4.5"]],
     ["sm", ["min-h-8", "rounded-md", "text-sm"]],
+    ["compact", ["min-h-9", "rounded-md", "text-sm"]],
     ["md", ["min-h-10", "rounded-lg", "text-sm"]],
     ["lg", ["min-h-12", "rounded-xl", "text-base"]],
   ])(
@@ -137,6 +138,7 @@ describe("the recipe of a button", () => {
   it.each<[ButtonSize, boolean]>([
     ["xs", true],
     ["sm", true],
+    ["compact", true],
     ["md", true],
     ["lg", false],
   ])(

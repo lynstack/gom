@@ -167,10 +167,11 @@ icon does not read as text, and no `destructive-ghost` or
 
 ### Sizes
 
-The `size` prop takes `xs`, `sm`, `md` and `lg`, which are squares of
-28, 32, 40 and 48 px. Render your icon at 14 px in `xs`, 16 px in `sm`
-and 20 px in `md` and `lg`. On touch screens (`pointer: coarse`) every
-icon button is at least 44 px in each direction.
+The `size` prop takes `xs`, `sm`, `compact`, `md` and `lg`, which are
+squares of 28, 32, 36, 40 and 48 px. Render your icon at 14 px in `xs`,
+16 px in `sm` and `compact`, and 20 px in `md` and `lg`. On touch
+screens (`pointer: coarse`) every icon button is at least 44 px in each
+direction.
 
 <Example name="icon-button/sizes">
 
@@ -196,7 +197,7 @@ function downloadIcon(size: "size-3.5" | "size-4" | "size-5"): ReactNode {
   );
 }
 
-/** The four sizes: squares of 28, 32, 40 and 48 px, with an icon of 14, 16, 20 and 20 px. */
+/** The five sizes: squares of 28, 32, 36, 40 and 48 px, with an icon of 14, 16, 16, 20 and 20 px. */
 function IconButtonSizes(): ReactNode {
   return (
     <div className="flex flex-wrap items-center gap-3">
@@ -204,6 +205,9 @@ function IconButtonSizes(): ReactNode {
         {downloadIcon("size-3.5")}
       </IconButton>
       <IconButton label="Download" size="sm" variant="outline">
+        {downloadIcon("size-4")}
+      </IconButton>
+      <IconButton label="Download" size="compact" variant="outline">
         {downloadIcon("size-4")}
       </IconButton>
       <IconButton label="Download" size="md" variant="outline">
@@ -371,9 +375,9 @@ export { IconButtonSaving };
 | ----------- | --------------------------------------------------------------------------------------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `label`     | `string`                                                                                                  | Required   | The accessible name, which is also the text of the tooltip. It says what the button does: "Delete the voice", not "Trash".                                                                                                                                                                                         |
 | `shortcut`  | `readonly string[]`                                                                                       | —          | The keys that do the same when pressed together, each as it is printed on the keyboard: `["Ctrl", "B"]`, or `["⌘", "B"]` on a Mac. The tooltip shows them after the label, each as a Kbd. Your app listens for the keys. A screen reader does not read the tooltip: expose the same keys with `aria-keyshortcuts`. |
-| `children`  | `ReactNode`                                                                                               | Required   | The icon, which your app supplies and sizes: 14 px in `xs`, 16 px in `sm`, 20 px in `md` and `lg`.                                                                                                                                                                                                                 |
+| `children`  | `ReactNode`                                                                                               | Required   | The icon, which your app supplies and sizes: 14 px in `xs`, 16 px in `sm` and `compact`, 20 px in `md` and `lg`.                                                                                                                                                                                                   |
 | `variant`   | `"primary" \| "secondary" \| "outline" \| "ghost" \| "destructive" \| "active" \| "success" \| "warning"` | `"ghost"`  | What the action is for.                                                                                                                                                                                                                                                                                            |
-| `size`      | `"xs" \| "sm" \| "md" \| "lg"`                                                                            | `"md"`     | The side of the square: 28, 32, 40 or 48 px.                                                                                                                                                                                                                                                                       |
+| `size`      | `"xs" \| "sm" \| "compact" \| "md" \| "lg"`                                                               | `"md"`     | The side of the square: 28, 32, 36, 40 or 48 px.                                                                                                                                                                                                                                                                   |
 | `busy`      | `boolean`                                                                                                 | `false`    | The loading state: an action is in progress. The button ignores clicks, submits nothing and is exposed as `aria-disabled`. Unlike `disabled`, it keeps focus.                                                                                                                                                      |
 | `disabled`  | `boolean`                                                                                                 | `false`    | The native `disabled` attribute, for an action that is not available yet. The button cannot be clicked or focused, and shows no tooltip. For an action in progress, use `busy`.                                                                                                                                    |
 | `type`      | `"button" \| "reset" \| "submit"`                                                                         | `"button"` | The native button type. Only `"submit"` submits a form.                                                                                                                                                                                                                                                            |
@@ -467,12 +471,13 @@ all but `outline`.
 
 ### Measures
 
-| Size | Square | Corner | Icon  | On touch screens (`pointer: coarse`) |
-| ---- | ------ | ------ | ----- | ------------------------------------ |
-| `xs` | 28 px  | 6 px   | 14 px | 44 px                                |
-| `sm` | 32 px  | 8 px   | 16 px | 44 px                                |
-| `md` | 40 px  | 10 px  | 20 px | 44 px                                |
-| `lg` | 48 px  | 12 px  | 20 px | 48 px                                |
+| Size      | Square | Corner | Icon  | On touch screens (`pointer: coarse`) |
+| --------- | ------ | ------ | ----- | ------------------------------------ |
+| `xs`      | 28 px  | 6 px   | 14 px | 44 px                                |
+| `sm`      | 32 px  | 8 px   | 16 px | 44 px                                |
+| `compact` | 36 px  | 8 px   | 16 px | 44 px                                |
+| `md`      | 40 px  | 10 px  | 20 px | 44 px                                |
+| `lg`      | 48 px  | 12 px  | 20 px | 48 px                                |
 
 - The icon is centered, and supplied by the app: the recipe does not
   size it.

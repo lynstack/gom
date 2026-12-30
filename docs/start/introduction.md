@@ -74,7 +74,7 @@ components and re-exports the stylesheet, the themes and the recipes of
 
 | Component                                              | What it is                                                             |
 | ------------------------------------------------------ | ---------------------------------------------------------------------- |
-| [Button](../components/button.md)                      | An action, in eleven variants and four sizes, with a loading state     |
+| [Button](../components/button.md)                      | An action, in eleven variants and five sizes, with a loading state     |
 | [IconButton](../components/icon-button.md)             | A button that shows an icon alone, with its name in a tooltip          |
 | [ToggleButton](../components/toggle-button.md)         | A button that stays pressed: bold, a grid, a filter                    |
 | [Toolbar](../components/toolbar.md)                    | A row of tools that is one Tab stop, moved through with the arrow keys |
