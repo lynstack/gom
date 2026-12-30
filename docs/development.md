@@ -452,6 +452,22 @@ example="…">`, each an example over a sentence that starts with
 
 It is done when it meets the [checklist](foundations/checklist.md).
 
+### Adding an icon
+
+An icon is a module of its own, `packages/react/src/icons/<name>.tsx`,
+which draws its shapes in `IconFrame` as
+[Icons](guides/icons.md#other-icons) says. Its doc comment is one line,
+what it shows and then what it stands for, which the page of the icons
+holds.
+
+1. Draw it at 16 px first, and look at it at 14, 16, 20 and 24 px beside
+   the others. The maintainer approves the drawing.
+2. Add its entry in `exports` of `packages/react/package.json`,
+   `./icons/<name>`. The icons' test fails for a module with no entry.
+3. Run `pnpm registry --update`, `pnpm build`, `pnpm api --update` and
+   `pnpm docs:check --update`, and read the diff.
+4. Write a changeset.
+
 ### The files of a component
 
 What a component named `<name>` adds:
@@ -596,6 +612,7 @@ framework.
 | What the announcer said to a screen reader, as a test reads it                                                                                          | `said` of [`said.ts`](../packages/react/src/shared/said.ts)                                                                                                                                                                                                                                                                                                |
 | The box of a tooltip, which an icon button, a toggle button and the second button of a split button show their name in                                  | `TooltipBox` of [`tooltip-box.tsx`](../packages/react/src/shared/tooltip-box.tsx), with [`tooltip-words.tsx`](../packages/react/src/shared/tooltip-words.tsx) and [`tooltip-content.tsx`](../packages/react/src/shared/tooltip-content.tsx), and its words with a shortcut, `namedKeys` of [`named-keys.tsx`](../packages/react/src/shared/named-keys.tsx) |
 | A shape that several components draw: a cross, a check, a dash, an arrow                                                                                | [`close-icon.tsx`](../packages/react/src/shared/close-icon.tsx), [`check-icon.tsx`](../packages/react/src/shared/check-icon.tsx), [`dash-icon.tsx`](../packages/react/src/shared/dash-icon.tsx), [`arrow-icon.tsx`](../packages/react/src/shared/arrow-icon.tsx), [`down-icon.tsx`](../packages/react/src/shared/down-icon.tsx)                            |
+| What every icon that an app imports is drawn in                                                                                                         | `IconFrame` of [`icon-frame.tsx`](../packages/react/src/shared/icon-frame.tsx)                                                                                                                                                                                                                                                                             |
 
 ### What the site shares
 
@@ -654,7 +671,7 @@ module of the site.
 | What a Markdown file holds of the sources: the code of an example, the props of a component, the line that imports it, the lists of a README | [`docs/generated.ts`](../scripts/docs/generated.ts), [`docs/props.ts`](../scripts/docs/props.ts), [`docs/components.ts`](../scripts/docs/components.ts), [`docs/lists.ts`](../scripts/docs/lists.ts), read by [`docs/sources.ts`](../scripts/docs/sources.ts) and compared by [`docs/sourced.ts`](../scripts/docs/sourced.ts) |
 | The anatomy of a component as its page lists it, held against the parts of its recipe                                                        | `anatomyIn` and `anatomyProblems` of [`docs/components.ts`](../scripts/docs/components.ts)                                                                                                                                                                                                                                    |
 | What every page of the docs must be: each example a case, each page on the site, a component's page in its frame                             | [`docs/pages.ts`](../scripts/docs/pages.ts)                                                                                                                                                                                                                                                                                   |
-| The two modules of the site that name every component, as text                                                                               | [`registry/registry.ts`](../scripts/registry/registry.ts)                                                                                                                                                                                                                                                                     |
+| The modules of the site that name every component and every icon, as text                                                                    | [`registry/registry.ts`](../scripts/registry/registry.ts)                                                                                                                                                                                                                                                                     |
 | What a release publishes for a tag: the tarballs, their order, and the notes from the changelogs                                             | [`release/main.ts`](../scripts/release/main.ts), [`release/notes.ts`](../scripts/release/notes.ts)                                                                                                                                                                                                                            |
 
 ## For the agents that use it

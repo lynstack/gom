@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { componentLinks, entriesTable } from "./lists.ts";
+import { componentLinks, entriesTable, iconsTable } from "./lists.ts";
 
 const COMPONENTS = [
   { name: "button", title: "Button" },
@@ -32,6 +32,41 @@ test("the entries of a package are a row each, in their order: a module with the
       "| `@lynstack/gom/button` | `Button`, `buttonRecipe` |",
       "| `@lynstack/gom/styles.css` | The stylesheet |",
       "| `@lynstack/gom/themes/jade.css` | The theme `jade`: an app imports one |",
+    ].join("\n"),
+  );
+});
+
+test("the icons of a package are one row, where the first of them stands, which counts them", () => {
+  assert.equal(
+    entriesTable("@lynstack/gom", [
+      { subpath: "./dialog", values: ["Dialog"] },
+      { subpath: "./icons/check", values: ["CheckIcon"] },
+      { subpath: "./icons/copy", values: ["CopyIcon"] },
+      { subpath: "./kbd", values: ["Kbd"] },
+    ]),
+    [
+      "| Entry | Holds |",
+      "| --- | --- |",
+      "| `@lynstack/gom/dialog` | `Dialog` |",
+      "| `@lynstack/gom/icons/<name>` | One icon each, 2 in all, such as `CheckIcon` |",
+      "| `@lynstack/gom/kbd` | `Kbd` |",
+    ].join("\n"),
+  );
+});
+
+test("the icons are a table with the component, the path and what each shows", () => {
+  assert.equal(
+    iconsTable([
+      {
+        component: "ChevronDownIcon",
+        name: "chevron-down",
+        shows: "An arrowhead down.",
+      },
+    ]),
+    [
+      "| Icon | Path | Shows |",
+      "| --- | --- | --- |",
+      "| `ChevronDownIcon` | `icons/chevron-down` | An arrowhead down. |",
     ].join("\n"),
   );
 });

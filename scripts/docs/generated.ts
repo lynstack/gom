@@ -2,8 +2,9 @@
  * What a Markdown file holds that is written from the sources. A page of
  * the docs holds the code of an example, in
  * `<Example name="button/sizes">`, the props of a component, in
- * `<Props of="ButtonProps">`, and the line that imports a component, in
- * `<Import of="button">`. A file that GitHub draws, a README, holds the
+ * `<Props of="ButtonProps">`, the line that imports a component, in
+ * `<Import of="button">`, and the icons, in
+ * `<Icons of="@lynstack/gom-react">`. A file that GitHub draws, a README, holds the
  * list of the components, between `<!-- components -->` and
  * `<!-- /components -->`, and the entries of a package, between
  * `<!-- entries of="@lynstack/gom-core" -->` and `<!-- /entries -->`: a
@@ -16,6 +17,8 @@
 interface Sources {
   /** The source of the example `name`, `button/sizes`, or nothing when no file is one. */
   readonly example: (name: string) => string | undefined;
+  /** The table of the icons of the package `name`, or nothing when it has none. */
+  readonly icons: (name: string) => string | undefined;
   /** The line that imports the components of the entry `name`, `button`, or nothing when the binding has no such entry. */
   readonly imported: (name: string) => string | undefined;
   /** The table of the props that the interface `name` declares, or nothing when no source declares it. */
@@ -47,6 +50,11 @@ const REGIONS: Readonly<
     body: (sources: Sources, named: string) =>
       sources.example(named)?.replace(/[\s\S]*/u, fenced),
     missing: (named: string) => `no example is named ${named}`,
+  },
+  Icons: {
+    attribute: "of",
+    body: (sources: Sources, named: string) => sources.icons(named),
+    missing: (named: string) => `no package with icons is named ${named}`,
   },
   Import: {
     attribute: "of",
@@ -88,7 +96,7 @@ interface Written {
 }
 
 const REGION =
-  /<(?<tag>Example|Import|Props) (?:name|of)="(?<named>[^"]+)">\n(?:(?!<\/\k<tag>>)[\s\S])*<\/\k<tag>>/gu;
+  /<(?<tag>Example|Icons|Import|Props) (?:name|of)="(?<named>[^"]+)">\n(?:(?!<\/\k<tag>>)[\s\S])*<\/\k<tag>>/gu;
 
 const LIST =
   /<!-- (?<tag>components|entries)(?<attribute>(?: of="[^"]+")?) -->\n(?:(?!<!-- \/\k<tag> -->)[\s\S])*<!-- \/\k<tag> -->/gu;

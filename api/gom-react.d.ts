@@ -257,6 +257,1046 @@ interface IconButtonProps extends Omit<ComponentProps<"button">, "aria-label" | 
 declare function IconButton(props: IconButtonProps): ReactNode;
 export { IconButton, type IconButtonProps };
 
+// @lynstack/gom-react/icons/alert
+import { IconProps } from "../shared/icon-frame.js";
+import { ReactNode } from "react";
+declare function AlertIcon(props: IconProps): ReactNode;
+export { AlertIcon, type IconProps };
+
+// ./../shared/icon-frame
+import { Ref } from "react";
+import { DataAttributes } from "./data-attributes.js";
+interface IconProps extends DataAttributes {
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<SVGSVGElement> | undefined;
+}
+export type { IconProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/icons/bold
+import { IconProps } from "../shared/icon-frame.js";
+import { ReactNode } from "react";
+declare function BoldIcon(props: IconProps): ReactNode;
+export { BoldIcon, type IconProps };
+
+// ./../shared/icon-frame
+import { Ref } from "react";
+import { DataAttributes } from "./data-attributes.js";
+interface IconProps extends DataAttributes {
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<SVGSVGElement> | undefined;
+}
+export type { IconProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/icons/check
+import { IconProps } from "../shared/icon-frame.js";
+import { ReactNode } from "react";
+declare function CheckIcon(props: IconProps): ReactNode;
+export { CheckIcon, type IconProps };
+
+// ./../shared/icon-frame
+import { Ref } from "react";
+import { DataAttributes } from "./data-attributes.js";
+interface IconProps extends DataAttributes {
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<SVGSVGElement> | undefined;
+}
+export type { IconProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/icons/chevron-down
+import { IconProps } from "../shared/icon-frame.js";
+import { ReactNode } from "react";
+declare function ChevronDownIcon(props: IconProps): ReactNode;
+export { ChevronDownIcon, type IconProps };
+
+// ./../shared/icon-frame
+import { Ref } from "react";
+import { DataAttributes } from "./data-attributes.js";
+interface IconProps extends DataAttributes {
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<SVGSVGElement> | undefined;
+}
+export type { IconProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/icons/chevron-right
+import { IconProps } from "../shared/icon-frame.js";
+import { ReactNode } from "react";
+declare function ChevronRightIcon(props: IconProps): ReactNode;
+export { ChevronRightIcon, type IconProps };
+
+// ./../shared/icon-frame
+import { Ref } from "react";
+import { DataAttributes } from "./data-attributes.js";
+interface IconProps extends DataAttributes {
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<SVGSVGElement> | undefined;
+}
+export type { IconProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/icons/clock
+import { IconProps } from "../shared/icon-frame.js";
+import { ReactNode } from "react";
+declare function ClockIcon(props: IconProps): ReactNode;
+export { ClockIcon, type IconProps };
+
+// ./../shared/icon-frame
+import { Ref } from "react";
+import { DataAttributes } from "./data-attributes.js";
+interface IconProps extends DataAttributes {
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<SVGSVGElement> | undefined;
+}
+export type { IconProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/icons/code
+import { IconProps } from "../shared/icon-frame.js";
+import { ReactNode } from "react";
+declare function CodeIcon(props: IconProps): ReactNode;
+export { CodeIcon, type IconProps };
+
+// ./../shared/icon-frame
+import { Ref } from "react";
+import { DataAttributes } from "./data-attributes.js";
+interface IconProps extends DataAttributes {
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<SVGSVGElement> | undefined;
+}
+export type { IconProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/icons/code-block
+import { IconProps } from "../shared/icon-frame.js";
+import { ReactNode } from "react";
+declare function CodeBlockIcon(props: IconProps): ReactNode;
+export { CodeBlockIcon, type IconProps };
+
+// ./../shared/icon-frame
+import { Ref } from "react";
+import { DataAttributes } from "./data-attributes.js";
+interface IconProps extends DataAttributes {
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<SVGSVGElement> | undefined;
+}
+export type { IconProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/icons/copy
+import { IconProps } from "../shared/icon-frame.js";
+import { ReactNode } from "react";
+declare function CopyIcon(props: IconProps): ReactNode;
+export { CopyIcon, type IconProps };
+
+// ./../shared/icon-frame
+import { Ref } from "react";
+import { DataAttributes } from "./data-attributes.js";
+interface IconProps extends DataAttributes {
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<SVGSVGElement> | undefined;
+}
+export type { IconProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/icons/download
+import { IconProps } from "../shared/icon-frame.js";
+import { ReactNode } from "react";
+declare function DownloadIcon(props: IconProps): ReactNode;
+export { DownloadIcon, type IconProps };
+
+// ./../shared/icon-frame
+import { Ref } from "react";
+import { DataAttributes } from "./data-attributes.js";
+interface IconProps extends DataAttributes {
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<SVGSVGElement> | undefined;
+}
+export type { IconProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/icons/eye
+import { IconProps } from "../shared/icon-frame.js";
+import { ReactNode } from "react";
+declare function EyeIcon(props: IconProps): ReactNode;
+export { EyeIcon, type IconProps };
+
+// ./../shared/icon-frame
+import { Ref } from "react";
+import { DataAttributes } from "./data-attributes.js";
+interface IconProps extends DataAttributes {
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<SVGSVGElement> | undefined;
+}
+export type { IconProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/icons/eye-off
+import { IconProps } from "../shared/icon-frame.js";
+import { ReactNode } from "react";
+declare function EyeOffIcon(props: IconProps): ReactNode;
+export { EyeOffIcon, type IconProps };
+
+// ./../shared/icon-frame
+import { Ref } from "react";
+import { DataAttributes } from "./data-attributes.js";
+interface IconProps extends DataAttributes {
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<SVGSVGElement> | undefined;
+}
+export type { IconProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/icons/file
+import { IconProps } from "../shared/icon-frame.js";
+import { ReactNode } from "react";
+declare function FileIcon(props: IconProps): ReactNode;
+export { FileIcon, type IconProps };
+
+// ./../shared/icon-frame
+import { Ref } from "react";
+import { DataAttributes } from "./data-attributes.js";
+interface IconProps extends DataAttributes {
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<SVGSVGElement> | undefined;
+}
+export type { IconProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/icons/flag
+import { IconProps } from "../shared/icon-frame.js";
+import { ReactNode } from "react";
+declare function FlagIcon(props: IconProps): ReactNode;
+export { FlagIcon, type IconProps };
+
+// ./../shared/icon-frame
+import { Ref } from "react";
+import { DataAttributes } from "./data-attributes.js";
+interface IconProps extends DataAttributes {
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<SVGSVGElement> | undefined;
+}
+export type { IconProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/icons/flame
+import { IconProps } from "../shared/icon-frame.js";
+import { ReactNode } from "react";
+declare function FlameIcon(props: IconProps): ReactNode;
+export { FlameIcon, type IconProps };
+
+// ./../shared/icon-frame
+import { Ref } from "react";
+import { DataAttributes } from "./data-attributes.js";
+interface IconProps extends DataAttributes {
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<SVGSVGElement> | undefined;
+}
+export type { IconProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/icons/heading
+import { IconProps } from "../shared/icon-frame.js";
+import { ReactNode } from "react";
+declare function HeadingIcon(props: IconProps): ReactNode;
+export { HeadingIcon, type IconProps };
+
+// ./../shared/icon-frame
+import { Ref } from "react";
+import { DataAttributes } from "./data-attributes.js";
+interface IconProps extends DataAttributes {
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<SVGSVGElement> | undefined;
+}
+export type { IconProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/icons/help
+import { IconProps } from "../shared/icon-frame.js";
+import { ReactNode } from "react";
+declare function HelpIcon(props: IconProps): ReactNode;
+export { HelpIcon, type IconProps };
+
+// ./../shared/icon-frame
+import { Ref } from "react";
+import { DataAttributes } from "./data-attributes.js";
+interface IconProps extends DataAttributes {
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<SVGSVGElement> | undefined;
+}
+export type { IconProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/icons/inbox
+import { IconProps } from "../shared/icon-frame.js";
+import { ReactNode } from "react";
+declare function InboxIcon(props: IconProps): ReactNode;
+export { type IconProps, InboxIcon };
+
+// ./../shared/icon-frame
+import { Ref } from "react";
+import { DataAttributes } from "./data-attributes.js";
+interface IconProps extends DataAttributes {
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<SVGSVGElement> | undefined;
+}
+export type { IconProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/icons/indent
+import { IconProps } from "../shared/icon-frame.js";
+import { ReactNode } from "react";
+declare function IndentIcon(props: IconProps): ReactNode;
+export { type IconProps, IndentIcon };
+
+// ./../shared/icon-frame
+import { Ref } from "react";
+import { DataAttributes } from "./data-attributes.js";
+interface IconProps extends DataAttributes {
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<SVGSVGElement> | undefined;
+}
+export type { IconProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/icons/info
+import { IconProps } from "../shared/icon-frame.js";
+import { ReactNode } from "react";
+declare function InfoIcon(props: IconProps): ReactNode;
+export { type IconProps, InfoIcon };
+
+// ./../shared/icon-frame
+import { Ref } from "react";
+import { DataAttributes } from "./data-attributes.js";
+interface IconProps extends DataAttributes {
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<SVGSVGElement> | undefined;
+}
+export type { IconProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/icons/italic
+import { IconProps } from "../shared/icon-frame.js";
+import { ReactNode } from "react";
+declare function ItalicIcon(props: IconProps): ReactNode;
+export { type IconProps, ItalicIcon };
+
+// ./../shared/icon-frame
+import { Ref } from "react";
+import { DataAttributes } from "./data-attributes.js";
+interface IconProps extends DataAttributes {
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<SVGSVGElement> | undefined;
+}
+export type { IconProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/icons/keyboard-hide
+import { IconProps } from "../shared/icon-frame.js";
+import { ReactNode } from "react";
+declare function KeyboardHideIcon(props: IconProps): ReactNode;
+export { type IconProps, KeyboardHideIcon };
+
+// ./../shared/icon-frame
+import { Ref } from "react";
+import { DataAttributes } from "./data-attributes.js";
+interface IconProps extends DataAttributes {
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<SVGSVGElement> | undefined;
+}
+export type { IconProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/icons/link
+import { IconProps } from "../shared/icon-frame.js";
+import { ReactNode } from "react";
+declare function LinkIcon(props: IconProps): ReactNode;
+export { type IconProps, LinkIcon };
+
+// ./../shared/icon-frame
+import { Ref } from "react";
+import { DataAttributes } from "./data-attributes.js";
+interface IconProps extends DataAttributes {
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<SVGSVGElement> | undefined;
+}
+export type { IconProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/icons/list
+import { IconProps } from "../shared/icon-frame.js";
+import { ReactNode } from "react";
+declare function ListIcon(props: IconProps): ReactNode;
+export { type IconProps, ListIcon };
+
+// ./../shared/icon-frame
+import { Ref } from "react";
+import { DataAttributes } from "./data-attributes.js";
+interface IconProps extends DataAttributes {
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<SVGSVGElement> | undefined;
+}
+export type { IconProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/icons/list-ordered
+import { IconProps } from "../shared/icon-frame.js";
+import { ReactNode } from "react";
+declare function ListOrderedIcon(props: IconProps): ReactNode;
+export { type IconProps, ListOrderedIcon };
+
+// ./../shared/icon-frame
+import { Ref } from "react";
+import { DataAttributes } from "./data-attributes.js";
+interface IconProps extends DataAttributes {
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<SVGSVGElement> | undefined;
+}
+export type { IconProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/icons/list-todo
+import { IconProps } from "../shared/icon-frame.js";
+import { ReactNode } from "react";
+declare function ListTodoIcon(props: IconProps): ReactNode;
+export { type IconProps, ListTodoIcon };
+
+// ./../shared/icon-frame
+import { Ref } from "react";
+import { DataAttributes } from "./data-attributes.js";
+interface IconProps extends DataAttributes {
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<SVGSVGElement> | undefined;
+}
+export type { IconProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/icons/lock
+import { IconProps } from "../shared/icon-frame.js";
+import { ReactNode } from "react";
+declare function LockIcon(props: IconProps): ReactNode;
+export { type IconProps, LockIcon };
+
+// ./../shared/icon-frame
+import { Ref } from "react";
+import { DataAttributes } from "./data-attributes.js";
+interface IconProps extends DataAttributes {
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<SVGSVGElement> | undefined;
+}
+export type { IconProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/icons/mail
+import { IconProps } from "../shared/icon-frame.js";
+import { ReactNode } from "react";
+declare function MailIcon(props: IconProps): ReactNode;
+export { type IconProps, MailIcon };
+
+// ./../shared/icon-frame
+import { Ref } from "react";
+import { DataAttributes } from "./data-attributes.js";
+interface IconProps extends DataAttributes {
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<SVGSVGElement> | undefined;
+}
+export type { IconProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/icons/markdown
+import { IconProps } from "../shared/icon-frame.js";
+import { ReactNode } from "react";
+declare function MarkdownIcon(props: IconProps): ReactNode;
+export { type IconProps, MarkdownIcon };
+
+// ./../shared/icon-frame
+import { Ref } from "react";
+import { DataAttributes } from "./data-attributes.js";
+interface IconProps extends DataAttributes {
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<SVGSVGElement> | undefined;
+}
+export type { IconProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/icons/menu
+import { IconProps } from "../shared/icon-frame.js";
+import { ReactNode } from "react";
+declare function MenuIcon(props: IconProps): ReactNode;
+export { type IconProps, MenuIcon };
+
+// ./../shared/icon-frame
+import { Ref } from "react";
+import { DataAttributes } from "./data-attributes.js";
+interface IconProps extends DataAttributes {
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<SVGSVGElement> | undefined;
+}
+export type { IconProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/icons/monitor
+import { IconProps } from "../shared/icon-frame.js";
+import { ReactNode } from "react";
+declare function MonitorIcon(props: IconProps): ReactNode;
+export { type IconProps, MonitorIcon };
+
+// ./../shared/icon-frame
+import { Ref } from "react";
+import { DataAttributes } from "./data-attributes.js";
+interface IconProps extends DataAttributes {
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<SVGSVGElement> | undefined;
+}
+export type { IconProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/icons/moon
+import { IconProps } from "../shared/icon-frame.js";
+import { ReactNode } from "react";
+declare function MoonIcon(props: IconProps): ReactNode;
+export { type IconProps, MoonIcon };
+
+// ./../shared/icon-frame
+import { Ref } from "react";
+import { DataAttributes } from "./data-attributes.js";
+interface IconProps extends DataAttributes {
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<SVGSVGElement> | undefined;
+}
+export type { IconProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/icons/more
+import { IconProps } from "../shared/icon-frame.js";
+import { ReactNode } from "react";
+declare function MoreIcon(props: IconProps): ReactNode;
+export { type IconProps, MoreIcon };
+
+// ./../shared/icon-frame
+import { Ref } from "react";
+import { DataAttributes } from "./data-attributes.js";
+interface IconProps extends DataAttributes {
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<SVGSVGElement> | undefined;
+}
+export type { IconProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/icons/outdent
+import { IconProps } from "../shared/icon-frame.js";
+import { ReactNode } from "react";
+declare function OutdentIcon(props: IconProps): ReactNode;
+export { type IconProps, OutdentIcon };
+
+// ./../shared/icon-frame
+import { Ref } from "react";
+import { DataAttributes } from "./data-attributes.js";
+interface IconProps extends DataAttributes {
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<SVGSVGElement> | undefined;
+}
+export type { IconProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/icons/paperclip
+import { IconProps } from "../shared/icon-frame.js";
+import { ReactNode } from "react";
+declare function PaperclipIcon(props: IconProps): ReactNode;
+export { type IconProps, PaperclipIcon };
+
+// ./../shared/icon-frame
+import { Ref } from "react";
+import { DataAttributes } from "./data-attributes.js";
+interface IconProps extends DataAttributes {
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<SVGSVGElement> | undefined;
+}
+export type { IconProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/icons/plus
+import { IconProps } from "../shared/icon-frame.js";
+import { ReactNode } from "react";
+declare function PlusIcon(props: IconProps): ReactNode;
+export { type IconProps, PlusIcon };
+
+// ./../shared/icon-frame
+import { Ref } from "react";
+import { DataAttributes } from "./data-attributes.js";
+interface IconProps extends DataAttributes {
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<SVGSVGElement> | undefined;
+}
+export type { IconProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/icons/qr-code
+import { IconProps } from "../shared/icon-frame.js";
+import { ReactNode } from "react";
+declare function QrCodeIcon(props: IconProps): ReactNode;
+export { type IconProps, QrCodeIcon };
+
+// ./../shared/icon-frame
+import { Ref } from "react";
+import { DataAttributes } from "./data-attributes.js";
+interface IconProps extends DataAttributes {
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<SVGSVGElement> | undefined;
+}
+export type { IconProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/icons/quote
+import { IconProps } from "../shared/icon-frame.js";
+import { ReactNode } from "react";
+declare function QuoteIcon(props: IconProps): ReactNode;
+export { type IconProps, QuoteIcon };
+
+// ./../shared/icon-frame
+import { Ref } from "react";
+import { DataAttributes } from "./data-attributes.js";
+interface IconProps extends DataAttributes {
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<SVGSVGElement> | undefined;
+}
+export type { IconProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/icons/redo
+import { IconProps } from "../shared/icon-frame.js";
+import { ReactNode } from "react";
+declare function RedoIcon(props: IconProps): ReactNode;
+export { type IconProps, RedoIcon };
+
+// ./../shared/icon-frame
+import { Ref } from "react";
+import { DataAttributes } from "./data-attributes.js";
+interface IconProps extends DataAttributes {
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<SVGSVGElement> | undefined;
+}
+export type { IconProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/icons/refresh
+import { IconProps } from "../shared/icon-frame.js";
+import { ReactNode } from "react";
+declare function RefreshIcon(props: IconProps): ReactNode;
+export { type IconProps, RefreshIcon };
+
+// ./../shared/icon-frame
+import { Ref } from "react";
+import { DataAttributes } from "./data-attributes.js";
+interface IconProps extends DataAttributes {
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<SVGSVGElement> | undefined;
+}
+export type { IconProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/icons/renew
+import { IconProps } from "../shared/icon-frame.js";
+import { ReactNode } from "react";
+declare function RenewIcon(props: IconProps): ReactNode;
+export { type IconProps, RenewIcon };
+
+// ./../shared/icon-frame
+import { Ref } from "react";
+import { DataAttributes } from "./data-attributes.js";
+interface IconProps extends DataAttributes {
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<SVGSVGElement> | undefined;
+}
+export type { IconProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/icons/search
+import { IconProps } from "../shared/icon-frame.js";
+import { ReactNode } from "react";
+declare function SearchIcon(props: IconProps): ReactNode;
+export { type IconProps, SearchIcon };
+
+// ./../shared/icon-frame
+import { Ref } from "react";
+import { DataAttributes } from "./data-attributes.js";
+interface IconProps extends DataAttributes {
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<SVGSVGElement> | undefined;
+}
+export type { IconProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/icons/share
+import { IconProps } from "../shared/icon-frame.js";
+import { ReactNode } from "react";
+declare function ShareIcon(props: IconProps): ReactNode;
+export { type IconProps, ShareIcon };
+
+// ./../shared/icon-frame
+import { Ref } from "react";
+import { DataAttributes } from "./data-attributes.js";
+interface IconProps extends DataAttributes {
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<SVGSVGElement> | undefined;
+}
+export type { IconProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/icons/sliders
+import { IconProps } from "../shared/icon-frame.js";
+import { ReactNode } from "react";
+declare function SlidersIcon(props: IconProps): ReactNode;
+export { type IconProps, SlidersIcon };
+
+// ./../shared/icon-frame
+import { Ref } from "react";
+import { DataAttributes } from "./data-attributes.js";
+interface IconProps extends DataAttributes {
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<SVGSVGElement> | undefined;
+}
+export type { IconProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/icons/strikethrough
+import { IconProps } from "../shared/icon-frame.js";
+import { ReactNode } from "react";
+declare function StrikethroughIcon(props: IconProps): ReactNode;
+export { type IconProps, StrikethroughIcon };
+
+// ./../shared/icon-frame
+import { Ref } from "react";
+import { DataAttributes } from "./data-attributes.js";
+interface IconProps extends DataAttributes {
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<SVGSVGElement> | undefined;
+}
+export type { IconProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/icons/sun
+import { IconProps } from "../shared/icon-frame.js";
+import { ReactNode } from "react";
+declare function SunIcon(props: IconProps): ReactNode;
+export { type IconProps, SunIcon };
+
+// ./../shared/icon-frame
+import { Ref } from "react";
+import { DataAttributes } from "./data-attributes.js";
+interface IconProps extends DataAttributes {
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<SVGSVGElement> | undefined;
+}
+export type { IconProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/icons/table
+import { IconProps } from "../shared/icon-frame.js";
+import { ReactNode } from "react";
+declare function TableIcon(props: IconProps): ReactNode;
+export { type IconProps, TableIcon };
+
+// ./../shared/icon-frame
+import { Ref } from "react";
+import { DataAttributes } from "./data-attributes.js";
+interface IconProps extends DataAttributes {
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<SVGSVGElement> | undefined;
+}
+export type { IconProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/icons/transfer
+import { IconProps } from "../shared/icon-frame.js";
+import { ReactNode } from "react";
+declare function TransferIcon(props: IconProps): ReactNode;
+export { type IconProps, TransferIcon };
+
+// ./../shared/icon-frame
+import { Ref } from "react";
+import { DataAttributes } from "./data-attributes.js";
+interface IconProps extends DataAttributes {
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<SVGSVGElement> | undefined;
+}
+export type { IconProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/icons/trash
+import { IconProps } from "../shared/icon-frame.js";
+import { ReactNode } from "react";
+declare function TrashIcon(props: IconProps): ReactNode;
+export { type IconProps, TrashIcon };
+
+// ./../shared/icon-frame
+import { Ref } from "react";
+import { DataAttributes } from "./data-attributes.js";
+interface IconProps extends DataAttributes {
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<SVGSVGElement> | undefined;
+}
+export type { IconProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/icons/undo
+import { IconProps } from "../shared/icon-frame.js";
+import { ReactNode } from "react";
+declare function UndoIcon(props: IconProps): ReactNode;
+export { type IconProps, UndoIcon };
+
+// ./../shared/icon-frame
+import { Ref } from "react";
+import { DataAttributes } from "./data-attributes.js";
+interface IconProps extends DataAttributes {
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<SVGSVGElement> | undefined;
+}
+export type { IconProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/icons/unlink
+import { IconProps } from "../shared/icon-frame.js";
+import { ReactNode } from "react";
+declare function UnlinkIcon(props: IconProps): ReactNode;
+export { type IconProps, UnlinkIcon };
+
+// ./../shared/icon-frame
+import { Ref } from "react";
+import { DataAttributes } from "./data-attributes.js";
+interface IconProps extends DataAttributes {
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<SVGSVGElement> | undefined;
+}
+export type { IconProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/icons/x
+import { IconProps } from "../shared/icon-frame.js";
+import { ReactNode } from "react";
+declare function XIcon(props: IconProps): ReactNode;
+export { type IconProps, XIcon };
+
+// ./../shared/icon-frame
+import { Ref } from "react";
+import { DataAttributes } from "./data-attributes.js";
+interface IconProps extends DataAttributes {
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<SVGSVGElement> | undefined;
+}
+export type { IconProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
 // @lynstack/gom-react/kbd
 import { Kbd, KbdProps } from "./kbd.js";
 import { KbdGroup, KbdGroupProps } from "./kbd-group.js";

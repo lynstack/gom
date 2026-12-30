@@ -62,6 +62,214 @@
       "types": "./dist/icon-button/icon-button.entry.d.ts",
       "default": "./dist/icon-button/icon-button.entry.js"
     },
+    "./icons/alert": {
+      "types": "./dist/icons/alert.d.ts",
+      "default": "./dist/icons/alert.js"
+    },
+    "./icons/bold": {
+      "types": "./dist/icons/bold.d.ts",
+      "default": "./dist/icons/bold.js"
+    },
+    "./icons/check": {
+      "types": "./dist/icons/check.d.ts",
+      "default": "./dist/icons/check.js"
+    },
+    "./icons/chevron-down": {
+      "types": "./dist/icons/chevron-down.d.ts",
+      "default": "./dist/icons/chevron-down.js"
+    },
+    "./icons/chevron-right": {
+      "types": "./dist/icons/chevron-right.d.ts",
+      "default": "./dist/icons/chevron-right.js"
+    },
+    "./icons/clock": {
+      "types": "./dist/icons/clock.d.ts",
+      "default": "./dist/icons/clock.js"
+    },
+    "./icons/code": {
+      "types": "./dist/icons/code.d.ts",
+      "default": "./dist/icons/code.js"
+    },
+    "./icons/code-block": {
+      "types": "./dist/icons/code-block.d.ts",
+      "default": "./dist/icons/code-block.js"
+    },
+    "./icons/copy": {
+      "types": "./dist/icons/copy.d.ts",
+      "default": "./dist/icons/copy.js"
+    },
+    "./icons/download": {
+      "types": "./dist/icons/download.d.ts",
+      "default": "./dist/icons/download.js"
+    },
+    "./icons/eye": {
+      "types": "./dist/icons/eye.d.ts",
+      "default": "./dist/icons/eye.js"
+    },
+    "./icons/eye-off": {
+      "types": "./dist/icons/eye-off.d.ts",
+      "default": "./dist/icons/eye-off.js"
+    },
+    "./icons/file": {
+      "types": "./dist/icons/file.d.ts",
+      "default": "./dist/icons/file.js"
+    },
+    "./icons/flag": {
+      "types": "./dist/icons/flag.d.ts",
+      "default": "./dist/icons/flag.js"
+    },
+    "./icons/flame": {
+      "types": "./dist/icons/flame.d.ts",
+      "default": "./dist/icons/flame.js"
+    },
+    "./icons/heading": {
+      "types": "./dist/icons/heading.d.ts",
+      "default": "./dist/icons/heading.js"
+    },
+    "./icons/help": {
+      "types": "./dist/icons/help.d.ts",
+      "default": "./dist/icons/help.js"
+    },
+    "./icons/inbox": {
+      "types": "./dist/icons/inbox.d.ts",
+      "default": "./dist/icons/inbox.js"
+    },
+    "./icons/indent": {
+      "types": "./dist/icons/indent.d.ts",
+      "default": "./dist/icons/indent.js"
+    },
+    "./icons/info": {
+      "types": "./dist/icons/info.d.ts",
+      "default": "./dist/icons/info.js"
+    },
+    "./icons/italic": {
+      "types": "./dist/icons/italic.d.ts",
+      "default": "./dist/icons/italic.js"
+    },
+    "./icons/keyboard-hide": {
+      "types": "./dist/icons/keyboard-hide.d.ts",
+      "default": "./dist/icons/keyboard-hide.js"
+    },
+    "./icons/link": {
+      "types": "./dist/icons/link.d.ts",
+      "default": "./dist/icons/link.js"
+    },
+    "./icons/list": {
+      "types": "./dist/icons/list.d.ts",
+      "default": "./dist/icons/list.js"
+    },
+    "./icons/list-ordered": {
+      "types": "./dist/icons/list-ordered.d.ts",
+      "default": "./dist/icons/list-ordered.js"
+    },
+    "./icons/list-todo": {
+      "types": "./dist/icons/list-todo.d.ts",
+      "default": "./dist/icons/list-todo.js"
+    },
+    "./icons/lock": {
+      "types": "./dist/icons/lock.d.ts",
+      "default": "./dist/icons/lock.js"
+    },
+    "./icons/mail": {
+      "types": "./dist/icons/mail.d.ts",
+      "default": "./dist/icons/mail.js"
+    },
+    "./icons/markdown": {
+      "types": "./dist/icons/markdown.d.ts",
+      "default": "./dist/icons/markdown.js"
+    },
+    "./icons/menu": {
+      "types": "./dist/icons/menu.d.ts",
+      "default": "./dist/icons/menu.js"
+    },
+    "./icons/monitor": {
+      "types": "./dist/icons/monitor.d.ts",
+      "default": "./dist/icons/monitor.js"
+    },
+    "./icons/moon": {
+      "types": "./dist/icons/moon.d.ts",
+      "default": "./dist/icons/moon.js"
+    },
+    "./icons/more": {
+      "types": "./dist/icons/more.d.ts",
+      "default": "./dist/icons/more.js"
+    },
+    "./icons/outdent": {
+      "types": "./dist/icons/outdent.d.ts",
+      "default": "./dist/icons/outdent.js"
+    },
+    "./icons/paperclip": {
+      "types": "./dist/icons/paperclip.d.ts",
+      "default": "./dist/icons/paperclip.js"
+    },
+    "./icons/plus": {
+      "types": "./dist/icons/plus.d.ts",
+      "default": "./dist/icons/plus.js"
+    },
+    "./icons/qr-code": {
+      "types": "./dist/icons/qr-code.d.ts",
+      "default": "./dist/icons/qr-code.js"
+    },
+    "./icons/quote": {
+      "types": "./dist/icons/quote.d.ts",
+      "default": "./dist/icons/quote.js"
+    },
+    "./icons/redo": {
+      "types": "./dist/icons/redo.d.ts",
+      "default": "./dist/icons/redo.js"
+    },
+    "./icons/refresh": {
+      "types": "./dist/icons/refresh.d.ts",
+      "default": "./dist/icons/refresh.js"
+    },
+    "./icons/renew": {
+      "types": "./dist/icons/renew.d.ts",
+      "default": "./dist/icons/renew.js"
+    },
+    "./icons/search": {
+      "types": "./dist/icons/search.d.ts",
+      "default": "./dist/icons/search.js"
+    },
+    "./icons/share": {
+      "types": "./dist/icons/share.d.ts",
+      "default": "./dist/icons/share.js"
+    },
+    "./icons/sliders": {
+      "types": "./dist/icons/sliders.d.ts",
+      "default": "./dist/icons/sliders.js"
+    },
+    "./icons/strikethrough": {
+      "types": "./dist/icons/strikethrough.d.ts",
+      "default": "./dist/icons/strikethrough.js"
+    },
+    "./icons/sun": {
+      "types": "./dist/icons/sun.d.ts",
+      "default": "./dist/icons/sun.js"
+    },
+    "./icons/table": {
+      "types": "./dist/icons/table.d.ts",
+      "default": "./dist/icons/table.js"
+    },
+    "./icons/transfer": {
+      "types": "./dist/icons/transfer.d.ts",
+      "default": "./dist/icons/transfer.js"
+    },
+    "./icons/trash": {
+      "types": "./dist/icons/trash.d.ts",
+      "default": "./dist/icons/trash.js"
+    },
+    "./icons/undo": {
+      "types": "./dist/icons/undo.d.ts",
+      "default": "./dist/icons/undo.js"
+    },
+    "./icons/unlink": {
+      "types": "./dist/icons/unlink.d.ts",
+      "default": "./dist/icons/unlink.js"
+    },
+    "./icons/x": {
+      "types": "./dist/icons/x.d.ts",
+      "default": "./dist/icons/x.js"
+    },
     "./kbd": {
       "types": "./dist/kbd/kbd.entry.d.ts",
       "default": "./dist/kbd/kbd.entry.js"

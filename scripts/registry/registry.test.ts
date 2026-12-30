@@ -1,7 +1,12 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { casesModule, orderProblems, pagesModule } from "./registry.ts";
+import {
+  casesModule,
+  iconsModule,
+  orderProblems,
+  pagesModule,
+} from "./registry.ts";
 
 test("the cases of each component are a module that the site loads only for a page that draws one, by the component's name, in the order of the alphabet", () => {
   const module = casesModule(["switch", "icon-button", "badge"]);
@@ -65,4 +70,16 @@ test("a page that the order leaves out, a name with no page and a name written t
       "the order names switch twice",
     ],
   );
+});
+
+test("each icon is imported by its own path, and held after the name of its module, in the order of the alphabet", () => {
+  const module = iconsModule(["x", "chevron-down"]);
+  assert.deepEqual(module.match(/^import \{ \w+Icon \}.*$/gmu), [
+    'import { ChevronDownIcon } from "@lynstack/gom-react/icons/chevron-down";',
+    'import { XIcon } from "@lynstack/gom-react/icons/x";',
+  ]);
+  assert.deepEqual(module.match(/^ {2}\["[^"]+", \w+\],$/gmu), [
+    '  ["chevron-down", ChevronDownIcon],',
+    '  ["x", XIcon],',
+  ]);
 });

@@ -9,6 +9,7 @@ const sources: Sources = {
   entries: (name: string) => (name === "gom" ? "| Entry |" : undefined),
   example: (name: string) =>
     name === "button/sizes" ? "const sizes = 3;\n" : undefined,
+  icons: (name: string) => (name === "gom" ? "| Icon |" : undefined),
   imported: (name: string) =>
     name === "button" ? 'import { Button } from "gom/button";' : undefined,
   props: (name: string) => (name === "ButtonProps" ? "| Prop |" : undefined),
@@ -21,6 +22,19 @@ test("an example is written as the code of its file, and props as their table, w
     problems: [],
     text: '# Button\n\n<Example name="button/sizes">\n\n```tsx\nconst sizes = 3;\n```\n\n</Example>\n\n<Props of="ButtonProps">\n\n| Prop |\n\n</Props>\n',
   });
+});
+
+test("the icons of a package are written as their table, and a package that has none is named", () => {
+  assert.deepEqual(
+    written(
+      '<Icons of="gom">\n</Icons>\n<Icons of="none">\n</Icons>\n',
+      sources,
+    ),
+    {
+      problems: ["no package with icons is named none"],
+      text: '<Icons of="gom">\n\n| Icon |\n\n</Icons>\n<Icons of="none">\n</Icons>\n',
+    },
+  );
 });
 
 test("a page that is already written from its sources stays as it is", () => {

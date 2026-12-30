@@ -118,7 +118,6 @@ page cannot describe what the code does not do.
 - **No Combobox, Slider, Accordion, Pagination, Table or
   DatePicker.** For these, use another library beside Gốm, or build on
   [Ark UI with the tokens](../guides/styling.md).
-- **No icons.** You bring your own: [Icons](../guides/icons.md).
 - **No right-to-left support**, and no tests in Safari itself or on a
   real phone: the tests run in Chromium, WebKit and Firefox as
   Playwright builds them
