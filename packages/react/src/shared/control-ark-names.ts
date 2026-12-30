@@ -1,10 +1,12 @@
 import { checkboxAnatomy } from "@ark-ui/react/checkbox";
 import { fieldAnatomy } from "@ark-ui/react/field";
+import { menuAnatomy } from "@ark-ui/react/menu";
 import { passwordInputAnatomy } from "@ark-ui/react/password-input";
 import { radioGroupAnatomy } from "@ark-ui/react/radio-group";
 import { segmentGroupAnatomy } from "@ark-ui/react/segment-group";
 import { selectAnatomy } from "@ark-ui/react/select";
 import { switchAnatomy } from "@ark-ui/react/switch";
+import { toastAnatomy } from "@ark-ui/react/toast";
 
 /** The names that the parts of one recipe may have: those Ark UI gives, and those that are our own. */
 interface Names {
@@ -75,6 +77,15 @@ const SELECT_NAMES: Names = {
   ark: [...selectAnatomy.keys(), ...WORDS_OF_A_FIELD],
   own: OF_THE_WORDS,
 };
+/**
+ * A split button is built on no part of Ark UI. Its parts take the names
+ * of its Menu, a trigger with an arrow in it, and `actionTrigger`, which
+ * it gives the button of an action in its Toast.
+ */
+const SPLIT_BUTTON_NAMES: Names = {
+  ark: [...menuAnatomy.keys(), ...toastAnatomy.keys()],
+  own: [],
+};
 const SWITCH_NAMES: Names = {
   ark: [...switchAnatomy.keys(), ...WORDS_OF_A_FIELD, HIDDEN_INPUT],
   own: OF_THE_WORDS,
@@ -88,6 +99,7 @@ export {
   RADIO_GROUP_NAMES,
   SEGMENTED_CONTROL_NAMES,
   SELECT_NAMES,
+  SPLIT_BUTTON_NAMES,
   SWITCH_NAMES,
 };
 export type { Names };

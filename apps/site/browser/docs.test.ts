@@ -770,6 +770,7 @@ test.describe("the components in the navigation", () => {
     await expect(groups.nth(1).getByRole("link")).toHaveText([
       "Button",
       "IconButton",
+      "SplitButton",
       "ToggleButton",
       "Toolbar",
     ]);

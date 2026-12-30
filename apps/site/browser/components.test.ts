@@ -97,7 +97,7 @@ test.describe("the overview of the components", () => {
     );
     await expect(
       main.getByRole("region", { name: /^Actions/u }).getByRole("article"),
-    ).toHaveCount(4);
+    ).toHaveCount(5);
     // What a page says first is Markdown: a link in it is shown as its
     // words.
     await expect(main).not.toContainText("](");

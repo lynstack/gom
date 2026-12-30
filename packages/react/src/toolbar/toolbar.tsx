@@ -18,9 +18,10 @@ interface ToolbarProps extends DataAttributes {
    */
   readonly label: string;
   /**
-   * The tools: each a `Button`, an `IconButton`, a `ToggleButton`, the
-   * trigger of a `Menu` or a link, with a `ToolbarSeparator` between two
-   * groups of them. Use at least three: fewer do not need a toolbar.
+   * The tools: each a `Button`, an `IconButton`, a `ToggleButton`, a
+   * `SplitButton`, the trigger of a `Menu` or a link, with a
+   * `ToolbarSeparator` between two groups of them. Use at least three:
+   * fewer do not need a toolbar.
    */
   readonly children: ReactNode;
   /**

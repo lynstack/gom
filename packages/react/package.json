@@ -106,6 +106,10 @@
       "types": "./dist/spinner/spinner.d.ts",
       "default": "./dist/spinner/spinner.js"
     },
+    "./split-button": {
+      "types": "./dist/split-button/split-button.entry.d.ts",
+      "default": "./dist/split-button/split-button.entry.js"
+    },
     "./status-screen": {
       "types": "./dist/status-screen/status-screen.entry.d.ts",
       "default": "./dist/status-screen/status-screen.entry.js"

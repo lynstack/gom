@@ -16,7 +16,13 @@ interface ComponentGroup {
  */
 const COMPONENT_GROUPS: readonly ComponentGroup[] = [
   {
-    components: ["button", "icon-button", "toggle-button", "toolbar"],
+    components: [
+      "button",
+      "icon-button",
+      "split-button",
+      "toggle-button",
+      "toolbar",
+    ],
     name: "Actions",
   },
   {

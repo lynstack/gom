@@ -82,6 +82,8 @@ function SaveButton({ onSave }: { onSave: () => void }) {
 
 - For navigation to another page, use a link. To make a link look like a
   button, see [A link that looks like a button](#a-link-that-looks-like-a-button).
+- For an action with a few other ways to do it, use a
+  [SplitButton](split-button.md).
 - For a button that shows only an icon, use
   [IconButton](icon-button.md), which requires an accessible name.
 - For a button that stays pressed, use [ToggleButton](toggle-button.md)
@@ -354,7 +356,8 @@ every component, and what is not.
 - There is no full-width prop: pass `className="w-full"`.
 - A long label wraps and the button grows. It is never truncated.
 - There is no button group component. For a row of tools, use
-  [Toolbar](toolbar.md).
+  [Toolbar](toolbar.md); for one action with more behind an arrow, use
+  [SplitButton](split-button.md).
 
 </Guide>
 

@@ -92,6 +92,11 @@ const DRAWERS: Readonly<Record<string, Drawer>> = {
     const { cases } = await import("@cases/spinner/spinner.cases.tsx");
     return drawerOf(cases);
   }),
+  "split-button": dynamic(async () => {
+    const { cases } =
+      await import("@cases/split-button/split-button.cases.tsx");
+    return drawerOf(cases);
+  }),
   "status-screen": dynamic(async () => {
     const { cases } =
       await import("@cases/status-screen/status-screen.cases.tsx");

@@ -12,8 +12,9 @@ been tested.
   popovers, tooltips, tabs, toasts.
 - **An accessible name is required.** The types refuse a control with
   none: `label` on every form control, on an `IconButton`, a `Toolbar`
-  and a `TabList`; `title` and `closeLabel` on a `Dialog` and a `Sheet`.
-  A hidden label (`labelHidden`) still names the control.
+  and a `TabList`; `moreLabel` on a `SplitButton`; `title` and
+  `closeLabel` on a `Dialog` and a `Sheet`. A hidden label
+  (`labelHidden`) still names the control.
 - **Descriptions and errors are wired.** A form control's `description`
   and `error` are linked with `aria-describedby`, and an `error` sets
   `aria-invalid`.

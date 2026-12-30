@@ -56,6 +56,7 @@ sizes fit each component.
 | `IconButton`                            | 14 px in `xs`, 16 px in `sm` and `compact`, 20 px in `md` and `lg` |
 | `ToggleButton`, `icon` beside its label | 14 px in `xs`, 16 px in the other sizes                            |
 | `ToggleButton` with `labelHidden`       | 14 px in `xs`, 16 px in `sm` and `compact`, 20 px in `md`          |
+| `SplitButton`, beside its text          | 16 px                                                              |
 | `SegmentedControl`, an option's `icon`  | 16 px                                                              |
 | `Select`, an option's `icon`            | 16 px                                                              |
 | `Tab`, beside its text                  | 16 px                                                              |
@@ -77,9 +78,9 @@ An icon is decoration when text beside it, or the component's `label`,
 says the same thing. Hide it from screen readers with
 `aria-hidden="true"` on the `<svg>`.
 
-- **Beside text** (`Button`, `Tab`, `MenuItem`, an option of a
-  `SegmentedControl` or of a `Select`, the `icon` of a `ToggleButton`): you add
-  `aria-hidden="true"`.
+- **Beside text** (`Button`, `SplitButton`, `Tab`, `MenuItem`, an option
+  of a `SegmentedControl` or of a `Select`, the `icon` of a
+  `ToggleButton`): you add `aria-hidden="true"`.
 - **Alone** (`IconButton`, a `ToggleButton` with `labelHidden`): the
   required `label` names the button and shows in a tooltip. The icon
   still takes `aria-hidden="true"`.

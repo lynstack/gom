@@ -92,6 +92,7 @@ One entry point for each recipe and each utility, and no root entry.
 | `@lynstack/gom-core/sheet`             | `sheetRecipe`                                                        |
 | `@lynstack/gom-core/skeleton`          | `skeletonRecipe`                                                     |
 | `@lynstack/gom-core/spinner`           | `spinnerRecipe`                                                      |
+| `@lynstack/gom-core/split-button`      | `splitButtonRecipe`                                                  |
 | `@lynstack/gom-core/status-screen`     | `statusScreenRecipe`                                                 |
 | `@lynstack/gom-core/switch`            | `switchRecipe`                                                       |
 | `@lynstack/gom-core/tabs`              | `tabsRecipe`                                                         |

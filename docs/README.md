@@ -50,6 +50,7 @@ tokens and measurements).
 
 [Button](components/button.md) ·
 [IconButton](components/icon-button.md) ·
+[SplitButton](components/split-button.md) ·
 [ToggleButton](components/toggle-button.md) ·
 [Toolbar](components/toolbar.md) ·
 [TextField](components/text-field.md) ·

@@ -278,6 +278,20 @@ interface SpinnerRecipeProps {
 declare const spinnerRecipe: Recipe<SpinnerRecipeProps>;
 export { type SpinnerRecipeProps, type SpinnerSize, spinnerRecipe };
 
+// @lynstack/gom-core/split-button
+import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
+type SplitButtonPart = "actionTrigger" | "indicator" | "root" | "trigger";
+type SplitButtonVariant = "outline" | "primary" | "secondary";
+type SplitButtonSize = "compact" | "md" | "sm";
+interface SplitButtonRecipeProps {
+  readonly variant?: SplitButtonVariant | undefined;
+  readonly size?: SplitButtonSize | undefined;
+  readonly classNames?: SlotClasses<SplitButtonPart> | undefined;
+}
+type SplitButtonRecipe = SlotRecipe<SplitButtonPart, SplitButtonRecipeProps>;
+declare const splitButtonRecipe: SplitButtonRecipe;
+export { type SplitButtonPart, type SplitButtonRecipeProps, type SplitButtonSize, type SplitButtonVariant, splitButtonRecipe };
+
 // @lynstack/gom-core/status-screen
 import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
 type StatusScreenVariant = "neutral" | "primary" | "destructive";

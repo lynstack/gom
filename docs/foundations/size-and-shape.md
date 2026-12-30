@@ -21,7 +21,9 @@ action inside something that is itself small, a row of a list, a chip,
 the line under a text field. The same three have `compact`, 36 px: for
 the buttons of a row where `md` is too tall and `sm` too small, such as
 the header of a page. A text field, which a user types in, has neither
-size, so a row that holds a field takes `sm` or `md` throughout.
+size, so a row that holds a field takes `sm` or `md` throughout. A
+[SplitButton](../components/split-button.md) has `sm`, `compact` and
+`md`.
 
 On touch screens (`pointer: coarse`) every control is at least 44 px in
 each direction, and the text of a text field is 16 px, below which iOS

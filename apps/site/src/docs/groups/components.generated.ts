@@ -21,6 +21,7 @@ import Select from "@docs/components/select.md";
 import Sheet from "@docs/components/sheet.md";
 import Skeleton from "@docs/components/skeleton.md";
 import Spinner from "@docs/components/spinner.md";
+import SplitButton from "@docs/components/split-button.md";
 import StatusScreen from "@docs/components/status-screen.md";
 import Switch from "@docs/components/switch.md";
 import Tabs from "@docs/components/tabs.md";
@@ -41,6 +42,7 @@ const COMPONENT_GROUPS: readonly DocGroup[] = [
     pages: [
       { Content: Button, slug: "components/button" },
       { Content: IconButton, slug: "components/icon-button" },
+      { Content: SplitButton, slug: "components/split-button" },
       { Content: ToggleButton, slug: "components/toggle-button" },
       { Content: Toolbar, slug: "components/toolbar" },
     ],

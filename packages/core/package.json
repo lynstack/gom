@@ -122,6 +122,10 @@
       "types": "./dist/spinner/spinner.d.ts",
       "default": "./dist/spinner/spinner.js"
     },
+    "./split-button": {
+      "types": "./dist/split-button/split-button.d.ts",
+      "default": "./dist/split-button/split-button.js"
+    },
     "./status-screen": {
       "types": "./dist/status-screen/status-screen.d.ts",
       "default": "./dist/status-screen/status-screen.js"

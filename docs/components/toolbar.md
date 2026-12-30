@@ -410,15 +410,15 @@ export { ToolbarScrolled };
 
 <Props of="ToolbarProps">
 
-| Prop        | Type                          | Default  | Description                                                                                                                                                                                               |
-| ----------- | ----------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `label`     | `string`                      | Required | The accessible name, which is not visible. It says what the tools act on: "Formatting", "Recording".                                                                                                      |
-| `children`  | `ReactNode`                   | Required | The tools: each a `Button`, an `IconButton`, a `ToggleButton`, the trigger of a `Menu` or a link, with a `ToolbarSeparator` between two groups of them. Use at least three: fewer do not need a toolbar.  |
-| `overflow`  | `"scroll" \| "wrap"`          | `"wrap"` | How the toolbar handles tools that do not fit its width: `wrap` continues on a second line, and `scroll` keeps one line that scrolls horizontally, for a bar with room for only one line.                 |
-| `className` | `string`                      | —        | Classes for layout only: margin, width, placement in a row.                                                                                                                                               |
-| `id`        | `string`                      | —        | The `id` of the toolbar element. Without it, the element has none.                                                                                                                                        |
-| `ref`       | `Ref<HTMLDivElement>`         | —        | A ref to the toolbar element, the `<div>` with the role `toolbar`, to measure it or to scroll it into view. Focus goes to a tool, never to this element.                                                  |
-| `data-*`    | `boolean \| number \| string` | —        | Any `data-*` attribute, such as `data-testid`. It is set on the component's root element (for an overlay, the element that holds its content), and never replaces an attribute the component sets itself. |
+| Prop        | Type                          | Default  | Description                                                                                                                                                                                                               |
+| ----------- | ----------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `label`     | `string`                      | Required | The accessible name, which is not visible. It says what the tools act on: "Formatting", "Recording".                                                                                                                      |
+| `children`  | `ReactNode`                   | Required | The tools: each a `Button`, an `IconButton`, a `ToggleButton`, a `SplitButton`, the trigger of a `Menu` or a link, with a `ToolbarSeparator` between two groups of them. Use at least three: fewer do not need a toolbar. |
+| `overflow`  | `"scroll" \| "wrap"`          | `"wrap"` | How the toolbar handles tools that do not fit its width: `wrap` continues on a second line, and `scroll` keeps one line that scrolls horizontally, for a bar with room for only one line.                                 |
+| `className` | `string`                      | —        | Classes for layout only: margin, width, placement in a row.                                                                                                                                                               |
+| `id`        | `string`                      | —        | The `id` of the toolbar element. Without it, the element has none.                                                                                                                                                        |
+| `ref`       | `Ref<HTMLDivElement>`         | —        | A ref to the toolbar element, the `<div>` with the role `toolbar`, to measure it or to scroll it into view. Focus goes to a tool, never to this element.                                                                  |
+| `data-*`    | `boolean \| number \| string` | —        | Any `data-*` attribute, such as `data-testid`. It is set on the component's root element (for an overlay, the element that holds its content), and never replaces an attribute the component sets itself.                 |
 
 </Props>
 

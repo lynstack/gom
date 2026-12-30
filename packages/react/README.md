@@ -112,6 +112,7 @@ is no root entry.
 | `@lynstack/gom-react/sheet`             | `Sheet`, `SheetBody`, `SheetFooter`, `sheetRecipe`                                                                          |
 | `@lynstack/gom-react/skeleton`          | `Skeleton`, `skeletonRecipe`                                                                                                |
 | `@lynstack/gom-react/spinner`           | `Spinner`, `spinnerRecipe`                                                                                                  |
+| `@lynstack/gom-react/split-button`      | `SplitButton`, `splitButtonRecipe`                                                                                          |
 | `@lynstack/gom-react/status-screen`     | `StatusScreen`, `statusScreenRecipe`                                                                                        |
 | `@lynstack/gom-react/switch`            | `Switch`, `switchRecipe`                                                                                                    |
 | `@lynstack/gom-react/tabs`              | `Tab`, `TabList`, `TabPanel`, `Tabs`, `tabsRecipe`                                                                          |

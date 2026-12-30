@@ -59,7 +59,7 @@ passes:
   client component. A file that passes one is a client component.
   Controlled components need one, so `Checkbox`, `RadioGroup`,
   `SegmentedControl`, `Switch`, `ToggleButton`, `Tabs`, `Dialog`,
-  `Sheet` and `Menu` are rendered from client components.
+  `Sheet`, `Menu` and `SplitButton` are rendered from client components.
 - **Hooks** (`useState`, `useRef`) run in client components only.
 - **Serializable props** cross freely: strings, numbers, booleans, JSX.
   So a server component can render a `Button` that submits a form, an

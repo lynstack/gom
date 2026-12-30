@@ -761,6 +761,36 @@ export { Spinner, type SpinnerProps, type SpinnerSize, spinnerRecipe };
 type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
 export type { DataAttributes };
 
+// @lynstack/gom-react/split-button
+import { SplitButton, SplitButtonProps } from "./split-button.js";
+import { SplitButtonSize, SplitButtonVariant, splitButtonRecipe } from "@lynstack/gom-core/split-button";
+export { SplitButton, type SplitButtonProps, type SplitButtonSize, type SplitButtonVariant, splitButtonRecipe };
+
+// ./split-button
+import { MouseEvent, ReactElement, ReactNode, Ref } from "react";
+import { SplitButtonSize, SplitButtonVariant } from "@lynstack/gom-core/split-button";
+import { DataAttributes } from "../shared/data-attributes.js";
+interface SplitButtonProps extends DataAttributes {
+  readonly children: ReactNode;
+  readonly onClick?: ((event: MouseEvent<HTMLButtonElement>) => void) | undefined;
+  readonly moreLabel: string;
+  readonly more: (trigger: Readonly<ReactElement>) => ReactNode;
+  readonly variant?: SplitButtonVariant | undefined;
+  readonly size?: SplitButtonSize | undefined;
+  readonly busy?: boolean | undefined;
+  readonly disabled?: boolean | undefined;
+  readonly type?: "button" | "submit" | undefined;
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLButtonElement> | undefined;
+}
+declare function SplitButton(props: SplitButtonProps): ReactNode;
+export { SplitButton, type SplitButtonProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
 // @lynstack/gom-react/status-screen
 import { StatusScreen, StatusScreenProps } from "./status-screen.js";
 import { StatusScreenVariant, statusScreenRecipe } from "@lynstack/gom-core/status-screen";

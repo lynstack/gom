@@ -112,6 +112,7 @@ compares Gốm with shadcn/ui and with using Ark UI directly.
 
 [Button](docs/components/button.md) ·
 [IconButton](docs/components/icon-button.md) ·
+[SplitButton](docs/components/split-button.md) ·
 [ToggleButton](docs/components/toggle-button.md) ·
 [Toolbar](docs/components/toolbar.md) ·
 [TextField](docs/components/text-field.md) ·
