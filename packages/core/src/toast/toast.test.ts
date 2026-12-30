@@ -15,7 +15,8 @@ function classesOf(part: ToastPart, variant?: ToastVariant): readonly string[] {
 const SLIDE = "200ms_cubic-bezier(0.32,0.72,0,1)";
 
 /** What hides a part of a toast that stands behind the front one of a pile. */
-const BEHIND = "group-data-overlap:group-data-sibling:opacity-0";
+const BEHIND =
+  "group-data-overlap:group-data-sibling:pointer-events-none group-data-overlap:group-data-sibling:opacity-0";
 
 /** What draws a mark in forced colors: its shape in the color of the words, its sign in that of the box. */
 const FORCED = [
@@ -143,7 +144,7 @@ describe("the recipe of a toast", () => {
     );
     expect(
       (["mark", "body", "closeTrigger"] as const).filter(
-        (part: ToastPart) => !classesOf(part).includes(BEHIND),
+        (part: ToastPart) => !toastRecipe()[part].endsWith(BEHIND),
       ),
     ).toStrictEqual([]);
   });
@@ -207,7 +208,9 @@ describe("the recipe of a toast", () => {
 
   it("stands the action under the words, 8 px from them, and at the end of their line, 12 px after them, where the toast has 288 px for what it holds", () => {
     expect(
-      classesOf("body").filter((name: string) => !name.includes("opacity")),
+      classesOf("body").filter(
+        (name: string) => !/opacity|pointer-events/u.test(name),
+      ),
     ).toStrictEqual([
       "flex",
       "min-w-0",
@@ -231,27 +234,21 @@ describe("the recipe of a toast", () => {
   });
 
   it("sets the title at weight 500, and the description 2 px under it in muted-foreground", () => {
-    expect(classesOf("title")).toStrictEqual(
-      expect.arrayContaining(["font-medium", "-my-1"]),
-    );
-    expect(classesOf("description")).toStrictEqual(
-      expect.arrayContaining(["-mt-0.5", "-mb-1", "text-muted-foreground"]),
-    );
+    expect(classesOf("title")).toStrictEqual(["font-medium"]);
+    expect(classesOf("description")).toStrictEqual([
+      "mt-0.5",
+      "text-muted-foreground",
+    ]);
   });
 
   it.each(["title", "description"] as const)(
-    "cuts the %s on one line, with 4 px of room above and under it for the marks that stand over a line, and shows it whole under the pointer and with the focus in its toast",
+    "cuts no word of the %s: nothing keeps it on one line",
     (part: ToastPart) => {
       expect(
-        classesOf(part).filter(
-          (name: string) => !/^(?:-m[tby]-|font-|text-)/u.test(name),
+        classesOf(part).filter((name: string) =>
+          /truncate|line-clamp|whitespace|overflow/u.test(name),
         ),
-      ).toStrictEqual([
-        "truncate",
-        "py-1",
-        "group-hover:whitespace-normal",
-        "group-focus-within:whitespace-normal",
-      ]);
+      ).toStrictEqual([]);
     },
   );
 

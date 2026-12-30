@@ -34,9 +34,6 @@ const TRANSPARENT = "rgba(0, 0, 0, 0)";
 const FROM_EDGE = 16;
 const GAP = 8;
 
-/** The room a line of words has above and under it, inside its box, for the marks that stand over it, in px. */
-const LINE_ROOM = 4;
-
 /** How long a toast that leaves by itself stays, in ms. */
 const STAYS_MS = 6000;
 
@@ -225,44 +222,6 @@ async function piledOnTheWayToClear(page: Page): Promise<number> {
     piled += await piledIn(page);
   }
   return piled;
-}
-
-/** The ink of letters with stacked accents in the font of a line of words, beside the room the line gives them. */
-interface Ink {
-  /** The room over the baseline, and under it, that the line gives, in px. */
-  readonly above: number;
-  readonly under: number;
-  /** How far the ink reaches over the baseline, and under it, in px. */
-  readonly inkAbove: number;
-  readonly inkUnder: number;
-  /** The padding above and under the line, and the margin under it. */
-  readonly room: readonly string[];
-}
-
-/** Measures the ink of "ẤỄỖỰ ấễỗự gjpqy" in the font of `line`, and the room its line gives it. */
-async function inkOf(line: Readonly<Locator>): Promise<Ink> {
-  const measured = await line.evaluate((node: Element) => {
-    const style = getComputedStyle(node);
-    const room = [style.paddingTop, style.paddingBottom, style.marginBottom];
-    const pen = document.createElement("canvas").getContext("2d");
-    if (pen === null) {
-      const none = Number.NaN;
-      return { above: 0, inkAbove: none, inkUnder: none, room, under: 0 };
-    }
-    pen.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
-    const drawn = pen.measureText("ẤỄỖỰ ấễỗự gjpqy");
-    const tall = Number(style.lineHeight.replace("px", ""));
-    const font = drawn.fontBoundingBoxAscent + drawn.fontBoundingBoxDescent;
-    const half = (tall - font) / 2;
-    return {
-      above: drawn.fontBoundingBoxAscent + half,
-      inkAbove: drawn.actualBoundingBoxAscent,
-      inkUnder: drawn.actualBoundingBoxDescent,
-      room,
-      under: drawn.fontBoundingBoxDescent + half,
-    };
-  });
-  return measured;
 }
 
 /** The lines that the announcer's region of `politeness` holds. */
@@ -647,8 +606,7 @@ test.describe("a toast", () => {
     await expect(title).toHaveCSS("font-weight", "500");
     await expect(description).toHaveCSS("font-size", "14px");
     await expect(description).toHaveCSS("font-weight", "400");
-    // Each line has 4 px of room above and under it, inside its box.
-    expect(described.top + LINE_ROOM - (titled.bottom - LINE_ROOM)).toBe(2);
+    expect(described.top - titled.bottom).toBe(2);
     expect(titled.top + titled.height / 2).toBe(close.top + close.height / 2);
   });
 
@@ -663,7 +621,7 @@ test.describe("a toast", () => {
     ]);
 
     expect([mark.width, mark.height]).toStrictEqual([20, 20]);
-    expect(mark.top).toBe(title.top + LINE_ROOM);
+    expect(mark.top).toBe(title.top);
     expect(body.left - mark.right).toBe(12);
     await expect(partOf(toast, "mark")).toHaveAttribute("aria-hidden", "true");
   });
@@ -693,7 +651,7 @@ test.describe("a toast", () => {
     expect(box.height).toBe(72);
   });
 
-  test("never cuts or wraps a longer action, which takes its room from the words", async ({
+  test("never cuts or wraps a longer action, which takes its room from the words, which wrap", async ({
     page,
   }: Fixtures) => {
     const toast = await showCase(page, "toast/long-action", "Chuyển bài");
@@ -704,127 +662,51 @@ test.describe("a toast", () => {
       boxOf(partOf(toast, "close-trigger")),
     ]);
 
-    expect([box.height, sized.height]).toStrictEqual([50, 32]);
+    expect([box.height, sized.height]).toStrictEqual([90, 32]);
     expect(close.left - sized.right).toBe(12);
     await expect(action).toHaveCSS("white-space", "nowrap");
-    expect(
-      await partOf(toast, "title").evaluate(
-        (node: Element) => node.scrollWidth > node.clientWidth,
-      ),
-    ).toBe(true);
   });
 
-  test("cuts words too long for their line with an ellipsis, the title on one line and the description on a second, and shows them whole on the toast that has the pointer on it", async ({
+  test("wraps words too long for their line, at rest as under the pointer, and is as tall as they need", async ({
     page,
   }: Fixtures) => {
     const toast = await showCase(page, "toast/stacked-accents", "Lưu bản nháp");
-    const title = partOf(toast, "title");
-    const description = partOf(toast, "description");
-    const cut = await Promise.all([
+    const boxes = await Promise.all([
       boxOf(toast),
-      boxOf(title),
-      boxOf(description),
-    ]);
-
-    expect(
-      cut.map((box: { readonly height: number }) => box.height),
-    ).toStrictEqual([72, 20 + 2 * LINE_ROOM, 20 + 2 * LINE_ROOM]);
-    await expect(title).toHaveCSS("text-overflow", "ellipsis");
-    await expect(title).toHaveCSS("white-space", "nowrap");
-    await expect(description).toHaveCSS("text-overflow", "ellipsis");
-    await expect(description).toHaveCSS("white-space", "nowrap");
-
-    await toast.hover();
-
-    await expect(title).toHaveCSS("white-space", "normal");
-    await expect(description).toHaveCSS("white-space", "normal");
-
-    const whole = await Promise.all([
-      boxOf(toast),
-      boxOf(title),
-      boxOf(description),
+      boxOf(partOf(toast, "title")),
+      boxOf(partOf(toast, "description")),
       boxOf(partOf(toast, "words")),
     ]);
 
     expect(
-      whole.map((box: { readonly height: number }) => box.height),
-    ).toStrictEqual([132, 40 + 2 * LINE_ROOM, 60 + 2 * LINE_ROOM, 114]);
-    expect(whole[0]?.width).toBe(360);
+      boxes.map((box: { readonly height: number }) => box.height),
+    ).toStrictEqual([132, 40, 60, 114]);
+    expect(boxes[0]?.width).toBe(360);
 
-    await page.mouse.move(10, 300);
+    await toast.hover();
 
-    await expect(title).toHaveCSS("white-space", "nowrap");
-    await expect(toast).toHaveCSS("height", "72px");
+    await expect(toast).toHaveCSS("height", "132px");
   });
 
-  test("shows its words whole with the focus in it, and cut again when the focus has left", async ({
+  test("cuts no mark of a stacked accent: nothing in it clips its words", async ({
     page,
   }: Fixtures) => {
     const toast = await showCase(page, "toast/stacked-accents", "Lưu bản nháp");
-    await pressTab(page);
-
-    await expect(toast).toBeFocused();
-    await expect(partOf(toast, "title")).toHaveCSS("white-space", "normal");
-    await expect(toast).toHaveCSS("height", "132px");
-
-    await pressTab(page);
-
-    await expect(toast.getByRole("button", { name: "Close" })).toBeFocused();
-    await expect(partOf(toast, "title")).toHaveCSS("white-space", "normal");
-
-    await pressShiftTab(page);
-    await pressShiftTab(page);
-
-    await expect(partOf(toast, "title")).toHaveCSS("white-space", "nowrap");
-  });
-
-  test("moves the toasts beyond one that grows as its words show whole, each still 8 px from the next, and the button that closes them all with them", async ({
-    page,
-  }: Fixtures) => {
-    await spreadCase(page, "toast/five", "Làm năm việc");
-    const before = await boxOf(clearOf(page));
-    await partOf(toastsOf(page).nth(1), "title").hover();
-
-    await expect
-      .poll(async () => {
-        const stack = await stackOf(page);
-        return stack;
-      })
-      .toStrictEqual([
-        [654, 360],
-        [556, 360],
-        [498, 360],
-        [418, 360],
-        [360, 360],
-      ]);
-    await expect
-      .poll(async () => {
-        const after = await boxOf(clearOf(page));
-        return before.top - after.top;
-      })
-      .toBe(40);
-  });
-
-  for (const part of ["title", "description"] as const) {
-    test(`cuts no mark of a stacked accent with the ${part}: its line has 4 px of room above and under it, taken back by its margin, which holds the ink of Ấ, Ễ, ỗ and ự`, async ({
-      page,
-    }: Fixtures) => {
-      const toast = await showCase(
-        page,
-        "toast/stacked-accents",
-        "Lưu bản nháp",
-      );
-      const line = partOf(toast, part);
-      const measured = await inkOf(line);
-
-      await expect(line).toHaveCSS("overflow", "hidden");
-      await expect(line).toHaveText(/[ẤỄ]/u);
-      expect(measured.room).toStrictEqual(["4px", "4px", "-4px"]);
-      expect(measured.inkAbove).toBeGreaterThan(measured.above - LINE_ROOM);
-      expect(measured.inkAbove).toBeLessThanOrEqual(measured.above + LINE_ROOM);
-      expect(measured.inkUnder).toBeLessThanOrEqual(measured.under + LINE_ROOM);
+    const clips = await partOf(toast, "title").evaluate((title: Element) => {
+      const holders: string[] = [];
+      for (
+        let node: Element | null = title;
+        node !== null && node !== document.body;
+        node = node.parentElement
+      ) {
+        holders.push(getComputedStyle(node).overflow);
+      }
+      return holders;
     });
-  }
+
+    expect(clips.length).toBeGreaterThan(3);
+    expect([...new Set(clips)]).toStrictEqual(["visible"]);
+  });
 
   test("on a phone is at the top, 288 px wide, with its action under the words, 8 px from them, where they start, each button 44 px, and 62 px tall at least @coarse", async ({
     page,
@@ -856,27 +738,14 @@ test.describe("a toast", () => {
     ).toBe(0);
   });
 
-  test("on a phone shows its words whole at a tap on it, and cut again at a tap beside it @coarse", async ({
+  test("on a phone wraps words too long for their line, and is as tall as they need @coarse", async ({
     page,
   }: Fixtures) => {
     await open(page, addressOf("jade", "light", "toast/stacked-accents"));
     await page.getByRole("button", { name: "Lưu bản nháp" }).tap();
     await allStill(page);
-    const toast = toastsOf(page).first();
-    const title = partOf(toast, "title");
 
-    await expect(title).toHaveCSS("white-space", "nowrap");
-    await expect(toast).toHaveCSS("height", "84px");
-
-    await title.tap();
-
-    await expect(title).toHaveCSS("white-space", "normal");
-    await expect(toast).toHaveCSS("height", "184px");
-    await expect(toast).toHaveCSS("outline-style", "none");
-
-    await page.touchscreen.tap(160, 600);
-
-    await expect(title).toHaveCSS("white-space", "nowrap");
+    await expect(toastsOf(page).first()).toHaveCSS("height", "184px");
   });
 
   test("on a phone, with a title alone and a mark, is 62 px tall, its words 174 px wide and level with the button that closes @coarse", async ({
@@ -893,7 +762,7 @@ test.describe("a toast", () => {
 
     expect([box.height, body.width]).toStrictEqual([62, 174]);
     expect(title.top + title.height / 2).toBe(close.top + close.height / 2);
-    expect(mark.top).toBe(title.top + LINE_ROOM);
+    expect(mark.top).toBe(title.top);
   });
 
   test("leaves the focus on the button that was pressed, and is read once, politely, or at once when it is a failure", async ({
@@ -1183,10 +1052,10 @@ test.describe("more than one toast", () => {
     expect(await piledIn(page)).toBe(0);
     expect(await stackOf(page)).toStrictEqual([
       [654, 360],
-      [596, 360],
-      [538, 360],
-      [458, 360],
-      [400, 360],
+      [556, 360],
+      [498, 360],
+      [418, 360],
+      [360, 360],
     ]);
     await expect(toastsOf(page).nth(3)).toHaveCSS("height", "72px");
     await expect(partOf(toastsOf(page).nth(4), "body")).toHaveCSS(
@@ -1204,6 +1073,29 @@ test.describe("more than one toast", () => {
     ]);
   });
 
+  test("a toast behind the front one takes the pointer on its box alone, and once the pile has spread on what it holds too", async ({
+    page,
+  }: Fixtures) => {
+    await showCase(page, "toast/two", "Lưu trữ hai lần");
+    const behind = toastsOf(page).nth(1);
+    const held = [partOf(behind, "body"), partOf(behind, "close-trigger")];
+
+    await expect(behind).toHaveCSS("pointer-events", "auto");
+    for (const part of held) {
+      // One part after the other: each is waited for.
+      // oxlint-disable-next-line no-await-in-loop
+      await expect(part).toHaveCSS("pointer-events", "none");
+    }
+
+    await toastsOf(page).first().hover();
+    await allStill(page);
+
+    for (const part of held) {
+      // oxlint-disable-next-line no-await-in-loop
+      await expect(part).toHaveCSS("pointer-events", "auto");
+    }
+  });
+
   test("the pile spreads when Tab moves the focus into it, and closes up when the focus has left", async ({
     page,
   }: Fixtures) => {
@@ -1215,7 +1107,7 @@ test.describe("more than one toast", () => {
     expect(await piledIn(page)).toBe(0);
     expect(await stackOf(page)).toStrictEqual([
       [654, 360],
-      [596, 360],
+      [556, 360],
     ]);
     await expect(toastsOf(page).nth(1)).toHaveCSS("opacity", "1");
 
@@ -1340,12 +1232,14 @@ test.describe("more than one toast", () => {
     expect(await stackOf(page)).toStrictEqual([
       [16, 288],
       [138, 288],
-      [260, 288],
-      [330, 288],
-      [422, 288],
+      [300, 288],
+      [370, 288],
+      [482, 288],
     ]);
 
-    await page.touchscreen.tap(160, 600);
+    // Clear of the pile, which ends at 596 px: a browser moves a tap that is
+    // a few px from it onto it.
+    await page.touchscreen.tap(160, 630);
     await allStill(page);
 
     expect(await piledIn(page)).toBe(5);
@@ -1698,7 +1592,7 @@ test.describe("what moves", () => {
       "transition-property",
       "opacity",
     );
-    await expect(toast).toHaveCSS("height", "72px");
+    await expect(toast).toHaveCSS("height", "92px");
 
     await toast.hover();
     await toast.getByRole("button", { name: "Close" }).click();

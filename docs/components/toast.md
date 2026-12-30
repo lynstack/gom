@@ -65,8 +65,8 @@ one is positioned at the edge of the viewport.
 | `mark`          | `variant`     | `svg`               | The status icon of the variant: a check in a circle, or an exclamation mark in a triangle or in a circle. `neutral` has none. |
 | `body`          |               | `div`               | The text, and the action after it.                                                                                            |
 | `words`         |               | `div`               | The title and the description.                                                                                                |
-| `title`         | `title`       | `div`               | What happened, on one line.                                                                                                   |
-| `description`   | `description` | `div`               | A detail, or what to do about it, on a second line.                                                                           |
+| `title`         | `title`       | `div`               | What happened.                                                                                                                |
+| `description`   | `description` | `div`               | A detail, or what to do about it, under the title.                                                                            |
 | `actionTrigger` | `action`      | `button`            | The one action of the toast. A click also closes the toast.                                                                   |
 | `closeTrigger`  | `closeLabel`  | `button`            | The close button, whose accessible name is the `closeLabel` of the `Toaster`.                                                 |
 | `icon`          |               | `svg`               | The cross inside the close button.                                                                                            |
@@ -146,11 +146,9 @@ export function CopyLink() {
   DOM a microtask after the call returns, not within it.
 - A toast says what happened in a `title` of a few words. A
   `description` adds one sentence, and an `action` one button.
-- **The title is one line, and the description a second.** Text that
-  is too long for its line is truncated with an ellipsis, and shows in
-  full on the toast that is hovered or has focus, and on a tap. Screen
-  readers announce all of it. So keep a title to a few words: the rest
-  is not visible at rest.
+- **Text is never truncated.** A title or a description too long for its
+  line wraps, and the toast grows. So keep a title to a few words: a
+  tall toast covers more of the page.
 - A `neutral` or a `success` toast auto-dismisses after 6 seconds. A
   `warning` toast, a `destructive` toast, and any toast with an action
   stay until the user closes them: a toast with something to notice or
@@ -514,8 +512,7 @@ No hook and no part of Ark UI is exported.
 
 No toast receives focus when it appears, and <kbd>Escape</kbd> closes
 none while focus is elsewhere: there it stays the page's own key. A
-stack collapses when focus has left it. The toast that has focus shows
-its text in full.
+stack collapses when focus has left it.
 
 While a dialog or a sheet is open, it traps focus: neither
 <kbd>Alt</kbd> + <kbd>T</kbd> nor <kbd>Tab</kbd> reaches a toast until
@@ -564,11 +561,8 @@ Accessibility (a11y) of the toast:
   Every toast of a stack stays in the DOM, was announced when it
   appeared, and is reachable with <kbd>Tab</kbd>, which expands the
   stack.
-- **Truncated text.** Text is truncated visually only: screen readers
-  read the whole title and description, when the toast appears and
-  when they reach the toast. Sighted users get the full text on the
-  toast that is hovered, on the one that has focus, so with the
-  keyboard too, and on a tap.
+- **All of the text.** The title and the description are never
+  truncated, for the eye or for a screen reader.
 - **The button that dismisses every toast.** It is a button of the
   region, not of a toast, labeled by `clearLabel`. It is rendered while
   two or more toasts are visible, and is visible while the stack is
@@ -618,8 +612,9 @@ every component, and what is not.
   and is announced when it shows. A queued failure shows before the
   other queued toasts. Otherwise toasts keep the order they came in:
   failures are not sorted first.
-- **One line of title, one of description, at rest.** Longer text is
-  truncated until the toast is hovered, has focus or is tapped.
+- **An expanded stack does not scroll.** Several toasts with long text
+  can be taller than a phone: the oldest are then out of sight until
+  the user closes the newer ones.
 - **No keyboard access under a modal.** While a dialog or a sheet is
   open, the keyboard cannot reach a toast.
 - **Client only.** `toast` cannot be called on the server, and a toast
@@ -781,11 +776,11 @@ Tested in a browser:
 
 | What          | Value                                                                                                                                                         |
 | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Box           | 360 px wide, with a 1 px border; 8 px of padding, and 16 px at its start. 50 px tall with a title, 72 px with a description too                               |
+| Box           | 360 px wide, with a 1 px border; 8 px of padding, and 16 px at its start. 50 px tall with a title of one line, 72 px with a description of one line too       |
 | Corner        | 12 px, a menu's                                                                                                                                               |
 | Status icon   | A shape of 20 px, level with the first line, 12 px before the text                                                                                            |
-| Title         | 14 px on a 20 px line, at weight 500, on one line                                                                                                             |
-| Description   | 14 px on a 20 px line, at weight 400, on one line, 2 px under the title                                                                                       |
+| Title         | 14 px on a 20 px line, at weight 500                                                                                                                          |
+| Description   | 14 px on a 20 px line, at weight 400, 2 px under the title                                                                                                    |
 | Action        | A button of 32 px at the end of the line of the text, 12 px after it and 12 px before the close button, level with it. In a narrow toast, 8 px under the text |
 | Close         | A button of 32 px with a cross of 16 px, a dialog's cross rendered smaller, at the top of the box's end                                                       |
 | Clear all     | A button of 32 px, 8 px after the oldest toast of an expanded stack, at the end                                                                               |
@@ -823,15 +818,12 @@ Tested in a browser:
   it has less, under the text, at its start. With a description it
   stays level with the first line. It is never truncated and never
   wraps: the text gives it the space.
-- **Text too long for its line is truncated** with an ellipsis: the
-  title on one line, the description on a second. The toast that is
-  hovered or has focus shows it in full: it wraps, a word longer than
-  its line breaks, and the toast is as tall as the text needs, with no
-  transition. The toasts after it, and the button that dismisses them
-  all, move away by as much, over 200 ms.
-- No Vietnamese diacritic (stacked tone mark) is clipped by a line that
-  is truncated: each line has 4 px of padding above and under it, which
-  its margin takes back.
+- **Text too long for its line wraps**, a word longer than its line
+  breaks, and the toast is as tall as the text needs. Nothing clips the
+  text, so no Vietnamese diacritic (stacked tone mark) is cut.
+- Behind the front toast of a stack, a toast takes no click but on its
+  box: its text and its buttons are not visible there, and may be taller
+  than the box.
 - At 320 px wide, on a touch screen, a toast is 288 px wide, its text
   174 px next to a status icon and 206 px with none, and its action
   under its text: 114 px tall with a title and an action.
@@ -874,15 +866,14 @@ token is new.
 
 Of the [states](../foundations/states.md), those that apply:
 
-| State     | What the user sees                                                                                                 | What happens                                                                              |
-| --------- | ------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------- |
-| None      | The page                                                                                                           | The region is in the DOM, empty, and takes no click                                       |
-| Appearing | The toast slides in from the edge it is at, by its own height, as it fades in, over 200 ms                         | It is announced, once. Focus stays where it is. The one before it goes behind it          |
-| Shown     | One toast at the edge of the viewport                                                                              | Its timer runs, if it has one, and pauses on hover, on focus and while the page is hidden |
-| Stacked   | Several: the newest in full, and the edges of up to two behind it                                                  | Each timer runs. Every toast is in the DOM                                                |
-| Expanded  | Every toast in full, 8 px apart, moved there over 200 ms, and after the oldest the button that dismisses them all  | The timer of every toast pauses                                                           |
-| In full   | The toast that is hovered, or has focus: its text wrapped, the toast as tall as the text needs, with no transition | The toasts after it move away over 200 ms                                                 |
-| Leaving   | It fades out as it slides back toward the edge, over 140 ms                                                        | It is removed from the DOM once it has faded, and the others close the gap                |
+| State     | What the user sees                                                                                                | What happens                                                                              |
+| --------- | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| None      | The page                                                                                                          | The region is in the DOM, empty, and takes no click                                       |
+| Appearing | The toast slides in from the edge it is at, by its own height, as it fades in, over 200 ms                        | It is announced, once. Focus stays where it is. The one before it goes behind it          |
+| Shown     | One toast at the edge of the viewport                                                                             | Its timer runs, if it has one, and pauses on hover, on focus and while the page is hidden |
+| Stacked   | Several: the newest in full, and the edges of up to two behind it                                                 | Each timer runs. Every toast is in the DOM                                                |
+| Expanded  | Every toast in full, 8 px apart, moved there over 200 ms, and after the oldest the button that dismisses them all | The timer of every toast pauses                                                           |
+| Leaving   | It fades out as it slides back toward the edge, over 140 ms                                                       | It is removed from the DOM once it has faded, and the others close the gap                |
 
 - **It stays 6 seconds**, and resumes with the time it had left when
   the pointer and focus have gone. Shown again by its `id`, it stays
@@ -915,9 +906,8 @@ Of the [states](../foundations/states.md), those that apply:
 - **What animates in a stack** is a transform and an opacity: each
   toast slides and scales to its position, and its status icon and its
   text fade in. The close button shows with no fade: its own transition
-  is a button's. The height a toast takes behind the front one, and the
-  height of a toast whose text shows in full, are set with no
-  transition, and never animate.
+  is a button's. The height a toast takes behind the front one is set
+  with no transition, and never animates.
 - **Focus never moves to a toast by itself.** The keyboard reaches the
   toasts with <kbd>Alt</kbd> + <kbd>T</kbd>, or with <kbd>Tab</kbd>
   after the last focusable element of the page. A toast with focus
@@ -960,9 +950,7 @@ setting on, once, and does nothing else: the collapsed stack, how it
 expands and how it collapses are Ark UI's own. That those behind the
 third are hidden, and that the text of those behind is not rendered,
 are this recipe's. A toast is as tall as Ark UI says only in the
-overlap: in Ark UI's stack it is as tall as its content, so that it
-grows with its text without waiting, a frame before Ark UI has measured
-it again and moved the others.
+overlap: in Ark UI's stack it is as tall as its content.
 
 How the button that dismisses every toast is built, which Ark UI does
 not have:
@@ -1004,12 +992,7 @@ Workarounds for Ark UI's Toast:
   1 ms more or less.
 - A click, a tap too, reaches Ark UI as the pointer entering the
   toasts, so a tap on a stack expands it and a tap outside it collapses
-  it. A tap on a toast gives it focus, which shows its text in full.
-- As the pointer goes from a toast whose text shows in full to the
-  next, the first is truncated again and the next moves by as much
-  under the pointer, toward it. Tried with the pointer going both ways
-  over a stack at each edge: the toast under the pointer changes once
-  at each crossing, and never back.
+  it. A tap on a toast gives it focus.
 
 ### Text
 
@@ -1037,9 +1020,8 @@ in [Vietnamese](../foundations/language.md#vietnamese):
 - one for each variant: `toast/neutral`, `toast/success`,
   `toast/warning` and `toast/destructive`;
 - `toast/stacked-accents`, with the Vietnamese diacritics (stacked
-  tone marks) Ấ, Ễ, ỗ and ự in a title and a description that are each
-  truncated on a line, and shown in full on hover, on focus and on a
-  tap;
+  tone marks) Ấ, Ễ, ỗ and ự in a title and a description that
+  each wrap;
 - `toast/long-action`, whose action is longer and takes its space from
   the title;
 - `toast/two`, whose button shows two: a stack with one edge, and the

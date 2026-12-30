@@ -51,21 +51,17 @@ interface ToastRecipeProps {
 /** How the words of a toast fade in as a pile spreads, over the 200 ms that the toast moves in. */
 const FADE = "[transition:opacity_200ms_cubic-bezier(0.32,0.72,0,1)]";
 
-/** What a toast behind the front one of a pile holds, which is not seen. */
-const BEHIND = "group-data-overlap:group-data-sibling:opacity-0";
+/**
+ * What a toast behind the front one of a pile holds, which is not seen,
+ * and takes no pointer: where it is taller than the front one, it hangs
+ * out of its box, over the page.
+ */
+const BEHIND =
+  "group-data-overlap:group-data-sibling:pointer-events-none group-data-overlap:group-data-sibling:opacity-0";
 
 /** The mark in forced colors: its shape in the color of the words, and its sign in that of the box. */
 const FORCED =
   "forced-colors:fill-[CanvasText] forced-colors:stroke-[CanvasText] forced-colors:text-[color:Canvas]";
-
-/**
- * A line of words that is cut where its line ends, and shown whole,
- * wrapped, in the toast that has the pointer on it or the focus in it.
- * What cuts a line cuts the marks that stand over it too, so the line
- * has 4 px of room above and under it, which its margin takes back.
- */
-const CUT =
-  "truncate py-1 group-hover:whitespace-normal group-focus-within:whitespace-normal";
 
 /**
  * The classes of each part of a toast, a short message rendered over
@@ -104,7 +100,7 @@ const toastRecipe: SlotRecipe<ToastPart, ToastRecipeProps> = sva({
     clearTrigger: `${PRESSED} ${WORDS} ${SIZES.sm} ${LOOKS.outline} end-0 z-(--z-index) whitespace-nowrap shadow-lg [transition:color_150ms,background-color_150ms,border-color_150ms,scale_120ms_ease-out,opacity_200ms_cubic-bezier(0.32,0.72,0,1),translate_200ms_cubic-bezier(0.32,0.72,0,1)] [translate:0_calc(var(--lift)*(var(--offset)+var(--initial-height)+var(--gap)))] peer-data-overlap:pointer-events-none peer-data-overlap:opacity-0 data-[state=closed]:pointer-events-none data-[state=closed]:opacity-0`,
     closeTrigger: `${iconButtonRecipe({ size: "sm", variant: "ghost" })} ${BEHIND}`,
     // 2 px under the title.
-    description: `-mt-0.5 -mb-1 text-muted-foreground ${CUT}`,
+    description: "mt-0.5 text-muted-foreground",
     // The place has no size of its own, so it shows no ring: while it has
     // the focus, each toast in it does.
     group: `${TOAST_LAYER} outline-none`,
@@ -120,10 +116,10 @@ const toastRecipe: SlotRecipe<ToastPart, ToastRecipeProps> = sva({
     // top of a screen, where the toasts go down, that part hangs under
     // its toast.
     root: `group peer @container flex w-90 max-w-[calc(100vw-2rem)] min-w-0 items-start gap-3 ${BOX} z-(--z-index) py-2 ps-4 pe-2 text-start opacity-(--opacity) [scale:var(--scale)] [transition:translate_200ms_cubic-bezier(0.32,0.72,0,1),scale_200ms_cubic-bezier(0.32,0.72,0,1),opacity_200ms_cubic-bezier(0.32,0.72,0,1)] [translate:var(--x)_var(--y)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring in-focus:outline-2 in-focus:outline-offset-2 in-focus:outline-ring data-overlap:h-(--height) data-overlap:nth-[n+4]:opacity-0 data-[side=top]:w-full data-[side=top]:*:data-[ghost=after]:top-full data-[state=closed]:[transition:translate_140ms_ease-in,opacity_140ms_ease-in]`,
-    title: `-my-1 font-medium ${CUT}`,
+    title: "font-medium",
     // The words, 6 px from the box's room, so that a title of one line is
     // level with the buttons: 12 px under a finger. A word longer than
-    // its line breaks, where the words show whole.
+    // its line breaks: no word is cut.
     words:
       "flex min-w-0 flex-col self-stretch py-1.5 wrap-break-word @2xs:flex-1 pointer-coarse:py-3",
   },
