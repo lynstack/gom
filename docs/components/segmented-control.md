@@ -616,12 +616,12 @@ Each part has the name that Ark UI gives it.
 
 ### Colors
 
-| Part                    | `outline`, the default                        | `muted`                                                                 |
-| ----------------------- | --------------------------------------------- | ----------------------------------------------------------------------- |
-| Track                   | `card`, with a border in `input`              | `muted`, with a transparent border                                      |
-| Segment                 | No fill, with `muted-foreground`              | The same                                                                |
-| Segment under a pointer | `foreground`                                  | The same                                                                |
-| Selected segment        | `primary` at 10%, with its label in `primary` | `card`, with its label in `foreground` an edge in `border` and a shadow |
+| Part                    | `outline`, the default                        | `muted`                                                                  |
+| ----------------------- | --------------------------------------------- | ------------------------------------------------------------------------ |
+| Track                   | `card`, with a border in `input`              | `muted`, with a transparent border                                       |
+| Segment                 | No fill, with `muted-foreground`              | The same                                                                 |
+| Segment under a pointer | `foreground`                                  | The same                                                                 |
+| Selected segment        | `primary` at 10%, with its label in `primary` | `card`, with its label in `foreground`, an edge in `border` and a shadow |
 
 In `muted` the fill of the selected segment is close to the track's, and
 in dark it is the darker of the two. A faint edge and a small shadow
