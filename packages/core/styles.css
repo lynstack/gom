@@ -103,6 +103,14 @@
   --animate-status-screen-in: gom-scrim-in 200ms ease-out;
 
   /*
+   * How the content of an accordion opens and closes: the one animation
+   * of a height, since what stands under it must make room. Ark UI
+   * measures the height and sets it on the content.
+   */
+  --animate-accordion-in: gom-accordion-in 200ms ease-out;
+  --animate-accordion-out: gom-accordion-out 200ms ease-out;
+
+  /*
    * What moves without end, for work in flight alone: the turn of a
    * spinner, and the pulse of a skeleton. Each ends when the app takes
    * its element away.
@@ -140,6 +148,24 @@
   @keyframes gom-sheet-out {
     to {
       translate: 0 100%;
+    }
+  }
+  @keyframes gom-accordion-in {
+    from {
+      height: 0;
+      opacity: 0;
+    }
+    to {
+      height: var(--height);
+    }
+  }
+  @keyframes gom-accordion-out {
+    from {
+      height: var(--height);
+    }
+    to {
+      height: 0;
+      opacity: 0;
     }
   }
   @keyframes gom-spinner-turn {

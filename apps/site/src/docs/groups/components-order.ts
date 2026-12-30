@@ -55,7 +55,7 @@ const COMPONENT_GROUPS: readonly ComponentGroup[] = [
     name: "Overlays",
   },
   {
-    components: ["avatar", "badge", "card", "kbd", "qr-code"],
+    components: ["accordion", "avatar", "badge", "card", "kbd", "qr-code"],
     name: "Data display",
   },
   { components: ["tabs"], name: "Navigation" },

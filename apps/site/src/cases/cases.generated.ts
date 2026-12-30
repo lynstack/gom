@@ -13,6 +13,10 @@ import dynamic from "next/dynamic";
  * own, which a page loads when it draws one of them.
  */
 const DRAWERS: Readonly<Record<string, Drawer>> = {
+  accordion: dynamic(async () => {
+    const { cases } = await import("@cases/accordion/accordion.cases.tsx");
+    return drawerOf(cases);
+  }),
   avatar: dynamic(async () => {
     const { cases } = await import("@cases/avatar/avatar.cases.tsx");
     return drawerOf(cases);

@@ -45,7 +45,7 @@ up, because shadcn/ui's give 14, 18, 22 and 26 px. `xs` takes the factor
 | `rounded-md`  | 8 px   | A control 32 px tall, and a button 36 px tall       |
 | `rounded-lg`  | 10 px  | A control 40 px tall                                |
 | `rounded-xl`  | 12 px  | A control 48 px tall                                |
-| `rounded-2xl` | 16 px  | A card                                              |
+| `rounded-2xl` | 16 px  | A card, and an accordion in one                     |
 | `rounded-3xl` | 20 px  | A dialog                                            |
 | `rounded-4xl` | 24 px  | The top of a sheet                                  |
 

@@ -99,6 +99,7 @@ components and re-exports the stylesheet, the themes and the recipes of
 | [Popover](../components/popover.md)                    | A small non-modal box beside its trigger, for your own content         |
 | [Menu](../components/menu.md)                          | A list of actions or choices beside its trigger or at a point          |
 | [Tooltip](../components/tooltip.md)                    | A short description of a control, on hover and on focus                |
+| [Accordion](../components/accordion.md)                | Rows that open and close what is under them                            |
 | [Avatar](../components/avatar.md)                      | A person's picture or initials                                         |
 | [Badge](../components/badge.md)                        | A short status, kind or count                                          |
 | [Card](../components/card.md)                          | A surface that sets one thing apart                                    |
@@ -117,8 +118,8 @@ page cannot describe what the code does not do.
 
 ## What is not in it yet
 
-- **No Combobox, Accordion, Pagination, Table or DatePicker.** For
-  these, use another library beside Gốm, or build on
+- **No Combobox, Pagination, Table or DatePicker.** For these, use
+  another library beside Gốm, or build on
   [Ark UI with the tokens](../guides/styling.md).
 - **No right-to-left support**, and no tests in Safari itself or on a
   real phone: the tests run in Chromium, WebKit and Firefox as

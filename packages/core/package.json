@@ -26,6 +26,10 @@
     "#src/*": "./src/*"
   },
   "exports": {
+    "./accordion": {
+      "types": "./dist/accordion/accordion.d.ts",
+      "default": "./dist/accordion/accordion.js"
+    },
     "./announce": {
       "types": "./dist/announce/announce.d.ts",
       "default": "./dist/announce/announce.js"

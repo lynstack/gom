@@ -11,6 +11,8 @@ running layout again.
 | The thumb of a switch slides                                | 150 ms                                                      |
 | A control scales down while it is pressed                   | 120 ms, to a scale of 0.97                                  |
 | The thumb of a slider grows while it is held                | 120 ms, to a scale of 1.2, `ease-out`                       |
+| An item of an accordion opens and closes                    | 200 ms, `ease-out`, by its height, as its content fades     |
+| The arrow of an accordion turns                             | 150 ms, `ease-out`                                          |
 | A menu, and the list of a select, enters and exits          | 140 ms, with a scale from 0.97, from its trigger            |
 | A tooltip enters, and exits                                 | 140 ms, with a scale from 0.97, from its arrow              |
 | A popover enters, and exits                                 | 140 ms, with a scale from 0.97, from its arrow              |
@@ -31,9 +33,14 @@ running layout again.
 An animation changes only a transform (`transform`, `scale`,
 `translate`, `rotate`) or `opacity`, which the browser renders without
 running layout again. A color may change over its 150 ms. Nothing else
-is animated: no size, no position, no shadow. With
-`prefers-reduced-motion` each animation and each transition ends at
+is animated: no size, no position, no shadow, with one exception below.
+With `prefers-reduced-motion` each animation and each transition ends at
 once, and still ends: whatever waits for it carries on.
+
+The exception is the height of an [accordion](../components/accordion.md)
+item as it opens and closes. The content below it has to move, and no
+transform makes room in a page. The check of the keyframes names the two
+that may set a height (`motion-checks.ts`), and lets no other.
 
 What follows a finger has no transition: the thumb of a
 [slider](../components/slider.md) is where the finger is.
@@ -49,8 +56,8 @@ Each stops when your app removes its element, and with
 
 ## Enter and exit
 
-An enter or exit animation uses keyframes that name one end only, so
-that each starts from, or ends at, where the element is: a sheet that a
+An enter or exit animation of what floats uses keyframes that name one
+end only, so that each starts from, or ends at, where the element is: a sheet that a
 finger has dragged half way down continues from there. A sheet follows
 the finger that drags it with no delay, and slides back up over the
 280 ms of its enter animation when the finger lets go. A

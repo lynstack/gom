@@ -24,11 +24,11 @@ function byName(one: string, other: string): number {
 }
 
 describe("the stylesheet", () => {
-  it("animates only a transform or an opacity in its keyframes", () => {
+  it("animates only a transform or an opacity in its keyframes, and the height of an accordion", () => {
     expect(wrongKeyframes(stylesheet)).toStrictEqual([]);
   });
 
-  it("has the keyframes of what appears and leaves, a dialog, a sheet and the scrim behind either, and of what shows work in flight, a spinner and a skeleton", () => {
+  it("has the keyframes of what appears and leaves, a dialog, a sheet and the scrim behind either, of what an accordion opens, and of what shows work in flight, a spinner and a skeleton", () => {
     expect(keyframes).toStrictEqual([
       "gom-dialog-in",
       "gom-dialog-out",
@@ -36,6 +36,8 @@ describe("the stylesheet", () => {
       "gom-scrim-out",
       "gom-sheet-in",
       "gom-sheet-out",
+      "gom-accordion-in",
+      "gom-accordion-out",
       "gom-spinner-turn",
       "gom-skeleton-pulse",
     ]);
@@ -148,8 +150,8 @@ describe("what the stylesheet sets for the whole app, as Installation states it"
   it("has the animations and the keyframes that the page counts and names", () => {
     const named = keyframes.map((name: string) => `\`${name}\``);
 
-    expect(animations).toHaveLength(19);
-    expect(installation).toContain("Nineteen `--animate-*` values");
+    expect(animations).toHaveLength(21);
+    expect(installation).toContain("Twenty-one `--animate-*` values");
     expect(
       named.filter((name: string) => !installation.includes(name)),
     ).toStrictEqual([]);

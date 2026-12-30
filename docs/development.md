@@ -325,7 +325,8 @@ it draws)`, or with `exampleOf` when it is an example of the docs. A case import
   test fails for a ring it leaves out. Nothing checks that what it
   states is how a binding nests the parts, and a component that an app
   puts inside another, a button in a banner, is not seen. `styles.test.ts` reads the keyframes
-  of the stylesheet: each sets a transform or an opacity alone.
+  of the stylesheet: each sets a transform or an opacity alone, but for the
+  two of an accordion, which set a height.
 - **Themes.** `themes.test.ts` reads every file of `packages/core/themes`:
   each gives every color token a color in both schemes, each color is one
   that sRGB holds, and each pair meets its contrast (`theme-checks.ts`,

@@ -93,6 +93,20 @@ describe(wrongKeyframes, () => {
     ]);
   });
 
+  it("allows a height, and no other size, in the keyframes of an accordion alone", () => {
+    const css = `
+      @keyframes gom-accordion-in { from { height: 0; opacity: 0 } to { height: var(--height); width: 1px } }
+      @keyframes gom-accordion-out { to { height: 0; margin-top: 0 } }
+      @keyframes gom-accordion-in-card { to { height: 0 } }
+    `;
+
+    expect(wrongKeyframes(css)).toStrictEqual([
+      "gom-accordion-in: width",
+      "gom-accordion-out: margin-top",
+      "gom-accordion-in-card: height",
+    ]);
+  });
+
   it("leaves what is outside any keyframes", () => {
     expect(
       wrongKeyframes(

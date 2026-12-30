@@ -2,6 +2,7 @@
 // `pnpm check`. It is not edited by hand.
 import type { DocGroup } from "@/docs/doc-page.ts";
 
+import Accordion from "@docs/components/accordion.md";
 import Avatar from "@docs/components/avatar.md";
 import Badge from "@docs/components/badge.md";
 import Banner from "@docs/components/banner.md";
@@ -87,6 +88,7 @@ const COMPONENT_GROUPS: readonly DocGroup[] = [
   {
     name: "Data display",
     pages: [
+      { Content: Accordion, slug: "components/accordion" },
       { Content: Avatar, slug: "components/avatar" },
       { Content: Badge, slug: "components/badge" },
       { Content: Card, slug: "components/card" },

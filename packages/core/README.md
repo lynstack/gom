@@ -68,6 +68,7 @@ One entry point for each recipe and each utility, and no root entry.
 
 | Entry                                  | Holds                                                                |
 | -------------------------------------- | -------------------------------------------------------------------- |
+| `@lynstack/gom-core/accordion`         | `accordionRecipe`                                                    |
 | `@lynstack/gom-core/announce`          | `announce`, `mountAnnouncer`                                         |
 | `@lynstack/gom-core/avatar`            | `avatarRecipe`                                                       |
 | `@lynstack/gom-core/badge`             | `badgeRecipe`                                                        |

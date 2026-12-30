@@ -1,4 +1,8 @@
-import { AVATAR_NAMES, QR_CODE_NAMES } from "./display-ark-names.ts";
+import {
+  ACCORDION_NAMES,
+  AVATAR_NAMES,
+  QR_CODE_NAMES,
+} from "./display-ark-names.ts";
 import {
   BANNER_NAMES,
   PROGRESS_BAR_NAMES,
@@ -52,6 +56,7 @@ const TOOLBAR_NAMES: Names = {
  * own.
  */
 const ARK_NAMES: Readonly<Record<string, Names>> = {
+  accordionRecipe: ACCORDION_NAMES,
   avatarRecipe: AVATAR_NAMES,
   bannerRecipe: BANNER_NAMES,
   checkboxGroupRecipe: CHECKBOX_GROUP_NAMES,

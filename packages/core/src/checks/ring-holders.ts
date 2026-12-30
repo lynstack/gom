@@ -8,6 +8,7 @@ import type { Holders } from "./ring-checks.ts";
  * for a ring that is not here, and for a name that is no part.
  */
 const RING_HOLDERS: Readonly<Record<string, Holders>> = {
+  accordionRecipe: { itemTrigger: ["item", "root"] },
   bannerRecipe: { closeTrigger: ["root"] },
   checkboxRecipe: { control: ["root"] },
   dialogRecipe: { body: ["content"], closeTrigger: ["header", "content"] },

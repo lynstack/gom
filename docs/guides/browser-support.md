@@ -86,8 +86,15 @@ exceptions, which come from the browser:
 `StatusScreen` balances the lines of its title and avoids a short last
 line in its description with
 [`text-wrap`](https://developer.mozilla.org/en-US/docs/Web/CSS/text-wrap).
-A browser without `balance` or `pretty` wraps the text as usual. Nothing
-else the components use is newer than the baseline.
+A browser without `balance` or `pretty` wraps the text as usual.
+
+A closed [Accordion](../components/accordion.md) item is found by the
+browser's find in page, and opens, through
+[`hidden="until-found"`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/hidden):
+from Chrome 102, Safari 26.2 and Firefox 148. In an older browser find in
+page skips what is closed, and nothing else changes.
+
+Nothing else the components use is newer than the baseline.
 
 Tailwind has utilities for features newer than its own baseline. A
 utility you write in your app is yours to check.

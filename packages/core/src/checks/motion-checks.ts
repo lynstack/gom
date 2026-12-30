@@ -107,6 +107,19 @@ const MAY_MOVE = new Set([
 ]);
 
 /**
+ * The keyframes that may set a height too, by name: the content of an
+ * accordion, under which the page must make room as it opens.
+ */
+const MAY_GROW = new Set(["gom-accordion-in", "gom-accordion-out"]);
+
+/** Whether the keyframes `name` may set `property`. */
+function mayAnimate(name: string, property: string): boolean {
+  return (
+    MAY_MOVE.has(property) || (property === "height" && MAY_GROW.has(name))
+  );
+}
+
+/**
  * Each property that the keyframes of `css` set and that may not be
  * animated, as `gom-sheet-in: height`, empty when there is none.
  */
@@ -120,7 +133,7 @@ function wrongKeyframes(css: string): readonly string[] {
       /(?<=[{;]\s*)(?<property>-{0,2}[a-z][\w-]*)\s*:/gu,
     )) {
       const property = declared.groups?.["property"] ?? "";
-      if (!MAY_MOVE.has(property)) {
+      if (!mayAnimate(name, property)) {
         wrong.push(`${name}: ${property}`);
       }
     }

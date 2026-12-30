@@ -73,6 +73,7 @@ tokens and measurements).
 [Popover](components/popover.md) ·
 [Menu](components/menu.md) ·
 [Tooltip](components/tooltip.md) ·
+[Accordion](components/accordion.md) ·
 [Avatar](components/avatar.md) ·
 [Badge](components/badge.md) ·
 [Card](components/card.md) ·
