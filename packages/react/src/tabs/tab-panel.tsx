@@ -6,10 +6,11 @@ import { tabsRecipe } from "@lynstack/gom-core/tabs";
 import { use } from "react";
 
 import type { DataAttributes } from "#src/shared/data-attributes.ts";
+import { IdsOfTabs } from "./tabs-ids.ts";
 import { OrientationOfTabs } from "./tabs-orientation.ts";
 import { PartRoot } from "#src/shared/part-root.tsx";
 import { dataAttributesOf } from "#src/shared/data-attributes.ts";
-import { useGivenId } from "./tabs-ids.ts";
+import { useGivenId } from "#src/shared/given-ids.ts";
 
 /** The props of a TabPanel: the tab that shows it, and its content. */
 interface TabPanelProps extends DataAttributes {
@@ -38,7 +39,7 @@ function TabPanel(props: TabPanelProps): ReactNode {
     classNames: { content: props.className },
     orientation: use(OrientationOfTabs),
   });
-  useGivenId(`panel:${props.value}`, props.id);
+  useGivenId(use(IdsOfTabs), `panel:${props.value}`, props.id);
   return (
     <ArkTabs.Content
       asChild

@@ -6,11 +6,12 @@ import { tabsRecipe } from "@lynstack/gom-core/tabs";
 import { use } from "react";
 
 import type { DataAttributes } from "#src/shared/data-attributes.ts";
+import { IdsOfTabs } from "./tabs-ids.ts";
 import { NO_STOP } from "#src/shared/no-stop.ts";
 import { OrientationOfTabs } from "./tabs-orientation.ts";
 import { PartRoot } from "#src/shared/part-root.tsx";
 import { dataAttributesOf } from "#src/shared/data-attributes.ts";
-import { useGivenId } from "./tabs-ids.ts";
+import { useGivenId } from "#src/shared/given-ids.ts";
 
 /** The props of a TabList: its accessible name, and its tabs. */
 interface TabListProps extends DataAttributes {
@@ -32,7 +33,7 @@ function TabList(props: TabListProps): ReactNode {
     classNames: { list: props.className },
     orientation: use(OrientationOfTabs),
   });
-  useGivenId("list", props.id);
+  useGivenId(use(IdsOfTabs), "list", props.id);
   return (
     <ArkTabs.List
       aria-label={props.label}

@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode, Ref } from "react";
-import { useId, useMemo, useReducer } from "react";
+import { useId, useMemo } from "react";
 import { Tabs as ArkTabs } from "@ark-ui/react/tabs";
 import type { TabsOrientation } from "@lynstack/gom-core/tabs";
 import { tabsRecipe } from "@lynstack/gom-core/tabs";
@@ -11,6 +11,7 @@ import type { DataAttributes } from "#src/shared/data-attributes.ts";
 import { OrientationOfTabs } from "./tabs-orientation.ts";
 import { PartRoot } from "#src/shared/part-root.tsx";
 import { dataAttributesOf } from "#src/shared/data-attributes.ts";
+import { useGivenIds } from "#src/shared/given-ids.ts";
 
 /** The props of a Tabs: the selected tab, the orientation, and its parts. */
 interface TabsProps extends DataAttributes {
@@ -36,31 +37,6 @@ interface TabsProps extends DataAttributes {
   readonly id?: string | undefined;
   /** A ref to the root element, a `<div>` that contains the tab list and the panels. */
   readonly ref?: Ref<HTMLDivElement> | undefined;
-}
-
-/** Counts one more draw of a set that a part asked for. */
-function oneMore(draws: number): number {
-  return draws + 1;
-}
-
-/**
- * The ids that the parts of one Tabs are given, with what draws the set
- * again, and the same as Ark UI asks for them.
- */
-function useIds(root: string | undefined): {
-  readonly ark: ReturnType<typeof idsFor>;
-  readonly parts: {
-    readonly given: Map<string, string>;
-    readonly settle: () => void;
-  };
-} {
-  const own = useId();
-  const given = useMemo(() => new Map<string, string>(), []);
-  const [, settle] = useReducer(oneMore, 0);
-  return {
-    ark: useMemo(() => idsFor(given, own, root), [given, own, root]),
-    parts: useMemo(() => ({ given, settle }), [given, settle]),
-  };
 }
 
 /** The set itself, drawn as an element of ours, which takes the app's data attributes under Ark UI's own. */
@@ -102,12 +78,15 @@ function rootOf(
  */
 function Tabs(props: TabsProps): ReactNode {
   const { orientation = "horizontal" } = props;
-  const ids = useIds(props.id);
+  const own = useId();
+  const parts = useGivenIds();
+  const ids = useMemo(
+    () => idsFor(parts, own, props.id),
+    [parts, own, props.id],
+  );
   return (
     <OrientationOfTabs value={orientation}>
-      <IdsOfTabs value={ids.parts}>
-        {rootOf(props, orientation, ids.ark)}
-      </IdsOfTabs>
+      <IdsOfTabs value={parts}>{rootOf(props, orientation, ids)}</IdsOfTabs>
     </OrientationOfTabs>
   );
 }

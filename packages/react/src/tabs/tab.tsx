@@ -6,10 +6,11 @@ import { tabsRecipe } from "@lynstack/gom-core/tabs";
 import { use } from "react";
 
 import type { DataAttributes } from "#src/shared/data-attributes.ts";
+import { IdsOfTabs } from "./tabs-ids.ts";
 import { OrientationOfTabs } from "./tabs-orientation.ts";
 import { PartRoot } from "#src/shared/part-root.tsx";
 import { dataAttributesOf } from "#src/shared/data-attributes.ts";
-import { useGivenId } from "./tabs-ids.ts";
+import { useGivenId } from "#src/shared/given-ids.ts";
 
 /** The props of a Tab: its value, and its label. */
 interface TabProps extends DataAttributes {
@@ -47,7 +48,7 @@ function Tab(props: TabProps): ReactNode {
     classNames: { trigger: props.className },
     orientation: use(OrientationOfTabs),
   });
-  useGivenId(`tab:${props.value}`, props.id);
+  useGivenId(use(IdsOfTabs), `tab:${props.value}`, props.id);
   return (
     <ArkTabs.Trigger
       asChild
