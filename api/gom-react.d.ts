@@ -34,6 +34,7 @@ import { BadgeVariant, BadgeVariant as BadgeVariant$1, badgeRecipe } from "@lyns
 interface BadgeProps extends Omit<ComponentProps<"span">, "children"> {
   readonly children: ReactNode;
   readonly variant?: BadgeVariant$1 | undefined;
+  readonly outlined?: boolean | undefined;
   readonly className?: string | undefined;
 }
 declare function Badge(props: BadgeProps): ReactNode;

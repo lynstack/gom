@@ -56,6 +56,35 @@ describe("the recipe of a badge", () => {
     ]);
   });
 
+  it("outlined, gives each variant an edge in the color of its words, and neutral that of a control, and changes nothing else", () => {
+    const outlined = VARIANTS.map((variant: BadgeVariant) =>
+      classesOf({ outlined: true, variant }),
+    );
+
+    expect(
+      outlined.map((classes: readonly string[]) =>
+        classes.filter((name: string) => name.startsWith("border-")),
+      ),
+    ).toStrictEqual([
+      ["border-input"],
+      ["border-current"],
+      ["border-current"],
+      ["border-current"],
+      ["border-current"],
+    ]);
+    expect(
+      outlined.map((classes: readonly string[]) =>
+        classes.filter((name: string) => !name.startsWith("border-")),
+      ),
+    ).toStrictEqual(
+      VARIANTS.map((variant: BadgeVariant) =>
+        classesOf({ variant }).filter(
+          (name: string) => !name.startsWith("border-"),
+        ),
+      ),
+    );
+  });
+
   it("is a pill 24 px tall on one line, with text of 12 px on an 18 px line", () => {
     const classes = classesOf({});
 

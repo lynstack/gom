@@ -27,6 +27,10 @@ describe(Badge, () => {
       badgeRecipe({ variant: "destructive" }),
     ],
     [
+      { outlined: true, variant: "warning" } as const,
+      badgeRecipe({ outlined: true, variant: "warning" }),
+    ],
+    [
       { className: "ms-2", variant: "success" } as const,
       badgeRecipe({ className: "ms-2", variant: "success" }),
     ],
@@ -34,7 +38,11 @@ describe(Badge, () => {
     "with %o wears exactly the classes of its recipe",
     (props: Parameters<typeof badgeRecipe>[0], classes: string) => {
       render(
-        <Badge className={props?.className} variant={props?.variant}>
+        <Badge
+          className={props?.className}
+          outlined={props?.outlined}
+          variant={props?.variant}
+        >
           Ấn để gỡ lỗi
         </Badge>,
       );

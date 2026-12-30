@@ -32,6 +32,14 @@ const EDGELESS = [
   ["destructive", "Đã xóa"],
 ] as const;
 
+/** Each badge of the outlined example but the neutral one, with the token of its word. */
+const OUTLINED = [
+  ["View only", "primary"],
+  ["Saved", "success-foreground"],
+  ["Expires soon", "warning-foreground"],
+  ["Deleted", "destructive"],
+] as const;
+
 const TRANSPARENT = "rgba(0, 0, 0, 0)";
 
 /** How opaque a badge lays a token under its own color, in percent. */
@@ -83,6 +91,26 @@ for (const [theme, scheme] of PAGES) {
         await expect(badge).toHaveCSS("color", await colorOf(page, token));
       });
     }
+
+    test("outlined, each has an edge in the color of its word, and neutral one in input", async ({
+      page,
+    }: Fixtures) => {
+      await open(page, addressOf(theme, scheme, "badge/outlined"));
+
+      await expect(page.getByText("Draft", { exact: true })).toHaveCSS(
+        "border-top-color",
+        await colorOf(page, "input"),
+      );
+      for (const [word, token] of OUTLINED) {
+        // One badge after the other: each is waited for.
+        // oxlint-disable-next-line no-await-in-loop
+        await expect(page.getByText(word, { exact: true })).toHaveCSS(
+          "border-top-color",
+          // oxlint-disable-next-line no-await-in-loop
+          await colorOf(page, token),
+        );
+      }
+    });
   });
 }
 

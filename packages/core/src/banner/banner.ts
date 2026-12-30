@@ -1,8 +1,8 @@
 import type { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
 import { sva } from "@lynstack/class-recipe";
 
+import { EDGES, TONES } from "#src/parts/tone-parts.ts";
 import { CLOSES } from "#src/parts/close-parts.ts";
-import { TONES } from "#src/parts/tone-parts.ts";
 
 /** The meaning of a banner, shown by its color and its icon: information, a success, a warning, a failure. */
 type BannerVariant = "neutral" | "success" | "warning" | "destructive";
@@ -49,6 +49,8 @@ interface BannerRecipeProps {
   readonly classNames?: SlotClasses<BannerPart> | undefined;
 }
 
+const VARIANTS = ["neutral", "success", "warning", "destructive"] as const;
+
 /**
  * The classes of each part of a banner, an inline message in the flow of
  * the page: a block as wide as its container, 46 px tall on one line as
@@ -86,6 +88,10 @@ const bannerRecipe: SlotRecipe<BannerPart, BannerRecipeProps> = sva({
     words: "flex min-w-0 flex-col gap-0.5 wrap-break-word @md:flex-1",
   },
   compoundVariants: [
+    ...VARIANTS.map((variant: BannerVariant) => ({
+      classNames: { root: EDGES[variant] },
+      variants: { variant },
+    })),
     // A neutral strip alone has a fill, which tells the band from the
     // page: an edge under it alone would read as a line of the page.
     {

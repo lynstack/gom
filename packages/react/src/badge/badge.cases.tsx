@@ -5,6 +5,7 @@ import { caseOf, exampleOf } from "#src/shared/cases.ts";
 import { BadgeAsListItem } from "./examples/as-list-item.tsx";
 import { BadgeBesideAName } from "./examples/beside-a-name.tsx";
 import { BadgeCount } from "./examples/count.tsx";
+import { BadgeOutlined } from "./examples/outlined.tsx";
 import { BadgeSentence } from "./examples/sentence.tsx";
 import { BadgeVariants } from "./examples/variants.tsx";
 import { BadgeWithIcon } from "./examples/with-icon.tsx";
@@ -34,6 +35,7 @@ const cases: Cases = [
   caseOf("success", <Badge variant="success">Đã lưu</Badge>),
   caseOf("warning", <Badge variant="warning">Sắp hết hạn</Badge>),
   caseOf("destructive", <Badge variant="destructive">Đã xóa</Badge>),
+  exampleOf("outlined", <BadgeOutlined />),
   exampleOf("with-icon", <BadgeWithIcon />),
   exampleOf("count", <BadgeCount />),
   caseOf(

@@ -8,12 +8,21 @@ import type { PreviewProps } from "@/playground/playground.tsx";
 import type { ReactNode } from "react";
 
 /** The props of a badge that its playground sets. */
-type Shown = Readonly<{ children: string; variant: BadgeVariant }>;
+type Shown = Readonly<{
+  children: string;
+  outlined: boolean;
+  variant: BadgeVariant;
+}>;
 
-const OPENS: Shown = { children: "Saved", variant: "success" };
+const OPENS: Shown = { children: "Saved", outlined: false, variant: "success" };
 
 function preview(props: PreviewProps<Shown>): ReactNode {
-  return <Badge variant={props.shown.variant}>{props.shown.children}</Badge>;
+  const { children, outlined, variant } = props.shown;
+  return (
+    <Badge outlined={outlined} variant={variant}>
+      {children}
+    </Badge>
+  );
 }
 
 /** The playground of Badge. */

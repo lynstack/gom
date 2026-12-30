@@ -107,6 +107,46 @@ The `variant` prop sets the meaning of the badge.
 | `warning`     | Something to notice that is not a failure                    |
 | `destructive` | Something that failed, or was deleted                        |
 
+### Outlined
+
+With `outlined` a badge shows its edge, in the color of its text. Use it
+for a status that must be seen at a glance among other text, or that
+sits on a fill of its own color, such as a warning in a warning banner.
+
+<Example name="badge/outlined">
+
+```tsx
+import { Badge } from "@lynstack/gom-react/badge";
+import type { ReactNode } from "react";
+
+/** Each variant with its edge shown, for a status among other text or on a fill of its own color. */
+function BadgeOutlined(): ReactNode {
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <Badge outlined variant="neutral">
+        Draft
+      </Badge>
+      <Badge outlined variant="primary">
+        View only
+      </Badge>
+      <Badge outlined variant="success">
+        Saved
+      </Badge>
+      <Badge outlined variant="warning">
+        Expires soon
+      </Badge>
+      <Badge outlined variant="destructive">
+        Deleted
+      </Badge>
+    </div>
+  );
+}
+
+export { BadgeOutlined };
+```
+
+</Example>
+
 ### Next to the item it labels
 
 A badge is a word or two next to the item it describes: a file name, a
@@ -252,6 +292,7 @@ export { BadgeAsListItem };
 | ----------- | ------------------------------------------------------------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `children`  | `ReactNode`                                                         | Required    | The label, with your own icon before it if you have one. A count alone tells a screen reader user nothing about what it counts: add visually hidden text inside the badge, or hide the badge where the control around it already announces the count. |
 | `variant`   | `"neutral" \| "primary" \| "success" \| "warning" \| "destructive"` | `"neutral"` | The meaning of the badge, shown by its color.                                                                                                                                                                                                         |
+| `outlined`  | `boolean`                                                           | `false`     | Shows the edge of the badge, in the color of its variant, for a status that must be seen among other text.                                                                                                                                            |
 | `className` | `string`                                                            | —           | Classes for layout only: a margin, or a position in a row or a grid.                                                                                                                                                                                  |
 
 </Props>
@@ -352,6 +393,10 @@ The default is `neutral`, so that a color is an explicit choice.
   and no visible border, so that `neutral` differs from them by shape
   and not by a shade. Their border is present and transparent, so that
   forced-colors mode renders every badge as a pill.
+- With `outlined` the border is visible: in the color of the label, or
+  in `input`, a control's border, on `neutral`. Each has at least 3:1
+  against the page. The fill and the label do not change, nor does the
+  size.
 - Color is not the only signal: a badge always has a label.
 
 ### Size
@@ -395,10 +440,10 @@ rendered in both themes and both color schemes. The examples of this
 page are in English, and every other case is in
 [Vietnamese](../foundations/language.md#vietnamese):
 
-- the examples of this page: `badge/variants`, `badge/beside-a-name`,
-  `badge/with-icon`, `badge/count`, with one, two and three characters,
-  `badge/as-list-item`, and `badge/sentence`, which shows what not to
-  do;
+- the examples of this page: `badge/variants`, `badge/outlined`,
+  `badge/beside-a-name`, `badge/with-icon`, `badge/count`, with one, two
+  and three characters, `badge/as-list-item`, and `badge/sentence`,
+  which shows what not to do;
 - one for each variant: `badge/neutral` to `badge/destructive`;
 - `badge/stacked-accents`, with the Vietnamese diacritics (stacked tone
   marks) Ấ, Ễ, ỗ and ự;

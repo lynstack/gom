@@ -22,6 +22,7 @@ import { Recipe } from "@lynstack/class-recipe";
 type BadgeVariant = "neutral" | "primary" | "success" | "warning" | "destructive";
 interface BadgeRecipeProps {
   readonly variant?: BadgeVariant | undefined;
+  readonly outlined?: boolean | undefined;
   readonly className?: string | undefined;
 }
 declare const badgeRecipe: Recipe<BadgeRecipeProps>;

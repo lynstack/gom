@@ -17,6 +17,13 @@ interface BadgeProps extends Omit<ComponentProps<"span">, "children"> {
    * @default "neutral"
    */
   readonly variant?: BadgeVariant | undefined;
+  /**
+   * Shows the edge of the badge, in the color of its variant, for a
+   * status that must be seen among other text.
+   *
+   * @default false
+   */
+  readonly outlined?: boolean | undefined;
   /** Classes for layout only: a margin, or a position in a row or a grid. */
   readonly className?: string | undefined;
 }
@@ -28,9 +35,9 @@ interface BadgeProps extends Omit<ComponentProps<"span">, "children"> {
  * badge, put `badgeRecipe` on it.
  */
 function Badge(props: BadgeProps): ReactNode {
-  const { children, className, variant, ...rest } = props;
+  const { children, className, outlined, variant, ...rest } = props;
   return (
-    <span {...rest} className={badgeRecipe({ className, variant })}>
+    <span {...rest} className={badgeRecipe({ className, outlined, variant })}>
       {children}
     </span>
   );
