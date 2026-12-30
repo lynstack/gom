@@ -1,6 +1,6 @@
 {
   "name": "@lynstack/gom-core",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "The framework-free core of Gốm, the design system of the lynstack apps: tokens, themes, recipes, and the DOM utilities the components share.",
   "keywords": [
     "ark-ui",

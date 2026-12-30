@@ -1,5 +1,14 @@
 # @lynstack/gom-core
 
+## 0.3.0
+
+### Minor Changes
+
+- 622394a: A new component, `QrCode`, for a link to open on another device: black on white in every theme, with the quiet zone that scanners need. Its two colors are tokens of the stylesheet, `qr` and `qr-foreground`, which a theme does not set.
+- 60b436b: A `SegmentedControl` in `variant="muted"` raises the selected segment with a faint edge and a small shadow, in place of an edge in the color of a text field's. In `size="sm"` its text is 12 px, as that of an `xs` button.
+
+  The selected segment of `muted` no longer has an edge of 3:1 against its track. Where a user must tell at a glance what is selected, say it in words beside the control.
+
 ## 0.2.0
 
 ### Minor Changes
