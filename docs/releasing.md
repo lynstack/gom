@@ -61,12 +61,36 @@ The workflow then runs every check again, packs the packages
 (`pnpm release:pack`, which fails unless each package is at the version
 of the tag and its changelog has an entry for it), publishes each
 package that is not on npm yet, the core first, and creates the GitHub
-release with the notes of the changelogs. Each step leaves out what is
-done already, so a run that failed halfway is run again.
+release with the notes of the changelogs. A stable version then takes its
+docs to the site. Each step leaves out what is done already, so a run
+that failed halfway is run again.
 
 The job that publishes holds no token: npm trusts the workflow itself
 ([trusted publishing](https://docs.npmjs.com/trusted-publishers)). It
 takes the packed files and runs no code of the repository.
+
+### The site
+
+The site serves the docs of the latest stable release. A push to `main`
+does not change it.
+
+To correct the docs, or the site itself, before the next release, commit
+the correction to `main`, then take it to the branch `docs`, whose push
+deploys it. The first correction after a release starts the branch again
+from the tag:
+
+```sh
+git fetch origin --tags
+git switch -C docs v<version>   # The latest release. For a later correction: git switch docs
+git cherry-pick <commit>        # One that main holds, or the next release drops it.
+git push --force-with-lease origin docs
+```
+
+Take only what is true of the released version. The workflow
+`.github/workflows/pages.yml` refuses a branch that does not hold the
+latest release, which would take the site back a version. It is run by
+hand on `docs`, or on the tag of the release, to deploy again, such as
+after a change to a variable of the build.
 
 ### A prerelease
 
@@ -83,5 +107,7 @@ the branch is merged into `main`.
   the day.
 - On GitHub, the repository has an environment named `npm`, which only
   tags `v*` may use.
+- The environment `github-pages` lets only the branch `docs` and tags
+  `v*` deploy.
 - npm signs where a package was built (its provenance) only for a public
   repository.

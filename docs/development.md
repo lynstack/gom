@@ -48,7 +48,7 @@ scripts/                 Node.js programs for maintainers, in TypeScript
 api/                     the public API of each package, one file each
 .changeset/              the changes that users notice, until a release
 vitest.config.ts         the tests of every package, in one process
-.github/                 CI, which runs pnpm check and the browser tests, and what builds the site for GitHub Pages
+.github/                 CI, which runs pnpm check and the browser tests, and what publishes a release and its docs
 ```
 
 A package has one entry for each subpath an app imports, and no root
@@ -377,10 +377,15 @@ is what a person reads, and what the browser tests drive.
   states: a color from the theme's file, a contrast by the core's own
   math and pairs, a state from the recipe's classes.
 - `pnpm site` serves it on a machine. For GitHub Pages,
-  `.github/workflows/pages.yml` builds it as files on each change to
-  `main`: `SITE_OUTPUT=export` writes them into `apps/site/out`, and
-  `NEXT_PUBLIC_BASE_PATH=/gom` names the folder that Pages serves them
-  from (`apps/site/next.config.ts`).
+  `.github/workflows/pages.yml` builds it as files: `SITE_OUTPUT=export`
+  writes them into `apps/site/out`, and `NEXT_PUBLIC_BASE_PATH=/gom`
+  names the folder that Pages serves them from
+  (`apps/site/next.config.ts`).
+- **The public site is of the latest release**, so that it never shows
+  what npm does not have. A release deploys it, and so does a correction
+  of the docs between two releases
+  ([The site](releasing.md#the-site)). What `main` holds is seen with
+  `pnpm site`.
 - **Who owns the site** is proven to a search engine by a `<meta>` on
   every page (`apps/site/src/site/verification.ts`), from a variable of
   the build: `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION` or
