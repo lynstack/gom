@@ -237,8 +237,8 @@ export { SegmentedControlWithIcons };
 ### On a gray track
 
 `variant="muted"` draws a gray track with no border, and the selected
-segment in the color of a card, with the label in the color of the page's
-text. Use it beside bordered fields and buttons, where one more border is
+segment raised from it, in the color of a card, with the label in the
+color of the page's text. Use it beside bordered fields and buttons, where one more border is
 too much, and keep one look for every segmented control of your app.
 
 <Example name="segmented-control/muted">
@@ -277,7 +277,8 @@ export { SegmentedControlMuted };
 
 ### In a toolbar
 
-`size="sm"` is as tall as the small buttons of a toolbar. With
+`size="sm"` is as tall as the small buttons of a toolbar, with text of
+12 px. With
 `labelHidden` the label is visually hidden and still names the control
 for screen readers: hide it only where the labels of the segments say
 what is being chosen.
@@ -409,7 +410,7 @@ export { SegmentedControlFullWidth };
 | `value`         | `Value`                           | Required    | The `value` of the selected segment. The control is controlled: it shows this value.                                                                                                                                               |
 | `onValueChange` | `(value: Value) => void`          | Required    | Called with the `value` of the segment the user selects, by a click or with the arrow keys, so that your app updates `value`.                                                                                                      |
 | `options`       | `readonly SegmentOption<Value>[]` | Required    | The segments, in the order they are shown.                                                                                                                                                                                         |
-| `size`          | `"sm" \| "md"`                    | `"md"`      | The height of the control: 32 or 40 px. On touch screens (`pointer: coarse`) each segment is at least 44 px tall in either size.                                                                                                   |
+| `size`          | `"sm" \| "md"`                    | `"md"`      | The height of the control: 32 px, with text of 12 px, or 40 px, with text of 14 px. On touch screens (`pointer: coarse`) each segment is at least 44 px tall in either size.                                                       |
 | `variant`       | `"outline" \| "muted"`            | `"outline"` | The look of the control: `outline`, a track with a border and a selected segment in a tint of `primary`, or `muted`, a gray track and a selected segment in the color of a card, for a control beside bordered fields and buttons. |
 | `name`          | `string`                          | —           | The name the selected value is submitted under in a form. Without one, the control uses a generated name, which a natively submitted form would submit too: pass a name in a form.                                                 |
 | `disabled`      | `boolean`                         | `false`     | Disables the whole control, for a choice that is not available yet. No segment can be clicked or focused.                                                                                                                          |
@@ -480,7 +481,9 @@ Accessibility (a11y) of the segmented control:
   the [focus ring](../foundations/states.md#focus) shows around the
   whole track on keyboard focus (`:focus-visible`).
 - **Not color alone.** The selected segment differs by its fill, which
-  is a shape and not a hue alone, and by the color of its label.
+  is a shape and not a hue alone, and by the color of its label. Neither
+  has 3:1 against what it stands beside: see
+  [Limitations](#limitations).
 - **Target size.** On touch screens (`pointer: coarse`) each segment is
   at least 44 px tall and 44 px wide, in either size.
 - **Forced colors and reduced motion.** In forced-colors mode the
@@ -514,6 +517,11 @@ every component, and what is not.
   control. For a choice that can be invalid, use
   [RadioGroup](radio-group.md).
 - There is no vertical orientation and no 48 px size.
+- The selected segment has no edge of 3:1 against its track, in either
+  look. In `muted` its fill has about 1.1:1 against the track, and its
+  label 1.8:1 to 3:1 against the color of the others, by theme and
+  scheme. Where a user must tell at a glance what is selected, say it in
+  words beside the control, or use a [RadioGroup](radio-group.md).
 - The segments are the `options` array. You cannot pass elements as
   children.
 
@@ -572,15 +580,15 @@ Each part has the name that Ark UI gives it.
 
 ### Size
 
-| Measure                           | `md`                                 | `sm`                                 |
-| --------------------------------- | ------------------------------------ | ------------------------------------ |
-| Track                             | 40 px tall, with a corner of 10 px   | 32 px tall, with a corner of 8 px    |
-| Border, and padding inside it     | 1 px, 3 px                           | 1 px, 1 px                           |
-| Segment                           | 32 px tall, with a corner of 6 px    | 28 px tall, with a corner of 6 px    |
-| Padding of a segment              | 12 px at each side                   | 10 px at each side                   |
-| Gap between an icon and the label | 8 px                                 | 6 px                                 |
-| Gap between two segments          | 2 px                                 | 2 px                                 |
-| Text                              | 14 px on a 20 px line, at weight 500 | 14 px on a 20 px line, at weight 500 |
+| Measure                           | `md`                                 | `sm`                                  |
+| --------------------------------- | ------------------------------------ | ------------------------------------- |
+| Track                             | 40 px tall, with a corner of 10 px   | 32 px tall, with a corner of 8 px     |
+| Border, and padding inside it     | 1 px, 3 px                           | 1 px, 1 px                            |
+| Segment                           | 32 px tall, with a corner of 6 px    | 28 px tall, with a corner of 6 px     |
+| Padding of a segment              | 12 px at each side                   | 10 px at each side                    |
+| Gap between an icon and the label | 8 px                                 | 6 px                                  |
+| Gap between two segments          | 2 px                                 | 2 px                                  |
+| Text                              | 14 px on a 20 px line, at weight 500 | 12 px on an 18 px line, at weight 500 |
 
 - The corner of a segment is the track's less the gap between them
   ([Shape](../foundations/size-and-shape.md#shape)): 10 px less 4 px,
@@ -608,16 +616,17 @@ Each part has the name that Ark UI gives it.
 
 ### Colors
 
-| Part                    | `outline`, the default                        | `muted`                                                       |
-| ----------------------- | --------------------------------------------- | ------------------------------------------------------------- |
-| Track                   | `card`, with a border in `input`              | `muted`, with a transparent border                            |
-| Segment                 | No fill, with `muted-foreground`              | The same                                                      |
-| Segment under a pointer | `foreground`                                  | The same                                                      |
-| Selected segment        | `primary` at 10%, with its label in `primary` | `card`, with its label in `foreground` and an edge in `input` |
+| Part                    | `outline`, the default                        | `muted`                                                                 |
+| ----------------------- | --------------------------------------------- | ----------------------------------------------------------------------- |
+| Track                   | `card`, with a border in `input`              | `muted`, with a transparent border                                      |
+| Segment                 | No fill, with `muted-foreground`              | The same                                                                |
+| Segment under a pointer | `foreground`                                  | The same                                                                |
+| Selected segment        | `primary` at 10%, with its label in `primary` | `card`, with its label in `foreground` an edge in `border` and a shadow |
 
 In `muted` the fill of the selected segment is close to the track's, and
-in dark it is the darker of the two. So its edge tells it apart: `input`
-has at least 3:1 against `muted` in each theme.
+in dark it is the darker of the two. A faint edge and a small shadow
+raise it. An edge in `input` would have 3:1 against the track, and makes
+the segment look like a text field.
 
 Each pair is one that the themes are already measured at: `primary` on
 its own 10% tint is the pair of a [Badge](badge.md).

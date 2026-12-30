@@ -78,7 +78,7 @@ const TRANSPARENT = "rgba(0, 0, 0, 0)";
 
 for (const [theme, scheme] of PAGES) {
   test.describe(`${theme} ${scheme}`, () => {
-    test("muted, the track is in muted with no edge that is seen, and the segment that holds is in card, edged in input, with its word in foreground", async ({
+    test("muted, the track is in muted with no edge that is seen, and the segment that holds is in card, raised by an edge in border and a shadow, with its word in foreground", async ({
       page,
     }: Fixtures) => {
       await open(page, addressOf(theme, scheme, "segmented-control/muted"));
@@ -104,8 +104,10 @@ for (const [theme, scheme] of PAGES) {
       await expect(held.item).toHaveCSS("outline-width", "1px");
       await expect(held.item).toHaveCSS(
         "outline-color",
-        await colorOf(page, "input"),
+        await colorOf(page, "border"),
       );
+      await expect(held.item).not.toHaveCSS("box-shadow", "none");
+      await expect(other.item).toHaveCSS("box-shadow", "none");
       await expect(other.item).toHaveCSS("background-color", TRANSPARENT);
     });
 
@@ -333,7 +335,7 @@ test.describe("its measures", () => {
     expect(next.top).toBe(one.top);
   });
 
-  test("at sm the track is 32 px tall with a corner of 8 px, and a segment 28 px with a corner of 6 px and 10 px at each side", async ({
+  test("at sm the track is 32 px tall with a corner of 8 px, and a segment 28 px with a corner of 6 px, 10 px at each side and its word at 12 px on an 18 px line", async ({
     page,
   }: Fixtures) => {
     await open(page, addressOf("jade", "light", "segmented-control/small"));
@@ -346,6 +348,8 @@ test.describe("its measures", () => {
     await expect(first).toHaveCSS("height", "28px");
     await expect(first).toHaveCSS("border-top-left-radius", "6px");
     await expect(first).toHaveCSS("padding-left", "10px");
+    await expect(first).toHaveCSS("font-size", "12px");
+    await expect(first).toHaveCSS("line-height", "18px");
   });
 
   test("a word is 14 px on a 20 px line at weight 500, at the middle of its segment, and the label 6 px above the track at weight 500", async ({

@@ -91,7 +91,11 @@ describe("the recipe of a segmented control", () => {
 
   it.each<[SegmentedControlSize, readonly string[], readonly string[]]>([
     ["md", ["rounded-lg", "p-0.75"], ["min-h-8", "gap-2", "px-3", "py-1.5"]],
-    ["sm", ["rounded-md", "p-px"], ["min-h-7", "gap-1.5", "px-2.5", "py-1"]],
+    [
+      "sm",
+      ["rounded-md", "p-px"],
+      ["min-h-7", "gap-1.5", "px-2.5", "py-1", "text-xs/4.5"],
+    ],
   ])(
     "at %s, gives the track %j and each segment %j, with the corner of what sits in a control",
     (
@@ -151,7 +155,7 @@ describe("the recipe of a segmented control", () => {
     );
   });
 
-  it("muted, draws the track in muted with an edge that only forced colors draws, and the segment that holds in card with an edge that is seen", () => {
+  it("muted, draws the track in muted with an edge that only forced colors draws, and the segment that holds in card, raised by a faint edge and a shadow", () => {
     const outline = segmentedControlRecipe({ variant: "outline" });
     const muted = segmentedControlRecipe({ variant: "muted" });
 
@@ -163,7 +167,8 @@ describe("the recipe of a segmented control", () => {
     expect(only(muted.item, outline.item)).toStrictEqual([
       "has-checked:bg-card",
       "has-checked:text-foreground",
-      "has-checked:outline-input",
+      "has-checked:shadow-sm",
+      "has-checked:outline-border",
     ]);
     expect({
       ...muted,

@@ -129,9 +129,6 @@ const PAIRINGS: readonly Pairing[] = [
     least: EDGE,
     on: plain(SURFACES),
   })),
-  // The edge of the segment that holds, between its own fill, `card`, and
-  // a track in muted.
-  { drawn: "input", least: EDGE, on: plain(["muted"]) },
   // The ring where a recipe draws it on a fill: around the button that
   // closes a banner, and inside the item of a menu that the keys are on.
   {
