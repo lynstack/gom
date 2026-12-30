@@ -18,7 +18,7 @@ interface Module {
 
 /** The directive as the first statement of a module, after any comments. */
 const DIRECTIVE =
-  /^(?:\s|\/\*[\s\S]*?\*\/|\/\/[^\n]*\n)*(?<quote>["'])use client\k<quote>/u;
+  /^(?:\s|\/\*(?:[^*]|\*(?!\/))*\*\/|\/\/[^\n]*\n)*(?<quote>["'])use client\k<quote>/u;
 
 /** Whether the module `text` starts with `"use client"`. */
 function startsWithDirective(text: string): boolean {

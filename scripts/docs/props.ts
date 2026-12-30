@@ -117,7 +117,7 @@ function extendedBy(source: string, name: string): readonly string[] {
 function unionsIn(source: string): ReadonlyMap<string, string> {
   const unions = new Map<string, string>();
   for (const declared of source.matchAll(
-    /\btype (?<name>\w+) =(?<value>(?:\s*\|?\s*"[^"]*")+);/gu,
+    /\btype (?<name>\w+) =(?<value>(?:\s*(?:\|\s*)?"[^"]*")+);/gu,
   )) {
     const { name = "", value = "" } = declared.groups ?? {};
     unions.set(name, oneLine(value).replace(/^\| /u, ""));

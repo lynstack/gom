@@ -221,3 +221,12 @@ test("a generic interface extends the types it names after those it takes, and n
   ]);
   assert.deepEqual(extendedBy(GENERIC, "Alone"), []);
 });
+
+test("a union of words is read on one line, and words that end in no semicolon are read in one pass", () => {
+  assert.equal(
+    unionsIn('type Size =\n  | "sm"\n  | "md";').get("Size"),
+    '"sm" | "md"',
+  );
+  // Enough that a pattern which tries each way to split them never ends.
+  assert.equal(unionsIn(`type Size =${' ""'.repeat(40)}`).size, 0);
+});

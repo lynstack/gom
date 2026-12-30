@@ -7,6 +7,9 @@ import {
   startsWithDirective,
 } from "./directives.ts";
 
+/** Enough repeats that a pattern which tries each way to split them never ends. */
+const MANY = 40;
+
 const SOURCE = '"use client";\n\nimport { useState } from "react";\n';
 
 test("a module starts with the directive after comments, in either quote", () => {
@@ -25,6 +28,11 @@ test("a directive after a statement, or in a comment, is not one", () => {
   );
   assert.equal(startsWithDirective('// "use client";\nexport {};\n'), false);
   assert.equal(startsWithDirective('const text = "use client";\n'), false);
+});
+
+test("a module of many comments and no directive is read in one pass", () => {
+  assert.equal(startsWithDirective("/***/".repeat(MANY)), false);
+  assert.equal(startsWithDirective(`/*${"*//*".repeat(MANY)}`), false);
 });
 
 test("a built file that kept the directive of its source passes", () => {
