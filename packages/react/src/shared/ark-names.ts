@@ -1,3 +1,4 @@
+import { AVATAR_NAMES, QR_CODE_NAMES } from "./display-ark-names.ts";
 import {
   BANNER_NAMES,
   PROGRESS_BAR_NAMES,
@@ -16,7 +17,6 @@ import {
   SWITCH_NAMES,
 } from "./control-ark-names.ts";
 import type { Names } from "./control-ark-names.ts";
-import { avatarAnatomy } from "@ark-ui/react/avatar";
 import { dialogAnatomy } from "@ark-ui/react/dialog";
 import { drawerAnatomy } from "@ark-ui/react/drawer";
 import { menuAnatomy } from "@ark-ui/react/menu";
@@ -46,12 +46,12 @@ const TOOLBAR_NAMES: Names = {
  * The names that the parts of each recipe may have, by the name of the
  * recipe. The parts' test reads it: a part has the name Ark UI gives it,
  * and a name of our own only where Ark UI has none. Those of the
- * controls that come with their words, and those of what tells the user
- * something, are each in a module of their own.
+ * controls that come with their words, those of what tells the user
+ * something, and those of what only shows, are each in a module of their
+ * own.
  */
 const ARK_NAMES: Readonly<Record<string, Names>> = {
-  // Ark UI has no name for where the app's own sign stands.
-  avatarRecipe: { ark: avatarAnatomy.keys(), own: ["mark"] },
+  avatarRecipe: AVATAR_NAMES,
   bannerRecipe: BANNER_NAMES,
   checkboxGroupRecipe: CHECKBOX_GROUP_NAMES,
   checkboxRecipe: CHECKBOX_NAMES,
@@ -60,6 +60,7 @@ const ARK_NAMES: Readonly<Record<string, Names>> = {
   passwordFieldRecipe: PASSWORD_FIELD_NAMES,
   popoverRecipe: { ark: popoverAnatomy.keys(), own: OF_A_BOX },
   progressBarRecipe: PROGRESS_BAR_NAMES,
+  qrCodeRecipe: QR_CODE_NAMES,
   radioGroupRecipe: RADIO_GROUP_NAMES,
   segmentedControlRecipe: SEGMENTED_CONTROL_NAMES,
   selectRecipe: SELECT_NAMES,

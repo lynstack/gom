@@ -290,6 +290,10 @@
       "types": "./dist/progress-bar/progress-bar.d.ts",
       "default": "./dist/progress-bar/progress-bar.js"
     },
+    "./qr-code": {
+      "types": "./dist/qr-code/qr-code.entry.d.ts",
+      "default": "./dist/qr-code/qr-code.entry.js"
+    },
     "./radio-group": {
       "types": "./dist/radio-group/radio-group.entry.d.ts",
       "default": "./dist/radio-group/radio-group.entry.js"

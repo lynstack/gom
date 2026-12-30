@@ -1566,6 +1566,30 @@ export { ProgressBar, type ProgressBarProps, type ProgressBarVariant, progressBa
 type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
 export type { DataAttributes };
 
+// @lynstack/gom-react/qr-code
+import { QrCode, QrCodeProps } from "./qr-code.js";
+import { QrCodeSize, qrCodeRecipe } from "@lynstack/gom-core/qr-code";
+export { QrCode, type QrCodeProps, type QrCodeSize, qrCodeRecipe };
+
+// ./qr-code
+import { QrCodeSize } from "@lynstack/gom-core/qr-code";
+import { ReactNode, Ref } from "react";
+import { DataAttributes } from "../shared/data-attributes.js";
+interface QrCodeProps extends DataAttributes {
+  readonly value: string;
+  readonly label: string;
+  readonly size?: QrCodeSize | undefined;
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLDivElement> | undefined;
+}
+declare function QrCode(props: QrCodeProps): ReactNode;
+export { QrCode, type QrCodeProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
 // @lynstack/gom-react/radio-group
 import { RadioGroup, RadioGroupProps } from "./radio-group.js";
 import { RadioOption } from "./radio-option.js";

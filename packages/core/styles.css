@@ -66,6 +66,13 @@
 }
 
 @theme {
+  /*
+   * The colors of a QR code, the same in every theme and scheme: many
+   * scanners read only dark on light. A theme sets neither.
+   */
+  --color-qr: oklch(1 0 0);
+  --color-qr-foreground: oklch(0 0 0);
+
   /* The host loads the typeface. One that sets its own names it here. */
   --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
 

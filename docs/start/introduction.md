@@ -102,6 +102,7 @@ components and re-exports the stylesheet, the themes and the recipes of
 | [Badge](../components/badge.md)                        | A short status, kind or count                                          |
 | [Card](../components/card.md)                          | A surface that sets one thing apart                                    |
 | [Kbd](../components/kbd.md)                            | A key of the keyboard, and `KbdGroup` for the keys of a shortcut       |
+| [QrCode](../components/qr-code.md)                     | A link to open on another device                                       |
 | [Tabs](../components/tabs.md)                          | Several views in one place, one shown at a time                        |
 
 Each component has one page, with two views:

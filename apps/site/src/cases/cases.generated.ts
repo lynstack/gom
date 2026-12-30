@@ -67,6 +67,10 @@ const DRAWERS: Readonly<Record<string, Drawer>> = {
       await import("@cases/progress-bar/progress-bar.cases.tsx");
     return drawerOf(cases);
   }),
+  "qr-code": dynamic(async () => {
+    const { cases } = await import("@cases/qr-code/qr-code.cases.tsx");
+    return drawerOf(cases);
+  }),
   "radio-group": dynamic(async () => {
     const { cases } = await import("@cases/radio-group/radio-group.cases.tsx");
     return drawerOf(cases);

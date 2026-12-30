@@ -186,6 +186,18 @@ type ProgressBarRecipe = SlotRecipe<ProgressBarPart, ProgressBarRecipeProps>;
 declare const progressBarRecipe: ProgressBarRecipe;
 export { type ProgressBarPart, type ProgressBarRecipeProps, type ProgressBarVariant, progressBarRecipe };
 
+// @lynstack/gom-core/qr-code
+import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
+type QrCodePart = "root" | "frame" | "pattern";
+type QrCodeSize = "sm" | "md";
+interface QrCodeRecipeProps {
+  readonly size?: QrCodeSize | undefined;
+  readonly classNames?: SlotClasses<QrCodePart> | undefined;
+}
+type QrCodeRecipe = SlotRecipe<QrCodePart, QrCodeRecipeProps>;
+declare const qrCodeRecipe: QrCodeRecipe;
+export { type QrCodePart, type QrCodeRecipeProps, type QrCodeSize, qrCodeRecipe };
+
 // @lynstack/gom-core/radio-group
 import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
 type RadioGroupPart = "root" | "text" | "label" | "helperText" | "list" | "item" | "itemHiddenInput" | "itemControl" | "indicator" | "itemContent" | "itemText" | "itemDescription" | "errorText";

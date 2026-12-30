@@ -18,25 +18,26 @@ of them.
 
 <ColorTokens />
 
-| Token                               | For                                                                     |
-| ----------------------------------- | ----------------------------------------------------------------------- |
-| `background`, `foreground`          | The page, and text on it                                                |
-| `card`, `card-foreground`           | A raised surface                                                        |
-| `popover`, `popover-foreground`     | The surface of an overlay                                               |
-| `primary`, `primary-foreground`     | The main action; also text and icons in the brand color                 |
-| `secondary`, `secondary-foreground` | The quiet button beside a primary one                                   |
-| `muted`, `muted-foreground`         | A quiet fill (a track, a code block), and secondary text                |
-| `accent`, `accent-foreground`       | A hovered or selected item                                              |
-| `destructive`                       | A destructive action, and an error                                      |
-| `border`                            | A line that separates and marks no control                              |
-| `input`                             | The border of a control                                                 |
-| `ring`                              | The focus ring                                                          |
-| `destructive-foreground`            | Added: the foreground on `destructive`, which shadcn/ui no longer names |
-| `success`, `success-foreground`     | Added: a success                                                        |
-| `warning`, `warning-foreground`     | Added: something to notice that is not an error                         |
-| `highlight`, `highlight-foreground` | Added: what is happening now (the sentence being read, a search match)  |
-| `scrim`                             | Added: the backdrop that dims the page behind a modal                   |
-| `identity-1` to `identity-5`        | Added: telling users apart, as shadcn/ui has `chart-1` to `chart-5`     |
+| Token                               | For                                                                               |
+| ----------------------------------- | --------------------------------------------------------------------------------- |
+| `background`, `foreground`          | The page, and text on it                                                          |
+| `card`, `card-foreground`           | A raised surface                                                                  |
+| `popover`, `popover-foreground`     | The surface of an overlay                                                         |
+| `primary`, `primary-foreground`     | The main action; also text and icons in the brand color                           |
+| `secondary`, `secondary-foreground` | The quiet button beside a primary one                                             |
+| `muted`, `muted-foreground`         | A quiet fill (a track, a code block), and secondary text                          |
+| `accent`, `accent-foreground`       | A hovered or selected item                                                        |
+| `destructive`                       | A destructive action, and an error                                                |
+| `border`                            | A line that separates and marks no control                                        |
+| `input`                             | The border of a control                                                           |
+| `ring`                              | The focus ring                                                                    |
+| `destructive-foreground`            | Added: the foreground on `destructive`, which shadcn/ui no longer names           |
+| `success`, `success-foreground`     | Added: a success                                                                  |
+| `warning`, `warning-foreground`     | Added: something to notice that is not an error                                   |
+| `highlight`, `highlight-foreground` | Added: what is happening now (the sentence being read, a search match)            |
+| `scrim`                             | Added: the backdrop that dims the page behind a modal                             |
+| `identity-1` to `identity-5`        | Added: telling users apart, as shadcn/ui has `chart-1` to `chart-5`               |
+| `qr`, `qr-foreground`               | Added: a [QR code](../components/qr-code.md), white and black. No theme sets them |
 
 - **Structure.** A token is a CSS variable on `:root` for light and on
   `.dark` for dark, in OKLCH, and `@theme inline` maps it to a Tailwind
@@ -48,6 +49,9 @@ of them.
   what is rendered on it, `x` and `x-foreground`. A new color is a new
   pair, named for what it is for, with a value in both color schemes of
   every theme.
+- **`qr` and `qr-foreground` are fixed.** They are the one pair that the
+  library's stylesheet sets itself, the same in both color schemes:
+  many scanners read only a dark code on a light ground.
 - **A tint is an opacity of a token**, never a token of its own:
   `bg-primary/10` under a selected item in the brand color, such as a
   card of a radio group or a segment, `bg-destructive/10` under an
