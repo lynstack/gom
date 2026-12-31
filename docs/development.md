@@ -476,17 +476,17 @@ holds.
 
 What a component named `<name>` adds:
 
-| File                                               | Holds                                                              |
-| -------------------------------------------------- | ------------------------------------------------------------------ |
-| `docs/components/<name>.md`                        | Its page                                                           |
-| `packages/core/src/<name>/<name>.ts`               | Its recipe, which the core exports as `@lynstack/gom-core/<name>`  |
-| `packages/core/src/<name>/<name>.test.ts`          | The test of its recipe                                             |
-| `packages/react/src/<name>/<name>.tsx`             | The component, with a module beside it for each part it is made of |
-| `packages/react/src/<name>/<name>.entry.ts`        | What an app imports, when the component starts with `"use client"` |
-| `packages/react/src/<name>/<name>.cases.tsx`       | Its cases                                                          |
-| `packages/react/src/<name>/examples/<example>.tsx` | An example, a file for each                                        |
-| `packages/react/src/<name>/<name>.test.tsx`        | Its test on the DOM                                                |
-| `apps/site/browser/<name>.test.ts`                 | Its contract test, in a browser                                    |
+| File                                               | Holds                                                                          |
+| -------------------------------------------------- | ------------------------------------------------------------------------------ |
+| `docs/components/<name>.md`                        | Its page                                                                       |
+| `packages/core/src/<name>/<name>.ts`               | Its recipe, which the core exports as `@lynstack/gom-core/<name>`              |
+| `packages/core/src/<name>/<name>.test.ts`          | The test of its recipe                                                         |
+| `packages/react/src/<name>/<name>.tsx`             | The component, with a module beside it for each part it is made of             |
+| `packages/react/src/<name>/<name>.entry.ts`        | What an app imports, unless the component is one module with no `"use client"` |
+| `packages/react/src/<name>/<name>.cases.tsx`       | Its cases                                                                      |
+| `packages/react/src/<name>/examples/<example>.tsx` | An example, a file for each                                                    |
+| `packages/react/src/<name>/<name>.test.tsx`        | Its test on the DOM                                                            |
+| `apps/site/browser/<name>.test.ts`                 | Its contract test, in a browser                                                |
 
 What it edits by hand:
 

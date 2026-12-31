@@ -74,7 +74,7 @@ must pass.
 | `packages/core`  | `@lynstack/gom-core`  | The tokens' stylesheet, the themes, the recipes and the DOM utilities.                                                                   |
 | `packages/react` | `@lynstack/gom-react` | The components for React. It exports the core's recipes and stylesheet again, so an app installs and imports one package.                |
 | `packages/solid` | `@lynstack/gom-solid` | Later: the same components for Solid.                                                                                                    |
-| `apps/site`      | private               | The docs, and every component in every case, theme and scheme: what a person reads, and what the visual and accessibility tests look at. |
+| `apps/site`      | private               | The docs, and every component in every case, theme and scheme: what a person reads, and what the accessibility and contract tests drive. |
 
 A package has one subpath per component (`@lynstack/gom-react/button`) and
 no root export. A product's own pieces stay in the product: a player

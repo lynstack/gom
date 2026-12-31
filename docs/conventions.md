@@ -100,10 +100,14 @@ the change.
   exports names, never a default.
 - A component file that holds state, an event handler or a part of Ark UI
   starts with `"use client"`. A recipe never does: a server can render
-  with it. So such a component is handed on with its recipe by a module
-  of its own, `<name>.entry.ts`, which has no directive: a framework puts
-  every export of a module that has one out of a server's reach.
-  `pnpm directives` keeps both.
+  with it. `pnpm directives` keeps both.
+- What an app imports by a path of the binding is `<name>.entry.ts`,
+  which hands on the component with its parts and its recipe, or a
+  utility of the core, such as `announce`. It has no directive: a
+  framework puts every export of a module that has one out of a server's
+  reach. A component that is one module with no directive, such as
+  `badge`, has no entry: that module exports the recipe itself. Nor has
+  an icon.
 - The scripts in `scripts` are Node.js programs written in TypeScript
   that Node.js runs directly. Each has a folder with a `main.ts`; what
   several share is in `scripts/shared`; a test sits beside its module as

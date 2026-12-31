@@ -15,10 +15,11 @@ applies too.
 - A class that a component would write itself belongs in the core's
   recipe, where the conflict test reads it.
 - A file that holds state, an event handler or a part of Ark UI starts
-  with `"use client"`. Its entry is then `<name>.entry.ts`, with no
-  directive, which hands on the component and its recipe. After a build,
-  `pnpm directives` fails for a directive that the build lost, and for a
-  recipe that an entry with the directive hands on.
+  with `"use client"`. What an app imports is `<name>.entry.ts`, with no
+  directive, unless the component is one module that has none either
+  ([Files and packages](../../docs/conventions.md#files-and-packages)).
+  After a build, `pnpm directives` fails for a directive that the build
+  lost, and for a recipe that an entry with the directive hands on.
 - One entry for each component, and no root entry: a line in `exports`
   of `package.json`, which the build reads its entries from, and a diff
   of `api/gom-react.d.ts` to read. It is asked first, as every export
