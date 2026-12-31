@@ -1,9 +1,9 @@
 /**
- * The search of the site: a dialog that a button and a shortcut open,
- * whose field is a combobox over the pages and their headings
- * (https://www.w3.org/WAI/ARIA/apg/patterns/combobox/).
+ * The search of the site: the library's command palette over the pages and
+ * their headings, which a button and a shortcut open. What every palette
+ * does is in `command-palette.test.ts`.
  */
-import type { Locator, Page } from "@playwright/test";
+import type { Locator, Page, Route } from "@playwright/test";
 import { open, standsStill, test, violationsOf } from "./site.ts";
 import { docOf } from "./pages.ts";
 import { expect } from "@playwright/test";
@@ -24,12 +24,12 @@ interface Search {
 
 /** The parts of the search on the page. */
 function searchOf(page: Page): Search {
-  const dialog = page.getByRole("dialog", { name: "Search" });
+  const dialog = page.getByRole("dialog", { name: "Search the docs" });
   return {
     dialog,
     field: dialog.getByRole("combobox", { name: "Search the docs" }),
     options: dialog
-      .getByRole("listbox", { name: "Results" })
+      .getByRole("listbox", { name: "Search the docs" })
       .getByRole("option"),
   };
 }
@@ -63,9 +63,16 @@ test.describe("the search", () => {
     await expect(search.field).toHaveAttribute("aria-expanded", "true");
     await expect(search.field).toHaveAttribute("aria-autocomplete", "list");
     await expect(search.options.first()).toHaveText(/^Introduction/u);
-    await expect(search.dialog.getByRole("status")).toHaveText(
-      /^\d\d results$/u,
-    );
+    await expect(search.dialog.getByText(/^\d\d results$/u)).toBeVisible();
+    await expect(
+      search.dialog.getByRole("group", { name: "Actions" }).getByRole("option"),
+    ).toHaveText([
+      "Button",
+      "IconButton",
+      "SplitButton",
+      "ToggleButton",
+      "Toolbar",
+    ]);
     expect(await search.field.getAttribute("aria-controls")).toBe(
       await search.dialog.getByRole("listbox").getAttribute("id"),
     );
@@ -195,7 +202,7 @@ test.describe("the search", () => {
     await expect(search.dialog).toContainText(
       "No page or heading holds “zzzz”.",
     );
-    await expect(search.dialog.getByRole("status")).toHaveText("0 results");
+    await expect(search.dialog.getByText("0 results")).toBeVisible();
     await expect(search.field).toHaveAttribute("aria-expanded", "false");
     await expect(search.field).not.toHaveAttribute("aria-activedescendant");
     expect(await violationsOf(page)).toStrictEqual([]);
@@ -267,5 +274,32 @@ test.describe("the search", () => {
 
     expect(option?.height).toBeGreaterThanOrEqual(44);
     expect(await violationsOf(page)).toStrictEqual([]);
+  });
+});
+
+test.describe("the search without its index", () => {
+  // The browser itself logs that the index did not arrive.
+  test.use({ expected: ["Failed to load resource"] });
+
+  test("says that its index did not load, and asks for it again the next time it is opened", async ({
+    page,
+  }: Fixtures) => {
+    await open(page, docOf("jade", "start/introduction"));
+    await page.route("**/search.json", async (route: Pick<Route, "abort">) => {
+      await route.abort();
+    });
+    await page.keyboard.press("ControlOrMeta+k");
+    const search = searchOf(page);
+
+    await expect(search.dialog).toContainText("The search did not load.");
+
+    await page.unroute("**/search.json");
+    await page.keyboard.press("Escape");
+
+    await expect(search.dialog).toHaveCount(0);
+
+    await openByKey(page);
+
+    await expect(search.options.first()).toHaveText(/^Introduction/u);
   });
 });

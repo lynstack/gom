@@ -1,13 +1,12 @@
 "use client";
 
-import { Dialog, DialogBody } from "@lynstack/gom-react/dialog";
-import { FIELD, SearchBox } from "@/search/search-box.tsx";
 import { SHORTCUT, isShortcut } from "@/search/shortcut.ts";
 import { useEffect, useState } from "react";
 import { Button } from "@lynstack/gom-react/button";
 import { IconButton } from "@lynstack/gom-react/icon-button";
 import { Kbd } from "@lynstack/gom-react/kbd";
 import type { ReactNode } from "react";
+import { SearchPalette } from "@/search/search-palette.tsx";
 import { searchIcon } from "@/chrome/icons.tsx";
 
 /** The keys of the shortcut, as each kind of machine names it: the document says which kind it is on. */
@@ -64,24 +63,14 @@ function openers(open: () => void): ReactNode {
 
 /**
  * The search of the site, in its header: a button, and the shortcut
- * Command or Control with K, open a dialog that holds a field and what
- * it finds among the pages and their headings. The dialog gives the
- * field the focus, and gives the focus back to what had it when it
- * closes.
+ * Command or Control with K, open the palette of the pages and their
+ * headings.
  */
 function Search(props: {
   /** Where the site serves the index of the search. */
   readonly index: string;
 }): ReactNode {
   const [open, setOpen] = useState(false);
-  const box = (
-    <SearchBox
-      index={props.index}
-      onGo={() => {
-        setOpen(false);
-      }}
-    />
-  );
 
   useEffect(() => {
     function heard(event: KeyboardEvent): void {
@@ -101,15 +90,7 @@ function Search(props: {
       {openers(() => {
         setOpen(true);
       })}
-      <Dialog
-        closeLabel="Close"
-        initialFocus={() => document.querySelector<HTMLElement>(`[${FIELD}]`)}
-        onOpenChange={setOpen}
-        open={open}
-        title="Search"
-      >
-        <DialogBody>{box}</DialogBody>
-      </Dialog>
+      <SearchPalette index={props.index} onOpenChange={setOpen} open={open} />
     </>
   );
 }

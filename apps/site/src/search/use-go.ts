@@ -15,9 +15,9 @@ interface Go {
 
 /**
  * How the search leads to a result, in the theme of the page a person
- * is on. `done` is called once it has, for the search to close.
+ * is on.
  */
-function useGo(done: () => void): Go {
+function useGo(): Go {
   const theme = useTheme();
   const page = usePathname();
   const router = useRouter();
@@ -32,7 +32,6 @@ function useGo(done: () => void): Go {
       } else {
         router.push(address);
       }
-      done();
     },
     hrefOf: (result: SearchResult): string =>
       addressOf(`/${theme}${result.address}`),
