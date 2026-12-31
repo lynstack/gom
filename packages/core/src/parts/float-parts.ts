@@ -46,18 +46,26 @@ const ARROW = "[--arrow-size:--spacing(2)]";
 const ARROW_TIP = "border [clip-path:polygon(0_0,100%_0,0_100%)]";
 
 /**
+ * How an item of a list shows its state, whatever its measures. Ark UI
+ * marks the one that has the focus with `data-highlighted`: the focus
+ * ring shows inside its edge, unless the pointer is over it, since the
+ * ring is for the keys, and unless it holds a list of its own open
+ * (`data-state="open"`), where the focus then is. There its outline is
+ * transparent, so that forced colors, which drops a fill, still draws the
+ * item. One that is disabled (`data-disabled`) is half as opaque.
+ */
+const ITEM_STATES =
+  "flex cursor-pointer items-center data-disabled:cursor-default data-disabled:opacity-50 data-highlighted:outline-2 data-highlighted:-outline-offset-2 data-highlighted:not-hover:not-data-[state=open]:outline-ring data-highlighted:hover:outline-transparent data-highlighted:data-[state=open]:outline-transparent";
+
+/**
  * An item of a list that floats: 32 px tall at least, and 44 px on a
  * coarse pointer, with a corner of 8 px, the list's less the room
- * between them. Ark UI marks the one that has the focus with
- * `data-highlighted`: the focus ring shows inside its edge, unless the
- * pointer is over it, since the ring is for the keys, and unless it
- * holds a list of its own open (`data-state="open"`), where the focus
- * then is. There its outline is transparent, so that forced colors,
- * which drops a fill, still draws the item. One that is disabled
- * (`data-disabled`) is half as opaque.
+ * between them.
  */
-const ITEM =
-  "flex min-h-8 cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 data-disabled:cursor-default data-disabled:opacity-50 data-highlighted:outline-2 data-highlighted:-outline-offset-2 data-highlighted:not-hover:not-data-[state=open]:outline-ring data-highlighted:hover:outline-transparent data-highlighted:data-[state=open]:outline-transparent pointer-coarse:min-h-11";
+const ITEM: string = [
+  ITEM_STATES,
+  "min-h-8 gap-2 rounded-md px-2 py-1.5 pointer-coarse:min-h-11",
+].join(" ");
 
 /** The fill and the text of the item that has the focus: `accent`, with `accent-foreground`. */
 const ITEM_FOCUSED =
@@ -65,6 +73,9 @@ const ITEM_FOCUSED =
 
 /** The heading of a group of items: 12 px on an 18 px line, in `muted-foreground`. */
 const ITEM_GROUP_LABEL = "px-2 pt-1.5 pb-1 text-xs/4.5 text-muted-foreground";
+
+/** What the user typed, marked in the label of an item. */
+const ITEM_MATCH = "rounded-xs bg-highlight text-highlight-foreground";
 
 /** What stands at the end of an item, 16 px: the check of the one that holds, an arrow. */
 const ITEM_END = "ms-auto size-4 shrink-0";
@@ -77,6 +88,8 @@ export {
   ITEM_END,
   ITEM_FOCUSED,
   ITEM_GROUP_LABEL,
+  ITEM_MATCH,
+  ITEM_STATES,
   OPTIONS,
   PANEL,
 };

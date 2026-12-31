@@ -1,7 +1,6 @@
 import type { ComboboxEntry, ComboboxOption } from "./combobox-option.ts";
 import { describe, expect, it } from "vitest";
-import { entriesFound, isNamed, partsOf } from "./combobox-match.ts";
-import type { LabelPart } from "./combobox-match.ts";
+import { entriesFound, isNamed } from "./combobox-match.ts";
 
 /** Options of these labels, each its own value. */
 function optionsOf(...labels: readonly string[]): readonly ComboboxOption[] {
@@ -15,13 +14,6 @@ function found(labels: readonly string[], query: string): readonly unknown[] {
   );
 }
 
-/** `label` with what `query` matches between brackets. */
-function marked(label: string, query: string): string {
-  return partsOf(label, query)
-    .map((part: LabelPart) => (part.matched ? `[${part.text}]` : part.text))
-    .join("");
-}
-
 describe(entriesFound, () => {
   it("finds every option for no text, in their order", () => {
     expect(found(["Huế", "Đà Lạt"], "")).toStrictEqual(["Huế", "Đà Lạt"]);
@@ -33,7 +25,7 @@ describe(entriesFound, () => {
     ["nang da", ["Đà Nẵng"]],
     ["  hue ", ["Huế"]],
     ["hue nang", []],
-    ["é", []],
+    ["é", ["Huế"]],
   ])(
     "finds by %j, whatever the case, the marks and the order of its words",
     (query: string, labels: readonly string[]) => {
@@ -70,30 +62,6 @@ describe(entriesFound, () => {
     expect(entriesFound(groups, "minh")).toStrictEqual([
       { label: "Tiếng Việt", options: optionsOf("Minh") },
     ]);
-  });
-});
-
-describe(partsOf, () => {
-  it.each([
-    ["Đà Nẵng", "", "Đà Nẵng"],
-    ["Đà Nẵng", "da", "[Đà] Nẵng"],
-    ["Đà Nẵng", "nang", "Đà [Nẵng]"],
-    ["Đà Nẵng", "da na", "[Đà] [Nẵ]ng"],
-    ["Đà Nẵng", "zz", "Đà Nẵng"],
-    ["Hà Nội", "o", "Hà N[ộ]i"],
-    // The same label with its marks as letters of their own.
-    ["Đà Nẵng".normalize("NFD"), "nang", "Đà [Nẵng]"],
-    ["", "a", ""],
-  ])("marks in %j what %j matches", (label, query, shown) => {
-    expect(marked(label, query)).toBe(shown);
-  });
-
-  it("gives each part a place of its own", () => {
-    const places = partsOf("Đà Nẵng", "da nang").map(
-      (part: LabelPart) => part.at,
-    );
-
-    expect(new Set(places).size).toBe(places.length);
   });
 });
 

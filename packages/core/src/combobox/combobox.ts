@@ -10,6 +10,7 @@ import {
   ITEM_END,
   ITEM_FOCUSED,
   ITEM_GROUP_LABEL,
+  ITEM_MATCH,
   OPTIONS,
 } from "#src/parts/float-parts.ts";
 import type { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
@@ -151,7 +152,7 @@ const comboboxRecipe: SlotRecipe<ComboboxPart, ComboboxRecipeProps> = sva({
     itemGroupLabel: ITEM_GROUP_LABEL,
     itemIcon: "size-4 shrink-0",
     itemIndicator: ITEM_END,
-    itemMatch: "rounded-xs bg-highlight text-highlight-foreground",
+    itemMatch: ITEM_MATCH,
     positioner: LAYER,
     root: `${COLUMN} min-w-0 aria-disabled:opacity-50`,
     trigger: ACTION,

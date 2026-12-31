@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 
-/** The text that a person is typing in a combobox, until they select an option or leave it. */
+/** The text that a person is typing in what searches a list, until they select an option or leave it. */
 interface Query {
   /** What is typed, or nothing while nothing was: the input then shows the selected option. */
   readonly typed: string | undefined;

@@ -4,12 +4,12 @@ import { CREATE, rowsOf } from "./combobox-rows.ts";
 import { useMemo, useState } from "react";
 import type { ComboboxOption } from "./combobox-option.ts";
 import type { ComboboxSharedProps } from "./combobox-props.ts";
-import type { Query } from "./combobox-query.ts";
+import type { Query } from "#src/shared/typed-query.ts";
 import type { Rows } from "./combobox-rows.ts";
 import type { WholeText } from "./whole-text.ts";
 import { optionsIn } from "#src/shared/option-groups.ts";
 import { useHeld } from "./combobox-held.ts";
-import { useQuery } from "./combobox-query.ts";
+import { useQuery } from "#src/shared/typed-query.ts";
 
 /** What a Combobox and a MultiCombobox hand to the body they share: their values as a list, whichever they hold. */
 interface ComboboxCore {

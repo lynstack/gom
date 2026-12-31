@@ -2,6 +2,7 @@ import type { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
 import { sva } from "@lynstack/class-recipe";
 
 import {
+  BACKDROP,
   BODY,
   CLOSE,
   DESCRIPTION,
@@ -9,8 +10,8 @@ import {
   HEADER,
   HEADING,
   ICON,
-  SURFACE,
   TITLE,
+  WINDOW,
 } from "#src/parts/dialog-parts.ts";
 import { CLOSES } from "#src/parts/close-parts.ts";
 import { LAYER } from "#src/parts/layer.ts";
@@ -65,11 +66,11 @@ interface DialogRecipeProps {
  */
 const dialogRecipe: SlotRecipe<DialogPart, DialogRecipeProps> = sva({
   base: {
-    backdrop: `fixed inset-0 ${LAYER} bg-scrim data-[state=closed]:animate-dialog-scrim-out data-[state=open]:animate-dialog-scrim-in`,
+    backdrop: BACKDROP,
     body: `${BODY} last:pb-5`,
     closeTrigger: `${CLOSES} ${CLOSE}`,
-    // Never taller than the viewport less the positioner's padding. Its width comes from `size`.
-    content: `${SURFACE} max-h-full rounded-3xl border data-[state=closed]:animate-dialog-out data-[state=open]:animate-dialog-in`,
+    // Its width comes from `size`.
+    content: WINDOW,
     description: DESCRIPTION,
     footer: `${FOOTER} pb-5`,
     header: `${HEADER} pt-3`,

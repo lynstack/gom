@@ -875,7 +875,7 @@ version, 5.40.3:
   role and what goes with it to a `list` in it, as Ark UI's next major
   version does, so that the line of an empty list stands beside it.
 - **Ark UI announces results in English.** The component turns that off,
-  and announces the app's text (`use-results-said.ts`).
+  and announces the app's text (`use-found-said.ts`).
 - **Ark UI misses a Tab** in the frame after the list opened, and one
   that leaves the page. `close-once-left.ts` tells it again of what has
   the focus.

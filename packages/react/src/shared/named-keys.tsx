@@ -3,7 +3,7 @@ import { KbdGroup } from "#src/kbd/kbd-group.tsx";
 import type { ReactNode } from "react";
 
 /** The keys of a shortcut, each as a key of its own. */
-function keysOf(shortcut: readonly string[]): ReactNode {
+function shortcutKeys(shortcut: readonly string[]): ReactNode {
   return (
     <KbdGroup>
       {shortcut.map((name: string) => (
@@ -27,9 +27,9 @@ function namedKeys(
   ) : (
     <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1">
       {name}
-      {keysOf(shortcut)}
+      {shortcutKeys(shortcut)}
     </span>
   );
 }
 
-export { namedKeys };
+export { namedKeys, shortcutKeys };

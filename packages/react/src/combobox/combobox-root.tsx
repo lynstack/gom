@@ -9,19 +9,11 @@ import type { ReactNode } from "react";
 import { collectionOf } from "./combobox-rows.ts";
 import { dataAttributesOf } from "#src/shared/data-attributes.ts";
 import { useComboboxView } from "./use-combobox-view.ts";
+import { useFoundSaid } from "./use-found-said.ts";
 import { useMemo } from "react";
-import { useResultsSaid } from "./use-results-said.ts";
 
 /** The distance of the list from its box, in px. */
 const GAP = 4;
-
-/** Ark UI says its own words, in English: the results are said by `useResultsSaid`, in the app's. */
-const UNSAID = {
-  highlightedItem: (item: { readonly label: string }): string => item.label,
-  loading: "",
-  noResults: "",
-  resultsCount: (): string => "",
-};
 
 /**
  * The body that a Combobox and a MultiCombobox share, on Ark UI's
@@ -36,7 +28,7 @@ function ComboboxRoot(props: { readonly core: ComboboxCore }): ReactNode {
   const rules = rulesOf(core, view.id);
   const links = linksOf(core, state);
   const { onOpenChange, onValueChange } = links;
-  useResultsSaid(core, state);
+  useFoundSaid(core, state);
 
   return (
     <Ark.Root
@@ -60,7 +52,7 @@ function ComboboxRoot(props: { readonly core: ComboboxCore }): ReactNode {
       positioning={{ gutter: GAP, placement: "bottom-start", sameWidth: false }}
       readOnly={rules.readOnly}
       selectionBehavior="preserve"
-      translations={UNSAID}
+      translations={rules.translations}
       unmountOnExit
       value={links.value}
     >

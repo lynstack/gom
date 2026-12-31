@@ -1,5 +1,6 @@
 import type { ComboboxCore, ComboboxState } from "./combobox-state.ts";
 import type { ComboboxRootProps } from "@ark-ui/react/combobox";
+import { UNSAID } from "#src/shared/results-said.ts";
 import { labelId } from "#src/shared/field-ids.ts";
 
 /** What Ark UI's Combobox is given of the state, with what it tells of it. */
@@ -24,6 +25,7 @@ type Rules = Pick<
   | "loading"
   | "multiple"
   | "readOnly"
+  | "translations"
 >;
 
 /** What Ark UI tells of the text of the input, and of its list: why it changed is a word of its own. */
@@ -62,6 +64,7 @@ function rulesOf(core: ComboboxCore, id: string): Rules {
     loading: Boolean(loadingText),
     multiple,
     readOnly: busy,
+    translations: UNSAID,
   };
 }
 

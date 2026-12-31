@@ -3,6 +3,7 @@
 import type { MouseEvent, ReactElement, ReactNode } from "react";
 
 import { TooltipBox } from "#src/shared/tooltip-box.tsx";
+import { asksTheBrowser } from "#src/shared/asks-the-browser.ts";
 
 /** Where a control of a pagination leads, and how. */
 interface Way {
@@ -30,11 +31,6 @@ interface PageControlProps {
   /** Whether it shows an icon alone, whose name is then in a tooltip. */
   readonly tooltip?: boolean | undefined;
   readonly way: Way;
-}
-
-/** Whether a press on a link asks the browser for another tab or window, or to save what it leads to. */
-function asksTheBrowser(event: MouseEvent): boolean {
-  return event.altKey || event.ctrlKey || event.metaKey || event.shiftKey;
 }
 
 /** What a press on the control does: the browser follows a link, unless the app shows the page itself. */

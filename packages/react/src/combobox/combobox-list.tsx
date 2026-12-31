@@ -10,6 +10,7 @@ import { PlusIcon } from "#src/icons/plus.tsx";
 import { Spinner } from "#src/spinner/spinner.tsx";
 import { isGroup } from "#src/shared/option-groups.ts";
 import { listId } from "./combobox-view.ts";
+import { sharedOut } from "#src/shared/list-in-panel.ts";
 
 function itemOf(view: ComboboxView, option: ComboboxOption): ReactElement {
   return <ComboboxItem key={option.value} option={option} view={view} />;
@@ -79,32 +80,10 @@ type ComboboxListProps = Readonly<Record<string, unknown>> & {
   readonly view: ComboboxView;
 };
 
-/** What Ark UI says of its panel that is said of the list inside it. */
-const OF_THE_LIST: ReadonlySet<string> = new Set([
-  "role",
-  "aria-busy",
-  "aria-labelledby",
-  "aria-multiselectable",
-]);
-
-/** The attributes of `given` that are said of the list, or the others. */
-function sharedOut(
-  given: Readonly<Record<string, unknown>>,
-  ofTheList: boolean,
-): Readonly<Record<string, unknown>> {
-  return Object.fromEntries(
-    Object.entries(given).filter(
-      ([name]: readonly [string, unknown]) =>
-        OF_THE_LIST.has(name) === ofTheList,
-    ),
-  );
-}
-
 /**
  * The panel of a combobox, which scrolls, with its list, and the line
- * that stands for an empty one beside it. Ark UI makes the panel itself
- * the list, which may hold options alone: here the list is inside it, as
- * in Ark UI's next major version, with the role and the name of it.
+ * that stands for an empty one beside it: the list is inside it, with the
+ * role and the name that Ark UI gives the panel.
  */
 function ComboboxList(props: ComboboxListProps): ReactNode {
   const { view, ...given } = props;

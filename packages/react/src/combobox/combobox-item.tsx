@@ -4,20 +4,22 @@ import { Combobox as Ark } from "@ark-ui/react/combobox";
 import { CheckIcon } from "#src/shared/check-icon.tsx";
 import type { ComboboxOption } from "./combobox-option.ts";
 import type { ComboboxView } from "./combobox-view.ts";
-import type { LabelPart } from "./combobox-match.ts";
+import { MatchedText } from "#src/shared/matched-text.tsx";
 import type { ReactNode } from "react";
-import { partsOf } from "./combobox-match.ts";
 
 /** The label of an option, with what the user typed marked in it. */
-function labelOf(label: string, query: string, className: string): ReactNode {
-  return partsOf(label, query).map((part: LabelPart) =>
-    part.matched ? (
-      <mark className={className} data-part="item-match" key={part.at}>
-        {part.text}
-      </mark>
-    ) : (
-      part.text
-    ),
+function labelOf(
+  { classNames, state }: ComboboxView,
+  label: string,
+): ReactNode {
+  return (
+    <Ark.ItemText className={classNames.itemText}>
+      <MatchedText
+        className={classNames.itemMatch}
+        query={state.query}
+        text={label}
+      />
+    </Ark.ItemText>
   );
 }
 
@@ -41,7 +43,7 @@ function ComboboxItem(props: {
   readonly view: ComboboxView;
 }): ReactNode {
   const { option, view } = props;
-  const { classNames, core, state } = view;
+  const { classNames, core } = view;
   return (
     <Ark.Item
       className={classNames.item}
@@ -49,9 +51,7 @@ function ComboboxItem(props: {
     >
       {option.icon}
       <span className={classNames.itemContent} data-part="item-content">
-        <Ark.ItemText className={classNames.itemText}>
-          {labelOf(option.label, state.query, classNames.itemMatch)}
-        </Ark.ItemText>
+        {labelOf(view, option.label)}
         {Boolean(option.description) && (
           <span
             className={classNames.itemDescription}
