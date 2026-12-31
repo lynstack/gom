@@ -17,7 +17,7 @@ running layout again.
 | A menu, and the list of a select or a combobox, enters and exits | 140 ms, with a scale from 0.97, from its trigger            |
 | A tooltip enters, and exits                                      | 140 ms, with a scale from 0.97, from its arrow              |
 | A popover enters, and exits                                      | 140 ms, with a scale from 0.97, from its arrow              |
-| A dialog enters, and exits                                       | 140 ms, with a scale from 0.97, as its backdrop fades       |
+| A dialog or a command palette enters, and exits                  | 140 ms, with a scale from 0.97, as its backdrop fades       |
 | A sheet slides in                                                | 280 ms, `cubic-bezier(0.32, 0.72, 0, 1)`                    |
 | A toast slides in, and a stack of toasts expands and closes      | 200 ms, on the easing curve of a sheet                      |
 | A toast exits                                                    | 140 ms                                                      |
@@ -77,7 +77,7 @@ trigger and the tooltip.
 
 ## The layer of what floats
 
-Every overlay, a dialog, a sheet, the backdrop behind either, a menu,
+Every overlay, a dialog, a command palette, a sheet, the backdrop behind each, a menu,
 the list of a select or of a combobox, a popover and a tooltip, shares one `z-index`
 layer above the page
 (`--z-overlay`, 50 unless your app sets another), defined once in the

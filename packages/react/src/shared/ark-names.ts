@@ -43,6 +43,16 @@ const OF_A_WINDOW = ["header", "heading", "icon", "body", "footer"];
 const OF_A_BOX = ["heading", "body"];
 
 /**
+ * A command palette takes the names of Ark UI's Dialog for its window,
+ * and those of a combobox for its list. Ark UI has none for the sign of a
+ * search, for what scrolls, nor for the last row.
+ */
+const COMMAND_PALETTE_NAMES: Names = {
+  ark: [...dialogAnatomy.keys(), ...COMBOBOX_NAMES.ark],
+  own: [...COMBOBOX_NAMES.own, "icon", "body", "itemShortcut", "footer"],
+};
+
+/**
  * The names that the parts of each recipe may have, by the name of the
  * recipe. The parts' test reads it: a part has the name Ark UI gives it,
  * and a name of our own only where Ark UI has none. Those of the
@@ -57,6 +67,7 @@ const ARK_NAMES: Readonly<Record<string, Names>> = {
   checkboxGroupRecipe: CHECKBOX_GROUP_NAMES,
   checkboxRecipe: CHECKBOX_NAMES,
   comboboxRecipe: COMBOBOX_NAMES,
+  commandPaletteRecipe: COMMAND_PALETTE_NAMES,
   dialogRecipe: { ark: dialogAnatomy.keys(), own: OF_A_WINDOW },
   fileUploadRecipe: FILE_UPLOAD_NAMES,
   menuRecipe: { ark: menuAnatomy.keys(), own: [] },

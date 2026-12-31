@@ -114,6 +114,16 @@ interface ComboboxRecipeProps {
 declare const comboboxRecipe: SlotRecipe<ComboboxPart, ComboboxRecipeProps>;
 export { type ComboboxPart, type ComboboxRecipeProps, comboboxRecipe };
 
+// @lynstack/gom-core/command-palette
+import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
+type CommandPalettePart = "backdrop" | "positioner" | "content" | "root" | "control" | "icon" | "input" | "closeTrigger" | "body" | "itemGroup" | "itemGroupLabel" | "item" | "itemIcon" | "itemContent" | "itemText" | "itemMatch" | "itemDescription" | "itemShortcut" | "empty" | "footer";
+interface CommandPaletteRecipeProps {
+  readonly classNames?: SlotClasses<CommandPalettePart> | undefined;
+}
+type CommandPaletteRecipe = SlotRecipe<CommandPalettePart, CommandPaletteRecipeProps>;
+declare const commandPaletteRecipe: CommandPaletteRecipe;
+export { type CommandPalettePart, type CommandPaletteRecipeProps, commandPaletteRecipe };
+
 // @lynstack/gom-core/dialog
 import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
 type DialogPart = "backdrop" | "positioner" | "content" | "header" | "heading" | "title" | "description" | "closeTrigger" | "icon" | "body" | "footer";

@@ -18,6 +18,10 @@ const RING_HOLDERS: Readonly<Record<string, Holders>> = {
     item: ["content"],
     trigger: ["control"],
   },
+  commandPaletteRecipe: {
+    closeTrigger: ["control", "content"],
+    item: ["body", "content"],
+  },
   dialogRecipe: { body: ["content"], closeTrigger: ["header", "content"] },
   fileUploadRecipe: { dropzone: ["root"] },
   menuRecipe: { item: ["content"] },

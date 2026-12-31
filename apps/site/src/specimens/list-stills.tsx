@@ -1,6 +1,8 @@
 import type { ComboboxWords } from "@/specimens/specimen-combobox.tsx";
+import type { PaletteWords } from "@/specimens/specimen-command-palette.tsx";
 import type { ReactNode } from "react";
 import { SpecimenCombobox } from "@/specimens/specimen-combobox.tsx";
+import { SpecimenCommandPalette } from "@/specimens/specimen-command-palette.tsx";
 import { SpecimenSelect } from "@/specimens/specimen-select.tsx";
 
 /** More languages than a page keeps in sight, as a select should hold. */
@@ -48,10 +50,36 @@ const FEW = {
   value: "Normal",
 };
 
-/** The examples of a select and of a combobox, each standing still with its list open, by the example's address. */
+/** Commands that say what each does, as those of a palette should. */
+const VERBS: PaletteWords = {
+  items: [
+    { label: ["Create a project", "", ""] },
+    { label: ["Import a file", "", ""] },
+    { label: ["Switch to dark mode", "", ""] },
+  ],
+  typed: "",
+};
+
+/** Commands that only name a thing. */
+const THINGS: PaletteWords = {
+  items: [
+    { label: ["Project", "", ""] },
+    { label: ["File", "", ""] },
+    { label: ["Dark mode", "", ""] },
+  ],
+  typed: "",
+};
+
+/** The examples of a select, of a combobox and of a command palette, each standing still with its list open, by the example's address. */
 const LIST_STILLS: Readonly<Record<string, () => ReactNode>> = {
   "combobox/few-options": () => <SpecimenCombobox words={NOTHING_TO_SEARCH} />,
   "combobox/with-description": () => <SpecimenCombobox words={FOUND} />,
+  "command-palette/commands": () => (
+    <SpecimenCommandPalette frame="h-60" words={VERBS} />
+  ),
+  "command-palette/vague-labels": () => (
+    <SpecimenCommandPalette frame="h-60" words={THINGS} />
+  ),
   "select/few-options": () => <SpecimenSelect words={FEW} />,
   "select/with-description": () => <SpecimenSelect words={MANY} />,
 };

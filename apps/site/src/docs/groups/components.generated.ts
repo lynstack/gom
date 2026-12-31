@@ -10,6 +10,7 @@ import Button from "@docs/components/button.md";
 import Card from "@docs/components/card.md";
 import Checkbox from "@docs/components/checkbox.md";
 import Combobox from "@docs/components/combobox.md";
+import CommandPalette from "@docs/components/command-palette.md";
 import Dialog from "@docs/components/dialog.md";
 import FileUpload from "@docs/components/file-upload.md";
 import IconButton from "@docs/components/icon-button.md";
@@ -88,6 +89,7 @@ const COMPONENT_GROUPS: readonly DocGroup[] = [
       { Content: Sheet, slug: "components/sheet" },
       { Content: Popover, slug: "components/popover" },
       { Content: Menu, slug: "components/menu" },
+      { Content: CommandPalette, slug: "components/command-palette" },
       { Content: Tooltip, slug: "components/tooltip" },
     ],
   },

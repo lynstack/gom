@@ -27,7 +27,7 @@ The focus ring is 2 px wide in `ring`, 2 px away from a control. On a
 text field and on a [combobox](../components/combobox.md) it sits on the field's border, as it does on the trigger of
 a [select](../components/select.md) and on a
 [card](../components/card.md) that is the border of the text field it
-holds, and on a menu item, on an option of a select or a combobox and on a tab inside
+holds, and on a menu item, on an option of a select or a combobox, on an item of a command palette and on a tab inside
 its edge. On a checkbox it
 is around the box. On a radio group it is around the circle of the
 option that has focus, or around its card, and on a segmented control

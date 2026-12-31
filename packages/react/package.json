@@ -62,6 +62,10 @@
       "types": "./dist/combobox/combobox.entry.d.ts",
       "default": "./dist/combobox/combobox.entry.js"
     },
+    "./command-palette": {
+      "types": "./dist/command-palette/command-palette.entry.d.ts",
+      "default": "./dist/command-palette/command-palette.entry.js"
+    },
     "./dialog": {
       "types": "./dist/dialog/dialog.entry.d.ts",
       "default": "./dist/dialog/dialog.entry.js"

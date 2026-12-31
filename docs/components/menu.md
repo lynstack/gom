@@ -179,6 +179,8 @@ export function VoiceOptions(props: VoiceOptionsProps) {
   error and a value that the form submits, use a
   [Select](select.md). A `MenuRadioGroup` is for an option behind a
   button of a toolbar or a header, which applies at once.
+- For every command of the app, found by typing, use a
+  [CommandPalette](command-palette.md).
 - For any other content next to a button, a note or a field, use a
   [Popover](popover.md). A menu contains only items.
 - For a question, or a form that must block the page, use a

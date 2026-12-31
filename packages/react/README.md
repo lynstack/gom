@@ -101,6 +101,7 @@ is no root entry.
 | `@lynstack/gom-react/card`              | `Card`, `cardRecipe`                                                                                                        |
 | `@lynstack/gom-react/checkbox`          | `Checkbox`, `CheckboxGroup`, `checkboxGroupRecipe`, `checkboxRecipe`                                                        |
 | `@lynstack/gom-react/combobox`          | `Combobox`, `comboboxRecipe`, `MultiCombobox`                                                                               |
+| `@lynstack/gom-react/command-palette`   | `CommandPalette`, `commandPaletteRecipe`                                                                                    |
 | `@lynstack/gom-react/dialog`            | `Dialog`, `DialogBody`, `DialogFooter`, `dialogRecipe`                                                                      |
 | `@lynstack/gom-react/file-drop`         | `takeDroppedFiles`                                                                                                          |
 | `@lynstack/gom-react/file-upload`       | `FileUpload`, `FileUploadButton`, `FileUploadItem`, `fileUploadRecipe`                                                      |

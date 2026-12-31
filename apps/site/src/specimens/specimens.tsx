@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { SpecimenCombobox } from "@/specimens/specimen-combobox.tsx";
+import { SpecimenCommandPalette } from "@/specimens/specimen-command-palette.tsx";
 import { SpecimenDialog } from "@/specimens/specimen-dialog.tsx";
 import { SpecimenMenu } from "@/specimens/specimen-menu.tsx";
 import { SpecimenPopover } from "@/specimens/specimen-popover.tsx";
@@ -15,6 +16,7 @@ import { SpecimenTooltip } from "@/specimens/specimen-tooltip.tsx";
  */
 const SPECIMENS: Readonly<Record<string, () => ReactNode>> = {
   combobox: () => <SpecimenCombobox />,
+  "command-palette": () => <SpecimenCommandPalette />,
   dialog: () => <SpecimenDialog />,
   menu: () => <SpecimenMenu />,
   popover: () => <SpecimenPopover />,

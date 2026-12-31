@@ -196,7 +196,8 @@ nang` finds "Đà Nẵng". Options where a word starts with the text come
   user sees them all.
 - For free text, with or without suggestions, use a
   [TextField](text-field.md).
-- For actions, use a [Menu](menu.md).
+- For actions, use a [Menu](menu.md), or a
+  [CommandPalette](command-palette.md) for every command of the app.
 
 ### Do and don't
 

@@ -120,6 +120,7 @@ sizes fit each component.
 | `ToggleButton` with `labelHidden`        | 14 px in `xs`, 16 px in `sm` and `compact`, 20 px in `md`          |
 | `SplitButton`, beside its text           | 16 px                                                              |
 | `SegmentedControl`, an option's `icon`   | 16 px                                                              |
+| `CommandPalette`, an item's `icon`       | 16 px                                                              |
 | `Select`, `Combobox`, an option's `icon` | 16 px                                                              |
 | `Tab`, beside its text                   | 16 px                                                              |
 | `Banner`, `icon`                         | 20 px                                                              |

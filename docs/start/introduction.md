@@ -100,6 +100,7 @@ components and re-exports the stylesheet, the themes and the recipes of
 | [Sheet](../components/sheet.md)                        | A modal that comes up from the bottom of the screen, for phones        |
 | [Popover](../components/popover.md)                    | A small non-modal box beside its trigger, for your own content         |
 | [Menu](../components/menu.md)                          | A list of actions or choices beside its trigger or at a point          |
+| [CommandPalette](../components/command-palette.md)     | Every command and page of an app, found by typing                      |
 | [Tooltip](../components/tooltip.md)                    | A short description of a control, on hover and on focus                |
 | [Accordion](../components/accordion.md)                | Rows that open and close what is under them                            |
 | [Avatar](../components/avatar.md)                      | A person's picture or initials                                         |

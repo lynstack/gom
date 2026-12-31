@@ -72,6 +72,7 @@ const COMPONENTS: readonly (readonly [string, number, number])[] = [
   ["segmented-control", 7, 6],
   ["select", 15, 15],
   ["combobox", 30, 28],
+  ["command-palette", 20, 19],
   ["avatar", 4, 3],
   ["status-screen", 6, 6],
   ["progress-bar", 3, 2],
@@ -303,6 +304,14 @@ const FLOATING: readonly (readonly [
     "combobox/several",
     async (page: Page): Promise<void> => {
       await page.getByRole("combobox", { name: "Invite people" }).click();
+    },
+  ],
+  [
+    "command-palette",
+    "command-palette/commands",
+    async (page: Page): Promise<void> => {
+      await page.getByRole("button", { name: "Run a command" }).click();
+      await page.getByRole("combobox").fill("project");
     },
   ],
   [

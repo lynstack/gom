@@ -45,6 +45,11 @@ const DRAWERS: Readonly<Record<string, Drawer>> = {
     const { cases } = await import("@cases/combobox/combobox.cases.tsx");
     return drawerOf(cases);
   }),
+  "command-palette": dynamic(async () => {
+    const { cases } =
+      await import("@cases/command-palette/command-palette.cases.tsx");
+    return drawerOf(cases);
+  }),
   dialog: dynamic(async () => {
     const { cases } = await import("@cases/dialog/dialog.cases.tsx");
     return drawerOf(cases);

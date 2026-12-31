@@ -53,7 +53,14 @@ const COMPONENT_GROUPS: readonly ComponentGroup[] = [
     name: "Feedback",
   },
   {
-    components: ["dialog", "sheet", "popover", "menu", "tooltip"],
+    components: [
+      "dialog",
+      "sheet",
+      "popover",
+      "menu",
+      "command-palette",
+      "tooltip",
+    ],
     name: "Overlays",
   },
   {

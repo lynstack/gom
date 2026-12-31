@@ -74,6 +74,7 @@ tokens and measurements).
 [Sheet](components/sheet.md) ·
 [Popover](components/popover.md) ·
 [Menu](components/menu.md) ·
+[CommandPalette](components/command-palette.md) ·
 [Tooltip](components/tooltip.md) ·
 [Accordion](components/accordion.md) ·
 [Avatar](components/avatar.md) ·

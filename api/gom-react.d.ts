@@ -317,6 +317,72 @@ export type { ComboboxSharedProps };
 type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
 export type { DataAttributes };
 
+// @lynstack/gom-react/command-palette
+import { CommandPalette } from "./command-palette.js";
+import { CommandPaletteProps } from "./command-palette-props.js";
+import { CommandPaletteItem, CommandPaletteItemAction, CommandPaletteItemBase, CommandPaletteItemGroup } from "./command-palette-item.js";
+import { commandPaletteRecipe } from "@lynstack/gom-core/command-palette";
+export { CommandPalette, type CommandPaletteItem, type CommandPaletteItemAction, type CommandPaletteItemBase, type CommandPaletteItemGroup, type CommandPaletteProps, commandPaletteRecipe };
+
+// ./command-palette
+import { CommandPaletteProps } from "./command-palette-props.js";
+import { ReactNode } from "react";
+declare function CommandPalette(props: CommandPaletteProps): ReactNode;
+export { CommandPalette };
+
+// ./command-palette-props
+import { CommandPaletteItem, CommandPaletteItemGroup } from "./command-palette-item.js";
+import { ReactNode, Ref } from "react";
+import { DataAttributes } from "../shared/data-attributes.js";
+interface CommandPaletteProps extends DataAttributes {
+  readonly open: boolean;
+  readonly onOpenChange: (open: boolean) => void;
+  readonly label: string;
+  readonly items: readonly (CommandPaletteItem | CommandPaletteItemGroup)[];
+  readonly closeLabel: string;
+  readonly emptyText: string;
+  readonly resultsText: (count: number) => string;
+  readonly placeholder?: string | undefined;
+  readonly filter?: "contains" | "none" | undefined;
+  readonly onQueryChange?: ((text: string) => void) | undefined;
+  readonly loadingText?: string | undefined;
+  readonly footer?: ReactNode | undefined;
+  readonly finalFocus?: (() => HTMLElement | null) | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLInputElement> | undefined;
+}
+export type { CommandPaletteProps };
+
+// ./command-palette-item
+import { ReactNode } from "react";
+interface CommandPaletteItemBase {
+  readonly value: string;
+  readonly label: string;
+  readonly keywords?: readonly string[] | undefined;
+  readonly description?: string | undefined;
+  readonly icon?: ReactNode | undefined;
+  readonly shortcut?: readonly string[] | undefined;
+  readonly disabled?: boolean | undefined;
+}
+interface CommandPaletteItemAction {
+  readonly onSelect: () => void;
+  readonly href: string;
+}
+type CommandPaletteItem = CommandPaletteItemBase & ((Pick<CommandPaletteItemAction, "href"> & {
+  readonly onSelect?: CommandPaletteItemAction["onSelect"] | undefined;
+}) | (Pick<CommandPaletteItemAction, "onSelect"> & {
+  readonly href?: CommandPaletteItemAction["href"] | undefined;
+}));
+interface CommandPaletteItemGroup {
+  readonly label: ReactNode;
+  readonly items: readonly CommandPaletteItem[];
+}
+export type { CommandPaletteItem, CommandPaletteItemAction, CommandPaletteItemBase, CommandPaletteItemGroup };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
 // @lynstack/gom-react/dialog
 import { Dialog, DialogProps } from "./dialog.js";
 import { DialogBody } from "./dialog-body.js";
