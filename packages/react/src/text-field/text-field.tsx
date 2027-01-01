@@ -3,6 +3,7 @@
 import type { ComponentProps, ReactNode, Ref } from "react";
 import { describedBy, joinedIds, useControlId } from "#src/shared/field-ids.ts";
 import { FieldFrame } from "#src/shared/field-frame.tsx";
+import type { TextFieldSize } from "@lynstack/gom-core/text-field";
 import { tellChange } from "#src/shared/tell-change.ts";
 import { textFieldRecipe } from "@lynstack/gom-core/text-field";
 
@@ -26,6 +27,7 @@ interface TextFieldProps extends Omit<
   | "children"
   | "className"
   | "defaultValue"
+  | "size"
   | "type"
   | "value"
 > {
@@ -94,6 +96,14 @@ interface TextFieldProps extends Omit<
    */
   readonly type?: TextFieldType | undefined;
   /**
+   * The height of the input: 36 or 40 px. `compact`, 36 px, is for a
+   * toolbar or a row of filters, beside a Button of the same size.
+   * On touch screens (`pointer: coarse`) both are 44 px tall.
+   *
+   * @default "md"
+   */
+  readonly size?: TextFieldSize | undefined;
+  /**
    * The native `disabled` attribute. The input cannot be focused or
    * typed in, and a form submits nothing for it.
    *
@@ -120,7 +130,7 @@ interface TextFieldProps extends Omit<
 /**
  * A single-line text input with its label and description above it and
  * its error message under it. It is as wide as its container, and as
- * tall as a Button of size `md`. Every native `<input>` attribute goes
+ * tall as a Button of the same size. Every native `<input>` attribute goes
  * to the input, `data-*` attributes included.
  */
 function TextField(props: TextFieldProps): ReactNode {
@@ -134,6 +144,7 @@ function TextField(props: TextFieldProps): ReactNode {
     labelHidden = false,
     onChange,
     onValueChange,
+    size,
     type = "text",
     ...rest
   } = props;
@@ -142,6 +153,7 @@ function TextField(props: TextFieldProps): ReactNode {
   const classNames = textFieldRecipe({
     classNames: { root: className },
     labelHidden,
+    size,
   });
 
   return (

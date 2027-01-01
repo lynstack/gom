@@ -5,6 +5,7 @@ import type { PlaygroundProps } from "@/playground/control.ts";
 import type { PreviewProps } from "@/playground/playground.tsx";
 import type { ReactNode } from "react";
 import { TextField } from "@lynstack/gom-react/text-field";
+import type { TextFieldSize } from "@lynstack/gom-react/text-field";
 import { wordsOf } from "@/playground/words-of.ts";
 
 /** The props of a text field that its playground sets. */
@@ -14,6 +15,7 @@ type Shown = Readonly<{
   error: string;
   label: string;
   labelHidden: boolean;
+  size: TextFieldSize;
 }>;
 
 const OPENS: Shown = {
@@ -22,10 +24,12 @@ const OPENS: Shown = {
   error: "",
   label: "Voice name",
   labelHidden: false,
+  size: "md",
 };
 
 function preview(props: PreviewProps<Shown>): ReactNode {
-  const { description, disabled, error, label, labelHidden } = props.shown;
+  const { description, disabled, error, label, labelHidden, size } =
+    props.shown;
   return (
     <TextField
       className="w-full max-w-xs"
@@ -35,6 +39,7 @@ function preview(props: PreviewProps<Shown>): ReactNode {
       error={wordsOf(error)}
       label={label}
       labelHidden={labelHidden}
+      size={size}
     />
   );
 }

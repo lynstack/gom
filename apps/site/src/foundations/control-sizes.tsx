@@ -36,7 +36,7 @@ function heightOf(height: (typeof HEIGHTS)[number]): ReactElement {
 function ControlSizes(): ReactNode {
   return (
     <Figure
-      caption="The heights, drawn to scale. xs and compact are for buttons alone; a text field starts at sm."
+      caption="The heights, drawn to scale. xs is for buttons alone; a text field is compact or md."
       name="control-sizes"
     >
       <ul className="flex flex-wrap items-end justify-center gap-x-8 gap-y-6">

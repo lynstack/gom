@@ -1,7 +1,9 @@
 import {
   COLUMN,
+  CORNERS,
   HIDDEN_LABEL,
   LINE,
+  LINE_PADDING,
   SURFACE,
   WORDS,
 } from "#src/parts/field-parts.ts";
@@ -14,6 +16,7 @@ import {
   OPTIONS,
 } from "#src/parts/float-parts.ts";
 import type { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
+import type { FieldSize } from "#src/parts/field-parts.ts";
 import { LAYER } from "#src/parts/layer.ts";
 import { LOOKS } from "#src/parts/button-parts.ts";
 import { sva } from "@lynstack/class-recipe";
@@ -69,8 +72,18 @@ type ComboboxPart =
   | "empty"
   | "errorText";
 
+/** The height of the box of a combobox, with one line of chips or with none: 36 or 40 px. On touch screens (`pointer: coarse`) both are 44 px tall. */
+type ComboboxSize = FieldSize;
+
 /** The options of the combobox recipe. */
 interface ComboboxRecipeProps {
+  /**
+   * The height of the box: 36 or 40 px. `compact`, 36 px, is for a
+   * toolbar or a row of filters, beside a button of the same size.
+   *
+   * @default "md"
+   */
+  readonly size?: ComboboxSize | undefined;
   /**
    * Hides the label visually: it stays available to screen readers, and
    * takes no room.
@@ -93,16 +106,22 @@ interface ComboboxRecipeProps {
 }
 
 /**
- * A button inside the box: a ghost button of 28 by 32 px, 4 px from the
- * edge, and 44 px each way on a coarse pointer, the whole end of the box.
+ * A button inside the box: a ghost button 28 px wide, 4 px from the edge
+ * of the box all round, and 44 px each way on a coarse pointer, the whole end of the box.
  * Its ring is inside it, clear of the edge of the box. It ignores a press
  * while the combobox is disabled or in the loading state, whose column
  * dims it with the rest.
  */
 const ACTION: string = [
   LOOKS.ghost,
-  "inline-flex h-8 w-7 shrink-0 cursor-pointer items-center justify-center rounded-md border [transition:color_150ms,background-color_150ms] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none aria-disabled:pointer-events-none pointer-coarse:size-11",
+  "inline-flex w-7 shrink-0 cursor-pointer items-center justify-center border [transition:color_150ms,background-color_150ms] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none aria-disabled:pointer-events-none pointer-coarse:size-11",
 ].join(" ");
+
+/** The height and the corner of such a button at each size of the box. */
+const ACTIONS: Readonly<Record<FieldSize, string>> = {
+  compact: "h-7 rounded-sm",
+  md: "h-8 rounded-md",
+};
 
 /** The line of a row that is no option, as tall as one. */
 const ROW =
@@ -157,7 +176,30 @@ const comboboxRecipe: SlotRecipe<ComboboxPart, ComboboxRecipeProps> = sva({
     root: `${COLUMN} min-w-0 aria-disabled:opacity-50`,
     trigger: ACTION,
   },
-  defaultVariants: { labelHidden: false, multiple: false },
+  compoundVariants: [
+    {
+      classNames: { input: LINE_PADDING.compact },
+      variants: { multiple: false, size: "compact" },
+    },
+    {
+      classNames: { input: LINE_PADDING.md },
+      variants: { multiple: false, size: "md" },
+    },
+    // The words of the input start where those of a text field do, 12 px
+    // from the edge, whatever the room around the chips.
+    {
+      classNames: { input: "px-2.25", inputArea: "p-0.75" },
+      variants: { multiple: true, size: "compact" },
+    },
+    {
+      classNames: {
+        input: "px-1.75",
+        inputArea: "p-1.25 pointer-coarse:p-0.75",
+      },
+      variants: { multiple: true, size: "md" },
+    },
+  ],
+  defaultVariants: { labelHidden: false, multiple: false, size: "md" },
   slots: [
     "root",
     "text",
@@ -196,23 +238,31 @@ const comboboxRecipe: SlotRecipe<ComboboxPart, ComboboxRecipeProps> = sva({
       true: HIDDEN_LABEL,
     },
     multiple: {
-      // The box of a text field: 40 px tall by its line and its padding,
-      // and 44 px on a coarse pointer.
       false: {
-        input: "min-w-0 flex-auto py-1.75",
+        input: "min-w-0 flex-auto",
         inputArea: "gap-2 ps-3",
       },
       // As tall with one line of chips. Beside them the input keeps the
       // room of its caret, and that of a word once something is typed.
       true: {
-        input:
-          "min-w-10 flex-1 data-typed:min-w-24 px-1.75 py-0.5 pointer-coarse:py-1",
-        inputArea:
-          "flex-wrap gap-1 p-1.25 pointer-coarse:gap-2 pointer-coarse:p-0.75",
+        input: "min-w-10 flex-1 data-typed:min-w-24 py-0.5 pointer-coarse:py-1",
+        inputArea: "flex-wrap gap-1 pointer-coarse:gap-2",
+      },
+    },
+    size: {
+      compact: {
+        clearTrigger: ACTIONS.compact,
+        control: CORNERS.compact,
+        trigger: ACTIONS.compact,
+      },
+      md: {
+        clearTrigger: ACTIONS.md,
+        control: CORNERS.md,
+        trigger: ACTIONS.md,
       },
     },
   },
 });
 
 export { comboboxRecipe };
-export type { ComboboxPart, ComboboxRecipeProps };
+export type { ComboboxPart, ComboboxRecipeProps, ComboboxSize };

@@ -12,8 +12,8 @@ import { sva } from "@lynstack/class-recipe";
 type SegmentedControlPart =
   "root" | "text" | "label" | "list" | "item" | "itemHiddenInput" | "itemText";
 
-/** The height of a segmented control: 32 or 40 px. On touch screens (`pointer: coarse`) each segment is at least 44 px tall. */
-type SegmentedControlSize = "sm" | "md";
+/** The height of a segmented control: 32, 36 or 40 px. On touch screens (`pointer: coarse`) each segment is at least 44 px tall. */
+type SegmentedControlSize = "sm" | "compact" | "md";
 
 /** The look of a segmented control: a track with an edge and a selected segment in a tint of `primary`, or a gray track and a selected segment raised from it. */
 type SegmentedControlVariant = "outline" | "muted";
@@ -21,7 +21,8 @@ type SegmentedControlVariant = "outline" | "muted";
 /** The options of the segmented control recipe. */
 interface SegmentedControlRecipeProps {
   /**
-   * The height of the control: 32 or 40 px.
+   * The height of the control: 32, 36 or 40 px. `compact`, 36 px, is for
+   * a toolbar, beside a button of the same size.
    *
    * @default "md"
    */
@@ -101,6 +102,10 @@ const segmentedControlRecipe: SegmentedControlRecipe = sva({
     // The corner of a segment is the track's less the gap between them.
     // At `sm` its words are those of an `xs` button.
     size: {
+      compact: {
+        item: "min-h-7.5 gap-1.5 px-3 py-1.25",
+        list: "rounded-md p-0.5",
+      },
       md: {
         item: "min-h-8 gap-2 px-3 py-1.5",
         list: "rounded-lg p-0.75",

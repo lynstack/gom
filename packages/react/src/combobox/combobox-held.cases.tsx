@@ -4,6 +4,7 @@ import type {
   ComboboxCreate,
   ComboboxOption,
   ComboboxOptionGroup,
+  ComboboxSize,
 } from "@lynstack/gom-react/combobox";
 import { Combobox } from "@lynstack/gom-react/combobox";
 import type { ReactNode } from "react";
@@ -24,6 +25,7 @@ interface HeldProps {
   readonly name?: string;
   readonly options: readonly (ComboboxOption | ComboboxOptionGroup)[];
   readonly placeholder?: string;
+  readonly size?: ComboboxSize;
 }
 
 /** What a screen reader says after a search, in Vietnamese. */
@@ -50,6 +52,7 @@ function Held(props: HeldProps): ReactNode {
       onValueChange={setValue}
       options={props.options}
       placeholder={props.placeholder}
+      size={props.size}
       resultsText={found}
       value={value}
     />

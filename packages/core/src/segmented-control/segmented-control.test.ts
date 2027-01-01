@@ -22,7 +22,7 @@ function only(one: string, other: string): readonly string[] {
     .filter((name: string) => !other.split(" ").includes(name));
 }
 
-const SIZES = ["sm", "md"] as const;
+const SIZES = ["sm", "compact", "md"] as const;
 
 describe("the recipe of a segmented control", () => {
   it("gives classes to each part, by the name Ark UI gives it, and to nothing else", () => {
@@ -91,6 +91,11 @@ describe("the recipe of a segmented control", () => {
 
   it.each<[SegmentedControlSize, readonly string[], readonly string[]]>([
     ["md", ["rounded-lg", "p-0.75"], ["min-h-8", "gap-2", "px-3", "py-1.5"]],
+    [
+      "compact",
+      ["rounded-md", "p-0.5"],
+      ["min-h-7.5", "gap-1.5", "px-3", "py-1.25"],
+    ],
     [
       "sm",
       ["rounded-md", "p-px"],

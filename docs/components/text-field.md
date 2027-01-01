@@ -111,13 +111,13 @@ function EmailField() {
 - A placeholder is an example of a value ("Sam's voice"), never the
   label and never an instruction: it disappears once the user types.
 - The field is as wide as its container, and as tall as a
-  [Button](button.md) of size `md`.
+  [Button](button.md) of the same size.
 - TextField accepts every native `<input>` attribute, `ref`, `id` and
   `data-*` included. They go to the input.
 
 ### When to use
 
-- For one line of free text: a name, an email address, a search query.
+- For one line of free text: a name, an email address, a web address.
 - For a number, a date or a time, with the browser's native control
   ([Input types](#input-types)).
 
@@ -256,6 +256,63 @@ function TextFieldBesideAButton(): ReactNode {
 }
 
 export { TextFieldBesideAButton };
+```
+
+</Example>
+
+### Compact
+
+For a row of filters or a toolbar, `size="compact"` makes a text field
+36 px tall, as a [Select](select.md), a [Combobox](combobox.md) and a
+[Button](button.md) of that size are. Give every control of the row the
+same size. On touch screens it is 44 px tall, as `md` is.
+
+<Example name="text-field/compact">
+
+```tsx
+"use client";
+
+import { Button } from "@lynstack/gom-react/button";
+import type { ReactNode } from "react";
+import { Select } from "@lynstack/gom-react/select";
+import { TextField } from "@lynstack/gom-react/text-field";
+import { useState } from "react";
+
+/** The plans a list can be filtered by. */
+const PLANS = [
+  { label: "Every plan", value: "every" },
+  { label: "Free", value: "free" },
+  { label: "Team", value: "team" },
+] as const;
+
+/** A row of filters over a list. Every control in it has the same size, `compact`. */
+function TextFieldCompact(): ReactNode {
+  const [city, setCity] = useState("");
+  const [plan, setPlan] = useState<"every" | "free" | "team">("every");
+  return (
+    <div className="flex w-full max-w-md items-end gap-2">
+      <TextField
+        className="min-w-0 flex-1"
+        label="City"
+        onValueChange={setCity}
+        placeholder="Hanoi"
+        size="compact"
+        value={city}
+      />
+      <Select
+        className="min-w-0 flex-1"
+        label="Plan"
+        onValueChange={setPlan}
+        options={PLANS}
+        size="compact"
+        value={plan}
+      />
+      <Button size="compact">Apply</Button>
+    </div>
+  );
+}
+
+export { TextFieldCompact };
 ```
 
 </Example>
@@ -420,6 +477,7 @@ does not run react-hook-form itself.
 | `onValueChange` | `(value: string) => void`                                                         | —        | Called with the new value after each change, after `onChange`. For a controlled text field, set `value` here.                                                                                                                                                                      |
 | `onChange`      | `ComponentProps<"input">["onChange"]`                                             | —        | The native change event of the input, called before `onValueChange`. It is what a form library expects, such as `register` of react-hook-form.                                                                                                                                     |
 | `type`          | `"text" \| "email" \| "search" \| "tel" \| "url" \| "number" \| "date" \| "time"` | `"text"` | The kind of value the input takes.                                                                                                                                                                                                                                                 |
+| `size`          | `"compact" \| "md"`                                                               | `"md"`   | The height of the input: 36 or 40 px. `compact`, 36 px, is for a toolbar or a row of filters, beside a Button of the same size. On touch screens (`pointer: coarse`) both are 44 px tall.                                                                                          |
 | `disabled`      | `boolean`                                                                         | `false`  | The native `disabled` attribute. The input cannot be focused or typed in, and a form submits nothing for it.                                                                                                                                                                       |
 | `className`     | `string`                                                                          | —        | Classes for layout only, on the root element: margin, width, grid placement.                                                                                                                                                                                                       |
 | `id`            | `string`                                                                          | —        | The id of the input. The label points at it, and the ids of the description and of the error derive from it, with the suffixes `-description` and `-error`. Without it, React generates one (`useId`).                                                                             |
@@ -432,7 +490,8 @@ goes to the input: `name`, `placeholder`, `autoComplete`, `inputMode`,
 `maxLength`, `min`, `max`, `step`, `required`, `readOnly`, `onBlur` and
 `data-*`, such as a `data-testid`.
 
-It does not accept what it sets itself: `aria-invalid`; `aria-label`
+It does not accept what it sets itself: `aria-invalid`; the native
+`size`, whose name is the height's; `aria-label`
 and `aria-labelledby`, because its label names it; and `children`.
 
 `textFieldRecipe`, exported beside the component, takes `labelHidden`
@@ -496,7 +555,9 @@ every component, and what is not.
 
 - Nothing renders inside the input: no leading icon, no prefix or
   suffix, no clear button.
-- There is one size, and no `size` prop.
+- There are two sizes, 36 and 40 px. `size` is the library's: the native
+  `size` attribute of an input is not accepted, so give it a width with
+  `className`.
 - TextField has no `aria-label` and no `aria-labelledby`: its types
   reject both. Pass `label`, with `labelHidden` to hide it visually.
 - `type` takes the eight values above, and no `password`. There is no `file`, `color`,
@@ -556,8 +617,11 @@ is none.
 
 ### Size
 
-One size, with no `size` prop. It is as tall as a [Button](button.md) of
-size `md`, so that a text field and a button line up in one row.
+Two sizes, `md` and `compact`, each as tall as a [Button](button.md) of
+that size, so that a text field and a button line up in one row. The
+values are those of `md`, the default. With `compact` the input is 36 px
+tall, with 5 px of padding above and below and a corner of 8 px, and the
+rest is the same.
 
 | What                                  | Value                                                |
 | ------------------------------------- | ---------------------------------------------------- |
@@ -651,6 +715,7 @@ in [Vietnamese](../foundations/language.md#vietnamese):
   `text-field/invalid`, with a description and an error,
   `text-field/beside-a-button`, two text fields
   and a button in one row, aligned at the bottom,
+  `text-field/compact`, a row of filters 36 px tall,
   `text-field/label-hidden`, a text field with no visible label beside
   the button that names it, and `text-field/placeholder-as-label`, what
   not to do;

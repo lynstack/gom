@@ -7,3 +7,4 @@
 export { TextField } from "./text-field.tsx";
 export type { TextFieldProps, TextFieldType } from "./text-field.tsx";
 export { textFieldRecipe } from "@lynstack/gom-core/text-field";
+export type { TextFieldSize } from "@lynstack/gom-core/text-field";

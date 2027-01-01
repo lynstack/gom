@@ -145,4 +145,24 @@ describe("the recipe of a text field", () => {
     expect(placed.root).toBe(`${plain.root} w-full`);
     expect({ ...placed, root: plain.root }).toStrictEqual(plain);
   });
+
+  it("compact, makes the input 36 px tall by its line and its padding, with a corner of 8 px, 44 px on a coarse pointer, and changes nothing else", () => {
+    const compact = textFieldRecipe({ size: "compact" });
+    const plain = textFieldRecipe();
+
+    expect(compact.input.split(" ")).toStrictEqual(
+      expect.arrayContaining([
+        "rounded-md",
+        "py-1.25",
+        "text-sm/6",
+        "pointer-coarse:py-1.75",
+        "pointer-coarse:text-base/7",
+      ]),
+    );
+    expect({ ...compact, input: plain.input }).toStrictEqual(plain);
+  });
+
+  it("is 40 px tall when nothing is said", () => {
+    expect(textFieldRecipe()).toStrictEqual(textFieldRecipe({ size: "md" }));
+  });
 });

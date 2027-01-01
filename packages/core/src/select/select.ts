@@ -1,4 +1,10 @@
-import { BOX, COLUMN, HIDDEN_LABEL, WORDS } from "#src/parts/field-parts.ts";
+import {
+  BOX,
+  COLUMN,
+  HIDDEN_LABEL,
+  SIZES,
+  WORDS,
+} from "#src/parts/field-parts.ts";
 import {
   ITEM,
   ITEM_END,
@@ -7,6 +13,7 @@ import {
   OPTIONS,
 } from "#src/parts/float-parts.ts";
 import type { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
+import type { FieldSize } from "#src/parts/field-parts.ts";
 import { LAYER } from "#src/parts/layer.ts";
 import { sva } from "@lynstack/class-recipe";
 
@@ -38,8 +45,18 @@ type SelectPart =
   | "itemIndicator"
   | "errorText";
 
+/** The height of the trigger of a select: 36 or 40 px. On touch screens (`pointer: coarse`) both are 44 px tall. */
+type SelectSize = FieldSize;
+
 /** The options of the select recipe. */
 interface SelectRecipeProps {
+  /**
+   * The height of the trigger: 36 or 40 px. `compact`, 36 px, is for a
+   * toolbar or a row of filters, beside a button of the same size.
+   *
+   * @default "md"
+   */
+  readonly size?: SelectSize | undefined;
   /**
    * Hides the label visually: it stays available to screen readers, and
    * takes no room.
@@ -59,7 +76,7 @@ interface SelectRecipeProps {
  * with a button in the box of one where the input is, and a list
  * anchored to it that is styled as a menu's. They are written for Ark
  * UI's Select, and style each part from its state, so the recipe has no
- * variant for it. The trigger is styled as focused when it has keyboard
+ * variant for that. The trigger is styled as focused when it has keyboard
  * focus, as invalid when it has `aria-invalid="true"`, and as showing
  * its placeholder by `data-placeholder-shown`; the select is dimmed when
  * the trigger is `disabled` or has `aria-disabled="true"`. The list
@@ -90,15 +107,14 @@ const selectRecipe: SlotRecipe<SelectPart, SelectRecipeProps> = sva({
     // Its value is one line that is cut, which would else make it as wide
     // as that line in a grid or in a row: it takes the width it is given.
     root: `${COLUMN} min-w-0 has-[button:disabled]:opacity-50 has-aria-disabled:opacity-50`,
-    // The box of a text field: 40 px tall by its line and its padding,
-    // and 44 px on a coarse pointer.
+    // The box of a text field, as tall as its line and its padding.
     trigger: `${BOX} px-3 flex w-full cursor-pointer items-center gap-2 text-start disabled:cursor-default aria-disabled:cursor-default`,
     // One line, as tall as its line also while it holds nothing: a value
     // too long for the trigger ends in an ellipsis.
     valueText:
       "min-h-lh min-w-0 flex-auto truncate in-data-placeholder-shown:text-muted-foreground",
   },
-  defaultVariants: { labelHidden: false },
+  defaultVariants: { labelHidden: false, size: "md" },
   slots: [
     "root",
     "text",
@@ -121,8 +137,12 @@ const selectRecipe: SlotRecipe<SelectPart, SelectRecipeProps> = sva({
       false: { label: WORDS.label, text: WORDS.text },
       true: HIDDEN_LABEL,
     },
+    size: {
+      compact: { trigger: SIZES.compact },
+      md: { trigger: SIZES.md },
+    },
   },
 });
 
 export { selectRecipe };
-export type { SelectPart, SelectRecipeProps };
+export type { SelectPart, SelectRecipeProps, SelectSize };

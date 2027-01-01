@@ -19,6 +19,7 @@ function useComboboxView(core: ComboboxCore): ComboboxView {
     classNames: { root: field.className },
     labelHidden: field.labelHidden,
     multiple: core.removeLabel !== undefined,
+    size: field.size,
   });
   return { classNames, core, id, input, state, whole };
 }

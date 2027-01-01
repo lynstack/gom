@@ -613,6 +613,7 @@ export { SelectLabelHidden };
 | `placeholder`   | `string`                                                       | —        | The text the trigger shows while nothing is selected: what to select, never the label. Without it the trigger is empty.                                                                                                                                                       |
 | `name`          | `string`                                                       | —        | The name the selected value is submitted under in a form. Without one, a natively submitted form submits nothing for the select.                                                                                                                                              |
 | `required`      | `boolean`                                                      | `false`  | The select needs a selection: screen readers announce it as required, and the browser blocks form submission while nothing is selected. Nothing visible marks it: write it in the label. To show your own message, pass an `error`.                                           |
+| `size`          | `"compact" \| "md"`                                            | `"md"`   | The height of the trigger: 36 or 40 px. `compact`, 36 px, is for a toolbar or a row of filters, beside a Button of the same size. The list is the same at both. On touch screens (`pointer: coarse`) both are 44 px tall.                                                     |
 | `busy`          | `boolean`                                                      | `false`  | The loading state: the options are being fetched, or the selection is being saved. The trigger ignores a click and the keyboard, is exposed as `aria-disabled`, and shows a spinner where its arrow was. It keeps focus, and a form still submits its value.                  |
 | `disabled`      | `boolean`                                                      | `false`  | Disables the select, for one with nothing to select yet. The trigger cannot be clicked or focused, and a form submits nothing for it. For work in progress, use `busy`.                                                                                                       |
 | `className`     | `string`                                                       | —        | Classes for layout only, on the root element: margin, width, grid placement.                                                                                                                                                                                                  |
@@ -770,7 +771,7 @@ every component, and what is not.
 - **Groups are one level deep**, with no separator between them.
 - **Every option is in the DOM while the list is open.** A list of
   thousands of options is not virtualized.
-- **One size**, and no `size` prop, as a TextField.
+- **Two sizes**, 36 and 40 px, as a TextField. The list has one.
 - **Not the native picker.** A phone shows the same list, not its own
   picker.
 - **No `autoComplete` and no `readOnly`.**
@@ -913,8 +914,9 @@ has the name that Ark UI gives it.
 
 ### Size
 
-One size, with no `size` prop until a text field has another. The
-trigger is the box of a [TextField](text-field.md#size), and the list a
+The values are those of `md`, the default. With `compact` the trigger is
+36 px tall, with 5 px of padding above and below and a corner of 8 px, and
+the rest is the same. The trigger is the box of a [TextField](text-field.md#size), and the list a
 [Menu](menu.md#size)'s.
 
 | What                                    | Value                                                                                            |

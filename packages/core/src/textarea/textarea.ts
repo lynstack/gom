@@ -1,4 +1,4 @@
-import { BOX, HIDDEN_LABEL, WORDS } from "#src/parts/field-parts.ts";
+import { BOX, HIDDEN_LABEL, SIZES, WORDS } from "#src/parts/field-parts.ts";
 import type { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
 import { sva } from "@lynstack/class-recipe";
 
@@ -42,7 +42,7 @@ const textareaRecipe: SlotRecipe<TextareaPart, TextareaRecipeProps> = sva({
     // As tall as its rows, and never under two, which are 64 px, and
     // 72 px on a coarse pointer: a person drags its corner to make it
     // taller, never wider.
-    textarea: `${BOX} px-3 min-h-16 resize-y pointer-coarse:min-h-18`,
+    textarea: `${BOX} px-3 ${SIZES.md} min-h-16 resize-y pointer-coarse:min-h-18`,
   },
   defaultVariants: { labelHidden: false },
   slots: ["root", "text", "label", "helperText", "textarea", "errorText"],

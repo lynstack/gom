@@ -114,7 +114,9 @@ function extendedBy(source: string, name: string): readonly string[] {
 
 /**
  * Each type of `source` that is a union of words, `"sm" | "md"`, by its
- * name: a prop of that type is shown as the words a caller may write.
+ * name: a prop of that type is shown as the words a caller may write. A
+ * type that is another name of one of them, `type FieldSize = Size`, has
+ * its words.
  */
 function unionsIn(source: string): ReadonlyMap<string, string> {
   const unions = new Map<string, string>();
@@ -123,6 +125,15 @@ function unionsIn(source: string): ReadonlyMap<string, string> {
   )) {
     const { name = "", value = "" } = declared.groups ?? {};
     unions.set(name, oneLine(value).replace(/^\| /u, ""));
+  }
+  for (const declared of source.matchAll(
+    /\btype (?<name>\w+) = (?<other>\w+);/gu,
+  )) {
+    const { name = "", other = "" } = declared.groups ?? {};
+    const words = unions.get(other);
+    if (words !== undefined) {
+      unions.set(name, words);
+    }
   }
   return unions;
 }

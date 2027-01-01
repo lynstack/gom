@@ -7,6 +7,7 @@ import { Select as ArkSelect } from "@ark-ui/react/select";
 import type { DataAttributes } from "#src/shared/data-attributes.ts";
 import { PartRoot } from "#src/shared/part-root.tsx";
 import { SelectField } from "./select-field.tsx";
+import type { SelectSize } from "@lynstack/gom-core/select";
 import { dataAttributesOf } from "#src/shared/data-attributes.ts";
 import { selectRecipe } from "@lynstack/gom-core/select";
 import { useSelectState } from "./select-state.ts";
@@ -77,6 +78,15 @@ interface SelectProps<Value extends string = string> extends DataAttributes {
    */
   readonly required?: boolean | undefined;
   /**
+   * The height of the trigger: 36 or 40 px. `compact`, 36 px, is for a
+   * toolbar or a row of filters, beside a Button of the same size.
+   * The list is the same at both.
+   * On touch screens (`pointer: coarse`) both are 44 px tall.
+   *
+   * @default "md"
+   */
+  readonly size?: SelectSize | undefined;
+  /**
    * The loading state: the options are being fetched, or the selection
    * is being saved. The trigger ignores a click and the keyboard, is
    * exposed as `aria-disabled`, and shows a spinner where its arrow was.
@@ -133,6 +143,7 @@ function Select<Value extends string>(props: SelectProps<Value>): ReactNode {
   const classNames = selectRecipe({
     classNames: { root: props.className },
     labelHidden: props.labelHidden,
+    size: props.size,
   });
 
   return (

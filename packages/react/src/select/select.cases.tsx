@@ -1,6 +1,7 @@
 import {
   atTheBottom,
   chosen,
+  compact,
   disabled,
   empty,
   inADialog,
@@ -25,6 +26,7 @@ const cases: Cases = [
   exampleOf("with-description", <SelectWithDescription />),
   caseOf("none", none),
   caseOf("chosen", chosen),
+  caseOf("compact", compact),
   caseOf("empty", empty),
   exampleOf("invalid", <SelectInvalid />),
   exampleOf("groups", <SelectGroups />),

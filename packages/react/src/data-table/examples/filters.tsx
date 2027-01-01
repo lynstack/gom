@@ -45,7 +45,7 @@ function DataTableFilters(): ReactNode {
             { label: "Paid", value: "Paid" },
             { label: "Waiting", value: "Waiting" },
           ]}
-          size="sm"
+          size="compact"
           value={query.filters.status ?? "all"}
           variant="muted"
         />

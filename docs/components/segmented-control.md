@@ -128,7 +128,8 @@ function ThemePicker() {
 
 - For two to about five options of one or two words each, of which
   exactly one is always selected: a theme, a view mode, a unit.
-- Among the buttons of a toolbar, with `size="sm"` and `labelHidden`.
+- Among the buttons of a toolbar, with `labelHidden` and the size of the
+  buttons: `sm`, or `compact`.
 
 ### When not to use
 
@@ -403,21 +404,21 @@ export { SegmentedControlFullWidth };
 
 <Props of="SegmentedControlProps">
 
-| Prop            | Type                              | Default     | Description                                                                                                                                                                                                                        |
-| --------------- | --------------------------------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `label`         | `ReactNode`                       | Required    | The label of the control, shown above it. It is the control's accessible name.                                                                                                                                                     |
-| `labelHidden`   | `boolean`                         | `false`     | Hides the label visually. It still names the control for screen readers. Use it only where the labels of the segments, or visible text beside the control, say what is being chosen.                                               |
-| `value`         | `Value`                           | Required    | The `value` of the selected segment. The control is controlled: it shows this value.                                                                                                                                               |
-| `onValueChange` | `(value: Value) => void`          | Required    | Called with the `value` of the segment the user selects, by a click or with the arrow keys, so that your app updates `value`.                                                                                                      |
-| `options`       | `readonly SegmentOption<Value>[]` | Required    | The segments, in the order they are shown.                                                                                                                                                                                         |
-| `size`          | `"sm" \| "md"`                    | `"md"`      | The height of the control: 32 px, with text of 12 px, or 40 px, with text of 14 px. On touch screens (`pointer: coarse`) each segment is at least 44 px tall in either size.                                                       |
-| `variant`       | `"outline" \| "muted"`            | `"outline"` | The look of the control: `outline`, a track with a border and a selected segment in a tint of `primary`, or `muted`, a gray track and a selected segment in the color of a card, for a control beside bordered fields and buttons. |
-| `name`          | `string`                          | —           | The name the selected value is submitted under in a form. Without one, the control uses a generated name, which a natively submitted form would submit too: pass a name in a form.                                                 |
-| `disabled`      | `boolean`                         | `false`     | Disables the whole control, for a choice that is not available yet. No segment can be clicked or focused.                                                                                                                          |
-| `className`     | `string`                          | —           | Classes for layout only, on the root: margin, width, placement in a row.                                                                                                                                                           |
-| `id`            | `string`                          | —           | The `id` of the radio button that Tab reaches: the selected one, or else the first that is not disabled. The ids of the label and of each segment are derived from it. Generated with `useId` when omitted.                        |
-| `ref`           | `Ref<HTMLInputElement>`           | —           | The radio button that Tab reaches: the selected one, or else the first that is not disabled. Use it to move focus to the control.                                                                                                  |
-| `data-*`        | `boolean \| number \| string`     | —           | Any `data-*` attribute, such as `data-testid`. It is set on the component's root element (for an overlay, the element that holds its content), and never replaces an attribute the component sets itself.                          |
+| Prop            | Type                              | Default     | Description                                                                                                                                                                                                                                             |
+| --------------- | --------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `label`         | `ReactNode`                       | Required    | The label of the control, shown above it. It is the control's accessible name.                                                                                                                                                                          |
+| `labelHidden`   | `boolean`                         | `false`     | Hides the label visually. It still names the control for screen readers. Use it only where the labels of the segments, or visible text beside the control, say what is being chosen.                                                                    |
+| `value`         | `Value`                           | Required    | The `value` of the selected segment. The control is controlled: it shows this value.                                                                                                                                                                    |
+| `onValueChange` | `(value: Value) => void`          | Required    | Called with the `value` of the segment the user selects, by a click or with the arrow keys, so that your app updates `value`.                                                                                                                           |
+| `options`       | `readonly SegmentOption<Value>[]` | Required    | The segments, in the order they are shown.                                                                                                                                                                                                              |
+| `size`          | `"sm" \| "compact" \| "md"`       | `"md"`      | The height of the control: 32 px, with text of 12 px, or 36 or 40 px, with text of 14 px. `compact`, 36 px, is for a toolbar, beside a Button of the same size. On touch screens (`pointer: coarse`) each segment is at least 44 px tall at every size. |
+| `variant`       | `"outline" \| "muted"`            | `"outline"` | The look of the control: `outline`, a track with a border and a selected segment in a tint of `primary`, or `muted`, a gray track and a selected segment in the color of a card, for a control beside bordered fields and buttons.                      |
+| `name`          | `string`                          | —           | The name the selected value is submitted under in a form. Without one, the control uses a generated name, which a natively submitted form would submit too: pass a name in a form.                                                                      |
+| `disabled`      | `boolean`                         | `false`     | Disables the whole control, for a choice that is not available yet. No segment can be clicked or focused.                                                                                                                                               |
+| `className`     | `string`                          | —           | Classes for layout only, on the root: margin, width, placement in a row.                                                                                                                                                                                |
+| `id`            | `string`                          | —           | The `id` of the radio button that Tab reaches: the selected one, or else the first that is not disabled. The ids of the label and of each segment are derived from it. Generated with `useId` when omitted.                                             |
+| `ref`           | `Ref<HTMLInputElement>`           | —           | The radio button that Tab reaches: the selected one, or else the first that is not disabled. Use it to move focus to the control.                                                                                                                       |
+| `data-*`        | `boolean \| number \| string`     | —           | Any `data-*` attribute, such as `data-testid`. It is set on the component's root element (for an overlay, the element that holds its content), and never replaces an attribute the component sets itself.                                               |
 
 </Props>
 
@@ -580,27 +581,28 @@ Each part has the name that Ark UI gives it.
 
 ### Size
 
-| Measure                           | `md`                                 | `sm`                                  |
-| --------------------------------- | ------------------------------------ | ------------------------------------- |
-| Track                             | 40 px tall, with a corner of 10 px   | 32 px tall, with a corner of 8 px     |
-| Border, and padding inside it     | 1 px, 3 px                           | 1 px, 1 px                            |
-| Segment                           | 32 px tall, with a corner of 6 px    | 28 px tall, with a corner of 6 px     |
-| Padding of a segment              | 12 px at each side                   | 10 px at each side                    |
-| Gap between an icon and the label | 8 px                                 | 6 px                                  |
-| Gap between two segments          | 2 px                                 | 2 px                                  |
-| Text                              | 14 px on a 20 px line, at weight 500 | 12 px on an 18 px line, at weight 500 |
+| Measure                           | `md`                                 | `compact`                            | `sm`                                  |
+| --------------------------------- | ------------------------------------ | ------------------------------------ | ------------------------------------- |
+| Track                             | 40 px tall, with a corner of 10 px   | 36 px tall, with a corner of 8 px    | 32 px tall, with a corner of 8 px     |
+| Border, and padding inside it     | 1 px, 3 px                           | 1 px, 2 px                           | 1 px, 1 px                            |
+| Segment                           | 32 px tall, with a corner of 6 px    | 30 px tall, with a corner of 6 px    | 28 px tall, with a corner of 6 px     |
+| Padding of a segment              | 12 px at each side                   | 12 px at each side                   | 10 px at each side                    |
+| Gap between an icon and the label | 8 px                                 | 6 px                                 | 6 px                                  |
+| Gap between two segments          | 2 px                                 | 2 px                                 | 2 px                                  |
+| Text                              | 14 px on a 20 px line, at weight 500 | 14 px on a 20 px line, at weight 500 | 12 px on an 18 px line, at weight 500 |
 
 - The corner of a segment is the track's less the gap between them
   ([Shape](../foundations/size-and-shape.md#shape)): 10 px less 4 px,
-  and 8 px less 2 px.
+  and 8 px less 2 px. That of `compact` is 6 px too, 1 px over the 5 px of
+  the rule.
 - The label is that of a [TextField](text-field.md#size), 6 px above
   the track.
 - The control is as wide as its labels need, and never wider than its
   container. Asked to fill its container, the segments share the row
   in proportion to the length of their labels.
 - On touch screens (`pointer: coarse`) a segment is at least 44 px tall
-  and 44 px wide, in either size: the track is 52 px tall in `md`, and
-  48 px in `sm`.
+  and 44 px wide, at every size: the track is 52 px tall in `md`, 50 px
+  in `compact` and 48 px in `sm`.
 - A segment is never narrower than its longest word. In a row that is
   too narrow, each segment gives up space and its label wraps to a
   second line, centered: no word is truncated or broken.
@@ -680,6 +682,7 @@ page have their text in English, and every other case in
 - `segmented-control/two`, which keeps its own value in state, so that
   the contract test selects in it by a click and with the arrow keys;
 - `segmented-control/small`, `sm` with its label visible;
+- `segmented-control/compact`, `compact` in both variants;
 - `segmented-control/muted-small` and `segmented-control/muted-disabled`,
   on a gray track;
 - `segmented-control/disabled` and

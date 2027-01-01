@@ -1,6 +1,9 @@
 "use client";
 
-import type { ComboboxOption } from "@lynstack/gom-react/combobox";
+import type {
+  ComboboxOption,
+  ComboboxSize,
+} from "@lynstack/gom-react/combobox";
 import { MultiCombobox } from "@lynstack/gom-react/combobox";
 import type { ReactNode } from "react";
 import { found } from "./combobox-held.cases.tsx";
@@ -16,6 +19,7 @@ interface HeldSeveralProps {
   readonly name?: string;
   readonly options: readonly ComboboxOption[];
   readonly placeholder?: string;
+  readonly size?: ComboboxSize;
 }
 
 /** The name of the button that removes an option, in Vietnamese. */
@@ -37,6 +41,7 @@ function HeldSeveral(props: HeldSeveralProps): ReactNode {
       onValueChange={setValue}
       options={props.options}
       placeholder={props.placeholder}
+      size={props.size}
       removeLabel={removing}
       resultsText={found}
       value={value}

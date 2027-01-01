@@ -234,8 +234,8 @@ export type { DataAttributes };
 import { Combobox, ComboboxProps } from "./combobox.js";
 import { MultiCombobox, MultiComboboxProps } from "./multi-combobox.js";
 import { ComboboxCreate, ComboboxOption, ComboboxOptionGroup } from "./combobox-option.js";
-import { comboboxRecipe } from "@lynstack/gom-core/combobox";
-export { Combobox, type ComboboxCreate, type ComboboxOption, type ComboboxOptionGroup, type ComboboxProps, MultiCombobox, type MultiComboboxProps, comboboxRecipe };
+import { ComboboxSize, comboboxRecipe } from "@lynstack/gom-core/combobox";
+export { Combobox, type ComboboxCreate, type ComboboxOption, type ComboboxOptionGroup, type ComboboxProps, type ComboboxSize, MultiCombobox, type MultiComboboxProps, comboboxRecipe };
 
 // ./combobox
 import { ComboboxSharedProps } from "./combobox-props.js";
@@ -288,6 +288,7 @@ export type { ComboboxCreate, ComboboxOption, ComboboxOptionGroup };
 // ./combobox-props
 import { ComboboxCreate, ComboboxOption, ComboboxOptionGroup } from "./combobox-option.js";
 import { ReactNode, Ref } from "react";
+import { ComboboxSize } from "@lynstack/gom-core/combobox";
 import { DataAttributes } from "../shared/data-attributes.js";
 interface ComboboxSharedProps<Value extends string = string> extends DataAttributes {
   readonly label: ReactNode;
@@ -305,6 +306,7 @@ interface ComboboxSharedProps<Value extends string = string> extends DataAttribu
   readonly clearLabel?: string | undefined;
   readonly name?: string | undefined;
   readonly required?: boolean | undefined;
+  readonly size?: ComboboxSize | undefined;
   readonly busy?: boolean | undefined;
   readonly disabled?: boolean | undefined;
   readonly className?: string | undefined;
@@ -1943,7 +1945,7 @@ export { PasswordField, type PasswordFieldProps, passwordFieldRecipe };
 // ./password-field
 import { ReactNode } from "react";
 import { TextFieldProps } from "../text-field/text-field.js";
-interface PasswordFieldBaseProps extends Omit<TextFieldProps, "type"> {
+interface PasswordFieldBaseProps extends Omit<TextFieldProps, "size" | "type"> {
   readonly showLabel: string;
   readonly hideLabel: string;
   readonly visible?: boolean | undefined;
@@ -1962,8 +1964,9 @@ export { PasswordField, type PasswordFieldProps };
 
 // ./../text-field/text-field
 import { ComponentProps, ReactNode, Ref } from "react";
+import { TextFieldSize } from "@lynstack/gom-core/text-field";
 type TextFieldType = "text" | "email" | "search" | "tel" | "url" | "number" | "date" | "time";
-interface TextFieldProps extends Omit<ComponentProps<"input">, "aria-invalid" | "aria-label" | "aria-labelledby" | "children" | "className" | "defaultValue" | "type" | "value"> {
+interface TextFieldProps extends Omit<ComponentProps<"input">, "aria-invalid" | "aria-label" | "aria-labelledby" | "children" | "className" | "defaultValue" | "size" | "type" | "value"> {
   readonly label: ReactNode;
   readonly labelHidden?: boolean | undefined;
   readonly description?: ReactNode | undefined;
@@ -1974,6 +1977,7 @@ interface TextFieldProps extends Omit<ComponentProps<"input">, "aria-invalid" | 
   readonly onValueChange?: ((value: string) => void) | undefined;
   readonly onChange?: ComponentProps<"input">["onChange"];
   readonly type?: TextFieldType | undefined;
+  readonly size?: TextFieldSize | undefined;
   readonly disabled?: boolean | undefined;
   readonly className?: string | undefined;
   readonly id?: string | undefined;
@@ -2160,13 +2164,14 @@ export type { DataAttributes };
 // @lynstack/gom-react/select
 import { Select, SelectProps } from "./select.js";
 import { SelectOption, SelectOptionGroup } from "./select-option.js";
-import { selectRecipe } from "@lynstack/gom-core/select";
-export { Select, type SelectOption, type SelectOptionGroup, type SelectProps, selectRecipe };
+import { SelectSize, selectRecipe } from "@lynstack/gom-core/select";
+export { Select, type SelectOption, type SelectOptionGroup, type SelectProps, type SelectSize, selectRecipe };
 
 // ./select
 import { ReactNode, Ref } from "react";
 import { SelectOption, SelectOptionGroup } from "./select-option.js";
 import { DataAttributes } from "../shared/data-attributes.js";
+import { SelectSize } from "@lynstack/gom-core/select";
 interface SelectProps<Value extends string = string> extends DataAttributes {
   readonly label: ReactNode;
   readonly labelHidden?: boolean | undefined;
@@ -2178,6 +2183,7 @@ interface SelectProps<Value extends string = string> extends DataAttributes {
   readonly placeholder?: string | undefined;
   readonly name?: string | undefined;
   readonly required?: boolean | undefined;
+  readonly size?: SelectSize | undefined;
   readonly busy?: boolean | undefined;
   readonly disabled?: boolean | undefined;
   readonly className?: string | undefined;
@@ -2579,13 +2585,14 @@ export type { DataAttributes };
 
 // @lynstack/gom-react/text-field
 import { TextField, TextFieldProps, TextFieldType } from "./text-field.js";
-import { textFieldRecipe } from "@lynstack/gom-core/text-field";
-export { TextField, type TextFieldProps, type TextFieldType, textFieldRecipe };
+import { TextFieldSize, textFieldRecipe } from "@lynstack/gom-core/text-field";
+export { TextField, type TextFieldProps, type TextFieldSize, type TextFieldType, textFieldRecipe };
 
 // ./text-field
 import { ComponentProps, ReactNode, Ref } from "react";
+import { TextFieldSize } from "@lynstack/gom-core/text-field";
 type TextFieldType = "text" | "email" | "search" | "tel" | "url" | "number" | "date" | "time";
-interface TextFieldProps extends Omit<ComponentProps<"input">, "aria-invalid" | "aria-label" | "aria-labelledby" | "children" | "className" | "defaultValue" | "type" | "value"> {
+interface TextFieldProps extends Omit<ComponentProps<"input">, "aria-invalid" | "aria-label" | "aria-labelledby" | "children" | "className" | "defaultValue" | "size" | "type" | "value"> {
   readonly label: ReactNode;
   readonly labelHidden?: boolean | undefined;
   readonly description?: ReactNode | undefined;
@@ -2596,6 +2603,7 @@ interface TextFieldProps extends Omit<ComponentProps<"input">, "aria-invalid" | 
   readonly onValueChange?: ((value: string) => void) | undefined;
   readonly onChange?: ComponentProps<"input">["onChange"];
   readonly type?: TextFieldType | undefined;
+  readonly size?: TextFieldSize | undefined;
   readonly disabled?: boolean | undefined;
   readonly className?: string | undefined;
   readonly id?: string | undefined;

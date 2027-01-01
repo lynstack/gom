@@ -238,6 +238,14 @@ test("a generic interface extends the types it names after those it takes, and n
   assert.deepEqual(extendedBy(GENERIC, "Alone"), []);
 });
 
+test("another name of a union has its words, and another name of anything else has none", () => {
+  const unions = unionsIn(
+    'type FieldSize = Size;\ntype Node = Other;\ntype Size = "sm" | "md";',
+  );
+  assert.equal(unions.get("FieldSize"), '"sm" | "md"');
+  assert.equal(unions.get("Node"), undefined);
+});
+
 test("a union of words is read on one line, and words that end in no semicolon are read in one pass", () => {
   assert.equal(
     unionsIn('type Size =\n  | "sm"\n  | "md";').get("Size"),

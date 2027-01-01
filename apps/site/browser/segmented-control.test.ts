@@ -352,6 +352,35 @@ test.describe("its measures", () => {
     await expect(first).toHaveCSS("line-height", "18px");
   });
 
+  for (const name of ["Giao diện", "Giao diện, nền xám"] as const) {
+    test(`compact, ${name}: the track is 36 px tall with a corner of 8 px, its segments 30 px and its text that of md`, async ({
+      page,
+    }: Fixtures) => {
+      await open(page, addressOf("jade", "light", "segmented-control/compact"));
+      const { group, track } = controlOf(page, name);
+      const segment = group.locator("[data-part='item']").first();
+
+      await expect(track).toHaveCSS("height", "36px");
+      await expect(track).toHaveCSS("border-top-left-radius", "8px");
+      await expect(segment).toHaveCSS("height", "30px");
+      await expect(segment).toHaveCSS("border-top-left-radius", "6px");
+      await expect(segment).toHaveCSS("font-size", "14px");
+    });
+  }
+
+  test("on a coarse pointer a segment of compact is 44 px tall too, in a track of 50 px @coarse", async ({
+    page,
+  }: Fixtures) => {
+    await open(page, addressOf("jade", "light", "segmented-control/compact"));
+    const { group, track } = controlOf(page, "Giao diện");
+
+    await expect(group.locator("[data-part='item']").first()).toHaveCSS(
+      "height",
+      "44px",
+    );
+    await expect(track).toHaveCSS("height", "50px");
+  });
+
   test("a word is 14 px on a 20 px line at weight 500, at the middle of its segment, and the label 6 px above the track at weight 500", async ({
     page,
   }: Fixtures) => {

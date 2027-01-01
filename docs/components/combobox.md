@@ -839,7 +839,7 @@ with a screen reader, nor with a real input method.
 - **No limit on the number of values** of a `MultiCombobox`, and no
   reordering of its chips.
 - **Groups are one level deep.**
-- **One size**, as a TextField.
+- **Two sizes**, 36 and 40 px, as a TextField. The list has one.
 - **Right-to-left.** The library does not support right-to-left layouts
   yet.
 
@@ -897,7 +897,10 @@ Ark UI gives it in its Combobox or its Field. It has no name for `text`,
 
 ### Size
 
-One size. The box is that of a [TextField](text-field.md#size), and the
+The values are those of `md`, the default. With `compact` the box is 36 px
+tall with a corner of 8 px, its buttons are 28 by 28 px, and a
+`MultiCombobox` has 3 px around its chips in place of 5. On touch screens
+both are the same. The box is that of a [TextField](text-field.md#size), and the
 list that of a [Select](select.md#size), with the same classes.
 
 | What                     | Value                                                                 | On touch screens                     |

@@ -7,3 +7,4 @@ export { Select } from "./select.tsx";
 export type { SelectProps } from "./select.tsx";
 export type { SelectOption, SelectOptionGroup } from "./select-option.ts";
 export { selectRecipe } from "@lynstack/gom-core/select";
+export type { SelectSize } from "@lynstack/gom-core/select";

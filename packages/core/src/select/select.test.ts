@@ -256,4 +256,24 @@ describe("the recipe of a select", () => {
     expect(placed.root).toBe(`${plain.root} w-40`);
     expect({ ...placed, root: plain.root }).toStrictEqual(plain);
   });
+
+  it("compact, makes the trigger 36 px tall by its line and its padding, with a corner of 8 px, 44 px on a coarse pointer, and changes nothing else", () => {
+    const compact = selectRecipe({ size: "compact" });
+    const plain = selectRecipe();
+
+    expect(compact.trigger.split(" ")).toStrictEqual(
+      expect.arrayContaining([
+        "rounded-md",
+        "py-1.25",
+        "text-sm/6",
+        "pointer-coarse:py-1.75",
+        "pointer-coarse:text-base/7",
+      ]),
+    );
+    expect({ ...compact, trigger: plain.trigger }).toStrictEqual(plain);
+  });
+
+  it("is 40 px tall when nothing is said", () => {
+    expect(selectRecipe()).toStrictEqual(selectRecipe({ size: "md" }));
+  });
 });

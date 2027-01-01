@@ -105,14 +105,21 @@ export { alphaOf, contrast, inSrgbGamut, isColor, over, sameColor };
 
 // @lynstack/gom-core/combobox
 import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
+import { FieldSize } from "../field-parts-65c55e24.js";
 type ComboboxPart = "root" | "text" | "label" | "helperText" | "control" | "inputArea" | "chipGroup" | "chip" | "chipText" | "chipDeleteTrigger" | "chipDeleteIcon" | "input" | "actions" | "clearTrigger" | "clearIcon" | "trigger" | "indicator" | "positioner" | "content" | "itemGroup" | "itemGroupLabel" | "item" | "itemIcon" | "itemContent" | "itemText" | "itemMatch" | "itemDescription" | "itemIndicator" | "empty" | "errorText";
+type ComboboxSize = FieldSize;
 interface ComboboxRecipeProps {
+  readonly size?: ComboboxSize | undefined;
   readonly labelHidden?: boolean | undefined;
   readonly multiple?: boolean | undefined;
   readonly classNames?: SlotClasses<ComboboxPart> | undefined;
 }
 declare const comboboxRecipe: SlotRecipe<ComboboxPart, ComboboxRecipeProps>;
-export { type ComboboxPart, type ComboboxRecipeProps, comboboxRecipe };
+export { type ComboboxPart, type ComboboxRecipeProps, type ComboboxSize, comboboxRecipe };
+
+// ./../field-parts-65c55e24
+type FieldSize = "compact" | "md";
+export type { FieldSize };
 
 // @lynstack/gom-core/command-palette
 import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
@@ -494,7 +501,7 @@ export { type Scroller, scrollsUnreached, tabStopsOf };
 // @lynstack/gom-core/segmented-control
 import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
 type SegmentedControlPart = "root" | "text" | "label" | "list" | "item" | "itemHiddenInput" | "itemText";
-type SegmentedControlSize = "sm" | "md";
+type SegmentedControlSize = "sm" | "compact" | "md";
 type SegmentedControlVariant = "outline" | "muted";
 interface SegmentedControlRecipeProps {
   readonly size?: SegmentedControlSize | undefined;
@@ -508,13 +515,20 @@ export { type SegmentedControlPart, type SegmentedControlRecipeProps, type Segme
 
 // @lynstack/gom-core/select
 import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
+import { FieldSize } from "../field-parts-65c55e24.js";
 type SelectPart = "root" | "text" | "label" | "helperText" | "trigger" | "valueText" | "indicator" | "positioner" | "content" | "itemGroup" | "itemGroupLabel" | "item" | "itemText" | "itemIndicator" | "errorText";
+type SelectSize = FieldSize;
 interface SelectRecipeProps {
+  readonly size?: SelectSize | undefined;
   readonly labelHidden?: boolean | undefined;
   readonly classNames?: SlotClasses<SelectPart> | undefined;
 }
 declare const selectRecipe: SlotRecipe<SelectPart, SelectRecipeProps>;
-export { type SelectPart, type SelectRecipeProps, selectRecipe };
+export { type SelectPart, type SelectRecipeProps, type SelectSize, selectRecipe };
+
+// ./../field-parts-65c55e24
+type FieldSize = "compact" | "md";
+export type { FieldSize };
 
 // @lynstack/gom-core/sheet
 import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
@@ -626,13 +640,20 @@ export { type TabsOrientation, type TabsPart, type TabsRecipeProps, tabsRecipe }
 
 // @lynstack/gom-core/text-field
 import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
+import { FieldSize } from "../field-parts-65c55e24.js";
 type TextFieldPart = "root" | "text" | "label" | "helperText" | "input" | "errorText";
+type TextFieldSize = FieldSize;
 interface TextFieldRecipeProps {
+  readonly size?: TextFieldSize | undefined;
   readonly labelHidden?: boolean | undefined;
   readonly classNames?: SlotClasses<TextFieldPart> | undefined;
 }
 declare const textFieldRecipe: SlotRecipe<TextFieldPart, TextFieldRecipeProps>;
-export { type TextFieldPart, type TextFieldRecipeProps, textFieldRecipe };
+export { type TextFieldPart, type TextFieldRecipeProps, type TextFieldSize, textFieldRecipe };
+
+// ./../field-parts-65c55e24
+type FieldSize = "compact" | "md";
+export type { FieldSize };
 
 // @lynstack/gom-core/text-match
 declare function withoutMarks(text: string): string;

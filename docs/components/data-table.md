@@ -437,8 +437,9 @@ const all = {
 
 Put the controls in `toolbar`, and change their part of the query with
 `changeQuery`, which goes back to the first page. The search field and the
-buttons beside it are 36 px tall, with a fill and no border, as a Button is
-with `compact` and `secondary`.
+buttons beside it have the size `compact`, 36 px, and a fill with no
+border: give your controls `size="compact"` too, with `secondary` on a
+Button and `muted` on a SegmentedControl.
 
 <Example name="data-table/filters">
 
@@ -490,7 +491,7 @@ function DataTableFilters(): ReactNode {
             { label: "Paid", value: "Paid" },
             { label: "Waiting", value: "Waiting" },
           ]}
-          size="sm"
+          size="compact"
           value={query.filters.status ?? "all"}
           variant="muted"
         />

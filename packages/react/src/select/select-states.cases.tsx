@@ -61,6 +61,17 @@ const chosen: ReactNode = (
   </div>
 );
 
+const compact: ReactNode = (
+  <div className={COLUMN}>
+    <Held
+      holds="vi"
+      label="Ngôn ngữ (Ấ, Ễ)"
+      options={LANGUAGES}
+      size="compact"
+    />
+  </div>
+);
+
 const disabled: ReactNode = (
   <div className={COLUMN}>
     <Held
@@ -157,6 +168,7 @@ const inADialog: ReactNode = <SelectInADialog />;
 export {
   atTheBottom,
   chosen,
+  compact,
   disabled,
   empty,
   inADialog,

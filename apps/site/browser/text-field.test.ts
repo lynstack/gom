@@ -297,6 +297,47 @@ test.describe("beside a button", () => {
   }
 });
 
+test.describe("compact", () => {
+  test("a text field is 36 px tall, with a corner of 8 px and the text of md", async ({
+    page,
+  }: Fixtures) => {
+    await open(page, addressOf("jade", "light", "text-field/compact"));
+    const input = page.locator("main input").first();
+
+    await expect(input).toHaveCSS("height", "36px");
+    await expect(input).toHaveCSS("border-top-left-radius", "8px");
+    await expect(input).toHaveCSS("font-size", "14px");
+    await expect(input).toHaveCSS("line-height", "24px");
+  });
+
+  for (const [pointer, tall] of [
+    ["fine", 36],
+    ["coarse @coarse", 44],
+  ] as const) {
+    test(`a text field, a select and a button are ${String(tall)} px tall and level, on a ${pointer} pointer`, async ({
+      page,
+    }: Fixtures) => {
+      await open(page, addressOf("jade", "light", "text-field/compact"));
+      await expect(page.locator("main input").first()).toBeVisible();
+
+      const boxes = await page
+        .locator("main")
+        .locator("input, button")
+        .evaluateAll((controls: readonly Element[]) =>
+          controls.map((control: Element) => {
+            const { height, top } = control.getBoundingClientRect();
+            return { height, top };
+          }),
+        );
+
+      const [first] = boxes;
+
+      expect(first?.height).toBe(tall);
+      expect(boxes).toStrictEqual([first, first, first]);
+    });
+  }
+});
+
 test.describe("stacked accents", () => {
   for (const pointer of ["fine", "coarse @coarse"] as const) {
     test(`the input is as tall as its line and its padding make it, and its line holds the upper mark of Ễ, on a ${pointer} pointer`, async ({

@@ -38,26 +38,58 @@ const HIDDEN_LABEL = {
 } as const;
 
 /**
- * The edge, the corner, the ground and the text of the box that takes
- * typing: what a box wears whether it is the input itself or holds one.
- * On a coarse pointer its text is 16 px, below which iOS zooms the page
- * in.
+ * The text of what takes typing, and the width of its edge. On a coarse
+ * pointer its text is 16 px, below which iOS zooms the page in.
  */
-const SURFACE =
-  "rounded-lg border border-input bg-card text-sm/6 font-normal text-foreground [transition:border-color_150ms] pointer-coarse:text-base/7";
+const TYPED =
+  "border text-sm/6 font-normal text-foreground pointer-coarse:text-base/7";
+
+/** The words that stand in an input with nothing typed, and its focus ring, on its edge. */
+const INPUT =
+  "placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-ring";
 
 /**
- * The box that takes typing, as the input itself: its surface, its
- * padding above and under, its focus ring and how it shows as invalid.
- * The padding at its sides is its recipe's, 12 px where nothing stands in
- * the box. It is as tall as its lines and its padding, and takes no
- * height: a browser cuts the upper mark of a capital with stacked
- * accents, such as Ễ, in an input that is taller than its line.
+ * The edge, the ground and the text of the box that takes typing: what
+ * a box wears whether it is the input itself or holds one.
  */
-const BOX: string = [
-  SURFACE,
-  "py-1.75 placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-ring aria-invalid:border-destructive",
+const SURFACE: string = [
+  TYPED,
+  "border-input bg-card [transition:border-color_150ms]",
 ].join(" ");
+
+/** The height of a box of one line: 36 or 40 px. On touch screens (`pointer: coarse`) both are 44 px. */
+type FieldSize = "compact" | "md";
+
+/** The corner of the box at each size, which follows its height. */
+const CORNERS: Readonly<Record<FieldSize, string>> = {
+  compact: "rounded-md",
+  md: "rounded-lg",
+};
+
+/** The padding above and under one line, which with the line makes the height of the box. */
+const LINE_PADDING: Readonly<Record<FieldSize, string>> = {
+  compact: "py-1.25 pointer-coarse:py-1.75",
+  md: "py-1.75",
+};
+
+/** What a box that is the input itself takes from its size. */
+const SIZES: Readonly<Record<FieldSize, string>> = {
+  compact: `${CORNERS.compact} ${LINE_PADDING.compact}`,
+  md: `${CORNERS.md} ${LINE_PADDING.md}`,
+};
+
+/**
+ * The box that takes typing, as the input itself: its surface, its focus
+ * ring and how it shows as invalid. Its corner and its padding above and
+ * under are its size's (`SIZES`), and the padding at its sides its
+ * recipe's, 12 px where nothing stands in the box. It is as tall as its
+ * lines and its padding, and takes no height: a browser cuts the upper
+ * mark of a capital with stacked accents, such as Ễ, in an input that is
+ * taller than its line.
+ */
+const BOX: string = [SURFACE, INPUT, "aria-invalid:border-destructive"].join(
+  " ",
+);
 
 /**
  * One line of text in an input: a value too long for it ends in an
@@ -70,10 +102,7 @@ const BOX: string = [
 const LINE =
   "text-ellipsis placeholder:overflow-x-clip placeholder:overflow-y-visible [&::-webkit-search-cancel-button]:cursor-pointer [&::-webkit-search-cancel-button]:opacity-70 [&::-webkit-search-cancel-button]:grayscale";
 
-/**
- * A box of one line, an input: 40 px tall by its line and its padding,
- * and 44 px on a coarse pointer.
- */
+/** A box of one line, an input. */
 const LINE_BOX: string = [BOX, LINE].join(" ");
 
 /**
@@ -82,4 +111,19 @@ const LINE_BOX: string = [BOX, LINE].join(" ");
  */
 const DIMMED = "in-disabled:opacity-50";
 
-export { BOX, COLUMN, DIMMED, HIDDEN_LABEL, LINE, LINE_BOX, SURFACE, WORDS };
+export {
+  BOX,
+  COLUMN,
+  CORNERS,
+  DIMMED,
+  HIDDEN_LABEL,
+  INPUT,
+  LINE,
+  LINE_BOX,
+  LINE_PADDING,
+  SIZES,
+  SURFACE,
+  TYPED,
+  WORDS,
+};
+export type { FieldSize };

@@ -52,6 +52,24 @@ const severalEmpty: ReactNode = (
   </div>
 );
 
+const compact: ReactNode = (
+  <div className={COLUMN}>
+    <Held holds="da-nang" label="Thành phố" options={CITIES} size="compact" />
+    <HeldSeveral
+      holds={["lan"]}
+      label="Người nhận"
+      options={PEOPLE}
+      size="compact"
+    />
+    <HeldSeveral
+      label="Người duyệt"
+      options={PEOPLE}
+      placeholder="ĐỖ QUYÊN: ẤỄỖỰ"
+      size="compact"
+    />
+  </div>
+);
+
 const disabled: ReactNode = (
   <div className={COLUMN}>
     <Held
@@ -154,6 +172,7 @@ const withIcons: ReactNode = <ComboboxWithIcons />;
 export {
   atTheBottom,
   chosen,
+  compact,
   creates,
   disabled,
   inADialog,

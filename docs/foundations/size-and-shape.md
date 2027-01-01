@@ -1,29 +1,32 @@
 # Size and shape
 
-A control has one of three heights, and its corner radius follows its
-height. A button has two more: the smallest, and one between `sm` and
-`md`.
+A control's height is one of a few sizes, and its corner radius follows
+its height.
 
 ## Sizes
 
-| Size | Height | Use                                |
-| ---- | ------ | ---------------------------------- |
-| `sm` | 32 px  | A dense toolbar                    |
-| `md` | 40 px  | The default                        |
-| `lg` | 48 px  | The main action of a page or a bar |
+| Size      | Height | Use                                                           |
+| --------- | ------ | ------------------------------------------------------------- |
+| `xs`      | 28 px  | A button inside something small                               |
+| `sm`      | 32 px  | A dense toolbar                                               |
+| `compact` | 36 px  | The toolbar of a list, a row of filters, the header of a page |
+| `md`      | 40 px  | The default                                                   |
+| `lg`      | 48 px  | The main action of a page or a bar                            |
 
 <ControlSizes />
 
-Only a [Button](../components/button.md), an
-[IconButton](../components/icon-button.md) and a
-[ToggleButton](../components/toggle-button.md) have `xs`, 28 px: for an
-action inside something that is itself small, a row of a list, a chip,
-the line under a text field. The same three have `compact`, 36 px: for
-the buttons of a row where `md` is too tall and `sm` too small, such as
-the header of a page. A text field, which a user types in, has neither
-size, so a row that holds a field takes `sm` or `md` throughout. A
-[SplitButton](../components/split-button.md) has `sm`, `compact` and
-`md`.
+**Every control of a row has one size.** Not every control has each:
+
+- What the user types in or chooses from has `compact` and `md`: a
+  [TextField](../components/text-field.md), a
+  [Select](../components/select.md) and a
+  [Combobox](../components/combobox.md).
+- A [SegmentedControl](../components/segmented-control.md) and a
+  [SplitButton](../components/split-button.md) have `sm` too.
+- A [Button](../components/button.md), an
+  [IconButton](../components/icon-button.md) and a
+  [ToggleButton](../components/toggle-button.md) also have `xs`, for an
+  action in a row of a list, in a chip or in the line under a text field.
 
 On touch screens (`pointer: coarse`) every control is at least 44 px in
 each direction, and the text of a text field is 16 px, below which iOS
@@ -42,7 +45,7 @@ up, because shadcn/ui's give 14, 18, 22 and 26 px. `xs` takes the factor
 | ------------- | ------ | -------------------------------------------------------- |
 | `rounded-xs`  | 4 px   | The box of a checkbox                                    |
 | `rounded-sm`  | 6 px   | What sits inside a control, and a button 28 px tall      |
-| `rounded-md`  | 8 px   | A control 32 px tall, and a button 36 px tall            |
+| `rounded-md`  | 8 px   | A control 32 or 36 px tall                               |
 | `rounded-lg`  | 10 px  | A control 40 px tall                                     |
 | `rounded-xl`  | 12 px  | A control 48 px tall                                     |
 | `rounded-2xl` | 16 px  | A card, an accordion or a table in one, and a data table |

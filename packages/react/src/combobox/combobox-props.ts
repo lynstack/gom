@@ -4,6 +4,7 @@ import type {
   ComboboxOptionGroup,
 } from "./combobox-option.ts";
 import type { ReactNode, Ref } from "react";
+import type { ComboboxSize } from "@lynstack/gom-core/combobox";
 import type { DataAttributes } from "#src/shared/data-attributes.ts";
 
 /** What a Combobox and a MultiCombobox both take: every prop but the value. */
@@ -107,6 +108,15 @@ interface ComboboxSharedProps<
    * @default false
    */
   readonly required?: boolean | undefined;
+  /**
+   * The height of the box: 36 or 40 px. `compact`, 36 px, is for a
+   * toolbar or a row of filters, beside a Button of the same size.
+   * The list is the same at both.
+   * On touch screens (`pointer: coarse`) both are 44 px tall.
+   *
+   * @default "md"
+   */
+  readonly size?: ComboboxSize | undefined;
   /**
    * The loading state of the whole combobox: the selection is being
    * saved. The input is read-only, exposed as `aria-disabled`, and a

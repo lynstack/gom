@@ -91,7 +91,7 @@ text, and `PasswordField` renders each part.
   against a password manager.
 - Everything else is as in a [TextField](text-field.md#usage): it is
   controlled or uncontrolled, always has a label, and takes every native
-  `<input>` attribute except `type`.
+  `<input>` attribute except `type` and `size`.
 
 ### When to use
 
@@ -194,7 +194,7 @@ export { PasswordFieldSuggested };
 </Props>
 
 PasswordField also accepts [every prop of a TextField](text-field.md#props)
-except `type`: `label`, `labelHidden`, `description`, `error`, `value`,
+except `type` and `size`: `label`, `labelHidden`, `description`, `error`, `value`,
 `defaultValue`, `onValueChange`, `disabled`, `className`, `id`, `ref`,
 and the native attributes of an `<input>`, which go to the input.
 
@@ -280,7 +280,7 @@ the input.
 
 ### Size
 
-As a [TextField](text-field.md#size), and:
+As a [TextField](text-field.md#size) of size `md`, the only one, and:
 
 | What                            | Value                                                            |
 | ------------------------------- | ---------------------------------------------------------------- |

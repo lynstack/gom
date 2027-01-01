@@ -275,6 +275,49 @@ for (const [theme, scheme] of PAGES) {
 }
 
 test.describe("its size", () => {
+  test("compact is 36 px tall with a corner of 8 px, and its buttons 28 px square, 4 px from its edge", async ({
+    page,
+  }: Fixtures) => {
+    const input = await openCase(page, "combobox/compact", "Thành phố");
+    const box = boxAround(input);
+    const edge = await rectOf(box);
+    const arrow = await rectOf(box.locator("[data-part='trigger']"));
+
+    await expect(box).toHaveCSS("height", "36px");
+    await expect(box).toHaveCSS("border-top-left-radius", "8px");
+    expect({
+      arrow: [arrow.width, arrow.height],
+      fromEnd: edge.right - arrow.right,
+      fromTop: arrow.top - edge.top,
+    }).toStrictEqual({ arrow: [28, 28], fromEnd: 4, fromTop: 4 });
+  });
+
+  for (const [pointer, tall] of [
+    ["fine", "36px"],
+    ["coarse @coarse", "44px"],
+  ] as const) {
+    test(`compact is ${tall} tall with one value, with none and with a line of chips, on a ${pointer} pointer`, async ({
+      page,
+    }: Fixtures) => {
+      // Wide enough for a chip and the input on one line.
+      await page.setViewportSize({ height: 640, width: 375 });
+      await openCase(page, "combobox/compact", "Thành phố");
+
+      await expect(boxAround(inputOf(page, "Thành phố"))).toHaveCSS(
+        "height",
+        tall,
+      );
+      await expect(boxAround(inputOf(page, "Người nhận"))).toHaveCSS(
+        "height",
+        tall,
+      );
+      await expect(boxAround(inputOf(page, "Người duyệt"))).toHaveCSS(
+        "height",
+        tall,
+      );
+    });
+  }
+
   test("the box is 40 px tall with a corner of 10 px, its text 14 px on a 24 px line, and its buttons 28 by 32 px, 4 px from its edge", async ({
     page,
   }: Fixtures) => {

@@ -8,6 +8,7 @@ import { useState } from "react";
 import { caseOf, exampleOf } from "#src/shared/cases.ts";
 import type { Cases } from "#src/shared/cases.ts";
 import { TextFieldBesideAButton } from "./examples/beside-a-button.tsx";
+import { TextFieldCompact } from "./examples/compact.tsx";
 import { TextFieldInAForm } from "./examples/in-a-form.tsx";
 import { TextFieldInvalid } from "./examples/invalid.tsx";
 import { TextFieldLabelHidden } from "./examples/label-hidden.tsx";
@@ -90,6 +91,7 @@ const cases: Cases = [
     </div>,
   ),
   exampleOf("beside-a-button", <TextFieldBesideAButton />),
+  exampleOf("compact", <TextFieldCompact />),
   exampleOf("label-hidden", <TextFieldLabelHidden />),
   caseOf(
     "label-hidden-described",

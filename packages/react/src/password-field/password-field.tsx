@@ -10,7 +10,7 @@ import { tellChange } from "#src/shared/tell-change.ts";
 import { useState } from "react";
 
 /** Every prop of a PasswordField, before the rule that ties `visible` to `onVisibleChange`. */
-interface PasswordFieldBaseProps extends Omit<TextFieldProps, "type"> {
+interface PasswordFieldBaseProps extends Omit<TextFieldProps, "size" | "type"> {
   /**
    * The accessible name of the button in the field while the password is
    * hidden: what it does, "Show password".
@@ -51,8 +51,8 @@ type PasswordFieldVisibleProps =
     };
 
 /**
- * The props of a PasswordField: every prop of a TextField except `type`,
- * and those of the button that shows the password. `visible` is passed
+ * The props of a PasswordField: every prop of a TextField except `type`
+ * and `size`, and those of the button that shows the password. `visible` is passed
  * together with `onVisibleChange`, or neither is, so a component that
  * takes these props passes them on whole.
  */

@@ -1,6 +1,7 @@
 "use client";
 
 import { Combobox } from "@lynstack/gom-react/combobox";
+import type { ComboboxSize } from "@lynstack/gom-react/combobox";
 import { Playground } from "@/playground/playground.tsx";
 import type { PlaygroundProps } from "@/playground/control.ts";
 import type { PreviewProps } from "@/playground/playground.tsx";
@@ -19,6 +20,7 @@ type Shown = Readonly<{
   labelHidden: boolean;
   loadingText: string;
   placeholder: string;
+  size: ComboboxSize;
   value: string;
 }>;
 
@@ -33,6 +35,7 @@ const OPENS: Shown = {
   labelHidden: false,
   loadingText: "",
   placeholder: "Search for a city",
+  size: "md",
   value: "",
 };
 
@@ -70,6 +73,7 @@ function preview(props: PreviewProps<Shown>): ReactNode {
       options={OPTIONS}
       placeholder={shown.placeholder}
       resultsText={found}
+      size={shown.size}
       value={shown.value === "" ? undefined : shown.value}
     />
   );

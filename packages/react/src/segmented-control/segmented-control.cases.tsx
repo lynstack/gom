@@ -65,6 +65,19 @@ const cases: Cases = [
     "small",
     <Held holds="toi" label="Giao diện" options={LOOKS} size="sm" />,
   ),
+  caseOf(
+    "compact",
+    <div className="grid justify-items-start gap-4">
+      <Held holds="toi" label="Giao diện" options={LOOKS} size="compact" />
+      <Held
+        holds="sang"
+        label="Giao diện, nền xám"
+        options={LOOKS}
+        size="compact"
+        variant="muted"
+      />
+    </div>,
+  ),
   exampleOf("muted", <SegmentedControlMuted />),
   caseOf(
     "muted-small",

@@ -5,6 +5,7 @@ import type { PlaygroundProps } from "@/playground/control.ts";
 import type { PreviewProps } from "@/playground/playground.tsx";
 import type { ReactNode } from "react";
 import { Select } from "@lynstack/gom-react/select";
+import type { SelectSize } from "@lynstack/gom-react/select";
 import { wordsOf } from "@/playground/words-of.ts";
 
 /** The props of a select that its playground sets. `value` is set by the select itself. */
@@ -16,6 +17,7 @@ type Shown = Readonly<{
   label: string;
   labelHidden: boolean;
   placeholder: string;
+  size: SelectSize;
   value: string;
 }>;
 
@@ -27,6 +29,7 @@ const OPENS: Shown = {
   label: "Language",
   labelHidden: false,
   placeholder: "Choose a language",
+  size: "md",
   value: "",
 };
 
@@ -54,6 +57,7 @@ function preview(props: PreviewProps<Shown>): ReactNode {
       }}
       options={OPTIONS}
       placeholder={shown.placeholder}
+      size={shown.size}
       value={shown.value === "" ? undefined : shown.value}
     />
   );

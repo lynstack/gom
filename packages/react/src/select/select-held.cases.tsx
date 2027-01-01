@@ -3,6 +3,7 @@
 import type {
   SelectOption,
   SelectOptionGroup,
+  SelectSize,
 } from "@lynstack/gom-react/select";
 import type { ReactNode } from "react";
 import { Select } from "@lynstack/gom-react/select";
@@ -19,6 +20,7 @@ function Held(props: {
   readonly name?: string;
   readonly options: readonly (SelectOption | SelectOptionGroup)[];
   readonly placeholder?: string;
+  readonly size?: SelectSize;
 }): ReactNode {
   const [value, setValue] = useState(props.holds);
   return (
@@ -32,6 +34,7 @@ function Held(props: {
       onValueChange={setValue}
       options={props.options}
       placeholder={props.placeholder}
+      size={props.size}
       value={value}
     />
   );

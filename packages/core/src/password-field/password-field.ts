@@ -1,4 +1,9 @@
-import { HIDDEN_LABEL, LINE_BOX, WORDS } from "#src/parts/field-parts.ts";
+import {
+  HIDDEN_LABEL,
+  LINE_BOX,
+  SIZES,
+  WORDS,
+} from "#src/parts/field-parts.ts";
 import type { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
 import { LOOKS } from "#src/parts/button-parts.ts";
 import { sva } from "@lynstack/class-recipe";
@@ -56,7 +61,7 @@ const passwordFieldRecipe: PasswordFieldRecipe = sva({
     helperText: WORDS.helperText,
     indicator: "size-4",
     // Edge draws a button of its own that shows a password.
-    input: `${LINE_BOX} w-full ps-3 pe-11 [&::-ms-reveal]:hidden`,
+    input: `${LINE_BOX} ${SIZES.md} w-full ps-3 pe-11 [&::-ms-reveal]:hidden`,
     root: WORDS.root,
     // 32 px square, 4 px inside the input, and the whole end of the
     // input on a coarse pointer: 44 px. Its ring is inside it, clear of

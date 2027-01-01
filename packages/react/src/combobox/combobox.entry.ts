@@ -14,3 +14,4 @@ export type {
   ComboboxOptionGroup,
 } from "./combobox-option.ts";
 export { comboboxRecipe } from "@lynstack/gom-core/combobox";
+export type { ComboboxSize } from "@lynstack/gom-core/combobox";

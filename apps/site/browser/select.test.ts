@@ -428,6 +428,21 @@ test.describe("what a screen reader meets", () => {
 });
 
 test.describe("its size", () => {
+  for (const [pointer, tall] of [
+    ["fine", "36px"],
+    ["coarse @coarse", "44px"],
+  ] as const) {
+    test(`compact is ${tall} tall with a corner of 8 px, on a ${pointer} pointer`, async ({
+      page,
+    }: Fixtures) => {
+      await open(page, addressOf("jade", "light", "select/compact"));
+      const trigger = triggerOf(page, "Ngôn ngữ (Ấ, Ễ)");
+
+      await expect(trigger).toHaveCSS("height", tall);
+      await expect(trigger).toHaveCSS("border-top-left-radius", "8px");
+    });
+  }
+
   test("the trigger is 40 px tall, with a corner of 10 px, and its value 14 px on a 24 px line at weight 400", async ({
     page,
   }: Fixtures) => {

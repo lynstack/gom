@@ -191,4 +191,32 @@ describe("the recipe of a combobox", () => {
       "mt-4",
     );
   });
+
+  it("compact, makes the box 36 px tall, with a corner of 8 px and buttons 28 px tall, and changes nothing else", () => {
+    expect(changedBy({ size: "compact" })).toStrictEqual([
+      "control",
+      "input",
+      "clearTrigger",
+      "trigger",
+    ]);
+    expect(classesOf("control", { size: "compact" })).toContain("rounded-md");
+    expect(classesOf("trigger", { size: "compact" })).toStrictEqual(
+      expect.arrayContaining(["h-7", "rounded-sm", "pointer-coarse:size-11"]),
+    );
+    expect(classesOf("input", { size: "compact" })).toStrictEqual(
+      expect.arrayContaining(["py-1.25", "pointer-coarse:py-1.75"]),
+    );
+  });
+
+  it("compact, with several values, keeps its chips and leaves 3 px around them", () => {
+    const options = { multiple: true, size: "compact" } as const;
+
+    expect(classesOf("chip", options)).toStrictEqual(classesOf("chip"));
+    expect(classesOf("inputArea", options)).toContain("p-0.75");
+    expect(classesOf("input", options)).toContain("px-2.25");
+  });
+
+  it("is 40 px tall when nothing is said", () => {
+    expect(comboboxRecipe()).toStrictEqual(comboboxRecipe({ size: "md" }));
+  });
 });

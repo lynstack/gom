@@ -1,6 +1,7 @@
 import {
   atTheBottom,
   chosen,
+  compact,
   creates,
   disabled,
   inADialog,
@@ -36,6 +37,7 @@ const cases: Cases = [
   exampleOf("few-options", <ComboboxFewOptions />),
   caseOf("none", none),
   caseOf("chosen", chosen),
+  caseOf("compact", compact),
   caseOf("chips", several),
   caseOf("chips-none", severalEmpty),
   caseOf("chips-busy", severalBusy),
