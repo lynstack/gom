@@ -8,6 +8,7 @@ import { useState } from "react";
 import { focusAfter, useNestedTab } from "./nested.ts";
 import { PopoverBox } from "./popover-box.tsx";
 import type { PopoverProps } from "./popover-props.ts";
+import { PopoverTrigger } from "./popover-trigger.tsx";
 import { dataAttributesOf } from "#src/shared/data-attributes.ts";
 import { useTriggerTaken } from "#src/shared/trigger-taken.ts";
 
@@ -26,6 +27,13 @@ interface PopoverAtProps {
   readonly given: PopoverProps;
   /** The component that the app wrote, which a warning names. */
   readonly name: string;
+  /**
+   * Whether what its button opens is open as something else than this
+   * popover, which the button then says: the sheet of a panel.
+   *
+   * @default false
+   */
+  readonly openElsewhere?: boolean | undefined;
 }
 
 /** A popover whose button has the id that its caller knows, for a component that does more with that button. */
@@ -59,7 +67,9 @@ function PopoverAt(props: PopoverAtProps): ReactNode {
       }}
       unmountOnExit
     >
-      <ArkPopover.Trigger asChild>{given.trigger}</ArkPopover.Trigger>
+      <PopoverTrigger openElsewhere={props.openElsewhere}>
+        {given.trigger}
+      </PopoverTrigger>
       <PopoverBox
         app={dataAttributesOf(given)}
         arrow={given.arrow ?? true}

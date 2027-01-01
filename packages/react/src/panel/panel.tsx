@@ -141,6 +141,7 @@ function Panel(props: PanelProps): ReactNode {
         button={button}
         given={{ ...props, onOpenChange: change, open: open && !asSheet }}
         name="Panel"
+        openElsewhere={open && asSheet}
       />
       <SheetGiven
         given={{

@@ -90,6 +90,10 @@ for (const [kind, width] of KINDS) {
     await expect(panel).toHaveAccessibleDescription(
       "They apply from the next sentence.",
     );
+    // A sheet hides the page behind it, its button too.
+    await expect(
+      page.getByRole("button", { includeHidden: true, name: "Reading" }),
+    ).toHaveAttribute("aria-expanded", "true");
 
     await page.keyboard.press("Escape");
 

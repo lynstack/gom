@@ -123,6 +123,32 @@ describe(Panel, () => {
     ["popover", true],
     ["sheet", false],
   ])(
+    "says on its button that it is open while it is a %s, and only then",
+    async (_kind: string, wide: boolean) => {
+      expect.assertions(3);
+
+      screenIs(wide);
+      const user = setupUser();
+      render(voices());
+
+      expect(opener()).toHaveAttribute("aria-expanded", "false");
+
+      await user.click(opener());
+      await opened();
+
+      expect(opener()).toHaveAttribute("aria-expanded", "true");
+
+      await user.keyboard("{Escape}");
+      await gone();
+
+      expect(opener()).toHaveAttribute("aria-expanded", "false");
+    },
+  );
+
+  it.each([
+    ["popover", true],
+    ["sheet", false],
+  ])(
     "stays a %s, with what was typed in it, when the screen changes while it is open, and is chosen again the next time",
     async (_kind: string, wide: boolean) => {
       expect.assertions(4);
