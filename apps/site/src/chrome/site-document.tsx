@@ -1,5 +1,6 @@
 import "@/globals.css";
 
+import { KeptMarks } from "@/chrome/kept-marks.tsx";
 import { PLATFORM_SCRIPT } from "@/search/shortcut.ts";
 import type { ReactNode } from "react";
 import { ReadyMark } from "@/chrome/ready-mark.tsx";
@@ -60,6 +61,7 @@ function SiteDocument(props: {
         <script>{PLATFORM_SCRIPT}</script>
       </head>
       <body>
+        <KeptMarks />
         {props.children}
         <ReadyMark />
         <Toaster

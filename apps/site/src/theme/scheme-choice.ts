@@ -45,6 +45,21 @@ function heard(tell: () => void): () => void {
 }
 
 /**
+ * Puts the page in the scheme that the address asks for, else the one
+ * that the person chose, else the system's, as the script of the
+ * document does before the first paint.
+ */
+function putInScheme(): void {
+  const asked = new URLSearchParams(globalThis.location.search).get("scheme");
+  const choice = asked === null ? kept() : choiceOf(asked);
+  const dark =
+    choice === "system"
+      ? globalThis.matchMedia("(prefers-color-scheme: dark)").matches
+      : choice === "dark";
+  document.documentElement.classList.toggle("dark", dark);
+}
+
+/**
  * Keeps `choice`, where the browser lets the site keep it, and puts the
  * page in its scheme at once.
  */
@@ -74,5 +89,5 @@ function useSchemeChoice(): Choice {
   return useSyncExternalStore(heard, kept, unknown);
 }
 
-export { choiceOf, choose, useSchemeChoice };
+export { choiceOf, choose, putInScheme, useSchemeChoice };
 export type { Choice };

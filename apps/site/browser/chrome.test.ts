@@ -38,6 +38,14 @@ async function saidAs(page: Page, name: string): Promise<string | null> {
   return said;
 }
 
+/** Whether the document says that the machine is Apple's, whose key for a shortcut is Command. */
+async function markOfApple(page: Page): Promise<boolean> {
+  const marked = await page
+    .locator("html")
+    .evaluate((root: Element) => root.matches("[data-apple]"));
+  return marked;
+}
+
 test.describe("the header", () => {
   test("starts with a link past it, which is in sight only with the focus, and gives the content the focus", async ({
     page,
@@ -299,6 +307,30 @@ test.describe("the switch of theme", () => {
 });
 
 test.describe("the scheme", () => {
+  for (const chosen of ["System", "Dark"] as const) {
+    test(`stays dark when the theme changes, with ${chosen} chosen on a dark system, and the search keeps the key of the machine`, async ({
+      page,
+    }: Fixtures) => {
+      await page.emulateMedia({ colorScheme: "dark" });
+      await open(page, docOf("jade", "components/button"));
+      await page.getByRole("button", { name: "Scheme" }).click();
+      await page.getByRole("menuitemradio", { name: chosen }).click();
+      const key = await markOfApple(page);
+
+      await page
+        .getByRole("navigation", { name: "Theme" })
+        .getByRole("link", { name: "violet" })
+        .click();
+
+      await expect(page.locator("html")).toHaveAttribute(
+        "data-theme",
+        "violet",
+      );
+      await expect(page.locator("html")).toHaveClass(/dark/u);
+      expect(await markOfApple(page)).toBe(key);
+    });
+  }
+
   test("follows the system while the page is open, until a person chooses one", async ({
     page,
   }: Fixtures) => {
