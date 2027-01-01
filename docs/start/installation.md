@@ -403,12 +403,13 @@ it sets these for your whole app, your own elements included:
   color, under shadcn/ui's names: `bg-card`, `text-muted-foreground`,
   `border-input`. The theme gives each its value, on `:root` and on
   `.dark`. Tailwind's own colors stay.
-- **Animations.** Twenty-one `--animate-*` values, such as
+- **Animations.** Twenty-three `--animate-*` values, such as
   `animate-dialog-in` and `animate-spinner`, with their keyframes, whose
   names are global to the page and start with `gom-`, so that they meet
   none of your own: `gom-dialog-in`, `gom-dialog-out`, `gom-scrim-in`,
   `gom-scrim-out`, `gom-sheet-in`, `gom-sheet-out`, `gom-accordion-in`,
-  `gom-accordion-out`, `gom-spinner-turn` and `gom-skeleton-pulse`.
+  `gom-accordion-out`, `gom-spinner-turn`, `gom-skeleton-pulse` and
+  `gom-data-table-busy`.
 - **Layers.** `--z-overlay` (50) is the `z-index` of every overlay, and
   `--z-toast` (60) that of the toasts. If your app has a fixed header or
   bar with a higher `z-index`, set both on `:root`, and keep

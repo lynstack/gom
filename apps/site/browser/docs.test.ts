@@ -468,8 +468,8 @@ test.describe("the ground that an example stands on", () => {
     ]);
 
     // The page is 320 px wide: 16 px at each side, the edge of the
-    // example, and 24 px of room in its ground.
-    expect(widths).toStrictEqual([238, 238]);
+    // example, and 20 px of room in its ground.
+    expect(widths).toStrictEqual([246, 246]);
   });
 });
 

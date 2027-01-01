@@ -27,6 +27,8 @@ const SURFACES = ["background", "card", "popover"] as const;
 
 /** How opaque a token is laid under text, its own color or the page's: `hover:bg-primary/10`. */
 const UNDER_TEXT = 0.1;
+/** How opaque `muted` is laid on the header of a data table, and on a row of it when hovered. */
+const HOVERED_ROW = 0.5;
 /** How opaque `background` is laid on a tooltip, under text of its own color: `bg-background/20`. */
 const UNDER_INVERTED_TEXT = 0.2;
 /** How opaque a fill is laid when hovered, under its foreground: `hover:bg-primary/90`. */
@@ -124,6 +126,20 @@ const PAIRINGS: readonly Pairing[] = [
     least: TEXT,
     on: tinted("primary", UNDER_TEXT),
   })),
+  // The words of a data table's header, and of a row that is hovered.
+  ...["foreground", "muted-foreground"].map((drawn: string): Pairing => ({
+    drawn,
+    least: TEXT,
+    on: tinted("muted", HOVERED_ROW),
+  })),
+  // The box of its checkbox, the edge that is dragged, and the ring on
+  // either tint of a row.
+  { drawn: "input", least: EDGE, on: tinted("muted", HOVERED_ROW) },
+  {
+    drawn: "ring",
+    least: EDGE,
+    on: [...tinted("muted", HOVERED_ROW), ...tinted("primary", UNDER_TEXT)],
+  },
   ...["input", "ring"].map((drawn: string): Pairing => ({
     drawn,
     least: EDGE,

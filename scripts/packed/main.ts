@@ -38,6 +38,7 @@ const BESIDE = [
   ["@lynstack/class-recipe", path.join(packagesFolder, "core")],
   ["react", path.join(packagesFolder, "react")],
   ["@ark-ui/react", path.join(packagesFolder, "react")],
+  ["@tanstack/react-virtual", path.join(packagesFolder, "react")],
 ] as const;
 
 /** What fails in a host whose `node_modules` is flat. */

@@ -383,6 +383,137 @@ export type { CommandPaletteItem, CommandPaletteItemAction, CommandPaletteItemBa
 type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
 export type { DataAttributes };
 
+// @lynstack/gom-react/data-table
+import { DataTable } from "./data-table.js";
+import { DataTableArrangeProps, DataTableBaseProps, DataTableColumn, DataTablePagesProps, DataTableProps, DataTableSelectProps, DataTableSharedProps } from "./data-table-props.js";
+import { DataTableRange, DataTableSharedWords, DataTableWords } from "./data-table-words.js";
+import { DataTableAnswer, DataTableColumnSort, DataTableDirection, DataTableLayout, DataTableMatch, DataTableNarrow, DataTableNarrowPlace, DataTablePins, DataTableQuery, DataTableQueryChange, DataTableSelected, DataTableSelection, DataTableSide, DataTableSize, DataTableSort, DataTableValue, NOTHING_SELECTED, changeQuery, dataTableRecipe, queryRows, selectedRows } from "@lynstack/gom-core/data-table";
+export { DataTable, type DataTableAnswer, type DataTableArrangeProps, type DataTableBaseProps, type DataTableColumn, type DataTableColumnSort, type DataTableDirection, type DataTableLayout, type DataTableMatch, type DataTableNarrow, type DataTableNarrowPlace, type DataTablePagesProps, type DataTablePins, type DataTableProps, type DataTableQuery, type DataTableQueryChange, type DataTableRange, type DataTableSelectProps, type DataTableSelected, type DataTableSelection, type DataTableSharedProps, type DataTableSharedWords, type DataTableSide, type DataTableSize, type DataTableSort, type DataTableValue, type DataTableWords, NOTHING_SELECTED, changeQuery, dataTableRecipe, queryRows, selectedRows };
+
+// ./data-table
+import { DataTableProps } from "./data-table-props.js";
+import { ReactNode } from "react";
+declare function DataTable<Row, Filters extends object = object>(props: DataTableProps<Row, Filters>): ReactNode;
+export { DataTable };
+
+// ./data-table-props
+import { DataTableColumn as DataTableColumn$1, DataTableLayout, DataTableNarrow, DataTableQuery, DataTableSelection, DataTableSize } from "@lynstack/gom-core/data-table";
+import { DataTableWords } from "./data-table-words.js";
+import { ReactNode, Ref } from "react";
+import { DataAttributes } from "../shared/data-attributes.js";
+type DataTableColumn<Row> = DataTableColumn$1<Row, ReactNode>;
+interface DataTableSharedProps<Row, Filters extends object> extends DataAttributes {
+  readonly label: string;
+  readonly columns: readonly DataTableColumn<Row>[];
+  readonly rowId: (row: Row) => string;
+  readonly rowName: (row: Row) => string;
+  readonly query: DataTableQuery<Filters>;
+  readonly onQueryChange: (query: DataTableQuery<Filters>) => void;
+  readonly rows: readonly Row[] | undefined;
+  readonly rowCount?: number | undefined;
+  readonly busy?: boolean | undefined;
+  readonly error?: ReactNode | undefined;
+  readonly onRetry?: (() => void) | undefined;
+  readonly selected?: DataTableSelection<Filters> | undefined;
+  readonly onSelectedChange?: ((selected: DataTableSelection<Filters>) => void) | undefined;
+  readonly selectAll?: "matching" | "page" | undefined;
+  readonly bulkActions?: ((selection: DataTableSelection<Filters>, count: number | undefined) => ReactNode) | undefined;
+  readonly layout?: DataTableLayout | undefined;
+  readonly onLayoutChange?: ((layout: DataTableLayout) => void) | undefined;
+  readonly toolbar?: ReactNode | undefined;
+  readonly rowActions?: ((row: Row) => ReactNode) | undefined;
+  readonly empty: ReactNode;
+  readonly narrow?: DataTableNarrow | undefined;
+  readonly size?: DataTableSize | undefined;
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLDivElement> | undefined;
+}
+type DataTableSelectProps<Filters extends object> = {
+  readonly bulkActions?: undefined;
+  readonly onSelectedChange?: undefined;
+  readonly selected?: undefined;
+} | {
+  readonly onSelectedChange: (selected: DataTableSelection<Filters>) => void;
+  readonly selected: DataTableSelection<Filters>;
+};
+type DataTableArrangeProps = {
+  readonly layout: DataTableLayout;
+  readonly onLayoutChange: (layout: DataTableLayout) => void;
+} | {
+  readonly onLayoutChange?: undefined;
+};
+interface DataTableCursors {
+  readonly next?: string | undefined;
+  readonly previous?: string | undefined;
+}
+interface DataTableBaseProps<Row, Filters extends object> extends DataTableSharedProps<Row, Filters> {
+  readonly pages?: DataTableCursors | undefined;
+  readonly pageSizes?: readonly number[] | undefined;
+  readonly words: DataTableWords;
+}
+type DataTablePagesProps = {
+  readonly pages: DataTableCursors;
+} | {
+  readonly rowCount: number | undefined;
+};
+type DataTableProps<Row, Filters extends object = object> = DataTableBaseProps<Row, Filters> & DataTableArrangeProps & DataTablePagesProps & DataTableSelectProps<Filters>;
+export type { DataTableArrangeProps, DataTableBaseProps, DataTableColumn, DataTableCursors, DataTablePagesProps, DataTableProps, DataTableSelectProps, DataTableSharedProps };
+
+// ./data-table-words
+import { DataTableSide } from "@lynstack/gom-core/data-table";
+interface DataTableRange {
+  readonly from: number;
+  readonly to: number;
+  readonly rowCount: number | undefined;
+}
+interface DataTableSharedWords {
+  readonly search: string;
+  readonly searchPlaceholder?: string | undefined;
+  readonly sort: string;
+  readonly columns: string;
+  readonly resetColumns: string;
+  readonly columnMenu: (column: string) => string;
+  readonly pin: string;
+  readonly pinStart: string;
+  readonly pinEnd: string;
+  readonly pinNone: string;
+  readonly wider: string;
+  readonly narrower: string;
+  readonly fit: string;
+  readonly hide: string;
+  readonly columnPinned: (column: string, side: DataTableSide | undefined) => string;
+  readonly columnWidth: (column: string, width: number) => string;
+  readonly actions: string;
+  readonly rowActions: (row: string) => string;
+  readonly selectRow: (row: string) => string;
+  readonly selectPage: string;
+  readonly selectAll: (rowCount: number | undefined) => string;
+  readonly selected: (count: number, elsewhere: number) => string;
+  readonly selectedAll: (count: number | undefined, rowCount: number | undefined) => string;
+  readonly selection: string;
+  readonly clear: string;
+  readonly failed: string;
+  readonly retry: string;
+  readonly noRows: string;
+}
+interface DataTableWords extends DataTableSharedWords {
+  readonly range: (range: DataTableRange) => string;
+  readonly pages: (table: string) => string;
+  readonly page: (page: number) => string;
+  readonly previous: string;
+  readonly next: string;
+  readonly pageSizes: string;
+  readonly pageSize: (rows: number) => string;
+  readonly pageGone: string;
+  readonly lastPage: string;
+}
+export type { DataTableRange, DataTableSharedWords, DataTableWords };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
 // @lynstack/gom-react/dialog
 import { Dialog, DialogProps } from "./dialog.js";
 import { DialogBody } from "./dialog-body.js";
@@ -2636,6 +2767,152 @@ interface TooltipProps extends DataAttributes {
 }
 declare function Tooltip(props: TooltipProps): ReactNode;
 export { Tooltip, type TooltipProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/virtual-data-table
+import { VirtualDataTable } from "./virtual-data-table.js";
+import { VirtualDataTableBaseProps, VirtualDataTableProps, VirtualDataTableWords } from "./virtual-data-table-props.js";
+export { VirtualDataTable, type VirtualDataTableBaseProps, type VirtualDataTableProps, type VirtualDataTableWords };
+
+// ./virtual-data-table
+import { VirtualDataTableProps } from "./virtual-data-table-props.js";
+import { ReactNode } from "react";
+declare function VirtualDataTable<Row, Filters extends object = object>(props: VirtualDataTableProps<Row, Filters>): ReactNode;
+export { VirtualDataTable };
+
+// ./virtual-data-table-props
+import { DataTableSharedWords } from "../data-table/data-table-words.js";
+import { DataTableArrangeProps, DataTableSelectProps, DataTableSharedProps } from "../data-table/data-table-props.js";
+import "../data-table/data-table.entry.js";
+interface VirtualDataTableWords extends DataTableSharedWords {
+  readonly total: (rowCount: number | undefined) => string;
+  readonly loadingMore: string;
+  readonly moreFailed: string;
+}
+interface VirtualDataTableBaseProps<Row, Filters extends object> extends DataTableSharedProps<Row, Filters> {
+  readonly more: "end" | "failed" | "loading" | "ready";
+  readonly onMore: () => void;
+  readonly words: VirtualDataTableWords;
+}
+type VirtualDataTableProps<Row, Filters extends object = object> = VirtualDataTableBaseProps<Row, Filters> & DataTableArrangeProps & DataTableSelectProps<Filters>;
+export type { VirtualDataTableBaseProps, VirtualDataTableProps, VirtualDataTableWords };
+
+// ./../data-table/data-table-words
+import { DataTableSide } from "@lynstack/gom-core/data-table";
+interface DataTableRange {
+  readonly from: number;
+  readonly to: number;
+  readonly rowCount: number | undefined;
+}
+interface DataTableSharedWords {
+  readonly search: string;
+  readonly searchPlaceholder?: string | undefined;
+  readonly sort: string;
+  readonly columns: string;
+  readonly resetColumns: string;
+  readonly columnMenu: (column: string) => string;
+  readonly pin: string;
+  readonly pinStart: string;
+  readonly pinEnd: string;
+  readonly pinNone: string;
+  readonly wider: string;
+  readonly narrower: string;
+  readonly fit: string;
+  readonly hide: string;
+  readonly columnPinned: (column: string, side: DataTableSide | undefined) => string;
+  readonly columnWidth: (column: string, width: number) => string;
+  readonly actions: string;
+  readonly rowActions: (row: string) => string;
+  readonly selectRow: (row: string) => string;
+  readonly selectPage: string;
+  readonly selectAll: (rowCount: number | undefined) => string;
+  readonly selected: (count: number, elsewhere: number) => string;
+  readonly selectedAll: (count: number | undefined, rowCount: number | undefined) => string;
+  readonly selection: string;
+  readonly clear: string;
+  readonly failed: string;
+  readonly retry: string;
+  readonly noRows: string;
+}
+interface DataTableWords extends DataTableSharedWords {
+  readonly range: (range: DataTableRange) => string;
+  readonly pages: (table: string) => string;
+  readonly page: (page: number) => string;
+  readonly previous: string;
+  readonly next: string;
+  readonly pageSizes: string;
+  readonly pageSize: (rows: number) => string;
+  readonly pageGone: string;
+  readonly lastPage: string;
+}
+export type { DataTableRange, DataTableSharedWords, DataTableWords };
+
+// ./../data-table/data-table-props
+import { DataTableColumn as DataTableColumn$1, DataTableLayout, DataTableNarrow, DataTableQuery, DataTableSelection, DataTableSize } from "@lynstack/gom-core/data-table";
+import { DataTableWords } from "./data-table-words.js";
+import { ReactNode, Ref } from "react";
+import { DataAttributes } from "../shared/data-attributes.js";
+type DataTableColumn<Row> = DataTableColumn$1<Row, ReactNode>;
+interface DataTableSharedProps<Row, Filters extends object> extends DataAttributes {
+  readonly label: string;
+  readonly columns: readonly DataTableColumn<Row>[];
+  readonly rowId: (row: Row) => string;
+  readonly rowName: (row: Row) => string;
+  readonly query: DataTableQuery<Filters>;
+  readonly onQueryChange: (query: DataTableQuery<Filters>) => void;
+  readonly rows: readonly Row[] | undefined;
+  readonly rowCount?: number | undefined;
+  readonly busy?: boolean | undefined;
+  readonly error?: ReactNode | undefined;
+  readonly onRetry?: (() => void) | undefined;
+  readonly selected?: DataTableSelection<Filters> | undefined;
+  readonly onSelectedChange?: ((selected: DataTableSelection<Filters>) => void) | undefined;
+  readonly selectAll?: "matching" | "page" | undefined;
+  readonly bulkActions?: ((selection: DataTableSelection<Filters>, count: number | undefined) => ReactNode) | undefined;
+  readonly layout?: DataTableLayout | undefined;
+  readonly onLayoutChange?: ((layout: DataTableLayout) => void) | undefined;
+  readonly toolbar?: ReactNode | undefined;
+  readonly rowActions?: ((row: Row) => ReactNode) | undefined;
+  readonly empty: ReactNode;
+  readonly narrow?: DataTableNarrow | undefined;
+  readonly size?: DataTableSize | undefined;
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLDivElement> | undefined;
+}
+type DataTableSelectProps<Filters extends object> = {
+  readonly bulkActions?: undefined;
+  readonly onSelectedChange?: undefined;
+  readonly selected?: undefined;
+} | {
+  readonly onSelectedChange: (selected: DataTableSelection<Filters>) => void;
+  readonly selected: DataTableSelection<Filters>;
+};
+type DataTableArrangeProps = {
+  readonly layout: DataTableLayout;
+  readonly onLayoutChange: (layout: DataTableLayout) => void;
+} | {
+  readonly onLayoutChange?: undefined;
+};
+interface DataTableCursors {
+  readonly next?: string | undefined;
+  readonly previous?: string | undefined;
+}
+interface DataTableBaseProps<Row, Filters extends object> extends DataTableSharedProps<Row, Filters> {
+  readonly pages?: DataTableCursors | undefined;
+  readonly pageSizes?: readonly number[] | undefined;
+  readonly words: DataTableWords;
+}
+type DataTablePagesProps = {
+  readonly pages: DataTableCursors;
+} | {
+  readonly rowCount: number | undefined;
+};
+type DataTableProps<Row, Filters extends object = object> = DataTableBaseProps<Row, Filters> & DataTableArrangeProps & DataTablePagesProps & DataTableSelectProps<Filters>;
+export type { DataTableArrangeProps, DataTableBaseProps, DataTableColumn, DataTableCursors, DataTablePagesProps, DataTableProps, DataTableSelectProps, DataTableSharedProps };
 
 // ./../shared/data-attributes
 type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;

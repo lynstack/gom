@@ -66,6 +66,10 @@
       "types": "./dist/command-palette/command-palette.entry.d.ts",
       "default": "./dist/command-palette/command-palette.entry.js"
     },
+    "./data-table": {
+      "types": "./dist/data-table/data-table.entry.d.ts",
+      "default": "./dist/data-table/data-table.entry.js"
+    },
     "./dialog": {
       "types": "./dist/dialog/dialog.entry.d.ts",
       "default": "./dist/dialog/dialog.entry.js"
@@ -394,6 +398,10 @@
       "types": "./dist/tooltip/tooltip.entry.d.ts",
       "default": "./dist/tooltip/tooltip.entry.js"
     },
+    "./virtual-data-table": {
+      "types": "./dist/virtual-data-table/virtual-data-table.entry.d.ts",
+      "default": "./dist/virtual-data-table/virtual-data-table.entry.js"
+    },
     "./styles.css": "./styles.css",
     "./themes/jade.css": "./themes/jade.css",
     "./themes/violet.css": "./themes/violet.css",
@@ -413,7 +421,8 @@
   },
   "dependencies": {
     "@ark-ui/react": "^5.40.3",
-    "@lynstack/gom-core": "workspace:*"
+    "@lynstack/gom-core": "workspace:*",
+    "@tanstack/react-virtual": "^3.15.6"
   },
   "devDependencies": {
     "@gom/vitest-config": "workspace:*",

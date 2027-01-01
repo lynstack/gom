@@ -165,8 +165,8 @@ A table has nine parts, and you write a component for most of them.
   [Cards](card.md).
 - For layout, use CSS grid.
 - For a list too long for one page, add a [Pagination](pagination.md).
-- For sorting, selecting rows, filtering or resizing columns, write them
-  in your app: this table only shows.
+- For rows that the user searches, sorts, filters, selects or pages
+  through, use a [DataTable](data-table.md): this table only shows.
 
 ### Do and don't
 
@@ -592,7 +592,8 @@ No screen reader was tried.
 
 ### Limitations
 
-- It does not sort, select, filter, or resize or pin columns.
+- It does not sort, select, filter, or resize or pin columns: a
+  [DataTable](data-table.md) does.
 - In a plain table the header does not stay in sight: nothing hides the
   rows that would pass under it.
 - A table inside a cell of another takes its look from the outer one.

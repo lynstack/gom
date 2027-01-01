@@ -1,8 +1,8 @@
 "use client";
 
 import type { ReactNode, Ref } from "react";
+import { scrollsUnreached, tabStopsOf } from "@lynstack/gom-core/scroll";
 import { useEffect, useImperativeHandle, useRef } from "react";
-import { scrollsUnreached } from "@lynstack/gom-core/scroll";
 
 import type { DataAttributes } from "./data-attributes.ts";
 
@@ -24,6 +24,21 @@ function wornWhileReached(
 }
 
 /**
+ * Whether `element` scrolls and holds nothing that Tab stops at. What a
+ * style hides is no stop, as the header of a table that is drawn as a
+ * list.
+ */
+function isOutOfReach(element: Element): boolean {
+  return scrollsUnreached({
+    clientHeight: element.clientHeight,
+    clientWidth: element.clientWidth,
+    querySelectorAll: () => tabStopsOf(element),
+    scrollHeight: element.scrollHeight,
+    scrollWidth: element.scrollWidth,
+  });
+}
+
+/**
  * Lets `element` take the focus by Tab while it scrolls and holds no
  * control, so that the keys scroll it. Only the page knows whether it
  * scrolls, so the attributes are set on the element, not drawn, and only
@@ -31,7 +46,7 @@ function wornWhileReached(
  */
 function reach(element: Element, namedBy: string | undefined): void {
   const reached = element.hasAttribute("tabindex");
-  if (scrollsUnreached(element) === reached) {
+  if (isOutOfReach(element) === reached) {
     return;
   }
   for (const [name, value] of wornWhileReached(namedBy)) {

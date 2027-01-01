@@ -124,6 +124,145 @@ type CommandPaletteRecipe = SlotRecipe<CommandPalettePart, CommandPaletteRecipeP
 declare const commandPaletteRecipe: CommandPaletteRecipe;
 export { type CommandPalettePart, type CommandPaletteRecipeProps, commandPaletteRecipe };
 
+// @lynstack/gom-core/data-table
+import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
+type DataTablePart = "root" | "toolbar" | "search" | "searchIcon" | "searchInput" | "searchBusy" | "narrowSort" | "columnsText" | "count" | "columnsReset" | "banner" | "frame" | "busyLine" | "viewport" | "table" | "header" | "body" | "head" | "headContent" | "sortTrigger" | "headText" | "sortIcon" | "columnTrigger" | "resizeHandle" | "row" | "cell" | "check" | "hiddenInput" | "bone" | "filler" | "noticeCell" | "notice" | "noticeTitle" | "spacer" | "more" | "footer" | "range" | "rangeBusy" | "pageSize" | "pages" | "cursorPages" | "selection" | "selectionText" | "selectionPage" | "selectionActions";
+type DataTableValue = string | number | null | undefined;
+type DataTableDirection = "ascending" | "descending";
+type DataTableSide = "end" | "start";
+interface DataTableColumnSort {
+  readonly ascending: string;
+  readonly descending: string;
+  readonly first?: DataTableDirection | undefined;
+}
+interface DataTableColumn<Row, Cell = unknown> {
+  readonly id: string;
+  readonly header: string;
+  readonly value: (row: Row) => DataTableValue;
+  readonly cell?: ((row: Row) => Cell) | undefined;
+  readonly numeric?: boolean | undefined;
+  readonly width?: number | undefined;
+  readonly pin?: DataTableSide | undefined;
+  readonly sort?: DataTableColumnSort | undefined;
+  readonly searchable?: boolean | undefined;
+  readonly filter?: ((row: Row, value: never) => boolean) | undefined;
+  readonly narrow?: DataTableNarrowPlace | undefined;
+}
+type DataTableNarrowPlace = "aside" | "detail" | "meta" | "title";
+interface DataTablePins {
+  readonly start: readonly string[];
+  readonly end: readonly string[];
+}
+interface DataTableLayout {
+  readonly hidden?: readonly string[] | undefined;
+  readonly widths?: Readonly<Record<string, number>> | undefined;
+  readonly pinned?: DataTablePins | undefined;
+}
+type LaidColumn = Pick<DataTableColumn<never>, "id" | "narrow" | "pin" | "width">;
+interface PlacedColumn {
+  readonly index: number;
+  readonly side?: DataTableSide | undefined;
+  readonly offset?: string | undefined;
+  readonly edge: boolean;
+}
+type PinRoom = Readonly<Record<DataTableSide, number>>;
+type Beside = Readonly<Record<DataTableSide, number>>;
+declare const MEASURES: {
+  readonly actions: 56;
+  readonly leastScroll: 240;
+  readonly narrow: 640;
+  readonly narrowest: 80;
+  readonly select: 48;
+  readonly step: 40;
+  readonly widest: 800;
+  readonly width: 150;
+};
+declare const ROOMY: PinRoom;
+declare function widthWithin(width: number): number;
+declare function widthOf(column: LaidColumn, layout: DataTableLayout): number;
+declare function pinsOf(columns: readonly LaidColumn[], layout: DataTableLayout): DataTablePins;
+declare function withPin(columns: readonly LaidColumn[], layout: DataTableLayout, pin: {
+  readonly id: string;
+  readonly side: DataTableSide | undefined;
+}): DataTableLayout;
+declare function isHidden(layout: DataTableLayout, id: string): boolean;
+declare function widthProperty(index: number): string;
+declare function sumOf(first: number, indexes: readonly number[]): string;
+declare function placeColumns(columns: readonly LaidColumn[], layout: DataTableLayout, around: {
+  readonly beside: Beside;
+  readonly room: PinRoom;
+}): readonly PlacedColumn[];
+declare function pinRoomIn(width: number, columns: readonly LaidColumn[], layout: DataTableLayout): PinRoom;
+interface DataTableSort {
+  readonly column: string;
+  readonly direction: DataTableDirection;
+}
+interface DataTableQuery<Filters extends object = object> {
+  readonly search: string;
+  readonly filters: Filters;
+  readonly sort?: DataTableSort | undefined;
+  readonly page: number;
+  readonly pageSize: number;
+  readonly cursor?: string | undefined;
+}
+type DataTableMatch<Filters extends object = object> = Pick<DataTableQuery<Filters>, "filters" | "search">;
+type DataTableQueryChange<Filters extends object> = Partial<Pick<DataTableQuery<Filters>, "filters" | "search" | "sort">>;
+declare function sameMatch(one: DataTableMatch, other: DataTableMatch): boolean;
+declare function changeQuery<Filters extends object>(query: DataTableQuery<Filters>, change: DataTableQueryChange<Filters>): DataTableQuery<Filters>;
+declare function firstRowOf(query: DataTableQuery): number;
+declare function withPageSize<Filters extends object>(query: DataTableQuery<Filters>, pageSize: number, byCursor: boolean): DataTableQuery<Filters>;
+interface DataTableSelectedRows {
+  readonly kind: "rows";
+  readonly ids: readonly string[];
+}
+interface DataTableSelectedMatching<Filters extends object> {
+  readonly kind: "matching";
+  readonly match: DataTableMatch<Filters>;
+  readonly except: readonly string[];
+}
+type DataTableSelection<Filters extends object = object> = DataTableSelectedMatching<Filters> | DataTableSelectedRows;
+declare const NOTHING_SELECTED: DataTableSelectedRows;
+declare function selectionUnder<Filters extends object>(selection: DataTableSelection<Filters>, match: DataTableMatch<Filters>): DataTableSelection<Filters>;
+declare function selectRows<Filters extends object>(selection: DataTableSelection<Filters>, ids: readonly string[], selected: boolean): DataTableSelection<Filters>;
+declare function selectMatching<Filters extends object>(match: DataTableMatch<Filters>): DataTableSelectedMatching<Filters>;
+declare function countSelected(selection: DataTableSelection, rowCount: number | undefined): number | undefined;
+declare function selectedIn(selection: DataTableSelection): (id: string) => boolean;
+declare function idsBetween(ids: readonly string[], from: string | undefined, to: string): readonly string[];
+interface DataTableAnswer<Row> {
+  readonly rows: readonly Row[];
+  readonly rowCount: number;
+}
+declare function queryRows<Row, Filters extends object>(rows: readonly Row[], columns: readonly DataTableColumn<Row>[], query: DataTableQuery<Filters>): DataTableAnswer<Row>;
+interface DataTableSelected<Row, Filters extends object> {
+  readonly columns: readonly DataTableColumn<Row>[];
+  readonly rowId: (row: Row) => string;
+  readonly selection: DataTableSelection<Filters>;
+}
+declare function selectedRows<Row, Filters extends object>(rows: readonly Row[], selected: DataTableSelected<Row, Filters>): readonly Row[];
+declare const FILLER = "--filler";
+declare function widthsOnPage(table: Element, columns: readonly PlacedColumn[]): ReadonlyMap<number, number>;
+declare function fittedWidth(table: Element, index: number): number;
+interface Resized {
+  readonly columns: readonly PlacedColumn[];
+  readonly column: PlacedColumn;
+}
+interface ResizeDrag {
+  readonly move: (by: number) => void;
+  readonly stop: () => number;
+}
+declare function startResize(table: Element, resized: Resized): ResizeDrag;
+declare function watchSides(viewport: Element): () => void;
+type DataTableSize = "sm" | "md";
+type DataTableNarrow = "list" | "scroll";
+interface DataTableRecipeProps {
+  readonly size?: DataTableSize | undefined;
+  readonly narrow?: DataTableNarrow | undefined;
+  readonly virtual?: boolean | undefined;
+  readonly classNames?: SlotClasses<DataTablePart> | undefined;
+}
+declare const dataTableRecipe: SlotRecipe<DataTablePart, DataTableRecipeProps>;
+export { type DataTableAnswer, type DataTableColumn, type DataTableColumnSort, type DataTableDirection, type DataTableLayout, type DataTableMatch, type DataTableNarrow, type DataTableNarrowPlace, type DataTablePart, type DataTablePins, type DataTableQuery, type DataTableQueryChange, type DataTableRecipeProps, type DataTableSelected, type DataTableSelectedMatching, type DataTableSelectedRows, type DataTableSelection, type DataTableSide, type DataTableSize, type DataTableSort, type DataTableValue, FILLER, MEASURES, NOTHING_SELECTED, type PinRoom, type PlacedColumn, ROOMY, type ResizeDrag, type Resized, changeQuery, countSelected, dataTableRecipe, firstRowOf, fittedWidth, idsBetween, isHidden, pinRoomIn, pinsOf, placeColumns, queryRows, sameMatch, selectMatching, selectRows, selectedIn, selectedRows, selectionUnder, startResize, sumOf, watchSides, widthOf, widthProperty, widthWithin, widthsOnPage, withPageSize, withPin };
+
 // @lynstack/gom-core/dialog
 import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
 type DialogPart = "backdrop" | "positioner" | "content" | "header" | "heading" | "title" | "description" | "closeTrigger" | "icon" | "body" | "footer";

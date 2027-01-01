@@ -28,7 +28,7 @@ describe("the stylesheet", () => {
     expect(wrongKeyframes(stylesheet)).toStrictEqual([]);
   });
 
-  it("has the keyframes of what appears and leaves, a dialog, a sheet and the scrim behind either, of what an accordion opens, and of what shows work in flight, a spinner and a skeleton", () => {
+  it("has the keyframes of what appears and leaves, a dialog, a sheet and the scrim behind either, of what an accordion opens, and of what shows work in flight, a spinner, a skeleton and the line of a data table", () => {
     expect(keyframes).toStrictEqual([
       "gom-dialog-in",
       "gom-dialog-out",
@@ -40,11 +40,16 @@ describe("the stylesheet", () => {
       "gom-accordion-out",
       "gom-spinner-turn",
       "gom-skeleton-pulse",
+      "gom-data-table-busy",
     ]);
   });
 
-  it("lets only the turn of a spinner and the pulse of a skeleton run without end", () => {
-    expect(endless).toStrictEqual(["--animate-spinner", "--animate-skeleton"]);
+  it("lets only the turn of a spinner, the pulse of a skeleton and the line of a data table that waits run without end", () => {
+    expect(endless).toStrictEqual([
+      "--animate-spinner",
+      "--animate-skeleton",
+      "--animate-data-table-busy",
+    ]);
   });
 
   it("names in each animation a keyframes that it writes, and uses each", () => {
@@ -150,8 +155,8 @@ describe("what the stylesheet sets for the whole app, as Installation states it"
   it("has the animations and the keyframes that the page counts and names", () => {
     const named = keyframes.map((name: string) => `\`${name}\``);
 
-    expect(animations).toHaveLength(21);
-    expect(installation).toContain("Twenty-one `--animate-*` values");
+    expect(animations).toHaveLength(23);
+    expect(installation).toContain("Twenty-three `--animate-*` values");
     expect(
       named.filter((name: string) => !installation.includes(name)),
     ).toStrictEqual([]);

@@ -70,6 +70,10 @@
       "types": "./dist/command-palette/command-palette.d.ts",
       "default": "./dist/command-palette/command-palette.js"
     },
+    "./data-table": {
+      "types": "./dist/data-table/data-table.d.ts",
+      "default": "./dist/data-table/data-table.js"
+    },
     "./dialog": {
       "types": "./dist/dialog/dialog.d.ts",
       "default": "./dist/dialog/dialog.js"

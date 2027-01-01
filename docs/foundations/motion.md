@@ -25,6 +25,7 @@ running layout again.
 | A sheet slides out                                               | 200 ms                                                      |
 | A progress bar fills to its new value                            | 200 ms, `ease-out`                                          |
 | A spinner turns                                                  | 800 ms a turn, at a linear speed, in an infinite loop       |
+| The line over a data table moves while its next rows load        | 1.1 s from side to side, in an infinite loop, after 200 ms  |
 | A skeleton pulses                                                | 2 s a pulse, to half its fill and back, in an infinite loop |
 
 <MotionSamples />
@@ -48,12 +49,13 @@ What follows a finger has no transition: the thumb of a
 
 ## Continuous animation
 
-Two things animate for as long as they are shown, and both indicate a
-loading state: a [Spinner](../components/spinner.md) turns, and a
-[Skeleton](../components/skeleton.md) pulses. Nothing else loops: the
-stylesheet's test names the two animations that may (`styles.test.ts`).
-Each stops when your app removes its element, and with
-`prefers-reduced-motion` neither moves at all.
+Three things animate for as long as they are shown, and each indicates a
+loading state: a [Spinner](../components/spinner.md) turns, a
+[Skeleton](../components/skeleton.md) pulses, and a line moves over a
+[DataTable](../components/data-table.md) whose next rows load. Nothing
+else loops: the stylesheet's test names the animations that may
+(`styles.test.ts`). Each stops when its element is removed, and with
+`prefers-reduced-motion` none moves at all.
 
 ## Enter and exit
 

@@ -8,7 +8,7 @@ import { chevronIcon } from "@/chrome/icons.tsx";
 function preview(address: string, theme: Theme): ReactNode {
   const [component = "", name = ""] = address.split("/");
   return (
-    <div className="relative flex min-h-44 flex-wrap items-center justify-center gap-3 bg-card bg-[radial-gradient(var(--color-border)_1px,transparent_1px)] bg-size-[16px_16px] px-6 py-12">
+    <div className="relative flex min-h-44 flex-wrap items-center justify-center gap-3 bg-card bg-[radial-gradient(var(--color-border)_1px,transparent_1px)] bg-size-[16px_16px] px-5 py-12">
       <Drawn component={component} name={name} />
       <Link
         className="absolute end-3 top-2.5 rounded-sm font-mono text-xs text-muted-foreground underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"

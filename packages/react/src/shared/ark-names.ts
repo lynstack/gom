@@ -1,6 +1,7 @@
 import {
   ACCORDION_NAMES,
   AVATAR_NAMES,
+  DATA_TABLE_NAMES,
   QR_CODE_NAMES,
   TABLE_NAMES,
 } from "./display-ark-names.ts";
@@ -68,6 +69,7 @@ const ARK_NAMES: Readonly<Record<string, Names>> = {
   checkboxRecipe: CHECKBOX_NAMES,
   comboboxRecipe: COMBOBOX_NAMES,
   commandPaletteRecipe: COMMAND_PALETTE_NAMES,
+  dataTableRecipe: DATA_TABLE_NAMES,
   dialogRecipe: { ark: dialogAnatomy.keys(), own: OF_A_WINDOW },
   fileUploadRecipe: FILE_UPLOAD_NAMES,
   menuRecipe: { ark: menuAnatomy.keys(), own: [] },

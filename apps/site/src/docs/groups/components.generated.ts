@@ -11,6 +11,7 @@ import Card from "@docs/components/card.md";
 import Checkbox from "@docs/components/checkbox.md";
 import Combobox from "@docs/components/combobox.md";
 import CommandPalette from "@docs/components/command-palette.md";
+import DataTable from "@docs/components/data-table.md";
 import Dialog from "@docs/components/dialog.md";
 import FileUpload from "@docs/components/file-upload.md";
 import IconButton from "@docs/components/icon-button.md";
@@ -39,6 +40,7 @@ import Toast from "@docs/components/toast.md";
 import ToggleButton from "@docs/components/toggle-button.md";
 import Toolbar from "@docs/components/toolbar.md";
 import Tooltip from "@docs/components/tooltip.md";
+import VirtualDataTable from "@docs/components/virtual-data-table.md";
 
 /**
  * The pages of the components, each group under its heading, in the
@@ -100,6 +102,8 @@ const COMPONENT_GROUPS: readonly DocGroup[] = [
       { Content: Avatar, slug: "components/avatar" },
       { Content: Badge, slug: "components/badge" },
       { Content: Card, slug: "components/card" },
+      { Content: DataTable, slug: "components/data-table" },
+      { Content: VirtualDataTable, slug: "components/virtual-data-table" },
       { Content: Kbd, slug: "components/kbd" },
       { Content: QrCode, slug: "components/qr-code" },
       { Content: Table, slug: "components/table" },

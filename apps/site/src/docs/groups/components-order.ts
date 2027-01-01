@@ -69,6 +69,8 @@ const COMPONENT_GROUPS: readonly ComponentGroup[] = [
       "avatar",
       "badge",
       "card",
+      "data-table",
+      "virtual-data-table",
       "kbd",
       "qr-code",
       "table",

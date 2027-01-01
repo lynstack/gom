@@ -72,45 +72,47 @@ components and re-exports the stylesheet, the themes and the recipes of
 
 ### Components
 
-| Component                                              | What it is                                                             |
-| ------------------------------------------------------ | ---------------------------------------------------------------------- |
-| [Button](../components/button.md)                      | An action, in eleven variants and five sizes, with a loading state     |
-| [IconButton](../components/icon-button.md)             | A button that shows an icon alone, with its name in a tooltip          |
-| [SplitButton](../components/split-button.md)           | A main action joined to a button that opens the other ways to do it    |
-| [ToggleButton](../components/toggle-button.md)         | A button that stays pressed: bold, a grid, a filter                    |
-| [Toolbar](../components/toolbar.md)                    | A row of tools that is one Tab stop, moved through with the arrow keys |
-| [TextField](../components/text-field.md)               | A one-line input with its label, description and error                 |
-| [PasswordField](../components/password-field.md)       | A field that hides a secret, with a button that shows it               |
-| [Textarea](../components/textarea.md)                  | A multi-line input with its label, description and error               |
-| [Checkbox](../components/checkbox.md)                  | One choice, on or off, and `CheckboxGroup` for several                 |
-| [RadioGroup](../components/radio-group.md)             | One choice of a few, as a list or as cards                             |
-| [Select](../components/select.md)                      | One choice of a list too long to keep visible, behind a trigger        |
-| [Combobox](../components/combobox.md)                  | One choice, or several, of a long list, found by typing                |
-| [SegmentedControl](../components/segmented-control.md) | One choice of a few short ones, in a row                               |
-| [Switch](../components/switch.md)                      | A setting that applies at once                                         |
-| [Slider](../components/slider.md)                      | A number from a range, picked by feel: a speed, a volume               |
-| [FileUpload](../components/file-upload.md)             | Files that the user picks or drops, with how far each upload is        |
-| [Banner](../components/banner.md)                      | A message that stays in the page, beside what it is about              |
-| [Toast](../components/toast.md)                        | A short message over the page that leaves by itself                    |
-| [ProgressBar](../components/progress-bar.md)           | How far an upload or an import is, in percent                          |
-| [Spinner](../components/spinner.md)                    | An indeterminate loading indicator                                     |
-| [Skeleton](../components/skeleton.md)                  | A placeholder with the size of the content that is loading             |
-| [StatusScreen](../components/status-screen.md)         | A whole page's message: not found, no access, failed to load           |
-| [Dialog](../components/dialog.md)                      | A modal window, also as an alert dialog                                |
-| [Sheet](../components/sheet.md)                        | A modal that comes up from the bottom of the screen, for phones        |
-| [Popover](../components/popover.md)                    | A small non-modal box beside its trigger, for your own content         |
-| [Menu](../components/menu.md)                          | A list of actions or choices beside its trigger or at a point          |
-| [CommandPalette](../components/command-palette.md)     | Every command and page of an app, found by typing                      |
-| [Tooltip](../components/tooltip.md)                    | A short description of a control, on hover and on focus                |
-| [Accordion](../components/accordion.md)                | Rows that open and close what is under them                            |
-| [Avatar](../components/avatar.md)                      | A person's picture or initials                                         |
-| [Badge](../components/badge.md)                        | A short status, kind or count                                          |
-| [Card](../components/card.md)                          | A surface that sets one thing apart                                    |
-| [Kbd](../components/kbd.md)                            | A key of the keyboard, and `KbdGroup` for the keys of a shortcut       |
-| [QrCode](../components/qr-code.md)                     | A link to open on another device                                       |
-| [Table](../components/table.md)                        | Rows and columns of data, as a styled HTML table                       |
-| [Pagination](../components/pagination.md)              | The pages of a long list                                               |
-| [Tabs](../components/tabs.md)                          | Several views in one place, one shown at a time                        |
+| Component                                               | What it is                                                             |
+| ------------------------------------------------------- | ---------------------------------------------------------------------- |
+| [Button](../components/button.md)                       | An action, in eleven variants and five sizes, with a loading state     |
+| [IconButton](../components/icon-button.md)              | A button that shows an icon alone, with its name in a tooltip          |
+| [SplitButton](../components/split-button.md)            | A main action joined to a button that opens the other ways to do it    |
+| [ToggleButton](../components/toggle-button.md)          | A button that stays pressed: bold, a grid, a filter                    |
+| [Toolbar](../components/toolbar.md)                     | A row of tools that is one Tab stop, moved through with the arrow keys |
+| [TextField](../components/text-field.md)                | A one-line input with its label, description and error                 |
+| [PasswordField](../components/password-field.md)        | A field that hides a secret, with a button that shows it               |
+| [Textarea](../components/textarea.md)                   | A multi-line input with its label, description and error               |
+| [Checkbox](../components/checkbox.md)                   | One choice, on or off, and `CheckboxGroup` for several                 |
+| [RadioGroup](../components/radio-group.md)              | One choice of a few, as a list or as cards                             |
+| [Select](../components/select.md)                       | One choice of a list too long to keep visible, behind a trigger        |
+| [Combobox](../components/combobox.md)                   | One choice, or several, of a long list, found by typing                |
+| [SegmentedControl](../components/segmented-control.md)  | One choice of a few short ones, in a row                               |
+| [Switch](../components/switch.md)                       | A setting that applies at once                                         |
+| [Slider](../components/slider.md)                       | A number from a range, picked by feel: a speed, a volume               |
+| [FileUpload](../components/file-upload.md)              | Files that the user picks or drops, with how far each upload is        |
+| [Banner](../components/banner.md)                       | A message that stays in the page, beside what it is about              |
+| [Toast](../components/toast.md)                         | A short message over the page that leaves by itself                    |
+| [ProgressBar](../components/progress-bar.md)            | How far an upload or an import is, in percent                          |
+| [Spinner](../components/spinner.md)                     | An indeterminate loading indicator                                     |
+| [Skeleton](../components/skeleton.md)                   | A placeholder with the size of the content that is loading             |
+| [StatusScreen](../components/status-screen.md)          | A whole page's message: not found, no access, failed to load           |
+| [Dialog](../components/dialog.md)                       | A modal window, also as an alert dialog                                |
+| [Sheet](../components/sheet.md)                         | A modal that comes up from the bottom of the screen, for phones        |
+| [Popover](../components/popover.md)                     | A small non-modal box beside its trigger, for your own content         |
+| [Menu](../components/menu.md)                           | A list of actions or choices beside its trigger or at a point          |
+| [CommandPalette](../components/command-palette.md)      | Every command and page of an app, found by typing                      |
+| [Tooltip](../components/tooltip.md)                     | A short description of a control, on hover and on focus                |
+| [Accordion](../components/accordion.md)                 | Rows that open and close what is under them                            |
+| [Avatar](../components/avatar.md)                       | A person's picture or initials                                         |
+| [Badge](../components/badge.md)                         | A short status, kind or count                                          |
+| [Card](../components/card.md)                           | A surface that sets one thing apart                                    |
+| [Kbd](../components/kbd.md)                             | A key of the keyboard, and `KbdGroup` for the keys of a shortcut       |
+| [QrCode](../components/qr-code.md)                      | A link to open on another device                                       |
+| [Table](../components/table.md)                         | Rows and columns of data, as a styled HTML table                       |
+| [DataTable](../components/data-table.md)                | Rows from a server or an app, to search, sort, filter and select       |
+| [VirtualDataTable](../components/virtual-data-table.md) | The same with no pages, for thousands of rows                          |
+| [Pagination](../components/pagination.md)               | The pages of a long list                                               |
+| [Tabs](../components/tabs.md)                           | Several views in one place, one shown at a time                        |
 
 Each component has one page, with two views:
 
@@ -123,8 +125,7 @@ page cannot describe what the code does not do.
 
 ## What is not in it yet
 
-- **No DatePicker**, and no table that sorts, filters or selects its
-  rows. For these, use another library beside Gốm, or build on
+- **No DatePicker.** Use another library beside Gốm, or build on
   [Ark UI with the tokens](../guides/styling.md).
 - **No right-to-left support**, and no tests in Safari itself or on a
   real phone: the tests run in Chromium, WebKit and Firefox as

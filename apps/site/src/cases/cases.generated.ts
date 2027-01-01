@@ -50,6 +50,10 @@ const DRAWERS: Readonly<Record<string, Drawer>> = {
       await import("@cases/command-palette/command-palette.cases.tsx");
     return drawerOf(cases);
   }),
+  "data-table": dynamic(async () => {
+    const { cases } = await import("@cases/data-table/data-table.cases.tsx");
+    return drawerOf(cases);
+  }),
   dialog: dynamic(async () => {
     const { cases } = await import("@cases/dialog/dialog.cases.tsx");
     return drawerOf(cases);
@@ -166,6 +170,11 @@ const DRAWERS: Readonly<Record<string, Drawer>> = {
   }),
   tooltip: dynamic(async () => {
     const { cases } = await import("@cases/tooltip/tooltip.cases.tsx");
+    return drawerOf(cases);
+  }),
+  "virtual-data-table": dynamic(async () => {
+    const { cases } =
+      await import("@cases/virtual-data-table/virtual-data-table.cases.tsx");
     return drawerOf(cases);
   }),
 };

@@ -82,6 +82,7 @@ const COMPONENTS: readonly (readonly [string, number, number])[] = [
   ["file-upload", 24, 23],
   ["pagination", 9, 7],
   ["table", 9, 9],
+  ["data-table", 45, 21],
 ];
 
 for (const [name, parts, seen] of COMPONENTS) {

@@ -38,16 +38,16 @@ The corner radii derive from one base, `--radius`, as shadcn/ui's do:
 up, because shadcn/ui's give 14, 18, 22 and 26 px. `xs` takes the factor
 0.4.
 
-| Class         | Radius | For                                                 |
-| ------------- | ------ | --------------------------------------------------- |
-| `rounded-xs`  | 4 px   | The box of a checkbox                               |
-| `rounded-sm`  | 6 px   | What sits inside a control, and a button 28 px tall |
-| `rounded-md`  | 8 px   | A control 32 px tall, and a button 36 px tall       |
-| `rounded-lg`  | 10 px  | A control 40 px tall                                |
-| `rounded-xl`  | 12 px  | A control 48 px tall                                |
-| `rounded-2xl` | 16 px  | A card, and an accordion or a table in one          |
-| `rounded-3xl` | 20 px  | A dialog, and a command palette                     |
-| `rounded-4xl` | 24 px  | The top of a sheet                                  |
+| Class         | Radius | For                                                      |
+| ------------- | ------ | -------------------------------------------------------- |
+| `rounded-xs`  | 4 px   | The box of a checkbox                                    |
+| `rounded-sm`  | 6 px   | What sits inside a control, and a button 28 px tall      |
+| `rounded-md`  | 8 px   | A control 32 px tall, and a button 36 px tall            |
+| `rounded-lg`  | 10 px  | A control 40 px tall                                     |
+| `rounded-xl`  | 12 px  | A control 48 px tall                                     |
+| `rounded-2xl` | 16 px  | A card, an accordion or a table in one, and a data table |
+| `rounded-3xl` | 20 px  | A dialog, and a command palette                          |
+| `rounded-4xl` | 24 px  | The top of a sheet                                       |
 
 <Corners />
 

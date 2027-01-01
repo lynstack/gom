@@ -80,6 +80,8 @@ tokens and measurements).
 [Avatar](components/avatar.md) ·
 [Badge](components/badge.md) ·
 [Card](components/card.md) ·
+[DataTable](components/data-table.md) ·
+[VirtualDataTable](components/virtual-data-table.md) ·
 [Kbd](components/kbd.md) ·
 [QrCode](components/qr-code.md) ·
 [Table](components/table.md) ·

@@ -22,6 +22,12 @@ const RING_HOLDERS: Readonly<Record<string, Holders>> = {
     closeTrigger: ["control", "content"],
     item: ["body", "content"],
   },
+  dataTableRecipe: {
+    columnTrigger: ["headContent", "head", "viewport"],
+    searchInput: ["search", "toolbar", "root"],
+    sortTrigger: ["headContent", "head", "viewport"],
+    viewport: ["frame", "root"],
+  },
   dialogRecipe: { body: ["content"], closeTrigger: ["header", "content"] },
   fileUploadRecipe: { dropzone: ["root"] },
   menuRecipe: { item: ["content"] },
