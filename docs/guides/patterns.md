@@ -1,8 +1,192 @@
 # Patterns
 
-Four things most apps build from the components, each as a complete
-file: a confirmation, a form in a sheet, a toast after a save, and an
-empty state.
+What most apps build from the components, each in complete files: the
+frame of an app, a confirmation, deleting the selected rows, a form in a
+sheet, a toast after a save, and an empty state.
+
+## The frame of an app
+
+What stays around every page: a [Sidebar](../components/sidebar.md), the
+header that opens it on a phone, a link that skips it, the account menu
+and the one `Toaster`. This is how it goes in Next.js.
+
+The layout reads on the server whether the user left the sidebar
+collapsed, so the page comes with the right width. `app/layout.tsx`, with
+the fonts and the script of
+[Installation](../start/installation.md#4-load-the-font-and-set-up-the-document):
+
+```tsx
+import "./globals.css";
+
+import type { ReactNode } from "react";
+import { Toaster } from "@lynstack/gom-react/toast";
+import { cookies } from "next/headers";
+
+import { AppFrame } from "./app-frame.tsx";
+
+export default async function RootLayout(props: { children: ReactNode }) {
+  const sidebar = (await cookies()).get("sidebar")?.value;
+
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <body>
+        <AppFrame defaultCollapsed={sidebar === "collapsed"}>
+          {props.children}
+        </AppFrame>
+        <Toaster
+          clearLabel="Clear all"
+          closeLabel="Close"
+          label="Notifications"
+        />
+      </body>
+    </html>
+  );
+}
+```
+
+`app/app-frame.tsx`:
+
+```tsx
+"use client";
+
+import { Menu, MenuItem } from "@lynstack/gom-react/menu";
+import {
+  Sidebar,
+  SidebarBody,
+  SidebarButton,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarHeader,
+  SidebarLink,
+} from "@lynstack/gom-react/sidebar";
+import { usePathname, useRouter } from "next/navigation";
+import { Avatar } from "@lynstack/gom-react/avatar";
+import { FileIcon } from "@lynstack/gom-react/icons/file";
+import { FlameIcon } from "@lynstack/gom-react/icons/flame";
+import { IconButton } from "@lynstack/gom-react/icon-button";
+import { InboxIcon } from "@lynstack/gom-react/icons/inbox";
+import { MenuIcon } from "@lynstack/gom-react/icons/menu";
+import type { ReactNode } from "react";
+import { useState } from "react";
+
+const PAGES = [
+  { href: "/inbox", icon: <InboxIcon />, name: "Inbox" },
+  { href: "/orders", icon: <FileIcon />, name: "Orders" },
+];
+const YEAR_SECONDS = 31_536_000;
+
+/** Keeps the width of the sidebar for the next page that the server renders. */
+function remember(collapsed: boolean): void {
+  const value = collapsed ? "collapsed" : "expanded";
+  document.cookie = `sidebar=${value}; path=/; max-age=${YEAR_SECONDS}; samesite=lax`;
+}
+
+export function AppFrame(props: {
+  children: ReactNode;
+  defaultCollapsed: boolean;
+}) {
+  const pathname = usePathname();
+  const router = useRouter();
+  const [collapsed, setCollapsed] = useState(props.defaultCollapsed);
+  const [open, setOpen] = useState(false);
+
+  function go(href: string): void {
+    setOpen(false);
+    router.push(href);
+  }
+
+  return (
+    <div className="flex min-h-dvh">
+      <a
+        className="fixed start-3 top-3 z-50 -translate-y-20 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground focus-visible:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        href="#content"
+      >
+        Skip to the content
+      </a>
+      <Sidebar
+        className="sticky top-0 h-dvh"
+        closeLabel="Close"
+        collapseLabel="Collapse"
+        collapsed={collapsed}
+        expandLabel="Expand"
+        label="Studio"
+        onCollapsedChange={(next) => {
+          setCollapsed(next);
+          remember(next);
+        }}
+        onOpenChange={setOpen}
+        open={open}
+      >
+        <SidebarHeader icon={<FlameIcon className="size-6 text-primary" />}>
+          Studio
+        </SidebarHeader>
+        <SidebarBody>
+          <SidebarGroup>
+            {PAGES.map((page) => (
+              <SidebarLink
+                current={pathname.startsWith(page.href)}
+                href={page.href}
+                icon={page.icon}
+                key={page.href}
+                onFollow={go}
+              >
+                {page.name}
+              </SidebarLink>
+            ))}
+          </SidebarGroup>
+        </SidebarBody>
+        <SidebarFooter>
+          <Menu
+            trigger={
+              <SidebarButton icon={<Avatar identity={2} initials="LN" />}>
+                Linh Nguyen
+              </SidebarButton>
+            }
+          >
+            <MenuItem
+              onSelect={() => {
+                go("/settings");
+              }}
+            >
+              Settings
+            </MenuItem>
+          </Menu>
+        </SidebarFooter>
+      </Sidebar>
+      <div className="min-w-0 flex-1">
+        <header className="flex items-center gap-2 border-b border-border p-2 md:hidden">
+          <IconButton
+            label="Open the menu"
+            onClick={() => {
+              setOpen(true);
+            }}
+          >
+            <MenuIcon className="size-5" />
+          </IconButton>
+          <span className="font-semibold">Studio</span>
+        </header>
+        <main className="p-4 outline-none md:p-6" id="content" tabIndex={-1}>
+          {props.children}
+        </main>
+      </div>
+    </div>
+  );
+}
+```
+
+- The link that skips the sidebar is the first stop of
+  <kbd>Tab</kbd>, and is in sight only while it has focus. `tabIndex={-1}`
+  on `<main>` lets it take focus from the link.
+- `min-w-0` lets the content be narrower than what it holds, so that a
+  wide table scrolls inside itself and not with the page.
+- A `SidebarLink` closes the sheet of a phone by itself. An item of the
+  account menu does not, so `go` closes it.
+- A cookie read in the layout makes Next.js render every page on each
+  request. If yours are static, leave `defaultCollapsed` out and start
+  from `false`. With Cache Components, read the cookie inside a
+  `<Suspense>`.
+- With another router, pass its function for a new address to `onFollow`.
+  Without `onFollow`, a link loads the page.
 
 ## Confirm a destructive action
 
@@ -34,6 +218,8 @@ export function DeleteProject(props: { onDelete: () => Promise<void> }) {
       setOpen(false);
     } catch {
       setFailed(true);
+      // Opens it again if the user closed it in the meantime.
+      setOpen(true);
     } finally {
       setDeleting(false);
     }
@@ -100,11 +286,190 @@ export function DeleteProject(props: { onDelete: () => Promise<void> }) {
   button busy for good.
 - The loading state (`busy`) keeps focus on the button while the request
   runs, and ignores a second click.
-- <kbd>Esc</kbd> and the close button still close it. When it closes,
-  focus returns to the button that opened it.
+- <kbd>Esc</kbd> and the close button still close it, while the request
+  runs too. A failure then opens it again, so that it is never missed.
+  When it closes, focus returns to the button that opened it.
 
 Where the action can be undone, skip the question: do it, and offer
 Undo in a [toast](#say-that-a-save-worked).
+
+## Delete the selected rows
+
+To delete what the user selected in a
+[DataTable](../components/data-table.md#selecting-rows), ask first, in
+the same alert dialog. The columns and the words are those of
+[its page](../components/data-table.md#words).
+
+```tsx
+"use client";
+
+import { COLUMNS, FIRST } from "./orders.ts";
+import {
+  DataTable,
+  NOTHING_SELECTED,
+  queryRows,
+  selectedRows,
+} from "@lynstack/gom-react/data-table";
+import { Dialog, DialogBody, DialogFooter } from "@lynstack/gom-react/dialog";
+import { useRef, useState } from "react";
+import { Banner } from "@lynstack/gom-react/banner";
+import { Button } from "@lynstack/gom-react/button";
+import type { DataTableSelection } from "@lynstack/gom-react/data-table";
+import type { Order } from "./orders.ts";
+import { WORDS } from "./words.ts";
+import { toast } from "@lynstack/gom-react/toast";
+
+const idOf = (order: Order): string => order.id;
+
+function countOf(ids: readonly string[]): string {
+  return ids.length === 1 ? "1 order" : `${ids.length} orders`;
+}
+
+export function Orders(props: {
+  onDelete: (ids: readonly string[]) => Promise<void>;
+  orders: readonly Order[];
+}) {
+  const [orders, setOrders] = useState(props.orders);
+  const [query, setQuery] = useState(FIRST);
+  const [selected, setSelected] =
+    useState<DataTableSelection>(NOTHING_SELECTED);
+  const [asked, setAsked] = useState<readonly string[]>([]);
+  const [open, setOpen] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const cancel = useRef<HTMLButtonElement>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const deleted = useRef(false);
+  const { rowCount, rows } = queryRows(orders, COLUMNS, query);
+
+  function ask(selection: DataTableSelection): void {
+    const rowsAsked = selectedRows(orders, {
+      columns: COLUMNS,
+      rowId: idOf,
+      selection,
+    });
+    setAsked(rowsAsked.map(idOf));
+    deleted.current = false;
+    setFailed(false);
+    setOpen(true);
+  }
+
+  async function remove(): Promise<void> {
+    setDeleting(true);
+    setFailed(false);
+    try {
+      await props.onDelete(asked);
+      const left = orders.filter((order) => !asked.includes(order.id));
+      const matching = queryRows(left, COLUMNS, query).rowCount;
+      const lastPage = Math.max(1, Math.ceil(matching / query.pageSize));
+      setOrders(left);
+      setQuery({ ...query, page: Math.min(query.page, lastPage) });
+      setSelected(NOTHING_SELECTED);
+      deleted.current = true;
+      setOpen(false);
+      toast({ title: `Deleted ${countOf(asked)}`, variant: "success" });
+    } catch {
+      setFailed(true);
+    } finally {
+      setDeleting(false);
+    }
+  }
+
+  return (
+    <>
+      <h1
+        className="mb-4 text-xl font-semibold outline-none"
+        ref={heading}
+        tabIndex={-1}
+      >
+        Orders
+      </h1>
+      <DataTable
+        bulkActions={(selection) => (
+          <Button
+            onClick={() => {
+              ask(selection);
+            }}
+            size="sm"
+            variant="destructive"
+          >
+            Delete
+          </Button>
+        )}
+        columns={COLUMNS}
+        empty="No order matches."
+        label="Orders"
+        onQueryChange={setQuery}
+        onSelectedChange={setSelected}
+        query={query}
+        rowCount={rowCount}
+        rowId={idOf}
+        rowName={(order) => `${order.customer}, ${order.item}`}
+        rows={rows}
+        selectAll="matching"
+        selected={selected}
+        words={WORDS}
+      />
+      <Dialog
+        closeLabel="Close"
+        closeOnOutsideClick={false}
+        description="This cannot be undone."
+        finalFocus={() => (deleted.current ? heading.current : null)}
+        initialFocus={() => cancel.current}
+        onOpenChange={(next) => {
+          if (!deleting) {
+            setOpen(next);
+          }
+        }}
+        open={open}
+        role="alertdialog"
+        title={`Delete ${countOf(asked)}?`}
+      >
+        {failed && (
+          <DialogBody>
+            <Banner announce="assertive" variant="destructive">
+              The orders were not deleted. Check your connection and try again.
+            </Banner>
+          </DialogBody>
+        )}
+        <DialogFooter>
+          <Button
+            disabled={deleting}
+            onClick={() => {
+              setOpen(false);
+            }}
+            ref={cancel}
+          >
+            Keep them
+          </Button>
+          <Button
+            busy={deleting}
+            onClick={() => {
+              void remove();
+            }}
+            variant="destructive"
+          >
+            {deleting ? "Deleting…" : `Delete ${countOf(asked)}`}
+          </Button>
+        </DialogFooter>
+      </Dialog>
+    </>
+  );
+}
+```
+
+- **The dialog stands beside the table**, not in `bulkActions`: the bar
+  leaves the page with the selection, and would take the dialog with it.
+- **Focus goes to the heading** once the rows are gone, since the button
+  that opened the dialog is gone too. When the user keeps them,
+  `finalFocus` returns `null`, and focus goes back to that button.
+- **The page steps back** when the last one has no rows left. Without
+  that, the table says so, and offers a button to the last page.
+- **The dialog stays open while the request runs**, so that the user
+  cannot change the selection under it, and sees a failure.
+- With rows on a server, send it the `selection` and its count in place
+  of the ids, and load the page again
+  ([Selecting rows](../components/data-table.md#selecting-rows)).
 
 ## A form in a sheet
 

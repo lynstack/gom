@@ -174,6 +174,8 @@ import { Select } from "@lynstack/gom-react/select";
   [TextField](text-field.md), so the two line up in one row. The list is
   as wide as the trigger, or wider when an option is longer, up to
   320 px.
+- In a [Dialog](dialog.md) its list is in front of the dialog, and
+  <kbd>Escape</kbd> closes the list first, then the dialog.
 - `ref` and `id` go to the trigger, and `data-*` attributes to the root
   ([Props](#props)).
 

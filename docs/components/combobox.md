@@ -176,6 +176,8 @@ nang` finds "Đà Nẵng". Options where a word starts with the text come
   reader hears of a search. Gốm ships no text of its own.
 - The combobox is as wide as its container, and as tall as a
   [TextField](text-field.md), so the two line up in one row.
+- In a [Dialog](dialog.md) its list is in front of the dialog, and
+  <kbd>Escape</kbd> closes the list first, then the dialog.
 - `ref` and `id` go to the input, and `data-*` attributes to the root.
 
 ### When to use

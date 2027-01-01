@@ -13,17 +13,17 @@ these files.
 
 ## Guides
 
-| Page                                                | Holds                                                                   |
-| --------------------------------------------------- | ----------------------------------------------------------------------- |
-| [Theming](guides/theming.md)                        | The variables of a theme, your own theme, and how to check it           |
-| [Dark mode](guides/dark-mode.md)                    | The `dark` class, the script that sets it, and a toggle                 |
-| [Forms](guides/forms.md)                            | Controlled and uncontrolled fields, form data, errors, form libraries   |
-| [Styling](guides/styling.md)                        | What `className` is for, and the recipes                                |
-| [Icons](guides/icons.md)                            | The set of icons, and the size for each component                       |
-| [Accessibility](guides/accessibility.md)            | What the components do, what is tested, and what is not                 |
-| [Browser support](guides/browser-support.md)        | The baseline, and what is tested where                                  |
-| [Server-side rendering](guides/server-rendering.md) | `"use client"`, recipes on the server, hydration                        |
-| [Patterns](guides/patterns.md)                      | A confirmation, a form in a sheet, a toast after a save, an empty state |
+| Page                                                | Holds                                                                                          |
+| --------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| [Theming](guides/theming.md)                        | The variables of a theme, your own theme, and how to check it                                  |
+| [Dark mode](guides/dark-mode.md)                    | The `dark` class, the script that sets it, and a toggle                                        |
+| [Forms](guides/forms.md)                            | Controlled and uncontrolled fields, form data, errors, form libraries                          |
+| [Styling](guides/styling.md)                        | What `className` is for, and the recipes                                                       |
+| [Icons](guides/icons.md)                            | The set of icons, and the size for each component                                              |
+| [Accessibility](guides/accessibility.md)            | What the components do, what is tested, and what is not                                        |
+| [Browser support](guides/browser-support.md)        | The baseline, and what is tested where                                                         |
+| [Server-side rendering](guides/server-rendering.md) | `"use client"`, recipes on the server, hydration                                               |
+| [Patterns](guides/patterns.md)                      | The frame of an app, a confirmation, deleting rows, a form in a sheet, a toast, an empty state |
 
 ## Foundations
 

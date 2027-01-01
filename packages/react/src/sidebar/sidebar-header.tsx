@@ -10,7 +10,11 @@ import { dataAttributesOf } from "#src/shared/data-attributes.ts";
 
 /** The props of a SidebarHeader: the logo of your app, and its name. */
 interface SidebarHeaderProps extends DataAttributes {
-  /** Your logo, 28 px at most. Collapsed, the sidebar shows it alone. Hide it from screen readers. */
+  /**
+   * Your logo, 28 px at most. Collapsed, the sidebar shows it alone. Hide
+   * it from screen readers with `aria-hidden`, as the icons of the
+   * library are already.
+   */
   readonly icon: Readonly<ReactElement>;
   /** The name of your app. */
   readonly children: ReactNode;

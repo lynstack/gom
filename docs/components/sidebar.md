@@ -329,7 +329,9 @@ icons, and expands it again. No icon moves sideways, and the button stays
 under the pointer.
 
 Your app keeps `collapsed`. Keep it in a cookie, so that your server
-renders the page with the right width at once.
+renders the page with the right width at once:
+[The frame of an app](../guides/patterns.md#the-frame-of-an-app) has the
+code for Next.js.
 
 There is no shortcut: <kbd>Ctrl</kbd> <kbd>B</kbd> is bold in an editor.
 If your app has one, change `collapsed` from it.
@@ -502,7 +504,7 @@ Keep a link to what matters most in the page.
 
 | Prop        | Type                          | Default  | Description                                                                                                                                                                                               |
 | ----------- | ----------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `icon`      | `Readonly<ReactElement>`      | Required | Your logo, 28 px at most. Collapsed, the sidebar shows it alone. Hide it from screen readers.                                                                                                             |
+| `icon`      | `Readonly<ReactElement>`      | Required | Your logo, 28 px at most. Collapsed, the sidebar shows it alone. Hide it from screen readers with `aria-hidden`, as the icons of the library are already.                                                 |
 | `children`  | `ReactNode`                   | Required | The name of your app.                                                                                                                                                                                     |
 | `className` | `string`                      | —        | Classes for layout only.                                                                                                                                                                                  |
 | `id`        | `string`                      | —        | The `id` of the element. When omitted, it has none.                                                                                                                                                       |
@@ -630,6 +632,7 @@ leaves them optional.
 
 Add a link that skips the sidebar, before it in the page: with many
 links, a keyboard user otherwise goes through all of them on each page.
+[The frame of an app](../guides/patterns.md#the-frame-of-an-app) has one.
 
 Automated tests cover the names, the keyboard, focus, the sheet, forced
 colors, and axe on every state. Not tested with a screen reader.

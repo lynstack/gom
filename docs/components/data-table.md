@@ -127,7 +127,7 @@ each part. Most are rendered only where they are needed.
 | `pageSize`         | `pageSizes`          | `div`        | The menu of the page sizes.                                                                 |
 | `pages`            | `rowCount`           | `nav`        | The pages: a [Pagination](pagination.md), with parts of its own.                            |
 | `cursorPages`      | `pages`              | `nav`        | The two arrows of a server that pages by cursor.                                            |
-| `selection`        | `selected`           | `fieldset`   | The bar that stands over the page while rows are selected.                                  |
+| `selection`        | `selected`           | `fieldset`   | The bar at the foot of the table while rows are selected, in sight as the page scrolls.     |
 | `selectionText`    | `words.selected`     | `span`       | How many are selected.                                                                      |
 | `selectionPage`    | `words.selectPage`   | `span`       | Selects the page, in a narrow container.                                                    |
 | `selectionActions` | `bulkActions`        | `div`        | Your actions.                                                                               |
@@ -430,6 +430,8 @@ const all = {
   the ids that the user left out. Send the count that `bulkActions` is
   given too, so that the server can refuse when the rows have changed
   since the user looked.
+- To ask before deleting, and to say where focus goes once the bar is
+  gone, see [Delete the selected rows](../guides/patterns.md#delete-the-selected-rows).
 - "Every row that matches" belongs to its search and its filters. Under
   others nothing is selected, so the user never deletes rows that they did
   not see counted.
