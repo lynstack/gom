@@ -4,6 +4,7 @@ import type { DocGroup } from "@/docs/doc-page.ts";
 
 import Accordion from "@docs/components/accordion.md";
 import Avatar from "@docs/components/avatar.md";
+import AvatarGroup from "@docs/components/avatar-group.md";
 import Badge from "@docs/components/badge.md";
 import Banner from "@docs/components/banner.md";
 import Button from "@docs/components/button.md";
@@ -103,6 +104,7 @@ const COMPONENT_GROUPS: readonly DocGroup[] = [
       { Content: Accordion, slug: "components/accordion" },
       { Content: Avatar, slug: "components/avatar" },
       { Content: Badge, slug: "components/badge" },
+      { Content: AvatarGroup, slug: "components/avatar-group" },
       { Content: Card, slug: "components/card" },
       { Content: DataTable, slug: "components/data-table" },
       { Content: VirtualDataTable, slug: "components/virtual-data-table" },

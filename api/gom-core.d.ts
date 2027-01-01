@@ -29,6 +29,30 @@ interface AvatarRecipeProps {
 declare const avatarRecipe: SlotRecipe<AvatarPart, AvatarRecipeProps>;
 export { type AvatarIdentity, type AvatarPart, type AvatarRecipeProps, type AvatarSize, avatarRecipe };
 
+// @lynstack/gom-core/avatar-group
+import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
+import { AvatarSize } from "../avatar/avatar.js";
+type AvatarGroupPart = "root" | "label" | "item" | "rest";
+interface AvatarGroupRecipeProps {
+  readonly size?: AvatarSize | undefined;
+  readonly classNames?: SlotClasses<AvatarGroupPart> | undefined;
+}
+declare const avatarGroupRecipe: SlotRecipe<AvatarGroupPart, AvatarGroupRecipeProps>;
+export { type AvatarGroupPart, type AvatarGroupRecipeProps, avatarGroupRecipe };
+
+// ./../avatar/avatar
+import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
+type AvatarSize = "sm" | "md" | "lg";
+type AvatarIdentity = 1 | 2 | 3 | 4 | 5;
+type AvatarPart = "root" | "fallback" | "image" | "mark";
+interface AvatarRecipeProps {
+  readonly identity?: AvatarIdentity | "none" | undefined;
+  readonly size?: AvatarSize | undefined;
+  readonly classNames?: SlotClasses<AvatarPart> | undefined;
+}
+declare const avatarRecipe: SlotRecipe<AvatarPart, AvatarRecipeProps>;
+export { type AvatarIdentity, type AvatarPart, type AvatarRecipeProps, type AvatarSize, avatarRecipe };
+
 // @lynstack/gom-core/badge
 import { Recipe } from "@lynstack/class-recipe";
 type BadgeVariant = "neutral" | "primary" | "success" | "warning" | "destructive";

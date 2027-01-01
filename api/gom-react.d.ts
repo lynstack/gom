@@ -82,6 +82,39 @@ export { Avatar, type AvatarProps };
 type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
 export type { DataAttributes };
 
+// @lynstack/gom-react/avatar-group
+import { AvatarGroup, AvatarGroupProps, GroupedAvatar } from "./avatar-group.js";
+import { avatarGroupRecipe } from "@lynstack/gom-core/avatar-group";
+import { AvatarIdentity, AvatarSize } from "@lynstack/gom-core/avatar";
+export { AvatarGroup, type AvatarGroupProps, type AvatarIdentity, type AvatarSize, type GroupedAvatar, avatarGroupRecipe };
+
+// ./avatar-group
+import { AvatarIdentity, AvatarSize } from "@lynstack/gom-core/avatar";
+import { ReactNode, Ref } from "react";
+import { DataAttributes } from "../shared/data-attributes.js";
+interface GroupedAvatar {
+  readonly id: string;
+  readonly initials: string;
+  readonly src?: string | undefined;
+  readonly identity?: AvatarIdentity | undefined;
+}
+interface AvatarGroupProps extends DataAttributes {
+  readonly label: string;
+  readonly avatars: readonly GroupedAvatar[];
+  readonly count?: number | undefined;
+  readonly max?: number | undefined;
+  readonly size?: AvatarSize | undefined;
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLSpanElement> | undefined;
+}
+declare function AvatarGroup(props: AvatarGroupProps): ReactNode;
+export { AvatarGroup, type AvatarGroupProps, type GroupedAvatar };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
 // @lynstack/gom-react/badge
 import { ComponentProps, ReactNode } from "react";
 import { BadgeVariant, BadgeVariant as BadgeVariant$1, badgeRecipe } from "@lynstack/gom-core/badge";

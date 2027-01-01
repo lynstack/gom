@@ -38,6 +38,10 @@
       "types": "./dist/avatar/avatar.d.ts",
       "default": "./dist/avatar/avatar.js"
     },
+    "./avatar-group": {
+      "types": "./dist/avatar-group/avatar-group.d.ts",
+      "default": "./dist/avatar-group/avatar-group.js"
+    },
     "./badge": {
       "types": "./dist/badge/badge.d.ts",
       "default": "./dist/badge/badge.js"

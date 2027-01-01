@@ -80,8 +80,8 @@ import { Avatar } from "@lynstack/gom-react/avatar";
 - Always pair an avatar with the name it represents: next to it, or in
   the label of the button that contains it. The avatar is hidden from
   screen readers.
-- A stack of overlapping avatars is a row of your own: each avatar has
-  a fill, so one that overlaps the end of another covers it.
+- For several people at once, use an
+  [AvatarGroup](avatar-group.md).
 
 ### When to use
 
@@ -174,11 +174,11 @@ export { AvatarIdentities };
 
 The `size` prop takes a name, as in every component:
 
-| `size` | Circle | Use it                                 |
-| ------ | ------ | -------------------------------------- |
-| `sm`   | 20 px  | In a stack, or in a line of small text |
-| `md`   | 28 px  | Next to a line of text. The default    |
-| `lg`   | 40 px  | In a row of a list                     |
+| `size` | Circle | Use it                              |
+| ------ | ------ | ----------------------------------- |
+| `sm`   | 20 px  | In a line of small text             |
+| `md`   | 28 px  | Next to a line of text. The default |
+| `lg`   | 40 px  | In a row of a list                  |
 
 At `sm` there is room for one letter.
 

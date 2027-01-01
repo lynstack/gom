@@ -80,6 +80,7 @@ tokens and measurements).
 [Tooltip](components/tooltip.md) ·
 [Accordion](components/accordion.md) ·
 [Avatar](components/avatar.md) ·
+[AvatarGroup](components/avatar-group.md) ·
 [Badge](components/badge.md) ·
 [Card](components/card.md) ·
 [DataTable](components/data-table.md) ·

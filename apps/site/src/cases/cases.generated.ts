@@ -21,6 +21,11 @@ const DRAWERS: Readonly<Record<string, Drawer>> = {
     const { cases } = await import("@cases/avatar/avatar.cases.tsx");
     return drawerOf(cases);
   }),
+  "avatar-group": dynamic(async () => {
+    const { cases } =
+      await import("@cases/avatar-group/avatar-group.cases.tsx");
+    return drawerOf(cases);
+  }),
   badge: dynamic(async () => {
     const { cases } = await import("@cases/badge/badge.cases.tsx");
     return drawerOf(cases);

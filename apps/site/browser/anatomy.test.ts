@@ -75,6 +75,7 @@ const COMPONENTS: readonly (readonly [string, number, number])[] = [
   ["combobox", 30, 28],
   ["command-palette", 20, 19],
   ["avatar", 4, 3],
+  ["avatar-group", 4, 3],
   ["status-screen", 6, 6],
   ["progress-bar", 3, 2],
   ["qr-code", 3, 3],

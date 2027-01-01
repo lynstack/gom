@@ -1,5 +1,6 @@
 import {
   ACCORDION_NAMES,
+  AVATAR_GROUP_NAMES,
   AVATAR_NAMES,
   DATA_TABLE_NAMES,
   QR_CODE_NAMES,
@@ -65,6 +66,7 @@ const COMMAND_PALETTE_NAMES: Names = {
 const ARK_NAMES: Readonly<Record<string, Names>> = {
   accordionRecipe: ACCORDION_NAMES,
   avatarRecipe: AVATAR_NAMES,
+  avatarGroupRecipe: AVATAR_GROUP_NAMES,
   bannerRecipe: BANNER_NAMES,
   checkboxGroupRecipe: CHECKBOX_GROUP_NAMES,
   checkboxRecipe: CHECKBOX_NAMES,

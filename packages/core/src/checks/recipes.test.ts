@@ -30,10 +30,10 @@ const build = await compileTailwind(
     readText("packages/core/themes/jade.css"),
 );
 
-/** The name of each recipe that a source defines, with `cva` or with `sva`. */
+/** The name of each recipe that a source defines, with `cva` or with `sva`, whether its type leaves it room on the line or not. */
 const defined = sources.flatMap(
   (source: string) =>
-    source.match(/(?<=\bconst )\w+(?=[^=\n]*= [cs]va\()/gu) ?? [],
+    source.match(/(?<=\bconst )\w+(?=(?::[^=]*)?\s*=\s+[cs]va\()/gu) ?? [],
 );
 
 /** Some names in the order of the alphabet, as the sources are read. */

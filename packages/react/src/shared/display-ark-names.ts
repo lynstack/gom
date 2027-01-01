@@ -12,6 +12,12 @@ const ACCORDION_NAMES: Names = {
 /** Ark UI has no name for where the app's own sign stands in an avatar. */
 const AVATAR_NAMES: Names = { ark: avatarAnatomy.keys(), own: ["mark"] };
 
+/** A group of avatars is a row of them, which Ark UI has no part for. */
+const AVATAR_GROUP_NAMES: Names = {
+  ark: avatarAnatomy.keys(),
+  own: ["label", "item", "rest"],
+};
+
 /** A QR code takes the names of Ark UI's. */
 const QR_CODE_NAMES: Names = { ark: qrCodeAnatomy.keys(), own: [] };
 
@@ -79,6 +85,7 @@ const DATA_TABLE_NAMES: Names = {
 
 export {
   ACCORDION_NAMES,
+  AVATAR_GROUP_NAMES,
   AVATAR_NAMES,
   DATA_TABLE_NAMES,
   QR_CODE_NAMES,

@@ -68,6 +68,7 @@ const COMPONENT_GROUPS: readonly ComponentGroup[] = [
     components: [
       "accordion",
       "avatar",
+      "avatar-group",
       "badge",
       "card",
       "data-table",
