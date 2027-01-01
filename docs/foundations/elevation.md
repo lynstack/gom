@@ -16,6 +16,9 @@ border; only what floats over the page casts a shadow.
 - **A surface is flat by default.** A shadow says that something floats.
   On a card, which does not, it says nothing, and a browser takes longer
   to render a blur than a border.
+- **In dark mode, higher is lighter.** `popover` is lighter than `card`,
+  and `card` than `background`, as if nearer the light. In light mode the
+  two are one color, and the shadow tells them apart.
 - **The border stays**, under every shadow. In forced colors mode the
   browser removes each shadow, and in dark mode a shadow is hard to see:
   the border is the edge that is always there.

@@ -317,9 +317,9 @@ that it takes the space of the line and shows less of it.
   | Theme and color scheme | On the page | On a card |
   | ---------------------- | ----------- | --------- |
   | jade, light            | 1.18:1      | 1.26:1    |
-  | jade, dark             | 1.62:1      | 1.43:1    |
+  | jade, dark             | 1.83:1      | 1.62:1    |
   | violet, light          | 1.18:1      | 1.24:1    |
-  | violet, dark           | 1.43:1      | 1.34:1    |
+  | violet, dark           | 1.66:1      | 1.55:1    |
 
 - `muted`, the other candidate, has 1.07:1 on the page in both light
   color schemes, which is too faint to be seen as a shape.
