@@ -9,7 +9,7 @@
 
 /**
  * The look of a box that floats, whatever places it: on `popover`, with
- * an edge and a shadow, and a corner of 12 px.
+ * an edge and a shadow, and a corner of 14 px.
  */
 const BOX =
   "rounded-xl border border-border bg-popover text-sm text-popover-foreground shadow-float";
@@ -60,7 +60,7 @@ const ITEM_STATES =
 
 /**
  * An item of a list that floats: 32 px tall at least, and 44 px on a
- * coarse pointer, with a corner of 8 px, the list's less the room
+ * coarse pointer, with a corner of 10 px, the list's less the room
  * between them.
  */
 const ITEM: string = [

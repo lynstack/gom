@@ -94,10 +94,10 @@ function cornersOfGom(): ReadonlyMap<string, number> {
   );
   const found = new Map<string, number>();
   for (const match of rules.matchAll(
-    /--radius-(?<name>\w+):\s*(?:calc\(var\(--radius\) \* (?<times>[\d.]+)\)|var\(--radius\))/gu,
+    /--radius-(?<name>\w+):\s*(?:calc\(var\(--radius\) \* (?<sixths>\d+) \/ 6\)|var\(--radius\))/gu,
   )) {
-    const { name = "", times = "1" } = match.groups ?? {};
-    found.set(name, Math.round(base * Number(times) * ROOT_FONT_PX));
+    const { name = "", sixths = "6" } = match.groups ?? {};
+    found.set(name, (base * ROOT_FONT_PX * Number(sixths)) / 6);
   }
   return found;
 }
@@ -119,12 +119,12 @@ describe("what the stylesheet sets for the whole app, as Installation states it"
   it("switches the dark variant to the class, and says which scheme the browser draws in", () => {
     expect(rules).toContain("@custom-variant dark (&:where(.dark, .dark *));");
     expect(rules.replaceAll(/\s+/gu, " ")).toContain(
-      ":root { color-scheme: light; --radius: 0.625rem; --shadow-near: color-mix(in oklab, var(--foreground) 8%, transparent); --shadow-far: color-mix(in oklab, var(--foreground) 12%, transparent); --z-overlay: 50; --z-toast: 60; } .dark { color-scheme: dark; --shadow-near: oklch(0 0 0 / 30%); --shadow-far: oklch(0 0 0 / 40%); }",
+      ":root { color-scheme: light; --radius: 0.75rem; --shadow-near: color-mix(in oklab, var(--foreground) 8%, transparent); --shadow-far: color-mix(in oklab, var(--foreground) 12%, transparent); --z-overlay: 50; --z-toast: 60; } .dark { color-scheme: dark; --shadow-near: oklch(0 0 0 / 30%); --shadow-far: oklch(0 0 0 / 40%); }",
     );
     expect(installation).toContain(
       "`@custom-variant dark (&:where(.dark, .dark *))`",
     );
-    expect(installation).toContain("`--radius` is `0.625rem` on `:root`");
+    expect(installation).toContain("`--radius` is `0.75rem` on `:root`");
   });
 
   it("sets the layer of the overlays and that of the toasts, as the page gives them", () => {

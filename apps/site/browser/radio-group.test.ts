@@ -562,7 +562,7 @@ test.describe("its measures, in a list", () => {
 });
 
 test.describe("its measures, as cards", () => {
-  test("a card of one line is 48 px tall, with a corner of 12 px, 12 px at each side and an edge of 1 px, as wide as the group, 8 px from the next", async ({
+  test("a card of one line is 48 px tall, with a corner of 14 px, 12 px at each side and an edge of 1 px, as wide as the group, 8 px from the next", async ({
     page,
   }: Fixtures) => {
     await open(page, addressOf("jade", "light", "radio-group/in-a-form"));
@@ -570,7 +570,7 @@ test.describe("its measures, as cards", () => {
     const { item } = choiceOf(group, "Điện thoại của Lan");
 
     await expect(item).toHaveCSS("height", "48px");
-    await expect(item).toHaveCSS("border-top-left-radius", "12px");
+    await expect(item).toHaveCSS("border-top-left-radius", "14px");
     await expect(item).toHaveCSS("padding-left", "12px");
     await expect(item).toHaveCSS("padding-right", "12px");
     await expect(item).toHaveCSS("padding-top", "13px");

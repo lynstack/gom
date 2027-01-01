@@ -566,7 +566,7 @@ of a state. `action` and `body` are the library's own, as a
 | The description             | 8 px below the title; 14 px on a 20 px line; 448 px at most  |
 | The actions                 | 24 px below the text; 8 px apart; centered; they wrap        |
 | The preserved content       | 24 px below the actions; as wide as the column               |
-| The focus ring of the title | 2 px in `ring`, offset by 2 px, with a corner of 6 px        |
+| The focus ring of the title | 2 px in `ring`, offset by 2 px, with a corner of 8 px        |
 
 - Everything but the preserved content is centered. The preserved
   content starts at the start, as the content of a page does.

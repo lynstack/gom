@@ -58,11 +58,11 @@ const STATES = [
 ] as const;
 
 const SIZES = [
-  ["button/xs", "Thử lại", "28px", "6px", "12px"],
-  ["button/sm", "Lưu", "32px", "8px", "14px"],
-  ["button/compact", "Chia sẻ", "36px", "8px", "14px"],
-  ["button/primary", "Lưu thay đổi", "40px", "10px", "14px"],
-  ["button/lg", "Tiếp tục", "48px", "12px", "16px"],
+  ["button/xs", "Thử lại", "28px", "8px", "12px"],
+  ["button/sm", "Lưu", "32px", "10px", "14px"],
+  ["button/compact", "Chia sẻ", "36px", "10px", "14px"],
+  ["button/primary", "Lưu thay đổi", "40px", "12px", "14px"],
+  ["button/lg", "Tiếp tục", "48px", "14px", "16px"],
 ] as const;
 
 /** The opacity of `destructive` under a quiet destructive button that is hovered, and of `primary` under an active one at rest, in percent. */

@@ -576,14 +576,14 @@ test.describe("the place the toasts stand in", () => {
 });
 
 test.describe("a toast", () => {
-  test("is 360 px wide and 50 px tall with a title alone, with a corner of 12 px, an edge of 1 px, 8 px of room and 16 px at its start", async ({
+  test("is 360 px wide and 50 px tall with a title alone, with a corner of 14 px, an edge of 1 px, 8 px of room and 16 px at its start", async ({
     page,
   }: Fixtures) => {
     const toast = await showCase(page, "toast/neutral", "Sao chép liên kết");
     const box = await boxOf(toast);
 
     expect([box.width, box.height]).toStrictEqual([360, 50]);
-    await expect(toast).toHaveCSS("border-radius", "12px");
+    await expect(toast).toHaveCSS("border-radius", "14px");
     await expect(toast).toHaveCSS("border-top-width", "1px");
     await expect(toast).toHaveCSS("padding", "8px 8px 8px 16px");
     await expect(partOf(toast, "mark")).toHaveCount(0);
@@ -1293,7 +1293,7 @@ test.describe("the button that closes every toast", () => {
     ]).toStrictEqual([GAP, oldest.right, 32]);
     await expect(clearOf(page)).toHaveCSS("white-space", "nowrap");
     await expect(clearOf(page)).toHaveCSS("font-weight", "500");
-    await expect(clearOf(page)).toHaveCSS("border-radius", "8px");
+    await expect(clearOf(page)).toHaveCSS("border-radius", "10px");
   });
 
   test("on a narrow screen stands under the pile, beyond the oldest toast, 8 px from it, at the end", async ({

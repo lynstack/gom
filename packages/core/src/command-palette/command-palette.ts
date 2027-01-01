@@ -86,7 +86,7 @@ const commandPaletteRecipe: CommandPaletteRecipe = sva({
     input:
       "min-w-0 flex-auto bg-transparent py-3.5 text-base/7 outline-none placeholder:text-muted-foreground",
     // Its corner is the window's less the room between them.
-    item: `${ITEM_STATES} ${ITEM_FOCUSED} min-h-10 gap-3 rounded-xl px-3 py-2 font-medium pointer-coarse:min-h-11`,
+    item: `${ITEM_STATES} ${ITEM_FOCUSED} min-h-10 gap-3 rounded-lg px-3 py-2 font-medium pointer-coarse:min-h-11`,
     // The description follows the label, and goes under it where the line
     // has no room.
     itemContent:

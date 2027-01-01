@@ -72,7 +72,7 @@ const skeletonRecipe: Recipe<SkeletonRecipeProps> = cva({
   variants: {
     shape: {
       box: EDGE,
-      // Cut to its bar, with a corner of 6 px. An edge would be cut with
+      // Cut to its bar, with a corner of 8 px. An edge would be cut with
       // it, so forced colors fills the bar in the color of text.
       line: "h-lh [clip-path:inset(20%_0_round_var(--radius-sm))] forced-colors:bg-[CanvasText]",
       pill: EDGE,

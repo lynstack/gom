@@ -115,7 +115,7 @@ for (const [theme, scheme] of PAGES) {
         "outline-color",
         await colorOf(page, "ring"),
       );
-      await expect(selected).toHaveCSS("border-top-left-radius", "8px");
+      await expect(selected).toHaveCSS("border-top-left-radius", "10px");
     });
 
     test("a column of tabs fails no rule of axe, and neither does a row", async ({

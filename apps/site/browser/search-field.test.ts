@@ -84,8 +84,8 @@ for (const [theme, scheme] of PAGES) {
 
 test.describe("its size", () => {
   for (const [name, tall, corner] of [
-    ["Tìm khách", 36, "8px"],
-    ["Tìm đơn", 40, "10px"],
+    ["Tìm khách", 36, "10px"],
+    ["Tìm đơn", 40, "12px"],
   ] as const) {
     test(`${name} is ${String(tall)} px tall with a corner of ${corner}, its icon 16 px at its middle, and 8 px before its text`, async ({
       page,

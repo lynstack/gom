@@ -600,7 +600,7 @@ app's id of a panel once the panel is in the DOM: on the server, the
 | Tab   | 40 px tall at least, 12 px of padding at each side, with 8 px between an icon and the text |
 | Text  | 14 px on a 20 px line, at weight 500                                                       |
 | Line  | 2 px, as wide as its tab, at its bottom edge, on the rule of the row                       |
-| Ring  | Inside the tab's edge, with a corner of 8 px                                               |
+| Ring  | Inside the tab's edge, with a corner of 10 px                                              |
 | Panel | 16 px under the row, as wide as the root                                                   |
 
 In a column, with `orientation="vertical"`:

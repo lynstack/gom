@@ -646,7 +646,7 @@ picked again.
 | What                           | `md`                            | `sm`                |
 | ------------------------------ | ------------------------------- | ------------------- |
 | Padding of the area            | 28 px above, 24 px at its sides | 12 px               |
-| Tile                           | 44 px, corner 12 px             | 40 px, corner 10 px |
+| Tile                           | 44 px, corner 14 px             | 40 px, corner 12 px |
 | Between the tile and the words | 12 px                           | 12 px               |
 
 The area and the card of the files have a corner of 16 px. The edge is
@@ -654,7 +654,7 @@ The area and the card of the files have a corner of 16 px. The edge is
 the action at weight 500, and the limits 12 px on an 18 px line.
 
 A row is 64 px tall on a fine pointer: 12 px of padding around a preview
-of 40 px with a corner of 10 px, or around the name at 14/20, 2 px, and a
+of 40 px with a corner of 12 px, or around the name at 14/20, 2 px, and a
 line at 12/18. The files are 12 px under what stands above them.
 
 A name keeps its extension when that is 8 characters at most, with its

@@ -654,7 +654,7 @@ is, or the prop changes: which of the two is not decided.
 | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Box         | 288 px wide, with a 1 px border and 16 px of padding. By `size`: `sm` 224 px, `md` 288 px, `lg` 384 px, `fit` its content, 384 px at most. With `padding="none"`, no padding around the content |
 | Position    | 10 px under the trigger, its start edge aligned with the trigger's; or its end edge, with `align="end"`. With no arrow, 6 px under it                                                           |
-| Corner      | 12 px, a menu's                                                                                                                                                                                 |
+| Corner      | 14 px, a menu's                                                                                                                                                                                 |
 | Arrow       | A square of 8 px rotated by 45 degrees, half of it outside the box's border: a point 11 px wide and 5 px long, at the middle of the trigger, 5 px from it                                       |
 | Title       | 14 px on a 20 px line, at weight 600                                                                                                                                                            |
 | Description | 14 px on a 20 px line, at weight 400, 4 px under the title                                                                                                                                      |
@@ -663,7 +663,7 @@ is, or the prop changes: which of the two is not decided.
 - The arrow's center is on the inner side of the box's border. Its
   point clears the [focus ring](../foundations/states.md#focus) of the
   trigger, which ends 4 px from it. It stays at the middle of the
-  trigger, and at least 12 px from a corner of the box, past the
+  trigger, and at least 14 px from a corner of the box, past the
   corner's radius.
 - The box is never wider than the viewport less 8 px at each side, and
   never taller than the space the viewport leaves it: then its body

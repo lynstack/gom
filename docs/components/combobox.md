@@ -898,14 +898,14 @@ Ark UI gives it in its Combobox or its Field. It has no name for `text`,
 ### Size
 
 The values are those of `md`, the default. With `compact` the box is 36 px
-tall with a corner of 8 px, its buttons are 28 by 28 px, and a
+tall with a corner of 10 px, its buttons are 28 by 28 px, and a
 `MultiCombobox` has 3 px around its chips in place of 5. On touch screens
 both are the same. The box is that of a [TextField](text-field.md#size), and the
 list that of a [Select](select.md#size), with the same classes.
 
 | What                     | Value                                                                 | On touch screens                     |
 | ------------------------ | --------------------------------------------------------------------- | ------------------------------------ |
-| Box                      | At least 40 px tall, with a 1 px border and a corner of 10 px         | At least 44 px                       |
+| Box                      | At least 40 px tall, with a 1 px border and a corner of 12 px         | At least 44 px                       |
 | Text                     | 14 px on a 24 px line, at weight 400                                  | 16 px on a 28 px line                |
 | Clear button, and arrow  | 28 by 32 px, 4 px from the edge, with an icon of 16 px                | 44 by 44 px                          |
 | Chip                     | 28 px tall, with 12 px text at weight 500, and a full corner          | 36 px tall, with 14 px text          |

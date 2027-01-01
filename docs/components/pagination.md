@@ -373,7 +373,7 @@ many digits.
 | What              | `sm`  | `md`  | Coarse pointer |
 | ----------------- | ----- | ----- | -------------- |
 | Height, and width | 32 px | 40 px | 44 px          |
-| Corner            | 8 px  | 10 px | Unchanged      |
+| Corner            | 10 px | 12 px | Unchanged      |
 | Arrow             | 16 px | 20 px | Unchanged      |
 
 A page is at least as wide as it is tall, and wider for a long number.

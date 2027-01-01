@@ -939,7 +939,7 @@ value it reports to the app (`menu-radio-group.tsx`).
 | --------- | ------------------------------------------------------------------------------------------------------ |
 | List      | 176 px wide at least and 320 px at most, with a 1 px border and 4 px of padding                        |
 | Position  | 4 px under the trigger, its start edge aligned with the trigger's; or its end edge, with `align="end"` |
-| Corner    | 12 px, and 8 px on an item: the list's corner less the padding between them                            |
+| Corner    | 14 px, and 10 px on an item: the list's corner less the padding between them                           |
 | Item      | 32 px tall at least, 8 px of padding at each side, with 8 px between an icon and the text              |
 | Text      | 14 px on a 20 px line, at weight 500                                                                   |
 | Label     | 12 px on an 18 px line, at weight 500, 8 px at each side, 6 px above it and 4 px under it              |

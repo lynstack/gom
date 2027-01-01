@@ -715,7 +715,7 @@ hand and not by its codemod: it stays inside this component.
 | Header            | 20 px from the start, and the close button 12 px from the top and the end                  |
 | Body              | 20 px at each side, 10 px under the header                                                 |
 | Footer            | 20 px at each side and under it, 16 px above it, with 8 px between two actions             |
-| Close button      | 40 px, with a corner of 10 px. On touch screens (`pointer: coarse`), 44 px                 |
+| Close button      | 40 px, with a corner of 12 px. On touch screens (`pointer: coarse`), 44 px                 |
 
 - The window is as tall as its content, and never taller than the
   viewport less 16 px at the top and the bottom: then the body scrolls,

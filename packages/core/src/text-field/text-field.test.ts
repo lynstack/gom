@@ -32,7 +32,7 @@ describe("the recipe of a text field", () => {
     );
   });
 
-  it("makes the input 40 px tall by its line and its padding, with a corner of 10 px", () => {
+  it("makes the input 40 px tall by its line and its padding, with a corner of 12 px", () => {
     expect(classesOf("input")).toStrictEqual(
       expect.arrayContaining([
         "rounded-lg",
@@ -146,7 +146,7 @@ describe("the recipe of a text field", () => {
     expect({ ...placed, root: plain.root }).toStrictEqual(plain);
   });
 
-  it("compact, makes the input 36 px tall by its line and its padding, with a corner of 8 px, 44 px on a coarse pointer, and changes nothing else", () => {
+  it("compact, makes the input 36 px tall by its line and its padding, with a corner of 10 px, 44 px on a coarse pointer, and changes nothing else", () => {
     const compact = textFieldRecipe({ size: "compact" });
     const plain = textFieldRecipe();
 

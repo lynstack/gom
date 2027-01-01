@@ -4,10 +4,10 @@ import { Figure } from "@/foundations/figure.tsx";
 /** The corners, each as the class that sets it and its radius. */
 const CORNERS = [
   { box: "rounded-xs", px: 4 },
-  { box: "rounded-sm", px: 6 },
-  { box: "rounded-md", px: 8 },
-  { box: "rounded-lg", px: 10 },
-  { box: "rounded-xl", px: 12 },
+  { box: "rounded-sm", px: 8 },
+  { box: "rounded-md", px: 10 },
+  { box: "rounded-lg", px: 12 },
+  { box: "rounded-xl", px: 14 },
   { box: "rounded-2xl", px: 16 },
   { box: "rounded-3xl", px: 20 },
   { box: "rounded-4xl", px: 24 },

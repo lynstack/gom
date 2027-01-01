@@ -675,7 +675,7 @@ One size, with no `size` prop until an app needs another.
 | Label of an option                         | 14 px on a 20 px line, at weight 500                                                                              |
 | Description of an option                   | 14 px on a 20 px line, at weight 400, 2 px below its label                                                        |
 | Option in a list                           | Its text with 6 px above and below: 32 px with one line                                                           |
-| Option as a card                           | Its text with 13 px above and below, 12 px at each side, a 1 px border and a corner of 12 px: 48 px with one line |
+| Option as a card                           | Its text with 13 px above and below, 12 px at each side, a 1 px border and a corner of 14 px: 48 px with one line |
 | Gap between two cards                      | 8 px                                                                                                              |
 | Gap between two options of a list in a row | 20 px                                                                                                             |
 | Label, description and error of the group  | Those of a [TextField](text-field.md#size), 6 px from the options                                                 |

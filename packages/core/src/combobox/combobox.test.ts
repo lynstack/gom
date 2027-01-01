@@ -100,7 +100,7 @@ describe("the recipe of a combobox", () => {
     ]);
   });
 
-  it("draws the box as that of a text field: on card with an edge in input, a corner of 10 px, and text of 16 px on a coarse pointer", () => {
+  it("draws the box as that of a text field: on card with an edge in input, a corner of 12 px, and text of 16 px on a coarse pointer", () => {
     expect(classesOf("control")).toStrictEqual(
       expect.arrayContaining([
         "rounded-lg",
@@ -192,7 +192,7 @@ describe("the recipe of a combobox", () => {
     );
   });
 
-  it("compact, makes the box 36 px tall, with a corner of 8 px and buttons 28 px tall, and changes nothing else", () => {
+  it("compact, makes the box 36 px tall, with a corner of 10 px and buttons 28 px tall, and changes nothing else", () => {
     expect(changedBy({ size: "compact" })).toStrictEqual([
       "control",
       "input",

@@ -285,7 +285,7 @@ test.describe("the focus", () => {
     await expect(title).toHaveCSS("outline-width", "2px");
     await expect(title).toHaveCSS("outline-offset", "2px");
     await expect(title).toHaveCSS("outline-color", await colorOf(page, "ring"));
-    await expect(title).toHaveCSS("border-top-left-radius", "6px");
+    await expect(title).toHaveCSS("border-top-left-radius", "8px");
   });
 
   test("goes to the title after a press of the pointer too, with no ring", async ({

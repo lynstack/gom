@@ -279,7 +279,7 @@ test.describe("the sizes and the corners", () => {
     ).toStrictEqual(["28 px", "32 px", "36 px", "40 px", "48 px"]);
     expect(
       round.map(([radius = ""]: readonly string[]) => pxOf(radius)),
-    ).toStrictEqual([4, 6, 8, 10, 12, 16, 20, 24]);
+    ).toStrictEqual([4, 8, 10, 12, 14, 16, 20, 24]);
     // Each says what it is drawn at.
     for (const [drawn = "", says = ""] of tall) {
       expect(says).toContain(drawn);

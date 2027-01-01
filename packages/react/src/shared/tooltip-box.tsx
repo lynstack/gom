@@ -53,10 +53,10 @@ const STAYS = 150;
 /**
  * Where the box stands: 10 px from its control, which is this gap and
  * half of the arrow; on the other side where its own has no room; and
- * 8 px at least from the edge of the screen, with the arrow 4 px at
+ * 8 px at least from the edge of the screen, with the arrow 6 px at
  * least from a corner of the box.
  */
-const PLACE = { arrowPadding: 4, gutter: 6, overflowPadding: 8 } as const;
+const PLACE = { arrowPadding: 6, gutter: 6, overflowPadding: 8 } as const;
 
 /**
  * Whether the text runs from right to left at `control`: in what holds

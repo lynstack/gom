@@ -313,7 +313,7 @@ test.describe("by the keys", () => {
 });
 
 test.describe("its measures", () => {
-  test("at md the track is 40 px tall with a corner of 10 px, and a segment 32 px with a corner of 6 px and 12 px at each side, 2 px from the next", async ({
+  test("at md the track is 40 px tall with a corner of 12 px, and a segment 32 px with a corner of 8 px and 12 px at each side, 2 px from the next", async ({
     page,
   }: Fixtures) => {
     await open(page, addressOf("jade", "light", "segmented-control/theme"));
@@ -321,10 +321,10 @@ test.describe("its measures", () => {
     const first = segmentOf(control.group, "Light").item;
 
     await expect(control.track).toHaveCSS("height", "40px");
-    await expect(control.track).toHaveCSS("border-top-left-radius", "10px");
+    await expect(control.track).toHaveCSS("border-top-left-radius", "12px");
     await expect(control.track).toHaveCSS("padding-top", "3px");
     await expect(first).toHaveCSS("height", "32px");
-    await expect(first).toHaveCSS("border-top-left-radius", "6px");
+    await expect(first).toHaveCSS("border-top-left-radius", "8px");
     await expect(first).toHaveCSS("padding-left", "12px");
     await expect(first).toHaveCSS("padding-right", "12px");
 
@@ -335,7 +335,7 @@ test.describe("its measures", () => {
     expect(next.top).toBe(one.top);
   });
 
-  test("at sm the track is 32 px tall with a corner of 8 px, and a segment 28 px with a corner of 6 px, 10 px at each side and its word at 12 px on an 18 px line", async ({
+  test("at sm the track is 32 px tall with a corner of 10 px, and a segment 28 px with a corner of 8 px, 10 px at each side and its word at 12 px on an 18 px line", async ({
     page,
   }: Fixtures) => {
     await open(page, addressOf("jade", "light", "segmented-control/small"));
@@ -343,17 +343,17 @@ test.describe("its measures", () => {
     const first = segmentOf(control.group, "Sáng").item;
 
     await expect(control.track).toHaveCSS("height", "32px");
-    await expect(control.track).toHaveCSS("border-top-left-radius", "8px");
+    await expect(control.track).toHaveCSS("border-top-left-radius", "10px");
     await expect(control.track).toHaveCSS("padding-top", "1px");
     await expect(first).toHaveCSS("height", "28px");
-    await expect(first).toHaveCSS("border-top-left-radius", "6px");
+    await expect(first).toHaveCSS("border-top-left-radius", "8px");
     await expect(first).toHaveCSS("padding-left", "10px");
     await expect(first).toHaveCSS("font-size", "12px");
     await expect(first).toHaveCSS("line-height", "18px");
   });
 
   for (const name of ["Giao diện", "Giao diện, nền xám"] as const) {
-    test(`compact, ${name}: the track is 36 px tall with a corner of 8 px, its segments 30 px and its text that of md`, async ({
+    test(`compact, ${name}: the track is 36 px tall with a corner of 10 px, its segments 30 px and its text that of md`, async ({
       page,
     }: Fixtures) => {
       await open(page, addressOf("jade", "light", "segmented-control/compact"));
@@ -361,9 +361,9 @@ test.describe("its measures", () => {
       const segment = group.locator("[data-part='item']").first();
 
       await expect(track).toHaveCSS("height", "36px");
-      await expect(track).toHaveCSS("border-top-left-radius", "8px");
+      await expect(track).toHaveCSS("border-top-left-radius", "10px");
       await expect(segment).toHaveCSS("height", "30px");
-      await expect(segment).toHaveCSS("border-top-left-radius", "6px");
+      await expect(segment).toHaveCSS("border-top-left-radius", "8px");
       await expect(segment).toHaveCSS("font-size", "14px");
     });
   }

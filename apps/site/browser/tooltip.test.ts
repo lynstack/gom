@@ -102,7 +102,7 @@ function arrowOf(tooltip: Readonly<Locator>): Locator {
 
 for (const [theme, scheme] of PAGES) {
   test.describe(`${theme} ${scheme}`, () => {
-    test("its box is in foreground with background as its text, 12 px on an 18 px line at weight 500, with a corner of 6 px and no shadow", async ({
+    test("its box is in foreground with background as its text, 12 px on an 18 px line at weight 500, with a corner of 8 px and no shadow", async ({
       page,
     }: Fixtures) => {
       const tooltip = await showByKeyboard(
@@ -122,7 +122,7 @@ for (const [theme, scheme] of PAGES) {
       await expect(tooltip).toHaveCSS("line-height", "18px");
       await expect(tooltip).toHaveCSS("font-weight", "500");
       await expect(tooltip).toHaveCSS("font-family", TYPEFACE);
-      await expect(tooltip).toHaveCSS("border-top-left-radius", "6px");
+      await expect(tooltip).toHaveCSS("border-top-left-radius", "8px");
       await expect(tooltip).toHaveCSS("box-shadow", "none");
     });
 

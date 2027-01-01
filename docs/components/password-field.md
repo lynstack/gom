@@ -282,12 +282,12 @@ the input.
 
 As a [TextField](text-field.md#size) of size `md`, the only one, and:
 
-| What                            | Value                                                            |
-| ------------------------------- | ---------------------------------------------------------------- |
-| Button                          | 32 px square, 4 px from the edges of the input, a corner of 8 px |
-| Button on touch screens         | 44 px square, the whole end of the input                         |
-| Icon                            | 16 px                                                            |
-| Padding of the input at its end | 44 px, so that no letter is under the button                     |
+| What                            | Value                                                             |
+| ------------------------------- | ----------------------------------------------------------------- |
+| Button                          | 32 px square, 4 px from the edges of the input, a corner of 10 px |
+| Button on touch screens         | 44 px square, the whole end of the input                          |
+| Icon                            | 16 px                                                             |
+| Padding of the input at its end | 44 px, so that no letter is under the button                      |
 
 ### Colors
 

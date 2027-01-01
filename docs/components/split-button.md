@@ -522,9 +522,9 @@ buttons, each hovered alone.
 
 | Size      | Height | Second button | Outer corners | Arrow |
 | --------- | ------ | ------------- | ------------- | ----- |
-| `sm`      | 32 px  | 32 px wide    | 8 px          | 16 px |
-| `compact` | 36 px  | 36 px wide    | 8 px          | 16 px |
-| `md`      | 40 px  | 40 px wide    | 10 px         | 20 px |
+| `sm`      | 32 px  | 32 px wide    | 10 px         | 16 px |
+| `compact` | 36 px  | 36 px wide    | 10 px         | 16 px |
+| `md`      | 40 px  | 40 px wide    | 12 px         | 20 px |
 
 - The text, the padding and the gap after an icon are those of a
   [Button](button.md#measures) of that size.

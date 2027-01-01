@@ -32,7 +32,7 @@ describe("the recipe of a menu", () => {
     expect(classesOf("positioner")).toStrictEqual(["z-(--z-overlay)"]);
   });
 
-  it("draws the list on popover with an edge in border and a shadow, with a corner of 12 px and 4 px of room inside it", () => {
+  it("draws the list on popover with an edge in border and a shadow, with a corner of 14 px and 4 px of room inside it", () => {
     expect(classesOf("content")).toStrictEqual(
       expect.arrayContaining([
         "bg-popover",
@@ -83,7 +83,7 @@ describe("the recipe of a menu", () => {
     ]);
   });
 
-  it("makes an item 32 px tall at least, and 44 px on a coarse pointer, with a corner of 8 px and 8 px before an icon's word", () => {
+  it("makes an item 32 px tall at least, and 44 px on a coarse pointer, with a corner of 10 px and 8 px before an icon's word", () => {
     expect(classesOf("item")).toStrictEqual(
       expect.arrayContaining([
         "min-h-8",

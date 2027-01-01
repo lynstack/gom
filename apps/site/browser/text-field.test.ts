@@ -187,14 +187,14 @@ test.describe("typing", () => {
 });
 
 test.describe("its size", () => {
-  test("the input is 40 px tall, with a corner of 10 px, and text of 14 px on a 24 px line at weight 400", async ({
+  test("the input is 40 px tall, with a corner of 12 px, and text of 14 px on a 24 px line at weight 400", async ({
     page,
   }: Fixtures) => {
     await open(page, addressOf("jade", "light", "text-field/filled"));
     const input = page.getByRole("textbox", { name: "Tên tệp đã lưu" });
 
     await expect(input).toHaveCSS("height", "40px");
-    await expect(input).toHaveCSS("border-top-left-radius", "10px");
+    await expect(input).toHaveCSS("border-top-left-radius", "12px");
     await expect(input).toHaveCSS("padding-left", "12px");
     await expect(input).toHaveCSS("padding-right", "12px");
     await expect(input).toHaveCSS("font-size", "14px");
@@ -298,14 +298,14 @@ test.describe("beside a button", () => {
 });
 
 test.describe("compact", () => {
-  test("a text field is 36 px tall, with a corner of 8 px and the text of md", async ({
+  test("a text field is 36 px tall, with a corner of 10 px and the text of md", async ({
     page,
   }: Fixtures) => {
     await open(page, addressOf("jade", "light", "text-field/compact"));
     const input = page.locator("main input").first();
 
     await expect(input).toHaveCSS("height", "36px");
-    await expect(input).toHaveCSS("border-top-left-radius", "8px");
+    await expect(input).toHaveCSS("border-top-left-radius", "10px");
     await expect(input).toHaveCSS("font-size", "14px");
     await expect(input).toHaveCSS("line-height", "24px");
   });

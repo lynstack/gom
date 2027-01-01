@@ -504,10 +504,10 @@ size. With only its icon, those of an
 
 | Size      | Square | Corner | Icon  | On touch screens (`pointer: coarse`) |
 | --------- | ------ | ------ | ----- | ------------------------------------ |
-| `xs`      | 28 px  | 6 px   | 14 px | 44 px                                |
-| `sm`      | 32 px  | 8 px   | 16 px | 44 px                                |
-| `compact` | 36 px  | 8 px   | 16 px | 44 px                                |
-| `md`      | 40 px  | 10 px  | 20 px | 44 px                                |
+| `xs`      | 28 px  | 8 px   | 14 px | 44 px                                |
+| `sm`      | 32 px  | 10 px  | 16 px | 44 px                                |
+| `compact` | 36 px  | 10 px  | 16 px | 44 px                                |
+| `md`      | 40 px  | 12 px  | 20 px | 44 px                                |
 
 - The icon is supplied by the app: the recipe does not size it.
 - Toggle buttons in a row are 4 px apart.

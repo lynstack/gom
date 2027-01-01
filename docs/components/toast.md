@@ -785,7 +785,7 @@ Tested in a browser:
 | What          | Value                                                                                                                                                         |
 | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Box           | 360 px wide, with a 1 px border; 8 px of padding, and 16 px at its start. 50 px tall with a title of one line, 72 px with a description of one line too       |
-| Corner        | 12 px, a menu's                                                                                                                                               |
+| Corner        | 14 px, a menu's                                                                                                                                               |
 | Status icon   | A shape of 20 px, level with the first line, 12 px before the text                                                                                            |
 | Title         | 14 px on a 20 px line, at weight 500                                                                                                                          |
 | Description   | 14 px on a 20 px line, at weight 400, 2 px under the title                                                                                                    |

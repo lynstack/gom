@@ -852,7 +852,7 @@ One size, with no `size` prop until an app needs another.
   its text with 12 px above and below.
 - The corner is `rounded-xs`, the smallest of the
   [corners](../foundations/size-and-shape.md#shape): the next,
-  `rounded-sm`, is 6 px, which on a box of 16 px looks like the circle
+  `rounded-sm`, is 8 px, which on a box of 16 px looks like the circle
   of a radio group.
 
 ### Colors

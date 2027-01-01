@@ -275,7 +275,7 @@ for (const [theme, scheme] of PAGES) {
 }
 
 test.describe("its size", () => {
-  test("compact is 36 px tall with a corner of 8 px, and its buttons 28 px square, 4 px from its edge", async ({
+  test("compact is 36 px tall with a corner of 10 px, and its buttons 28 px square, 4 px from its edge", async ({
     page,
   }: Fixtures) => {
     const input = await openCase(page, "combobox/compact", "Thành phố");
@@ -284,7 +284,7 @@ test.describe("its size", () => {
     const arrow = await rectOf(box.locator("[data-part='trigger']"));
 
     await expect(box).toHaveCSS("height", "36px");
-    await expect(box).toHaveCSS("border-top-left-radius", "8px");
+    await expect(box).toHaveCSS("border-top-left-radius", "10px");
     expect({
       arrow: [arrow.width, arrow.height],
       fromEnd: edge.right - arrow.right,
@@ -318,7 +318,7 @@ test.describe("its size", () => {
     });
   }
 
-  test("the box is 40 px tall with a corner of 10 px, its text 14 px on a 24 px line, and its buttons 28 by 32 px, 4 px from its edge", async ({
+  test("the box is 40 px tall with a corner of 12 px, its text 14 px on a 24 px line, and its buttons 28 by 32 px, 4 px from its edge", async ({
     page,
   }: Fixtures) => {
     const input = await openCase(page, "combobox/chosen");
@@ -328,7 +328,7 @@ test.describe("its size", () => {
     const clear = await rectOf(box.locator("[data-part='clear-trigger']"));
 
     await expect(box).toHaveCSS("height", "40px");
-    await expect(box).toHaveCSS("border-top-left-radius", "10px");
+    await expect(box).toHaveCSS("border-top-left-radius", "12px");
     await expect(input).toHaveCSS("font-size", "14px");
     await expect(input).toHaveCSS("line-height", "24px");
     await expect(input).toHaveCSS("font-weight", "400");

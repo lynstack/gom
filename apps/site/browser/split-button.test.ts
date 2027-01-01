@@ -31,9 +31,9 @@ const VARIANTS = [
 
 /** Each size: its case, its height, which is the second button's width too, its outer corner and its arrow. */
 const SIZES = [
-  ["split-button/sm", { arrow: 16, corner: "8px", side: 32 }],
-  ["split-button/compact", { arrow: 16, corner: "8px", side: 36 }],
-  ["split-button/primary", { arrow: 20, corner: "10px", side: 40 }],
+  ["split-button/sm", { arrow: 16, corner: "10px", side: 32 }],
+  ["split-button/compact", { arrow: 16, corner: "10px", side: 36 }],
+  ["split-button/primary", { arrow: 20, corner: "12px", side: 40 }],
 ] as const;
 
 const TRANSPARENT = "rgba(0, 0, 0, 0)";

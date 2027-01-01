@@ -432,18 +432,18 @@ test.describe("its size", () => {
     ["fine", "36px"],
     ["coarse @coarse", "44px"],
   ] as const) {
-    test(`compact is ${tall} tall with a corner of 8 px, on a ${pointer} pointer`, async ({
+    test(`compact is ${tall} tall with a corner of 10 px, on a ${pointer} pointer`, async ({
       page,
     }: Fixtures) => {
       await open(page, addressOf("jade", "light", "select/compact"));
       const trigger = triggerOf(page, "Ngôn ngữ (Ấ, Ễ)");
 
       await expect(trigger).toHaveCSS("height", tall);
-      await expect(trigger).toHaveCSS("border-top-left-radius", "8px");
+      await expect(trigger).toHaveCSS("border-top-left-radius", "10px");
     });
   }
 
-  test("the trigger is 40 px tall, with a corner of 10 px, and its value 14 px on a 24 px line at weight 400", async ({
+  test("the trigger is 40 px tall, with a corner of 12 px, and its value 14 px on a 24 px line at weight 400", async ({
     page,
   }: Fixtures) => {
     await open(page, addressOf("jade", "light", "select/chosen"));
@@ -451,7 +451,7 @@ test.describe("its size", () => {
     const value = trigger.getByText("Tiếng Việt");
 
     await expect(trigger).toHaveCSS("height", "40px");
-    await expect(trigger).toHaveCSS("border-top-left-radius", "10px");
+    await expect(trigger).toHaveCSS("border-top-left-radius", "12px");
     await expect(trigger).toHaveCSS("border-top-width", "1px");
     await expect(trigger).toHaveCSS("padding-left", "12px");
     await expect(trigger).toHaveCSS("padding-right", "12px");
@@ -523,14 +523,14 @@ test.describe("its size", () => {
     expect(words.top - trigger.bottom).toBe(6);
   });
 
-  test("the list is as wide as the trigger, 4 px under it with its start edge on the trigger's, with a corner of 12 px, a 1 px edge, 4 px of room and a shadow", async ({
+  test("the list is as wide as the trigger, 4 px under it with its start edge on the trigger's, with a corner of 14 px, a 1 px edge, 4 px of room and a shadow", async ({
     page,
   }: Fixtures) => {
     const list = await openCase(page, "select/chosen", "Ngôn ngữ");
     const trigger = await boxOf(triggerOf(page, "Ngôn ngữ"));
     const box = await boxOf(list);
 
-    await expect(list).toHaveCSS("border-top-left-radius", "12px");
+    await expect(list).toHaveCSS("border-top-left-radius", "14px");
     await expect(list).toHaveCSS("border-top-width", "1px");
     await expect(list).toHaveCSS("padding", "4px");
     await expect(list).not.toHaveCSS("box-shadow", "none");
@@ -541,7 +541,7 @@ test.describe("its size", () => {
     }).toStrictEqual({ fromStart: 0, fromTrigger: 4, width: 0 });
   });
 
-  test("an option is 32 px tall with a corner of 8 px, its text 14 px on a 20 px line at weight 500, and the check of the one that holds is 16 px, at its end, on that option alone", async ({
+  test("an option is 32 px tall with a corner of 10 px, its text 14 px on a 20 px line at weight 500, and the check of the one that holds is 16 px, at its end, on that option alone", async ({
     page,
   }: Fixtures) => {
     const list = await openCase(page, "select/chosen", "Ngôn ngữ");
@@ -550,7 +550,7 @@ test.describe("its size", () => {
     const check = await boxOf(held.locator("svg"));
 
     await expect(held).toHaveCSS("height", "32px");
-    await expect(held).toHaveCSS("border-top-left-radius", "8px");
+    await expect(held).toHaveCSS("border-top-left-radius", "10px");
     await expect(held).toHaveCSS("font-size", "14px");
     await expect(held).toHaveCSS("line-height", "20px");
     await expect(held).toHaveCSS("font-weight", "500");

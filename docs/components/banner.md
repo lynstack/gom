@@ -676,16 +676,16 @@ elements ([TypeScript and React](../conventions.md#typescript-and-react)).
 
 One size, with no `size` prop.
 
-| What    | A box                                                                                                                                                   | A strip                                                                |
-| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| Shape   | As wide as its container, with a 1 px border all round: 46 px tall on one line                                                                          | As wide as its container, with a 1 px border at the bottom: 45 px tall |
-| Padding | 12 px above and below, 16 px at each side                                                                                                               | The same                                                               |
-| Corner  | 12 px, a popover's                                                                                                                                      | None                                                                   |
-| Icon    | 20 px, level with the first line, 12 px before the text                                                                                                 | The same                                                               |
-| Title   | 14 px on a 20 px line, at weight 600                                                                                                                    | The same                                                               |
-| Message | 14 px on a 20 px line, at weight 400, 2 px below the title                                                                                              | The same                                                               |
-| Action  | 12 px below the text. Where the banner's content has 448 px: at the end of the first line, 16 px after the text, centered on that line                  | The same                                                               |
-| Close   | A square of 32 px with a corner of 8 px and a cross of 16 px, 8 px from the end of the banner, centered on the first line, 12 px after what precedes it | The same                                                               |
+| What    | A box                                                                                                                                                    | A strip                                                                |
+| ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| Shape   | As wide as its container, with a 1 px border all round: 46 px tall on one line                                                                           | As wide as its container, with a 1 px border at the bottom: 45 px tall |
+| Padding | 12 px above and below, 16 px at each side                                                                                                                | The same                                                               |
+| Corner  | 14 px, a popover's                                                                                                                                       | None                                                                   |
+| Icon    | 20 px, level with the first line, 12 px before the text                                                                                                  | The same                                                               |
+| Title   | 14 px on a 20 px line, at weight 600                                                                                                                     | The same                                                               |
+| Message | 14 px on a 20 px line, at weight 400, 2 px below the title                                                                                               | The same                                                               |
+| Action  | 12 px below the text. Where the banner's content has 448 px: at the end of the first line, 16 px after the text, centered on that line                   | The same                                                               |
+| Close   | A square of 32 px with a corner of 10 px and a cross of 16 px, 8 px from the end of the banner, centered on the first line, 12 px after what precedes it | The same                                                               |
 
 - A strip spans its container from edge to edge: the app places it
   directly under a header, with no margin around it. Its text starts at

@@ -272,14 +272,14 @@ test.describe("its name", () => {
 });
 
 test.describe("its size", () => {
-  test("the box is 288 px wide, 10 px under its button with its start edge on the button's, with a corner of 12 px, a 1 px edge and a shadow", async ({
+  test("the box is 288 px wide, 10 px under its button with its start edge on the button's, with a corner of 14 px, a 1 px edge and a shadow", async ({
     page,
   }: Fixtures) => {
     const popover = await openCase(page, "popover/controls", "Reading");
     const button = await boxOf(buttonOf(page, "Reading"));
     const box = await boxOf(popover);
 
-    await expect(popover).toHaveCSS("border-top-left-radius", "12px");
+    await expect(popover).toHaveCSS("border-top-left-radius", "14px");
     await expect(popover).toHaveCSS("border-top-width", "1px");
     await expect(popover).not.toHaveCSS("box-shadow", "none");
     expect({
@@ -884,7 +884,7 @@ test.describe("as wide as its content", () => {
     // A round corner would cut the ends of the line under the title.
     await expect(popover.locator("[data-part='body']")).toHaveCSS(
       "border-radius",
-      "0px 0px 12px 12px",
+      "0px 0px 14px 14px",
     );
     expect((list?.x ?? 0) - (box?.x ?? 0)).toBe(1);
     expect((list?.y ?? 0) - (title?.y ?? 0) - (title?.height ?? 0)).toBe(12);

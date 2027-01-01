@@ -75,7 +75,7 @@ it.
 
 ## Change the radius
 
-Every corner is computed from `--radius`, which is `0.625rem` (10 px).
+Every corner is computed from `--radius`, which is `0.75rem` (12 px).
 Set it after the library's stylesheet:
 
 ```css

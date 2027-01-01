@@ -334,12 +334,12 @@ that it takes the space of the line and shows less of it.
 
 ### Size
 
-| Shape                        | Height                                                                            | Corner                        |
-| ---------------------------- | --------------------------------------------------------------------------------- | ----------------------------- |
-| `line`                       | The line height of the surrounding text. Its bar is 60% of that, in the middle    | 6 px                          |
-| `box`, of `sm`, `md` or `lg` | At least 32, 40 or 48 px, and at least 44 px on touch screens (`pointer: coarse`) | 8, 10 or 12 px, the control's |
-| `box`, of `none`             | The app's                                                                         | 10 px                         |
-| `pill`                       | As a box                                                                          | A pill                        |
+| Shape                        | Height                                                                            | Corner                         |
+| ---------------------------- | --------------------------------------------------------------------------------- | ------------------------------ |
+| `line`                       | The line height of the surrounding text. Its bar is 60% of that, in the middle    | 8 px                           |
+| `box`, of `sm`, `md` or `lg` | At least 32, 40 or 48 px, and at least 44 px on touch screens (`pointer: coarse`) | 10, 12 or 14 px, the control's |
+| `box`, of `none`             | The app's                                                                         | 12 px                          |
+| `pill`                       | As a box                                                                          | A pill                         |
 
 - A line fills the width of its container, and the app narrows it with
   `className`. Text of 14 px on a 20 px line gives a bar of 12 px with

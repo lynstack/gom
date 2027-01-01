@@ -384,17 +384,17 @@ it sets these for your whole app, your own elements included:
   system's own. Tailwind's base styles give the page that family, so all
   of your app's text takes it, until you
   [name your own](#use-another-font) in `--font-sans`.
-- **Corners.** `--radius` is `0.625rem` on `:root`, and the scale from
+- **Corners.** `--radius` is `0.75rem` on `:root`, and the scale from
   `--radius-xs` to `--radius-4xl` is computed from it, in place of
   Tailwind's. So your app's own `rounded-*` classes change:
 
   | Class         | Tailwind | With Gốm |
   | ------------- | -------- | -------- |
   | `rounded-xs`  | 2 px     | 4 px     |
-  | `rounded-sm`  | 4 px     | 6 px     |
-  | `rounded-md`  | 6 px     | 8 px     |
-  | `rounded-lg`  | 8 px     | 10 px    |
-  | `rounded-xl`  | 12 px    | 12 px    |
+  | `rounded-sm`  | 4 px     | 8 px     |
+  | `rounded-md`  | 6 px     | 10 px    |
+  | `rounded-lg`  | 8 px     | 12 px    |
+  | `rounded-xl`  | 12 px    | 14 px    |
   | `rounded-2xl` | 16 px    | 16 px    |
   | `rounded-3xl` | 24 px    | 20 px    |
   | `rounded-4xl` | 32 px    | 24 px    |

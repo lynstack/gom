@@ -14,9 +14,9 @@ interface Fixtures {
 
 /** A box that stands for a control of each size: its least height and its corner, and its height under a coarse pointer. */
 const BOXES = [
-  ["sm", "32px", "8px", "44px"],
-  ["md", "40px", "10px", "44px"],
-  ["lg", "48px", "12px", "48px"],
+  ["sm", "32px", "10px", "44px"],
+  ["md", "40px", "12px", "44px"],
+  ["lg", "48px", "14px", "48px"],
 ] as const;
 
 const TRANSPARENT = "rgba(0, 0, 0, 0)";
@@ -93,7 +93,7 @@ test.describe("a line", () => {
     expect(lines).toStrictEqual([16, 20, 24, 28]);
   });
 
-  test("shows a bar of 60% of its line, in its middle, with a corner of 6 px", async ({
+  test("shows a bar of 60% of its line, in its middle, with a corner of 8 px", async ({
     page,
   }: Fixtures) => {
     await open(page, addressOf("jade", "light", "skeleton/line"));
@@ -147,7 +147,7 @@ test.describe("a box that stands for a control", () => {
     });
   }
 
-  test("with no size has the height that the app gives it, and a corner of 10 px", async ({
+  test("with no size has the height that the app gives it, and a corner of 12 px", async ({
     page,
   }: Fixtures) => {
     await open(page, addressOf("jade", "light", "skeleton/box"));
@@ -155,7 +155,7 @@ test.describe("a box that stands for a control", () => {
 
     await expect(box).toHaveCSS("height", "96px");
     await expect(box).toHaveCSS("width", "160px");
-    await expect(box).toHaveCSS("border-top-left-radius", "10px");
+    await expect(box).toHaveCSS("border-top-left-radius", "12px");
   });
 });
 

@@ -583,9 +583,9 @@ Each part has the name that Ark UI gives it.
 
 | Measure                           | `md`                                 | `compact`                            | `sm`                                  |
 | --------------------------------- | ------------------------------------ | ------------------------------------ | ------------------------------------- |
-| Track                             | 40 px tall, with a corner of 10 px   | 36 px tall, with a corner of 8 px    | 32 px tall, with a corner of 8 px     |
+| Track                             | 40 px tall, with a corner of 12 px   | 36 px tall, with a corner of 10 px   | 32 px tall, with a corner of 10 px    |
 | Border, and padding inside it     | 1 px, 3 px                           | 1 px, 2 px                           | 1 px, 1 px                            |
-| Segment                           | 32 px tall, with a corner of 6 px    | 30 px tall, with a corner of 6 px    | 28 px tall, with a corner of 6 px     |
+| Segment                           | 32 px tall, with a corner of 8 px    | 30 px tall, with a corner of 8 px    | 28 px tall, with a corner of 8 px     |
 | Padding of a segment              | 12 px at each side                   | 12 px at each side                   | 10 px at each side                    |
 | Gap between an icon and the label | 8 px                                 | 6 px                                 | 6 px                                  |
 | Gap between two segments          | 2 px                                 | 2 px                                 | 2 px                                  |

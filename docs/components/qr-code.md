@@ -232,7 +232,7 @@ that no scanner reads.
 | Measure          | `md`                          | `sm`     |
 | ---------------- | ----------------------------- | -------- |
 | Side             | 208 px                        | 96 px    |
-| Corner           | 12 px, inside the quiet zone  | 12 px    |
+| Corner           | 14 px, inside the quiet zone  | 14 px    |
 | Quiet zone       | 4 modules at each edge        | The same |
 | Error correction | M: read with 15% of it hidden | The same |
 

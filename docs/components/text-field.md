@@ -621,12 +621,12 @@ is none.
 Two sizes, `md` and `compact`, each as tall as a [Button](button.md) of
 that size, so that a text field and a button line up in one row. The
 values are those of `md`, the default. With `compact` the input is 36 px
-tall, with 5 px of padding above and below and a corner of 8 px, and the
+tall, with 5 px of padding above and below and a corner of 10 px, and the
 rest is the same.
 
 | What                                  | Value                                                |
 | ------------------------------------- | ---------------------------------------------------- |
-| Input                                 | 40 px tall, with a 1 px border and a corner of 10 px |
+| Input                                 | 40 px tall, with a 1 px border and a corner of 12 px |
 | Text and placeholder                  | 14 px on a 24 px line, at weight 400                 |
 | Padding                               | 12 px at each side, 7 px above and below             |
 | Label                                 | 14 px on a 20 px line, at weight 500                 |

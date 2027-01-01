@@ -155,9 +155,9 @@ type PopoverProps = PopoverBaseProps & PopoverOpenProps;
  * The distance of the box from its trigger: 10 px, which is this gap
  * and half of the arrow, or the gap alone with no arrow. The box stays
  * at least 8 px from the edge of the viewport, and its arrow at least
- * 12 px from a corner of the box, past the corner's radius.
+ * 14 px from a corner of the box, past the corner's radius.
  */
-const PLACE = { arrowPadding: 12, gutter: 6, overflowPadding: 8 } as const;
+const PLACE = { arrowPadding: 14, gutter: 6, overflowPadding: 8 } as const;
 
 /**
  * A non-modal overlay anchored to the button that opened it, for your

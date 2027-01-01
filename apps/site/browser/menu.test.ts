@@ -233,14 +233,14 @@ for (const [theme, scheme] of PAGES) {
 }
 
 test.describe("its size", () => {
-  test("the list is 176 px wide at least, 4 px under its button with its start edge on the button's, with a corner of 12 px, a 1 px edge, 4 px of room and a shadow", async ({
+  test("the list is 176 px wide at least, 4 px under its button with its start edge on the button's, with a corner of 14 px, a 1 px edge, 4 px of room and a shadow", async ({
     page,
   }: Fixtures) => {
     const menu = await openCase(page, "menu/actions", "Options");
     const button = await boxOf(buttonOf(page, "Options"));
     const list = await boxOf(menu);
 
-    await expect(menu).toHaveCSS("border-top-left-radius", "12px");
+    await expect(menu).toHaveCSS("border-top-left-radius", "14px");
     await expect(menu).toHaveCSS("border-top-width", "1px");
     await expect(menu).toHaveCSS("padding", "4px");
     await expect(menu).not.toHaveCSS("box-shadow", "none");
@@ -251,7 +251,7 @@ test.describe("its size", () => {
     }).toStrictEqual({ fromButton: 4, fromStart: 0, width: 176 });
   });
 
-  test("an item is 32 px tall with a corner of 8 px, its text 14 px on a 20 px line at weight 500, and the separator a line of 1 px from edge to edge of the list", async ({
+  test("an item is 32 px tall with a corner of 10 px, its text 14 px on a 20 px line at weight 500, and the separator a line of 1 px from edge to edge of the list", async ({
     page,
   }: Fixtures) => {
     const menu = await openCase(page, "menu/actions", "Options");
@@ -260,7 +260,7 @@ test.describe("its size", () => {
     const line = await boxOf(menu.getByRole("separator"));
 
     await expect(item).toHaveCSS("height", "32px");
-    await expect(item).toHaveCSS("border-top-left-radius", "8px");
+    await expect(item).toHaveCSS("border-top-left-radius", "10px");
     await expect(item).toHaveCSS("font-size", "14px");
     await expect(item).toHaveCSS("line-height", "20px");
     await expect(item).toHaveCSS("font-weight", "500");

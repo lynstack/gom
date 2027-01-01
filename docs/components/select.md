@@ -915,13 +915,13 @@ has the name that Ark UI gives it.
 ### Size
 
 The values are those of `md`, the default. With `compact` the trigger is
-36 px tall, with 5 px of padding above and below and a corner of 8 px, and
+36 px tall, with 5 px of padding above and below and a corner of 10 px, and
 the rest is the same. The trigger is the box of a [TextField](text-field.md#size), and the list a
 [Menu](menu.md#size)'s.
 
 | What                                    | Value                                                                                            |
 | --------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| Trigger                                 | 40 px tall, with a 1 px border and a corner of 10 px                                             |
+| Trigger                                 | 40 px tall, with a 1 px border and a corner of 12 px                                             |
 | Value and placeholder                   | 14 px on a 24 px line, at weight 400, on one line                                                |
 | Padding of the trigger                  | 12 px at each side, 7 px above and below                                                         |
 | Arrow, and the spinner that replaces it | 16 px, at the end of the trigger, 8 px from the value                                            |
@@ -929,7 +929,7 @@ the rest is the same. The trigger is the box of a [TextField](text-field.md#size
 | Label, description and error            | Those of a [TextField](text-field.md#size): 2 px between the first two, 6 px from the trigger    |
 | List                                    | At least as wide as the trigger, with a 1 px border and 4 px of padding                          |
 | Position                                | 4 px under the trigger, its start edge aligned with the trigger's                                |
-| Corner                                  | 12 px on the list, and 8 px on an option: the list's corner minus the padding between them       |
+| Corner                                  | 14 px on the list, and 10 px on an option: the list's corner minus the padding between them      |
 | Option                                  | At least 32 px tall, 8 px at each side, with 8 px between its icon, its label and its check mark |
 | Text of an option                       | 14 px on a 20 px line, at weight 500                                                             |
 | Heading of a group                      | 12 px on an 18 px line, at weight 500, 8 px at each side, 6 px above it and 4 px under it        |

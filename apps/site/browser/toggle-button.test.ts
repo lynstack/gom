@@ -24,16 +24,16 @@ interface Fixtures {
 
 /** Each size with an icon alone: its case, the name of its button, its side and its corner. */
 const SQUARES = [
-  ["toggle-button/xs", "Nghiêng, cỡ nhỏ nhất", 28, "6px"],
-  ["toggle-button/sm", "Nghiêng, cỡ nhỏ", 32, "8px"],
-  ["toggle-button/on", "Chữ nghiêng đang bật", 40, "10px"],
+  ["toggle-button/xs", "Nghiêng, cỡ nhỏ nhất", 28, "8px"],
+  ["toggle-button/sm", "Nghiêng, cỡ nhỏ", 32, "10px"],
+  ["toggle-button/on", "Chữ nghiêng đang bật", 40, "12px"],
 ] as const;
 
 /** Each size with a word: its case, the name of its button, its height, its corner and the size of its text. */
 const WORDED = [
-  ["toggle-button/word-xs", "Dòng, cỡ nhỏ nhất", 28, "6px", "12px"],
-  ["toggle-button/word-sm", "Dòng, cỡ nhỏ", 32, "8px", "14px"],
-  ["toggle-button/word-on", "Đánh số dòng", 40, "10px", "14px"],
+  ["toggle-button/word-xs", "Dòng, cỡ nhỏ nhất", 28, "8px", "12px"],
+  ["toggle-button/word-sm", "Dòng, cỡ nhỏ", 32, "10px", "14px"],
+  ["toggle-button/word-on", "Đánh số dòng", 40, "12px", "14px"],
 ] as const;
 
 const TRANSPARENT = "rgba(0, 0, 0, 0)";

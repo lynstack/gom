@@ -152,7 +152,7 @@ test.describe("its size", () => {
     await expect(title).toHaveCSS("font-weight", "600");
     await expect(close).toHaveCSS("width", "40px");
     await expect(close).toHaveCSS("height", "40px");
-    await expect(close).toHaveCSS("border-top-left-radius", "10px");
+    await expect(close).toHaveCSS("border-top-left-radius", "12px");
 
     const places = await window.evaluate((node: Element) => {
       const box = node.getBoundingClientRect();

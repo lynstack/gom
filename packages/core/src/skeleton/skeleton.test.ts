@@ -37,7 +37,7 @@ describe("the recipe of a skeleton", () => {
     }
   });
 
-  it("makes a line as tall as the line of its text, cut to a bar of 60% with a corner of 6 px", () => {
+  it("makes a line as tall as the line of its text, cut to a bar of 60% with a corner of 8 px", () => {
     const classes = classesOf({});
 
     expect(heightsOf(classes)).toStrictEqual(["h-lh"]);

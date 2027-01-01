@@ -388,7 +388,7 @@ Ark UI. Its text, its ring and its heights are those of a
 
 | What                 | `md`                                 | `compact`                            | On touch screens      |
 | -------------------- | ------------------------------------ | ------------------------------------ | --------------------- |
-| Input                | 40 px tall, with a corner of 10 px   | 36 px tall, with a corner of 8 px    | 44 px tall            |
+| Input                | 40 px tall, with a corner of 12 px   | 36 px tall, with a corner of 10 px   | 44 px tall            |
 | Text and placeholder | 14 px on a 24 px line, at weight 400 | 14 px on a 24 px line, at weight 400 | 16 px on a 28 px line |
 | Icon                 | 16 px, 12 px from the edge           | The same                             | The same              |
 | Spinner              | 14 px, 32 px from the end            | The same                             | The same              |

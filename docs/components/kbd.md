@@ -234,7 +234,7 @@ group is another that holds your keys. The recipes are `kbdRecipe` and
 | ---------------- | ------------------------------------------------------------ |
 | Height           | 20 px, and 18 px in a tooltip, which is a line of its text   |
 | Width            | The text's, and at least the height: a letter is in a square |
-| Corner           | 6 px, `rounded-sm`                                           |
+| Corner           | 8 px, `rounded-sm`                                           |
 | Text             | 12 px, at weight 500, on one line                            |
 | Padding          | 4 px at each side, in the border                             |
 | Between two keys | 4 px                                                         |

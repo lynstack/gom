@@ -26,7 +26,7 @@ describe("the recipe of a popover", () => {
     expect(classesOf("positioner")).toStrictEqual(["z-(--z-overlay)"]);
   });
 
-  it("draws the box on popover with an edge in border and a shadow, with a corner of 12 px", () => {
+  it("draws the box on popover with an edge in border and a shadow, with a corner of 14 px", () => {
     expect(classesOf("content")).toStrictEqual(
       expect.arrayContaining([
         "bg-popover",

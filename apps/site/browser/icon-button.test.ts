@@ -52,10 +52,10 @@ const EDGELESS = [
 
 /** Each size: its case, the name of its button, its side and its corner. */
 const SIZES = [
-  ["icon-button/xs", "Tải bản nhỏ nhất", 28, "6px"],
-  ["icon-button/sm", "Tải bản nhỏ", 32, "8px"],
-  ["icon-button/outline", "Tải xuống", 40, "10px"],
-  ["icon-button/lg", "Tải bản lớn", 48, "12px"],
+  ["icon-button/xs", "Tải bản nhỏ nhất", 28, "8px"],
+  ["icon-button/sm", "Tải bản nhỏ", 32, "10px"],
+  ["icon-button/outline", "Tải xuống", 40, "12px"],
+  ["icon-button/lg", "Tải bản lớn", 48, "14px"],
 ] as const;
 
 /** Each size under a finger: its case, the name of its button, and its side. */

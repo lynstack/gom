@@ -224,7 +224,7 @@ test.describe("typing", () => {
 });
 
 test.describe("its size", () => {
-  test("three rows are 88 px tall, with a corner of 10 px, and text of 14 px on a 24 px line at weight 400", async ({
+  test("three rows are 88 px tall, with a corner of 12 px, and text of 14 px on a 24 px line at weight 400", async ({
     page,
   }: Fixtures) => {
     await open(page, addressOf("jade", "light", "textarea/filled"));
@@ -232,7 +232,7 @@ test.describe("its size", () => {
 
     await expect(area).toHaveAttribute("rows", "3");
     await expect(area).toHaveCSS("height", "88px");
-    await expect(area).toHaveCSS("border-top-left-radius", "10px");
+    await expect(area).toHaveCSS("border-top-left-radius", "12px");
     await expect(area).toHaveCSS("padding-left", "12px");
     await expect(area).toHaveCSS("padding-right", "12px");
     await expect(area).toHaveCSS("padding-top", "7px");

@@ -37,33 +37,34 @@ zooms the page in.
 
 ## Shape
 
-The corner radii derive from one base, `--radius`, as shadcn/ui's do:
-10 px, its default. They take its names, and Gốm's own factors from `xl`
-up, because shadcn/ui's give 14, 18, 22 and 26 px. `xs` takes the factor
-0.4.
+The corner radii derive from one base, `--radius`, as shadcn/ui's do, and
+take its names. The base is 12 px, and each radius a number of sixths of
+it. A theme written for shadcn/ui may set a `--radius` of its own, and
+every corner follows.
 
 | Class         | Radius | For                                                      |
 | ------------- | ------ | -------------------------------------------------------- |
 | `rounded-xs`  | 4 px   | The box of a checkbox                                    |
-| `rounded-sm`  | 6 px   | What sits inside a control, and a button 28 px tall      |
-| `rounded-md`  | 8 px   | A control 32 or 36 px tall                               |
-| `rounded-lg`  | 10 px  | A control 40 px tall                                     |
-| `rounded-xl`  | 12 px  | A control 48 px tall                                     |
+| `rounded-sm`  | 8 px   | What sits inside a control, and a button 28 px tall      |
+| `rounded-md`  | 10 px  | A control 32 or 36 px tall                               |
+| `rounded-lg`  | 12 px  | A control 40 px tall                                     |
+| `rounded-xl`  | 14 px  | A control 48 px tall, and what floats: a menu, a toast   |
 | `rounded-2xl` | 16 px  | A card, an accordion or a table in one, and a data table |
 | `rounded-3xl` | 20 px  | A dialog, and a command palette                          |
 | `rounded-4xl` | 24 px  | The top of a sheet                                       |
 
 <Corners />
 
-- A control's radius follows its height: 6 px at 28 px, 8 px at 32 and
-  36 px, 10 px at 40 px, 12 px at 48 px.
+- A control's radius follows its height: 8 px at 28 px, 10 px at 32
+  and 36 px, 12 px at 40 px, 14 px at 48 px: between a quarter and a third
+  of it.
 - A card's radius is 16 px, as the area of a file upload has, a dialog's 20 px, and a sheet's 24 px at the
   top.
 - An inner radius is the outer one minus the gap between them. A
   segmented control takes a control's radius, and each segment the inner
   one.
 - The box of a checkbox, 16 px in a line of text, has the smallest
-  radius, 4 px: with the next, 6 px, it looks like the circle of a radio
+  radius, 4 px: with the next, 8 px, it looks like the circle of a radio
   button.
 - A pill is for a chip, a badge, the track of a switch, and a control
   that sits in a pill-shaped bar. A circle is for a single-icon

@@ -72,7 +72,7 @@ describe("the recipe of a select", () => {
     );
   });
 
-  it("draws the trigger as the box of a text field: on card with an edge in input, 40 px tall by its line and its padding, with a corner of 10 px", () => {
+  it("draws the trigger as the box of a text field: on card with an edge in input, 40 px tall by its line and its padding, with a corner of 12 px", () => {
     expect(classesOf("trigger")).toStrictEqual(
       expect.arrayContaining([
         "border",
@@ -158,7 +158,7 @@ describe("the recipe of a select", () => {
     expect(classesOf("positioner")).toStrictEqual(["z-(--z-overlay)"]);
   });
 
-  it("draws the list as a menu's: on popover with an edge in border and a shadow, a corner of 12 px, 4 px of room, and text at weight 500", () => {
+  it("draws the list as a menu's: on popover with an edge in border and a shadow, a corner of 14 px, 4 px of room, and text at weight 500", () => {
     expect(classesOf("content")).toStrictEqual(
       expect.arrayContaining([
         "bg-popover",
@@ -257,7 +257,7 @@ describe("the recipe of a select", () => {
     expect({ ...placed, root: plain.root }).toStrictEqual(plain);
   });
 
-  it("compact, makes the trigger 36 px tall by its line and its padding, with a corner of 8 px, 44 px on a coarse pointer, and changes nothing else", () => {
+  it("compact, makes the trigger 36 px tall by its line and its padding, with a corner of 10 px, 44 px on a coarse pointer, and changes nothing else", () => {
     const compact = selectRecipe({ size: "compact" });
     const plain = selectRecipe();
 

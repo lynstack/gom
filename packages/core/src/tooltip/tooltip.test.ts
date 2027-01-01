@@ -22,7 +22,7 @@ describe("the recipe of a tooltip", () => {
     expect(classesOf("positioner")).toStrictEqual(["z-(--z-overlay)"]);
   });
 
-  it("draws the box in foreground with background as its text, with a corner of 6 px and no shadow", () => {
+  it("draws the box in foreground with background as its text, with a corner of 8 px and no shadow", () => {
     expect(
       classesOf("content").filter((name: string) =>
         /^(?:bg-|text-background|rounded-|shadow)/u.test(name),

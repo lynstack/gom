@@ -399,7 +399,7 @@ no longer holds.
 | -------- | -------------------------------------------------------------------- |
 | Content  | As wide as its text, 240 px at most; 4 px of padding above and below |
 |          | and 8 px at each side, with a 1 px border                            |
-| Corner   | 6 px                                                                 |
+| Corner   | 8 px                                                                 |
 | Text     | 12 px on an 18 px line, at weight 500                                |
 | Position | 10 px from its trigger, on its `side`, centered on it                |
 | Arrow    | A square of 8 px rotated onto a corner, half of it past the          |
@@ -415,7 +415,7 @@ no longer holds.
   trigger, or below it.
 - Where the content would cross the edge of the viewport, it shifts in,
   to 8 px from the edge. The arrow stays at the middle of the trigger,
-  and at least 4 px from a corner of the content.
+  and at least 6 px from a corner of the content.
 - Text too long for 240 px wraps. No Vietnamese diacritic (stacked tone
   mark) is clipped, on any line.
 

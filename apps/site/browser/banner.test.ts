@@ -213,7 +213,7 @@ for (const [theme, scheme] of PAGES) {
 }
 
 test.describe("its size", () => {
-  test("a box of one line is 46 px tall, with 12 px above and below, 16 px at each side, a corner of 12 px and an edge of 1 px", async ({
+  test("a box of one line is 46 px tall, with 12 px above and below, 16 px at each side, a corner of 14 px and an edge of 1 px", async ({
     page,
   }: Fixtures) => {
     await open(page, addressOf("jade", "light", "banner/passing"));
@@ -221,7 +221,7 @@ test.describe("its size", () => {
 
     await expect(root).toHaveCSS("height", "46px");
     await expect(root).toHaveCSS("padding", "12px 16px");
-    await expect(root).toHaveCSS("border-radius", "12px");
+    await expect(root).toHaveCSS("border-radius", "14px");
     await expect(root).toHaveCSS("border-width", "1px");
     await expect(root).toHaveCSS("box-shadow", "none");
   });
@@ -352,7 +352,7 @@ test.describe("its size", () => {
     ]).toStrictEqual([20, 20, 0, 12]);
   });
 
-  test("the button that closes is a square of 32 px with a corner of 8 px and a cross of 16 px, 8 px from the end, 12 px after the action, its middle on the first line's", async ({
+  test("the button that closes is a square of 32 px with a corner of 10 px and a cross of 16 px, 8 px from the end, 12 px after the action, its middle on the first line's", async ({
     page,
   }: Fixtures) => {
     await open(page, addressOf("jade", "light", "banner/warning"));
@@ -363,7 +363,7 @@ test.describe("its size", () => {
     const box = await boxOf(close);
     const cross = await boxOf(partOf(page, "icon"));
 
-    await expect(close).toHaveCSS("border-radius", "8px");
+    await expect(close).toHaveCSS("border-radius", "10px");
     await expect(close).toHaveCSS("cursor", "pointer");
     await expect(partOf(page, "icon")).toHaveCSS("stroke-width", "1.5px");
     await expect(partOf(page, "icon").locator("path")).toHaveCSS(

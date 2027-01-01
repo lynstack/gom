@@ -135,7 +135,7 @@ describe("the recipe of a banner", () => {
     ["box", ["rounded-xl", "border"]],
     ["strip", ["border-b"]],
   ])(
-    "a %s has %j: an edge all round and a corner of 12 px, or an edge under it and no corner",
+    "a %s has %j: an edge all round and a corner of 14 px, or an edge under it and no corner",
     (layout: BannerLayout, shape: readonly string[]) => {
       expect(
         classesOf("root", { layout }).filter((name: string) =>
@@ -221,7 +221,7 @@ describe("the recipe of a banner", () => {
     expect(classesOf("message")).toStrictEqual(["font-normal"]);
   });
 
-  it("makes the button that closes a square of 32 px with a corner of 8 px, 8 px from the end, in the color of the words", () => {
+  it("makes the button that closes a square of 32 px with a corner of 10 px, 8 px from the end, in the color of the words", () => {
     const close = classesOf("closeTrigger");
 
     expect(close).toStrictEqual(

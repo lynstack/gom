@@ -32,7 +32,7 @@ const TITLE = "text-lg font-semibold";
 
 const DESCRIPTION = "mt-1 text-muted-foreground";
 
-/** What the button that closes adds to what every such button shares: 40 px, with a corner of 10 px, in the color of a quiet control. */
+/** What the button that closes adds to what every such button shares: 40 px, with a corner of 12 px, in the color of a quiet control. */
 const CLOSE = "size-10 rounded-lg text-muted-foreground";
 
 /** The cross in the button that closes. */

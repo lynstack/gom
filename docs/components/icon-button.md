@@ -473,11 +473,11 @@ all but `outline`.
 
 | Size      | Square | Corner | Icon  | On touch screens (`pointer: coarse`) |
 | --------- | ------ | ------ | ----- | ------------------------------------ |
-| `xs`      | 28 px  | 6 px   | 14 px | 44 px                                |
-| `sm`      | 32 px  | 8 px   | 16 px | 44 px                                |
-| `compact` | 36 px  | 8 px   | 16 px | 44 px                                |
-| `md`      | 40 px  | 10 px  | 20 px | 44 px                                |
-| `lg`      | 48 px  | 12 px  | 20 px | 48 px                                |
+| `xs`      | 28 px  | 8 px   | 14 px | 44 px                                |
+| `sm`      | 32 px  | 10 px  | 16 px | 44 px                                |
+| `compact` | 36 px  | 10 px  | 16 px | 44 px                                |
+| `md`      | 40 px  | 12 px  | 20 px | 44 px                                |
+| `lg`      | 48 px  | 14 px  | 20 px | 48 px                                |
 
 - The icon is centered, and supplied by the app: the recipe does not
   size it.

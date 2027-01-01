@@ -207,7 +207,7 @@ describe("the recipe of a radio group", () => {
   });
 
   describe("as cards", () => {
-    it("makes a choice a box of 48 px with one line: 13 px above and below, 12 px at each side, an edge in input and a corner of 12 px", () => {
+    it("makes a choice a box of 48 px with one line: 13 px above and below, 12 px at each side, an edge in input and a corner of 14 px", () => {
       expect(classesOf("item", "card")).toStrictEqual(
         expect.arrayContaining([
           "rounded-xl",

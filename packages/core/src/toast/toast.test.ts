@@ -46,7 +46,7 @@ describe("the recipe of a toast", () => {
     expect(classesOf("group")).toStrictEqual(["z-(--z-toast)", "outline-none"]);
   });
 
-  it("draws a toast on popover with an edge in border and a shadow, with a corner of 12 px, in every variant", () => {
+  it("draws a toast on popover with an edge in border and a shadow, with a corner of 14 px, in every variant", () => {
     expect(classesOf("root")).toStrictEqual(
       expect.arrayContaining([
         "bg-popover",
