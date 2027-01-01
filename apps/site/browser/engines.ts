@@ -98,6 +98,19 @@ async function forceColors(page: Page): Promise<void> {
   await page.emulateMedia({ forcedColors: "active" });
 }
 
+/** The color that the system gives `name`, one of its own colors, as the browser computes one. */
+async function systemColorOf(page: Page, name: string): Promise<string> {
+  const computed = await page.evaluate((color: string) => {
+    const probe = document.createElement("span");
+    probe.style.color = color;
+    document.body.append(probe);
+    const found = getComputedStyle(probe).color;
+    probe.remove();
+    return found;
+  }, name);
+  return computed;
+}
+
 /**
  * The parts of a pixel that Chromium and WebKit place a box by. A length
  * in them is a number that adds and subtracts with nothing left over.
@@ -136,6 +149,7 @@ export {
   pressGivesFocus,
   pressShiftTab,
   pressTab,
+  systemColorOf,
   toPartOfPixel,
   unableIn,
 };

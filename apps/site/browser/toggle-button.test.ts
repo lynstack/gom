@@ -14,7 +14,7 @@ import {
   tintOf,
   violationsOf,
 } from "./site.ts";
-import { forceColors, pressTab } from "./engines.ts";
+import { forceColors, pressTab, systemColorOf } from "./engines.ts";
 import { expect } from "@playwright/test";
 
 /** What Playwright hands a test. */
@@ -61,19 +61,6 @@ async function boxOf(locator: Readonly<Locator>): Promise<{
     return { bottom, left, right, top };
   });
   return box;
-}
-
-/** The color that the system gives `name`, one of its own colors, as the browser computes one. */
-async function systemColorOf(page: Page, name: string): Promise<string> {
-  const computed = await page.evaluate((color: string) => {
-    const probe = document.createElement("span");
-    probe.style.color = color;
-    document.body.append(probe);
-    const found = getComputedStyle(probe).color;
-    probe.remove();
-    return found;
-  }, name);
-  return computed;
 }
 
 /**
@@ -471,6 +458,22 @@ test.describe("in forced colors, which drops a tint", () => {
     await expect(button).toHaveCSS(
       "color",
       await systemColorOf(page, "HighlightText"),
+    );
+  });
+
+  test("the word of one that is on has no plate behind it, which would hide it, and its ring takes the system's color", async ({
+    page,
+  }: Fixtures) => {
+    await forceColors(page);
+    await open(page, addressOf("jade", "light", "toggle-button/word-on"));
+    const button = page.locator("main button[aria-pressed='true']");
+    await pressTab(page);
+
+    await expect(button).toBeFocused();
+    await expect(button).toHaveCSS("forced-color-adjust", "none");
+    await expect(button).toHaveCSS(
+      "outline-color",
+      await systemColorOf(page, "Highlight"),
     );
   });
 

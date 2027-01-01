@@ -30,12 +30,13 @@ interface ToggleButtonRecipeProps {
  * for the pressed state: off, the button looks like a ghost button; on,
  * it has the tint of a selected item, and does not change on hover.
  * Forced-colors mode drops that tint, so a pressed button is filled
- * there with the system's selection color. The element is styled as
- * disabled when it has the `disabled` attribute or
- * `aria-disabled="true"`.
+ * there with the system's selection color. It takes the system's colors
+ * itself there: left to the browser, a word has a plate behind it in the
+ * color of the word. The element is styled as disabled when it has the
+ * `disabled` attribute or `aria-disabled="true"`.
  */
 const toggleButtonRecipe: Recipe<ToggleButtonRecipeProps> = cva({
-  base: `${PRESSABLE} ${WORDS} border-transparent text-muted-foreground not-aria-pressed:hover:bg-accent not-aria-pressed:hover:text-accent-foreground aria-pressed:bg-primary/10 aria-pressed:text-primary forced-colors:aria-pressed:bg-[Highlight] forced-colors:aria-pressed:text-[HighlightText]`,
+  base: `${PRESSABLE} ${WORDS} border-transparent text-muted-foreground not-aria-pressed:hover:bg-accent not-aria-pressed:hover:text-accent-foreground aria-pressed:bg-primary/10 aria-pressed:text-primary forced-colors:aria-pressed:bg-[Highlight] forced-colors:aria-pressed:text-[HighlightText] forced-colors:aria-pressed:outline-[Highlight] forced-colors:aria-pressed:forced-color-adjust-none`,
   // The measures depend on both: a button with its word has those of a
   // button, and one that shows an icon alone is a square.
   compoundVariants: [

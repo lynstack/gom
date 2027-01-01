@@ -63,6 +63,8 @@ const MEASURES = {
  * apart between two arrows, on no background. The current page has the
  * tint of a selected item, which forced-colors mode replaces with the
  * system's selection color, and is found by its `aria-current="page"`.
+ * It takes the system's colors itself there: left to the browser, a
+ * number has a plate behind it in the color of the number.
  * The root is a container: where it is narrower than 480 px, `status`
  * takes the place of the pages, whatever the width of the screen.
  */
@@ -72,7 +74,7 @@ const paginationRecipe: SlotRecipe<PaginationPart, PaginationRecipeProps> = sva(
       body: "flex items-center gap-1",
       ellipsis:
         "flex items-center justify-center text-muted-foreground *:size-5 pointer-coarse:size-11",
-      item: `${CONTROL} font-medium tabular-nums not-aria-[current=page]:hover:bg-accent not-aria-[current=page]:hover:text-accent-foreground aria-[current=page]:bg-primary/10 aria-[current=page]:font-semibold aria-[current=page]:text-primary forced-colors:aria-[current=page]:bg-[Highlight] forced-colors:aria-[current=page]:text-[HighlightText]`,
+      item: `${CONTROL} font-medium tabular-nums not-aria-[current=page]:hover:bg-accent not-aria-[current=page]:hover:text-accent-foreground aria-[current=page]:bg-primary/10 aria-[current=page]:font-semibold aria-[current=page]:text-primary forced-colors:aria-[current=page]:bg-[Highlight] forced-colors:aria-[current=page]:text-[HighlightText] forced-colors:aria-[current=page]:outline-[Highlight] forced-colors:aria-[current=page]:forced-color-adjust-none`,
       list: "flex items-center gap-1",
       nextTrigger: `${CONTROL} ${HOVERED}`,
       prevTrigger: `${CONTROL} ${HOVERED}`,

@@ -27,6 +27,7 @@
 
 ### Patch Changes
 
+- Fixed: in forced colors mode (Windows High Contrast), the words of a pressed `ToggleButton` could not be read in Chrome and Edge.
 - ef47b0e: Fixed: when the content of a `Dialog`, a `Sheet` or a `Popover` started or stopped scrolling, the browser could report "ResizeObserver loop completed with undelivered notifications" as an error of the page. `scrollsUnreached` of the core also tells an element that scrolls sideways.
 - a980099: A `Select` that a click opens no longer draws the focus ring on its selected option. The ring appears once a key is pressed, and from the start when a key opens the list.
 - 91da82c: The button that Chrome and Safari draw in a `TextField` of `type="search"`, to empty it, is gray, in place of the browser's blue.

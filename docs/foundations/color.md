@@ -96,6 +96,12 @@ background: the icon of a [Toast](../components/toast.md) does, behind
 that stands for a line of text, which is clipped to a bar that no border
 could follow.
 
+What is selected is filled in `Highlight`, with `HighlightText` on it.
+Where that fill holds text, the recipe adds `forced-color-adjust-none`,
+or the browser lays a plate of its own behind the text, in the same
+color as the text. The element then keeps every color it is given, so
+its focus ring takes `Highlight` too.
+
 ## Themes
 
 A theme is one CSS file: the variables of `:root` and of `.dark`. It

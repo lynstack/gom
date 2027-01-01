@@ -13,7 +13,7 @@ import {
   tintOf,
   violationsOf,
 } from "./site.ts";
-import { forceColors, pressTab } from "./engines.ts";
+import { forceColors, pressTab, systemColorOf } from "./engines.ts";
 import { expect } from "@playwright/test";
 
 /** What Playwright hands a test. */
@@ -233,19 +233,28 @@ test.describe("moving through the pages", () => {
   });
 });
 
-test("in forced colors the current page takes the selection color of the system", async ({
+test("in forced colors the current page is filled in the system's color of what is selected, with its number and its ring in the system's colors", async ({
   page,
 }: Fixtures) => {
   await forceColors(page);
   await openCase(page, "middle");
-  const [current, other] = await Promise.all(
-    ["Trang 12", "Trang 13"].map(async (name: string) => {
-      const color = await control(page, name, "link").evaluate(
-        (node: Element) => getComputedStyle(node).backgroundColor,
-      );
-      return color;
-    }),
+  const current = control(page, "Trang 12", "link");
+  const selected = await systemColorOf(page, "Highlight");
+
+  await expect(current).toHaveCSS("background-color", selected);
+  await expect(current).toHaveCSS(
+    "color",
+    await systemColorOf(page, "HighlightText"),
+  );
+  // Else the browser lays a plate behind the number, in its own color.
+  await expect(current).toHaveCSS("forced-color-adjust", "none");
+  await expect(control(page, "Trang 13", "link")).not.toHaveCSS(
+    "background-color",
+    selected,
   );
 
-  expect(current).not.toBe(other);
+  await current.focus();
+  await page.keyboard.press("Shift");
+
+  await expect(current).toHaveCSS("outline-color", selected);
 });
