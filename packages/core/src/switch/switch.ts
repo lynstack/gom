@@ -1,5 +1,6 @@
 import type { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
 import { CHOICE } from "#src/parts/choice-parts.ts";
+import { SWITCH_LINE } from "#src/parts/switch-parts.ts";
 import { WORDS } from "#src/parts/field-parts.ts";
 import { sva } from "@lynstack/class-recipe";
 
@@ -46,9 +47,7 @@ const switchRecipe: SlotRecipe<SwitchPart, SwitchRecipeProps> = sva({
     helperText: WORDS.helperText,
     hiddenInput: CHOICE.input,
     label: WORDS.label,
-    // `relative`, so that the hidden input stays in its row: a page
-    // scrolls to what takes the focus.
-    root: "group relative flex cursor-pointer items-start justify-between gap-3 text-sm has-disabled:pointer-events-none has-disabled:opacity-50 has-aria-disabled:pointer-events-none has-aria-disabled:opacity-50 pointer-coarse:py-2.5",
+    root: `${SWITCH_LINE} pointer-coarse:py-2.5`,
     // The padding puts the first line of the label level with the track.
     text: `${CHOICE.content} py-0.5`,
     // All edge, so that forced colors, which drops a fill, still draws it.

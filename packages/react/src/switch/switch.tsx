@@ -1,16 +1,11 @@
 "use client";
 
 import type { ReactNode, Ref } from "react";
-import {
-  describedBy,
-  descriptionId,
-  labelId,
-  useControlId,
-} from "#src/shared/field-ids.ts";
-import { ControlWords } from "#src/shared/control-words.tsx";
 import type { DataAttributes } from "#src/shared/data-attributes.ts";
+import { SwitchLine } from "#src/shared/switch-line.tsx";
 import { dataAttributesOf } from "#src/shared/data-attributes.ts";
 import { switchRecipe } from "@lynstack/gom-core/switch";
+import { useControlId } from "#src/shared/field-ids.ts";
 
 /** The props of a Switch: its label and description, whether it is on, and the callback for a change. */
 interface SwitchProps extends DataAttributes {
@@ -75,50 +70,24 @@ interface SwitchProps extends DataAttributes {
  * holds the description too.
  */
 function Switch(props: SwitchProps): ReactNode {
-  const { busy = false, checked, description, onCheckedChange } = props;
   const id = useControlId(props.id);
-  const described = Boolean(description);
-  const classNames = switchRecipe({ classNames: { root: props.className } });
-
-  function turn(): void {
-    if (!busy) {
-      onCheckedChange(!checked);
-    }
-  }
-
   return (
-    <label
-      {...dataAttributesOf(props)}
-      className={classNames.root}
-      data-part="root"
-    >
-      <ControlWords
-        classNames={classNames}
-        description={description}
-        descriptionId={described ? descriptionId(id) : undefined}
-        label={props.label}
-        labelId={labelId(id)}
-      />
-      <input
-        aria-describedby={describedBy(id, description, false)}
-        aria-disabled={busy ? true : undefined}
-        aria-labelledby={labelId(id)}
-        checked={checked}
-        className={classNames.hiddenInput}
-        data-part="hidden-input"
-        disabled={props.disabled}
-        id={id}
-        name={props.name}
-        onChange={turn}
-        ref={props.ref}
-        // oxlint-disable-next-line jsx-a11y/role-has-required-aria-props -- A native checkbox says that it is on with `checked`, and ARIA in HTML forbids the `aria-checked` this rule asks for.
-        role="switch"
-        type="checkbox"
-      />
-      <span className={classNames.control} data-part="control">
-        <span className={classNames.thumb} data-part="thumb" />
-      </span>
-    </label>
+    <SwitchLine
+      busy={props.busy}
+      checked={props.checked}
+      classNames={switchRecipe({ classNames: { root: props.className } })}
+      data={dataAttributesOf(props)}
+      description={props.description}
+      disabled={props.disabled}
+      id={id}
+      label={props.label}
+      name={props.name}
+      onCheckedChange={(checked: boolean) => {
+        props.onCheckedChange(checked);
+      }}
+      part="root"
+      ref={props.ref}
+    />
   );
 }
 
