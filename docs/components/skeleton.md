@@ -316,13 +316,15 @@ that it takes the space of the line and shows less of it.
 
   | Theme and color scheme | On the page | On a card |
   | ---------------------- | ----------- | --------- |
+  | teal, light            | 1.21:1      | 1.32:1    |
+  | teal, dark             | 1.96:1      | 1.72:1    |
   | jade, light            | 1.18:1      | 1.26:1    |
   | jade, dark             | 1.83:1      | 1.62:1    |
   | violet, light          | 1.18:1      | 1.24:1    |
   | violet, dark           | 1.66:1      | 1.55:1    |
 
-- `muted`, the other candidate, has 1.07:1 on the page in both light
-  color schemes, which is too faint to be seen as a shape.
+- `muted`, the other candidate, has 1.07:1 to 1.09:1 on the page in light
+  mode, which is too faint to be seen as a shape.
 - A skeleton carries no information and is not a control, so no
   contrast is required of it: it must only be visible.
 - A border around a line would be clipped with it, so in forced-colors

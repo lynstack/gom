@@ -753,8 +753,8 @@ The default is `neutral`, so that a color is an explicit choice.
   button is rendered on the fill of the banner, and `ring` is otherwise
   measured on the three surfaces alone. The build adds `ring` on
   `success`, on `warning`, on `muted` and on `destructive` at 10% to
-  the measured pairs, at 3:1. Measured on 2026-12-26 with the core's
-  color functions, the lowest of them is 5.60:1, in jade light on the
+  the measured pairs, at 3:1. Measured with the core's color
+  functions, the lowest of them is 4.89:1, in teal light on the
   tint over the page.
 - `neutral` has a border and no fill, and the other three a fill and no
   visible border, as a badge has. The border of their box is present

@@ -45,7 +45,7 @@ function ThemeSwitch(props: { readonly current: Theme }): ReactNode {
       {THEME_NAMES.map((theme: Theme) => (
         <Link
           aria-current={theme === props.current ? "page" : undefined}
-          className="rounded-full px-2.5 py-1 text-[0.8125rem]/5 font-medium text-muted-foreground capitalize hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-[current]:bg-card aria-[current]:text-foreground aria-[current]:shadow-sm sm:px-3 pointer-coarse:py-2.5"
+          className="rounded-full px-2.5 py-1 text-[0.8125rem]/5 font-medium text-muted-foreground capitalize hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-[current]:bg-card aria-[current]:text-foreground aria-[current]:shadow-raised sm:px-3 pointer-coarse:py-2.5"
           href={`/${theme}${page}${heading}`}
           key={theme}
         >

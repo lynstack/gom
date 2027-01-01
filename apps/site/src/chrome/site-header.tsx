@@ -7,11 +7,21 @@ import { SiteNav } from "@/chrome/site-nav.tsx";
 import { SiteParts } from "@/chrome/site-parts.tsx";
 import { SkipLink } from "@/chrome/skip-link.tsx";
 import type { Theme } from "@/theme/themes.ts";
+import { ThemeSwitch } from "@/theme/theme-switch.tsx";
 
-/** The navigation as a narrow screen has it: behind a button, in a sheet. */
-function sheetOf(theme: Theme): ReactNode {
+/**
+ * The navigation as a narrow screen has it: behind a button, in a sheet.
+ * On a phone it also holds the switch of theme, unless the page is
+ * `lost`.
+ */
+function sheetOf(theme: Theme, lost: boolean): ReactNode {
   return (
     <MobileNav>
+      {lost ? undefined : (
+        <div className="mb-4 flex sm:hidden">
+          <ThemeSwitch current={theme} />
+        </div>
+      )}
       <SiteNav label="Pages, in a sheet" lists="whole" theme={theme} />
     </MobileNav>
   );
@@ -46,7 +56,7 @@ function SiteHeader(props: {
     <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur-md">
       <SkipLink />
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 sm:gap-6 sm:px-6">
-        {sheetOf(theme)}
+        {sheetOf(theme, props.lost === true)}
         {nameOf(theme)}
         <SiteParts theme={theme} />
         <HeaderEnd lost={props.lost === true} theme={theme} />

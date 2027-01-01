@@ -15,7 +15,7 @@ import { modulesOf } from "./host.ts";
 /** What a host's stylesheet holds, with no file of its own for Tailwind to read. */
 const HOST_STYLESHEET = `@import "tailwindcss" source(none);
 @import "@lynstack/gom-react/styles.css";
-@import "@lynstack/gom-react/themes/jade.css";
+@import "@lynstack/gom-react/themes/teal.css";
 `;
 
 /** The classes of every recipe that the unpacked package exports, by `package/entry: recipe`. */

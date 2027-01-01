@@ -42,9 +42,9 @@ export function Subscribe(props: { onSubscribe: (email: string) => void }) {
 
 - **No second stylesheet.** Your Tailwind 4 build writes every class the
   components use, once. Nothing computes a style at run time.
-- **A theme in one import.** `jade` or `violet`, in light and dark mode,
-  in shadcn/ui's tokens, so `bg-card` and `text-muted-foreground` mean
-  the same in your app and in the library.
+- **A theme in one import.** `teal`, `jade` or `violet`, in light and
+  dark mode, in shadcn/ui's tokens, so `bg-card` and
+  `text-muted-foreground` mean the same in your app and in the library.
 - **Accessible by default.** At least 44 px on touch screens, a focus
   ring for the keyboard, a label required by the types, and a loading
   state (`busy`) that keeps the focus a disabled button would drop.
@@ -75,11 +75,11 @@ Your stylesheet imports the library's and one theme, after Tailwind:
 ```css
 @import "tailwindcss";
 @import "@lynstack/gom-react/styles.css";
-@import "@lynstack/gom-react/themes/jade.css";
+@import "@lynstack/gom-react/themes/teal.css";
 ```
 
 Then load the font, set the `dark` class on `<html>` for dark mode, and
-mount one `Toaster`. [Installation](https://lynstack.github.io/gom/jade/docs/start/installation) has each
+mount one `Toaster`. [Installation](https://lynstack.github.io/gom/teal/docs/start/installation) has each
 step for Next.js and for Vite, and what the stylesheet changes in your
 app.
 
@@ -137,18 +137,19 @@ is no root entry.
 | `@lynstack/gom-react/virtual-data-table` | `VirtualDataTable`                                                                                                          |
 | `@lynstack/gom-react/styles.css`         | The stylesheet                                                                                                              |
 | `@lynstack/gom-react/themes/jade.css`    | The theme `jade`: an app imports one                                                                                        |
+| `@lynstack/gom-react/themes/teal.css`    | The theme `teal`: an app imports one                                                                                        |
 | `@lynstack/gom-react/themes/violet.css`  | The theme `violet`: an app imports one                                                                                      |
 
 <!-- /entries -->
 
 ## Learn more
 
-- [Introduction](https://lynstack.github.io/gom/jade/docs/start/introduction): what is in the library,
+- [Introduction](https://lynstack.github.io/gom/teal/docs/start/introduction): what is in the library,
   what is not yet, and how it compares with shadcn/ui and Ark UI.
-- [Theming](https://lynstack.github.io/gom/jade/docs/guides/theming),
-  [Forms](https://lynstack.github.io/gom/jade/docs/guides/forms),
-  [Styling](https://lynstack.github.io/gom/jade/docs/guides/styling) and
-  [Accessibility](https://lynstack.github.io/gom/jade/docs/guides/accessibility).
+- [Theming](https://lynstack.github.io/gom/teal/docs/guides/theming),
+  [Forms](https://lynstack.github.io/gom/teal/docs/guides/forms),
+  [Styling](https://lynstack.github.io/gom/teal/docs/guides/styling) and
+  [Accessibility](https://lynstack.github.io/gom/teal/docs/guides/accessibility).
 - [Changelog](https://github.com/lynstack/gom/releases), also in this
   package's `CHANGELOG.md`.
 - [Source and issues](https://github.com/lynstack/gom).

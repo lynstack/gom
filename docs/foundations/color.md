@@ -100,7 +100,7 @@ could follow.
 
 A theme is one CSS file: the variables of `:root` and of `.dark`. It
 states every value: none is computed from a hue, because contrast is not
-even across hues. `jade` and `violet` are the first two
+even across hues. There are three, `teal`, `jade` and `violet`
 (`packages/core/themes`). Your app imports exactly one, after the
 library's stylesheet. Every value is inside the sRGB gamut, so that a
 wide-gamut screen shows what the contrast was measured on.
@@ -112,7 +112,7 @@ imports.
 
 ### Bring your own theme
 
-Your app may import a theme of its own in place of `jade` or `violet`: a
+Your app may import a theme of its own in place of the library's: a
 CSS file of the same form. [Theming](../guides/theming.md#write-your-own-theme)
 has the steps, and how to check the contrast of the result. What the
 check holds a theme to:

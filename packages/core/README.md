@@ -21,9 +21,10 @@ instead, which holds the components and re-exports everything here.
 
 - **Recipes, not components.** Put the classes on your own elements, or
   on the parts of a headless library.
-- **Themes that are measured.** `jade` and `violet`, in shadcn/ui's
-  tokens and in OKLCH. Every color is inside the sRGB gamut, and every
-  pair the recipes use meets its WCAG contrast, checked by a test.
+- **Themes that are measured.** `teal`, `jade` and `violet`, in
+  shadcn/ui's tokens and in OKLCH. Every color is inside the sRGB gamut,
+  and every pair the recipes use meets its WCAG contrast, checked by a
+  test.
 - **No conflicts to resolve.** Each CSS property of an element is set in
   one place, so the classes need no tailwind-merge.
 - **Your Tailwind writes the styles.** The stylesheet defines the tokens
@@ -52,12 +53,12 @@ which then writes the classes of every recipe:
 ```css
 @import "tailwindcss";
 @import "@lynstack/gom-core/styles.css";
-@import "@lynstack/gom-core/themes/jade.css";
+@import "@lynstack/gom-core/themes/teal.css";
 ```
 
 The stylesheet also changes a few things for your whole app, such as the
 radius scale and what `dark:` follows:
-[What the stylesheet sets](https://lynstack.github.io/gom/jade/docs/start/installation#what-the-stylesheet-sets).
+[What the stylesheet sets](https://lynstack.github.io/gom/teal/docs/start/installation#what-the-stylesheet-sets).
 Dark mode is a `dark` class on `<html>`.
 
 ## Entries
@@ -116,6 +117,7 @@ One entry point for each recipe and each utility, and no root entry.
 | `@lynstack/gom-core/tooltip`           | `tooltipRecipe`                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | `@lynstack/gom-core/styles.css`        | The stylesheet                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | `@lynstack/gom-core/themes/jade.css`   | The theme `jade`: an app imports one                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `@lynstack/gom-core/themes/teal.css`   | The theme `teal`: an app imports one                                                                                                                                                                                                                                                                                                                                                                                                     |
 | `@lynstack/gom-core/themes/violet.css` | The theme `violet`: an app imports one                                                                                                                                                                                                                                                                                                                                                                                                   |
 
 <!-- /entries -->
@@ -132,9 +134,9 @@ contrast("oklch(0.486 0.088 175)", tint); // about 5.1
 
 ## Learn more
 
-- [Styling](https://lynstack.github.io/gom/jade/docs/guides/styling): how to use a recipe on your own
+- [Styling](https://lynstack.github.io/gom/teal/docs/guides/styling): how to use a recipe on your own
   element.
-- [Theming](https://lynstack.github.io/gom/jade/docs/guides/theming): the variables of a theme, and how to
+- [Theming](https://lynstack.github.io/gom/teal/docs/guides/theming): the variables of a theme, and how to
   write and check your own.
 - [Changelog](https://github.com/lynstack/gom/releases), also in this
   package's `CHANGELOG.md`.

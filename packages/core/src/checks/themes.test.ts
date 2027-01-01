@@ -17,9 +17,10 @@ function lightInDark(css: string, names: readonly string[]): readonly number[] {
 }
 
 describe("the themes", () => {
-  it("are jade and violet", () => {
+  it("are jade, teal and violet", () => {
     expect(themes).toStrictEqual([
       "packages/core/themes/jade.css",
+      "packages/core/themes/teal.css",
       "packages/core/themes/violet.css",
     ]);
   });

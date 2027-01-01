@@ -519,7 +519,7 @@ every component, and what is not.
   [RadioGroup](radio-group.md).
 - There is no vertical orientation and no 48 px size.
 - The selected segment has no edge of 3:1 against its track, in either
-  look. In `muted` its fill has 1.1:1 to 1.4:1 against the track, and its
+  look. In `muted` its fill has 1.1:1 to 1.5:1 against the track, and its
   label 1.7:1 to 3:1 against the color of the others, by theme and
   scheme. Where a user must tell at a glance what is selected, say it in
   words beside the control, or use a [RadioGroup](radio-group.md).

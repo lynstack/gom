@@ -535,7 +535,7 @@ const DRAWN_BY_THE_BROWSER = [
 
 test.describe("a number, a date and a time", () => {
   for (const [type, name] of DRAWN_BY_THE_BROWSER) {
-    for (const theme of ["jade", "violet"] as const) {
+    for (const theme of ["teal", "jade", "violet"] as const) {
       test(`${theme}: of type ${type}, "${name}" is as tall as any text field, with the same text, on card edged in input`, async ({
         page,
       }: Fixtures) => {

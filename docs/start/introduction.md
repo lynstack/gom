@@ -59,12 +59,12 @@ your own in every detail, or a framework other than React.
 
 ## What is in it
 
-| Layer      | What it is                                                               |
-| ---------- | ------------------------------------------------------------------------ |
-| Tokens     | The named values of the design: colors, sizes, corners, motion, the font |
-| Themes     | A value for each color token, in light and dark: `jade` and `violet`     |
-| Recipes    | Functions from a component's variants to its class names                 |
-| Components | Ark UI's parts, or native elements, styled by the recipes                |
+| Layer      | What it is                                                                   |
+| ---------- | ---------------------------------------------------------------------------- |
+| Tokens     | The named values of the design: colors, sizes, corners, motion, the font     |
+| Themes     | A value for each color token, in light and dark: `teal`, `jade` and `violet` |
+| Recipes    | Functions from a component's variants to its class names                     |
+| Components | Ark UI's parts, or native elements, styled by the recipes                    |
 
 You install one package, `@lynstack/gom-react`, which holds the
 components and re-exports the stylesheet, the themes and the recipes of

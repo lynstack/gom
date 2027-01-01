@@ -17,13 +17,17 @@ interface HeaderEndProps {
   readonly theme: Theme;
 }
 
-/** The end of the header: the search, what it says of the project, and the switches of theme and scheme. */
+/** The end of the header: the search, what it says of the project, and the switches of theme and scheme. A phone has no room for the themes, which are in its sheet. */
 function HeaderEnd(props: HeaderEndProps): ReactNode {
   return (
     <div className="ms-auto flex items-center gap-1 sm:gap-2">
       <Search index={addressOf("/search.json")} />
       <ProjectLinks theme={props.theme} />
-      {props.lost ? undefined : <ThemeSwitch current={props.theme} />}
+      {props.lost ? undefined : (
+        <div className="max-sm:hidden">
+          <ThemeSwitch current={props.theme} />
+        </div>
+      )}
       <SchemeSwitch />
     </div>
   );

@@ -197,15 +197,15 @@ test.describe("the colors", () => {
     test(`show each theme in light and in dark side by side, whatever the theme of the page, in a ${scheme} page`, async ({
       page,
     }: Fixtures) => {
-      await open(page, docOf("jade", "foundations/color", scheme));
+      await open(page, docOf("teal", "foundations/color", scheme));
       const looks = figureOf(page, "themes-compared").locator("[data-look]");
       const grounds = await looks.evaluateAll((all: readonly Element[]) =>
         all.map((look: Element) => getComputedStyle(look).backgroundColor),
       );
-      const own = looks.and(page.locator(`[data-look="jade ${scheme}"]`));
+      const own = looks.and(page.locator(`[data-look="teal ${scheme}"]`));
 
-      await expect(looks).toHaveCount(4);
-      expect(new Set(grounds).size).toBe(4);
+      await expect(looks).toHaveCount(6);
+      expect(new Set(grounds).size).toBe(6);
       // The look of the page's own theme and color scheme is the page's,
       // and no other is.
       await expect(own).toHaveCSS(

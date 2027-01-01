@@ -24,7 +24,7 @@ repository of its own, which every app installs.
   utilities (`--color-card` gives `bg-card`).
 - **Scheme**: light or dark.
 - **Theme**: one product's colors: a value for each color token in each
-  scheme. `jade` and `violet` are the first two.
+  scheme. `teal`, `jade` and `violet` are the library's.
 - **Recipe**: a function from a component's variants to its class names,
   written with `cva` or `sva` of `@lynstack/class-recipe`.
 - **Binding**: the components for one framework: Ark UI's parts for that

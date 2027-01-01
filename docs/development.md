@@ -275,8 +275,8 @@ proves each guard by running a test written to trip it.
   cases, in the order they are shown, each made with `caseOf(name, what
 it draws)`, or with `exampleOf` when it is an example of the docs. A case imports its component as an app does, by the
   package's own path. The site draws each one under a stable address,
-  `/jade/cases/button/primary?scheme=dark`, and every case of every
-  component on one page, `/jade/cases`. That page only names the cases of
+  `/teal/cases/button/primary?scheme=dark`, and every case of every
+  component on one page, `/teal/cases`. That page only names the cases of
   a component that needs the width of a page, a data table, and the tests
   read each of those on its own page. A case of what covers the page, a
   dialog or a sheet, draws the button that opens it, and its contract
@@ -359,9 +359,9 @@ is what a person reads, and what the browser tests drive.
   the site is built, then hydrated. An app on Next.js renders its
   components on a server too, so each case meets here what such an app
   does to it, and the browser tests drive that.
-- **A theme is an address**, `/jade/…` or `/violet/…`, whose document
-  holds the theme's file as the library ships it. The scheme is set by a
-  script before the first paint.
+- **A theme is an address**, `/teal/…`, `/jade/…` or `/violet/…`, whose
+  document holds the theme's file as the library ships it. The scheme is
+  set by a script before the first paint.
 - **Three parts**, each with a navigation of its own beside the page:
   the docs, the components, each group under its heading, and, apart,
   what whoever changes the library reads, with the page of every case.
@@ -375,7 +375,7 @@ is what a person reads, and what the browser tests drive.
   `Toaster`, which every case and example of Toast shows its toasts in.
 - **A showcase as well as a manual.** The first page puts the
   components to work in panels that a reader uses and re-themes, the
-  overview shows each component as a card (`/jade/components`), the page
+  overview shows each component as a card (`/teal/components`), the page
   of a component has a playground whose controls are read from the
   component's own props, and a page of the foundations draws what it
   states: a color from the theme's file, a contrast by the core's own
@@ -766,9 +766,9 @@ component. What it settled:
    module.
 3. **The recipes' classes.** The build keeps each class name whole, and
    `recipes.test.ts` checks every recipe ([above](#what-checks-a-components-styles)).
-4. **Themes.** `jade` and `violet` are in `packages/core/themes`, each
-   value held by sRGB and each pair at its contrast, kept by
-   `themes.test.ts`.
+4. **Themes.** `teal`, `jade` and `violet` are in
+   `packages/core/themes`, each value held by sRGB and each pair at its
+   contrast, kept by `themes.test.ts`.
 5. **The cost of a page.** Too early to say. The one DOM file, of 21
    tests, takes 1.4 s alone, of which vitest reports 59% for setting up
    jsdom; in the whole run of 159 tests, 1.3 to 3 s, that share is 22 to
@@ -821,10 +821,10 @@ setup runs it (Settings, Advanced Security).
 ## Looking at a component
 
 `pnpm site` builds the packages and the site, and serves it at
-`http://localhost:4318`: `/jade` and `/violet`, each with the docs, every
-case on one page (`/jade/cases`), a link to each case alone, and a switch
-of scheme. A change is looked at there in each theme and scheme, at phone
-and desktop width, by keyboard, with Vietnamese text. The site draws the
-built packages, so build again after a change, or run
+`http://localhost:4318`: `/teal`, `/jade` and `/violet`, each with the
+docs, every case on one page (`/teal/cases`), a link to each case alone,
+and a switch of scheme. A change is looked at there in each theme and
+scheme, at phone and desktop width, by keyboard, with Vietnamese text.
+The site draws the built packages, so build again after a change, or run
 `pnpm --filter @gom/site dev` beside
 `pnpm --filter "./packages/*" build --watch`.

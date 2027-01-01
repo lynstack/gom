@@ -112,6 +112,6 @@ export default defineConfig({
     command: "pnpm start",
     // A person's own server is used as it is; CI starts its own.
     reuseExistingServer: !isCi,
-    url: `${ADDRESS}/jade/cases`,
+    url: `${ADDRESS}/teal/cases`,
   },
 });

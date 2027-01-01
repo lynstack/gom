@@ -709,7 +709,7 @@ The label of an option is in `foreground`, its description in
 
 The selected card adds two pairs to the list that the themes are
 measured at: `foreground` and `muted-foreground` on `primary` at 10%,
-over each surface. Measured in both themes and both color schemes with
+over each surface. Measured in every theme and both color schemes with
 the color math of the core, the lowest is 4.89:1, for
 `muted-foreground` on the page background in `violet`, light.
 

@@ -33,12 +33,12 @@ function foundIn(text: string, pattern: string): readonly string[] {
 /**
  * The address of every page of the docs that a search engine lists, as
  * the site's own list of them names it: each in the first theme, from
- * `/jade/docs/`.
+ * `/teal/docs/`.
  */
 async function docAddresses(page: Page): Promise<readonly string[]> {
   const answer = await page.request.get("/sitemap.xml");
   const list = await answer.text();
-  return foundIn(list, String.raw`<loc>[^<]*?(?<found>/jade/docs/[^<]+)</loc>`);
+  return foundIn(list, String.raw`<loc>[^<]*?(?<found>/teal/docs/[^<]+)</loc>`);
 }
 
 /** The tabs that a test which walks many pages keeps open at once. */

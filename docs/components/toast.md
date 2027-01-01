@@ -865,8 +865,8 @@ token is new.
 - **The status icon on the box.** `destructive` on a popover is
   measured already. `success-foreground` and `warning-foreground` on a
   popover are not in the list of pairs: the recipe adds them, at the
-  3:1 of a graphical object. Measured with the core's own function on
-  2026-12-26, the lower of the two across the four color schemes is
+  3:1 of a graphical object. Measured with the core's own
+  function, the lower of the two across every theme and scheme is
   6.76:1.
 - **The button that dismisses every toast** sits on the page, whatever
   the page is there: its border, `input`, and its ring are pairs that

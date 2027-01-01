@@ -14,7 +14,7 @@ interface Said {
   /** What the page is about, in a sentence or two of plain words. */
   readonly description: string;
   /**
-   * The address of the page, `/jade/docs/start/introduction`, in the
+   * The address of the page, `/teal/docs/start/introduction`, in the
    * first theme: a page is drawn once for each theme, and the first is
    * the one a search engine lists.
    */

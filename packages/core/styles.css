@@ -3,7 +3,7 @@
  *
  *   @import "tailwindcss";
  *   @import "@lynstack/gom-core/styles.css";
- *   @import "@lynstack/gom-core/themes/jade.css";
+ *   @import "@lynstack/gom-core/themes/teal.css";
  *
  * It holds no compiled CSS: it names the tokens, and the library's built
  * files, so that the host's Tailwind writes each utility once.

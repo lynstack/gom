@@ -9,6 +9,7 @@ import type { Theme } from "@/theme/theme-names.ts";
 import { useRouter } from "next/navigation";
 
 const THEMES: readonly { readonly label: string; readonly value: Theme }[] = [
+  { label: "Teal", value: "teal" },
   { label: "Jade", value: "jade" },
   { label: "Violet", value: "violet" },
 ];

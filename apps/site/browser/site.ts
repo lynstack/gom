@@ -33,16 +33,15 @@ const test = base.extend<Options>({
   },
 });
 
-type Theme = "jade" | "violet";
+type Theme = "jade" | "teal" | "violet";
 type Scheme = "dark" | "light";
 
+const THEMES: readonly Theme[] = ["teal", "jade", "violet"];
+
 /** A page of the site for each theme in each scheme. */
-const PAGES: readonly (readonly [Theme, Scheme])[] = [
-  ["jade", "light"],
-  ["jade", "dark"],
-  ["violet", "light"],
-  ["violet", "dark"],
-];
+const PAGES: readonly (readonly [Theme, Scheme])[] = THEMES.flatMap(
+  (theme: Theme) => [[theme, "light"] as const, [theme, "dark"] as const],
+);
 
 /**
  * The address of the page that draws one case alone, `button/primary`, or

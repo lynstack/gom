@@ -102,6 +102,24 @@ test.describe("the header", () => {
       "Project",
     ]);
   });
+
+  test("on a phone, where it has no room for the themes, the sheet changes the theme, and no page is wider than the screen @coarse", async ({
+    page,
+  }: Fixtures) => {
+    await open(page, docOf("jade", "components/button"));
+    const themes = page.getByRole("navigation", { name: "Theme" });
+
+    await expect(themes).toBeHidden();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(320);
+
+    await page.getByRole("button", { name: "Menu" }).click();
+    await themes.getByRole("link", { name: "violet" }).click();
+
+    await expect(page).toHaveURL(/\/violet\/docs\/components\/button$/u);
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "violet");
+  });
 });
 
 test.describe("the foot", () => {
@@ -163,10 +181,10 @@ test.describe("an address that leads nowhere", () => {
 
     await expect(page).toHaveTitle("Page not found · Gốm");
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "jade");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "teal");
     await expect(
       page.getByRole("link", { name: "Go to the first page" }),
-    ).toHaveAttribute("href", "/jade");
+    ).toHaveAttribute("href", "/teal");
     await expect(
       page.getByRole("button", { exact: true, name: "Search" }),
     ).toBeVisible();
@@ -207,7 +225,7 @@ test.describe("the address with no theme", () => {
     expect(answer?.status()).toBe(200);
     expect(answer?.request().redirectedFrom()).toBeNull();
     await expect(page).toHaveURL(/\/$/u);
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "jade");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "teal");
     await expect(page.locator("h1").first()).toHaveText(
       "Shaped once, used everywhere.",
     );
@@ -349,11 +367,11 @@ test.describe("what a page says of itself", () => {
     );
     await expect(page.locator("link[rel='canonical']")).toHaveAttribute(
       "href",
-      "https://lynstack.github.io/gom/jade/docs/components/sheet",
+      "https://lynstack.github.io/gom/teal/docs/components/sheet",
     );
     expect(await saidAs(page, "og:title")).toBe("Sheet · Gốm");
     expect(await saidAs(page, "og:url")).toBe(
-      "https://lynstack.github.io/gom/jade/docs/components/sheet",
+      "https://lynstack.github.io/gom/teal/docs/components/sheet",
     );
     expect(await saidAs(page, "og:image")).toBe(
       "https://lynstack.github.io/gom/og.png",
@@ -463,12 +481,12 @@ test.describe("what a page says of itself", () => {
 
     expect(listed).toContain("https://lynstack.github.io/gom/");
     expect(listed).toContain(
-      "https://lynstack.github.io/gom/jade/docs/components/button",
+      "https://lynstack.github.io/gom/teal/docs/components/button",
     );
-    expect(listed).toContain("https://lynstack.github.io/gom/jade/cases");
+    expect(listed).toContain("https://lynstack.github.io/gom/teal/cases");
     expect(
       listed.filter((address: string) =>
-        /\/violet|\/cases\/.|^(?!https:\/\/lynstack\.github\.io\/gom\/)/u.test(
+        /\/jade|\/violet|\/cases\/.|^(?!https:\/\/lynstack\.github\.io\/gom\/)/u.test(
           address,
         ),
       ),

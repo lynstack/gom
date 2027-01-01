@@ -61,7 +61,7 @@ pnpm add @lynstack/gom-react @fontsource/be-vietnam-pro
 ```css
 @import "tailwindcss";
 @import "@lynstack/gom-react/styles.css";
-@import "@lynstack/gom-react/themes/jade.css";
+@import "@lynstack/gom-react/themes/teal.css";
 ```
 
 It needs React 19 and Tailwind CSS 4.
@@ -153,8 +153,8 @@ compares Gốm with shadcn/ui and with using Ark UI directly.
 
 <!-- /components -->
 
-Two themes, `jade` and `violet`, each in light and dark mode. Gốm is
-built on [Ark UI](https://ark-ui.com),
+Three themes, `teal`, `jade` and `violet`, each in light and dark mode.
+Gốm is built on [Ark UI](https://ark-ui.com),
 [Tailwind CSS](https://tailwindcss.com) and
 [`@lynstack/class-recipe`](https://lynstack.github.io/recipe/class-recipe/).
 

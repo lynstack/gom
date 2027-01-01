@@ -1,9 +1,9 @@
 # Theming
 
 A theme is one CSS file that gives each color token a value for light
-and for dark mode. Gốm ships two, `jade` and `violet`. You can adjust
-one, or write your own from a shadcn/ui theme. The corner radius and the
-font are one variable each.
+and for dark mode. Gốm ships three, `teal`, `jade` and `violet`. You can
+adjust one, or write your own from a shadcn/ui theme. The corner radius
+and the font are one variable each.
 
 ```css
 @import "tailwindcss";
@@ -51,7 +51,7 @@ after it, in both color schemes:
 ```css
 @import "tailwindcss";
 @import "@lynstack/gom-react/styles.css";
-@import "@lynstack/gom-react/themes/jade.css";
+@import "@lynstack/gom-react/themes/teal.css";
 
 :root {
   --primary: oklch(0.45 0.15 264);
@@ -97,7 +97,7 @@ Set `--font-sans`, and load the font yourself:
 ## Write your own theme
 
 A theme is a CSS file of the same form as
-[`jade.css`](https://github.com/lynstack/gom/blob/main/packages/core/themes/jade.css):
+[`teal.css`](https://github.com/lynstack/gom/blob/main/packages/core/themes/teal.css):
 a `:root` block and a `.dark` block. Import it in place of the shipped
 one. A theme written for shadcn/ui is a start:
 
@@ -144,7 +144,7 @@ light: --scrim has no value
 light: input on card is 1.33:1, under 3:1
 ```
 
-A second test, which names the library's own two themes, fails beside
+A second test, which names the library's own themes, fails beside
 it for any extra file: ignore that one.
 
 ## Limits

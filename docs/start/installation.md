@@ -48,7 +48,7 @@ after Tailwind and in this order:
 ```css
 @import "tailwindcss";
 @import "@lynstack/gom-react/styles.css";
-@import "@lynstack/gom-react/themes/jade.css";
+@import "@lynstack/gom-react/themes/teal.css";
 ```
 
 - `styles.css` defines the tokens and tells Tailwind where the
@@ -56,7 +56,7 @@ after Tailwind and in this order:
   each utility once. It also changes a few things for your whole app:
   [What the stylesheet sets](#what-the-stylesheet-sets).
 - A theme gives each color token its value for light and for dark mode.
-  Import exactly one: `jade`, `violet`, or
+  Import exactly one: `teal`, `jade`, `violet`, or
   [your own](../guides/theming.md).
 
 ## 4. Load the font and set up the document
@@ -307,8 +307,8 @@ export default function Page() {
 
 Open the page. You should see:
 
-- A filled jade button, 40 px tall, and a labeled input, both in Be
-  Vietnam Pro on a warm off-white page.
+- A filled teal button, 40 px tall, and a labeled input, both in Be
+  Vietnam Pro on a cool off-white page.
 - A focus ring on each as you press <kbd>Tab</kbd>.
 - The same page in dark colors when your system is in dark mode, with no
   flash of light first.
@@ -347,7 +347,7 @@ A server component can render, with no directive of its own:
 | What you see                                                              | Cause and fix                                                                                                                                           |
 | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Components look like bare HTML: no padding, no layout                     | Tailwind writes none of their classes. Import `@lynstack/gom-react/styles.css` after `tailwindcss`, in a stylesheet that your Tailwind plugin processes |
-| Layout is right, but colors are missing or transparent                    | No theme is imported. Import one, such as `@lynstack/gom-react/themes/jade.css`, after `styles.css`                                                     |
+| Layout is right, but colors are missing or transparent                    | No theme is imported. Import one, such as `@lynstack/gom-react/themes/teal.css`, after `styles.css`                                                     |
 | No styles, and your stylesheet uses `@import "tailwindcss" prefix(tw)`    | Tailwind's `prefix()` is not supported: the components' class names carry no prefix, so Tailwind writes nothing for them                                |
 | `Cannot find module '@lynstack/gom-react/button'` from TypeScript         | `moduleResolution` is `node` (or `node10`), which does not read `exports`. Set it to `bundler`, `node16` or `nodenext`                                  |
 | "Event handlers cannot be passed to Client Component props" in Next.js    | A server component passes a function to a component. Add `"use client"` to the file that renders it                                                     |

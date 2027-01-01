@@ -49,7 +49,7 @@ test.describe("llms.txt", () => {
       pages
         .map(
           (address: string) =>
-            `${address.replace("/jade/docs/", `${SITE}/docs/`)}.md`,
+            `${address.replace("/teal/docs/", `${SITE}/docs/`)}.md`,
         )
         .toSorted(),
     );

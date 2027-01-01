@@ -23,7 +23,7 @@ const PACKAGE = "https://www.npmjs.com/package/@lynstack/gom-react";
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 /**
- * The address `path` of the site, `/jade/cases`, as the browser asks for
+ * The address `path` of the site, `/teal/cases`, as the browser asks for
  * it: for what Next.js does not write the folder of the site before, the
  * address of a frame or of a file that a script fetches.
  */
@@ -31,7 +31,7 @@ function addressOf(path: string): string {
   return `${BASE_PATH}${path}`;
 }
 
-/** Where the public reads the address `path` of the site, `/jade/cases`: the whole URL. */
+/** Where the public reads the address `path` of the site, `/teal/cases`: the whole URL. */
 function urlOf(path: string): string {
   return `${SITE_URL}${path}`;
 }
