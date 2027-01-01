@@ -1,6 +1,8 @@
 import type { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
 import { sva } from "@lynstack/class-recipe";
 
+import { GROWS } from "#src/parts/grow-parts.ts";
+
 /**
  * A part of an accordion, under the name Ark UI gives it where it has
  * one. `item` is one of its rows with what the row opens; `itemTrigger`
@@ -50,12 +52,6 @@ interface AccordionRecipeProps {
  * `group/accordion`, for its first and its last row alone: a plain
  * `group` would reach what an app puts in it, a switch or a checkbox,
  * which read the state of their own.
- *
- * The content animates by `data-state`, which Ark UI writes on it while
- * it opens and closes, to the height that Ark UI measures. What is cut
- * then is cut only then, so that a focus ring inside is whole at rest.
- * Closed, it has `data-state` and `hidden`, and an animation there would
- * run again each time `hidden` changes.
  */
 const accordionRecipe: SlotRecipe<AccordionPart, AccordionRecipeProps> = sva({
   base: {
@@ -64,8 +60,7 @@ const accordionRecipe: SlotRecipe<AccordionPart, AccordionRecipeProps> = sva({
       "min-w-0 flex-1 truncate text-end font-normal text-muted-foreground",
     icon: "shrink-0 text-muted-foreground *:size-4",
     item: "group/accordion border-t border-border first:border-t-0",
-    itemContent:
-      "data-[state]:overflow-clip data-[state=open]:animate-accordion-in not-[[hidden]]:data-[state=closed]:animate-accordion-out",
+    itemContent: GROWS,
     itemIndicator:
       "size-4 shrink-0 text-muted-foreground [transition:rotate_150ms_ease-out] data-[state=open]:rotate-180",
     itemTrigger:

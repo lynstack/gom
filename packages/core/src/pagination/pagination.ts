@@ -2,6 +2,7 @@ import type { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
 import { sva } from "@lynstack/class-recipe";
 
 import { CHANGES, EDGELESS } from "#src/parts/button-parts.ts";
+import { CURRENT_PAGE, HOVERED_PAGE } from "#src/parts/current-parts.ts";
 
 /**
  * A part of a pagination, under the name Ark UI gives it where it has
@@ -61,10 +62,7 @@ const MEASURES = {
 /**
  * The class names of each part of a pagination: a row of pages 4 px
  * apart between two arrows, on no background. The current page has the
- * tint of a selected item, which forced-colors mode replaces with the
- * system's selection color, and is found by its `aria-current="page"`.
- * It takes the system's colors itself there: left to the browser, a
- * number has a plate behind it in the color of the number.
+ * tint of a selected item, and is found by its `aria-current="page"`.
  * The root is a container: where it is narrower than 480 px, `status`
  * takes the place of the pages, whatever the width of the screen.
  */
@@ -74,7 +72,7 @@ const paginationRecipe: SlotRecipe<PaginationPart, PaginationRecipeProps> = sva(
       body: "flex items-center gap-1",
       ellipsis:
         "flex items-center justify-center text-muted-foreground *:size-5 pointer-coarse:size-11",
-      item: `${CONTROL} font-medium tabular-nums not-aria-[current=page]:hover:bg-accent not-aria-[current=page]:hover:text-accent-foreground aria-[current=page]:bg-primary/10 aria-[current=page]:font-semibold aria-[current=page]:text-primary forced-colors:aria-[current=page]:bg-[Highlight] forced-colors:aria-[current=page]:text-[HighlightText] forced-colors:aria-[current=page]:outline-[Highlight] forced-colors:aria-[current=page]:forced-color-adjust-none`,
+      item: `${CONTROL} font-medium tabular-nums ${HOVERED_PAGE} ${CURRENT_PAGE}`,
       list: "flex items-center gap-1",
       nextTrigger: `${CONTROL} ${HOVERED}`,
       prevTrigger: `${CONTROL} ${HOVERED}`,
