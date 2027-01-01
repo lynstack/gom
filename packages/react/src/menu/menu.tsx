@@ -8,6 +8,7 @@ import type { DataAttributes } from "#src/shared/data-attributes.ts";
 import { MenuChosen } from "./menu-chosen.ts";
 import { MenuList } from "./menu-list.tsx";
 import { dataAttributesOf } from "#src/shared/data-attributes.ts";
+import { followLink } from "./follow-link.ts";
 import { groupId } from "./menu-ids.ts";
 import { useTriggerTaken } from "#src/shared/trigger-taken.ts";
 
@@ -71,6 +72,14 @@ function buttonOf(id: string): HTMLElement | null {
 }
 
 /**
+ * Whether the button whose id is `id` is busy, and so opens nothing: it is
+ * exposed as `aria-disabled`, and ignores a click itself, but not a key.
+ */
+function isBusy(id: string): boolean {
+  return buttonOf(id)?.getAttribute("aria-disabled") === "true";
+}
+
+/**
  * A dropdown menu: a short list anchored to the button that opened it,
  * of actions or of options of which one is selected. It opens from its
  * trigger and closes itself, on a selection, with Escape and with a
@@ -84,8 +93,8 @@ function Menu(props: MenuProps): ReactNode {
   const button = useId();
   const chose = useRef(false);
   const [open, setOpen] = useState(false);
-  const chosen = useCallback(() => {
-    chose.current = true;
+  const chosen = useCallback((choice: boolean) => {
+    chose.current = choice;
   }, []);
   useTriggerTaken(button, "Menu");
 
@@ -97,13 +106,9 @@ function Menu(props: MenuProps): ReactNode {
         }
         ids={{ content: props.id, group: groupId, trigger: button }}
         lazyMount
+        navigate={followLink}
         onOpenChange={(details: { readonly open: boolean }) => {
-          // A busy button is exposed as `aria-disabled` and opens
-          // nothing: it ignores a click itself, and a key is refused here.
-          const refused =
-            details.open &&
-            buttonOf(button)?.getAttribute("aria-disabled") === "true";
-          if (refused) {
+          if (details.open && isBusy(button)) {
             return;
           }
           if (details.open) {
@@ -112,7 +117,9 @@ function Menu(props: MenuProps): ReactNode {
           setOpen(details.open);
           onOpenChange?.(details.open);
         }}
-        onSelect={chosen}
+        onSelect={() => {
+          chosen(true);
+        }}
         open={open}
         positioning={{ gutter: GAP, placement: `bottom-${align}` }}
         unmountOnExit

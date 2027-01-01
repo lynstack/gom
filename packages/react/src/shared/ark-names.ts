@@ -76,7 +76,7 @@ const ARK_NAMES: Readonly<Record<string, Names>> = {
   dataTableRecipe: DATA_TABLE_NAMES,
   dialogRecipe: { ark: dialogAnatomy.keys(), own: OF_A_WINDOW },
   fileUploadRecipe: FILE_UPLOAD_NAMES,
-  menuRecipe: { ark: menuAnatomy.keys(), own: [] },
+  menuRecipe: { ark: menuAnatomy.keys(), own: ["shortcut"] },
   paginationRecipe: PAGINATION_NAMES,
   passwordFieldRecipe: PASSWORD_FIELD_NAMES,
   popoverRecipe: { ark: popoverAnatomy.keys(), own: OF_A_BOX },

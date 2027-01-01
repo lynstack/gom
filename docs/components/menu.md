@@ -11,8 +11,10 @@ dropdown menu.
 import {
   ContextMenu,
   Menu,
+  MenuCheckboxItem,
   MenuGroup,
   MenuItem,
+  MenuLinkItem,
   MenuRadioGroup,
   MenuRadioItem,
   MenuSeparator,
@@ -75,21 +77,22 @@ export { MenuActions };
 
 ## Anatomy
 
-A menu has seven parts. You write its items, its groups and its
+A menu has eight parts. You write its items, its groups and its
 separators, and `Menu` renders the list that contains them. The menu
 below is rendered inline: a real one is positioned next to its trigger.
 
 <Anatomy of="menu" example="menu/choices">
 
-| Part             | From              | Element               | Description                                                                                              |
-| ---------------- | ----------------- | --------------------- | -------------------------------------------------------------------------------------------------------- |
-| `positioner`     |                   | `div`                 | Places the list next to its trigger, on the side that has room.                                          |
-| `content`        | `<Menu>`          | `div role="menu"`     | The list. It receives focus when the menu opens, and scrolls when it is taller than the space available. |
-| `itemGroupLabel` | `<MenuGroup>`     | `div`                 | The label of a group of items, from its `label`.                                                         |
-| `item`           | `<MenuItem>`      | `div role="menuitem"` | An action, an option, or the item that opens a submenu.                                                  |
-| `itemIndicator`  | `<MenuRadioItem>` | `div`                 | The check mark at the end of the selected option.                                                        |
-| `indicator`      | `<MenuSub>`       | `svg`                 | The arrow at the end of an item that opens a submenu.                                                    |
-| `separator`      | `<MenuSeparator>` | `hr`                  | The line between two sets of items.                                                                      |
+| Part             | From                                    | Element               | Description                                                                                              |
+| ---------------- | --------------------------------------- | --------------------- | -------------------------------------------------------------------------------------------------------- |
+| `positioner`     |                                         | `div`                 | Places the list next to its trigger, on the side that has room.                                          |
+| `content`        | `<Menu>`                                | `div role="menu"`     | The list. It receives focus when the menu opens, and scrolls when it is taller than the space available. |
+| `itemGroupLabel` | `<MenuGroup>`                           | `div`                 | The label of a group of items, from its `label`.                                                         |
+| `item`           | `<MenuItem>`                            | `div role="menuitem"` | An action, an option, or the item that opens a submenu.                                                  |
+| `itemIndicator`  | `<MenuRadioItem>`, `<MenuCheckboxItem>` | `div`                 | The check mark at the end of the selected option, or of an item that is checked.                         |
+| `indicator`      | `<MenuSub>`                             | `svg`                 | The arrow at the end of an item that opens a submenu.                                                    |
+| `shortcut`       | `<MenuItem>`                            | `span`                | The keys at the end of an item, from its `shortcut`.                                                     |
+| `separator`      | `<MenuSeparator>`                       | `hr`                  | The line between two sets of items.                                                                      |
 
 ```tsx
 <Menu trigger={…}>
@@ -100,6 +103,8 @@ below is rendered inline: a real one is positioned next to its trigger.
     <MenuRadioItem>…</MenuRadioItem>
   </MenuRadioGroup>
   <MenuSeparator />
+  <MenuCheckboxItem checked={…} onCheckedChange={…}>…</MenuCheckboxItem>
+  <MenuLinkItem href="…">…</MenuLinkItem>
   <MenuSub label="…">…</MenuSub>
 </Menu>
 ```
@@ -148,6 +153,12 @@ export function VoiceOptions(props: VoiceOptionsProps) {
   ([Styling](../guides/styling.md#on-ark-uis-parts)).
 - An item takes `onSelect`, which is called when the user selects it.
   The menu then closes.
+- For something that is on or off, use a `MenuCheckboxItem`
+  ([Toggles](#toggles)), and for a page, a `MenuLinkItem`
+  ([Links](#links)).
+- `shortcut` shows the keys that do the same as the item without the
+  menu: `["⌘", "D"]`. Your app listens for them: the menu only shows
+  them.
 - The text of the trigger is also the menu's accessible name. A trigger
   that shows only an icon is an [IconButton](icon-button.md), whose
   `label` is the menu's accessible name.
@@ -275,6 +286,99 @@ function MenuChoices(): ReactNode {
 }
 
 export { MenuChoices };
+```
+
+</Example>
+
+### Toggles
+
+A `MenuCheckboxItem` is checked or not, each on its own. The menu stays
+open when the user toggles one, so that they can toggle several.
+
+<Example name="menu/toggles">
+
+```tsx
+"use client";
+
+import { Menu, MenuCheckboxItem } from "@lynstack/gom-react/menu";
+import { Button } from "@lynstack/gom-react/button";
+import type { ReactNode } from "react";
+import { useState } from "react";
+
+/** Items that are checked or not, each on its own: the menu stays open, so the user can toggle several. */
+function MenuToggles(): ReactNode {
+  const [grid, setGrid] = useState(true);
+  const [rulers, setRulers] = useState(false);
+  const [notes, setNotes] = useState(true);
+  return (
+    <Menu trigger={<Button variant="outline">View</Button>}>
+      <MenuCheckboxItem
+        checked={grid}
+        onCheckedChange={setGrid}
+        shortcut={["⌘", "G"]}
+      >
+        Grid
+      </MenuCheckboxItem>
+      <MenuCheckboxItem
+        checked={rulers}
+        onCheckedChange={setRulers}
+        shortcut={["⌘", "R"]}
+      >
+        Rulers
+      </MenuCheckboxItem>
+      <MenuCheckboxItem checked={notes} onCheckedChange={setNotes}>
+        Notes
+      </MenuCheckboxItem>
+    </Menu>
+  );
+}
+
+export { MenuToggles };
+```
+
+</Example>
+
+### Links
+
+A `MenuLinkItem` leads to a page. It is an `<a>`, so the browser can open
+it in a new tab. With the router of your app, pass `onFollow`: it is
+called with the `href` in place of loading the page. A press with
+<kbd>Ctrl</kbd>, <kbd>Cmd</kbd>, <kbd>Shift</kbd> or <kbd>Alt</kbd>
+stays the browser's.
+
+<Example name="menu/links">
+
+```tsx
+"use client";
+
+import {
+  Menu,
+  MenuItem,
+  MenuLinkItem,
+  MenuSeparator,
+} from "@lynstack/gom-react/menu";
+import { Button } from "@lynstack/gom-react/button";
+import type { ReactNode } from "react";
+
+function duplicate(): void {
+  // Your app duplicates the drawing here.
+}
+
+/** Items that lead to a page, beside one that does something: a link opens in a new tab as any other. */
+function MenuLinks(): ReactNode {
+  return (
+    <Menu trigger={<Button variant="outline">Drawing</Button>}>
+      <MenuItem onSelect={duplicate} shortcut={["⌘", "D"]}>
+        Duplicate
+      </MenuItem>
+      <MenuSeparator />
+      <MenuLinkItem href="#history">Version history</MenuLinkItem>
+      <MenuLinkItem href="#help">Help</MenuLinkItem>
+    </Menu>
+  );
+}
+
+export { MenuLinks };
 ```
 
 </Example>
@@ -678,15 +782,49 @@ export { MenuGroups };
 
 <Props of="MenuItemProps">
 
-| Prop        | Type                          | Default     | Description                                                                                                                                                                                               |
-| ----------- | ----------------------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `children`  | `ReactNode`                   | Required    | The label of the item, optionally with your own icon before the text.                                                                                                                                     |
-| `onSelect`  | `() => void`                  | Required    | Called when the user selects the item, with a click, Enter or Space. The menu then closes.                                                                                                                |
-| `variant`   | `"neutral" \| "destructive"`  | `"neutral"` | The meaning of the item: `destructive` for an action that deletes.                                                                                                                                        |
-| `disabled`  | `boolean`                     | `false`     | Disables the item, for an action that is not available yet. It cannot be clicked, and the arrow keys skip it.                                                                                             |
-| `className` | `string`                      | —           | Classes for layout only.                                                                                                                                                                                  |
-| `ref`       | `Ref<HTMLDivElement>`         | —           | A ref to the item, a `<div>`. It is `null` while the menu is closed. An item takes no `id`: Ark UI sets its own, and finds the item by it.                                                                |
-| `data-*`    | `boolean \| number \| string` | —           | Any `data-*` attribute, such as `data-testid`. It is set on the component's root element (for an overlay, the element that holds its content), and never replaces an attribute the component sets itself. |
+| Prop        | Type                          | Default     | Description                                                                                                                                                                                                                          |
+| ----------- | ----------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `children`  | `ReactNode`                   | Required    | The label of the item, optionally with your own icon before the text.                                                                                                                                                                |
+| `onSelect`  | `() => void`                  | Required    | Called when the user selects the item, with a click, Enter or Space. The menu then closes.                                                                                                                                           |
+| `variant`   | `"neutral" \| "destructive"`  | `"neutral"` | The meaning of the item: `destructive` for an action that deletes.                                                                                                                                                                   |
+| `shortcut`  | `readonly string[]`           | —           | The keys that do the same without the menu, each as it is printed on the keyboard: `["⌘", "D"]`. They are shown at the end of the item, except on a touch screen, and a screen reader does not read them. Your app listens for them. |
+| `disabled`  | `boolean`                     | `false`     | Disables the item, for an action that is not available yet. It cannot be clicked, and the arrow keys skip it.                                                                                                                        |
+| `className` | `string`                      | —           | Classes for layout only.                                                                                                                                                                                                             |
+| `ref`       | `Ref<HTMLDivElement>`         | —           | A ref to the item, a `<div>`. It is `null` while the menu is closed. An item takes no `id`: Ark UI sets its own, and finds the item by it.                                                                                           |
+| `data-*`    | `boolean \| number \| string` | —           | Any `data-*` attribute, such as `data-testid`. It is set on the component's root element (for an overlay, the element that holds its content), and never replaces an attribute the component sets itself.                            |
+
+</Props>
+
+### Props of MenuCheckboxItem
+
+<Props of="MenuCheckboxItemProps">
+
+| Prop              | Type                          | Default  | Description                                                                                                                                                                                                                          |
+| ----------------- | ----------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `children`        | `ReactNode`                   | Required | The label of the item, optionally with your own icon before the text.                                                                                                                                                                |
+| `checked`         | `boolean`                     | Required | Whether it is checked. The item is controlled: it shows this value.                                                                                                                                                                  |
+| `onCheckedChange` | `(checked: boolean) => void`  | Required | Called with the new state when the user toggles the item, with a click, Enter or Space, so that your app updates `checked`. The menu stays open, for the next one.                                                                   |
+| `shortcut`        | `readonly string[]`           | —        | The keys that do the same without the menu, each as it is printed on the keyboard: `["⌘", "G"]`. They are shown at the end of the item, except on a touch screen, and a screen reader does not read them. Your app listens for them. |
+| `disabled`        | `boolean`                     | `false`  | Disables the item. It cannot be clicked, and the arrow keys skip it.                                                                                                                                                                 |
+| `className`       | `string`                      | —        | Classes for layout only.                                                                                                                                                                                                             |
+| `ref`             | `Ref<HTMLDivElement>`         | —        | A ref to the item, a `<div>`. It is `null` while the menu is closed. An item takes no `id`: Ark UI sets its own, and finds the item by it.                                                                                           |
+| `data-*`          | `boolean \| number \| string` | —        | Any `data-*` attribute, such as `data-testid`. It is set on the component's root element (for an overlay, the element that holds its content), and never replaces an attribute the component sets itself.                            |
+
+</Props>
+
+### Props of MenuLinkItem
+
+<Props of="MenuLinkItemProps">
+
+| Prop        | Type                          | Default  | Description                                                                                                                                                                                                                          |
+| ----------- | ----------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `children`  | `ReactNode`                   | Required | The label of the item, optionally with your own icon before the text.                                                                                                                                                                |
+| `href`      | `string`                      | Required | The address of the page.                                                                                                                                                                                                             |
+| `onFollow`  | `(href: string) => void`      | —        | Called with `href` in place of loading the page, for the router of your app. A press with Ctrl, Cmd, Shift or Alt stays the browser's.                                                                                               |
+| `shortcut`  | `readonly string[]`           | —        | The keys that do the same without the menu, each as it is printed on the keyboard: `["G", "H"]`. They are shown at the end of the item, except on a touch screen, and a screen reader does not read them. Your app listens for them. |
+| `className` | `string`                      | —        | Classes for layout only.                                                                                                                                                                                                             |
+| `ref`       | `Ref<HTMLAnchorElement>`      | —        | A ref to the link, an `<a>`. It is `null` while the menu is closed. An item takes no `id`: Ark UI sets its own, and finds the item by it.                                                                                            |
+| `data-*`    | `boolean \| number \| string` | —        | Any `data-*` attribute, such as `data-testid`. It is set on the component's root element (for an overlay, the element that holds its content), and never replaces an attribute the component sets itself.                            |
 
 </Props>
 
@@ -756,8 +894,8 @@ such as a test id or a measurement. On `Menu` they go to the list, and
 on `MenuSub` to the item that opens the submenu. Each element is in the
 DOM only while the menu is open. An attribute that a part sets itself,
 such as `data-part` or `data-state`, keeps the part's value. A
-`MenuItem` and a `MenuRadioItem` take no `id`: Ark UI sets its own on
-each item, and finds the item by it.
+`MenuItem`, a `MenuCheckboxItem`, a `MenuLinkItem` and a `MenuRadioItem`
+take no `id`: Ark UI sets its own on each item, and finds the item by it.
 
 Two `MenuRadioGroup`s of one menu can each contain an option with the
 same `value`: each group reports only its own selection.
@@ -780,17 +918,17 @@ On the trigger:
 
 In the menu:
 
-| Key                                | Action                                                                                                          |
-| ---------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| <kbd>Down arrow</kbd>              | Moves focus to the next item. Stops at the last one.                                                            |
-| <kbd>Up arrow</kbd>                | Moves focus to the previous item. Stops at the first one.                                                       |
-| <kbd>Home</kbd>, <kbd>End</kbd>    | Moves focus to the first item, or the last.                                                                     |
-| A letter                           | Moves focus to the next item whose label starts with it. An option is matched by its label, not by its `value`. |
-| <kbd>Enter</kbd>, <kbd>Space</kbd> | Activates the item, or selects the option, and closes the menu.                                                 |
-| <kbd>Right arrow</kbd>             | On an item that opens a submenu: opens it and moves focus to its first item. Enter and Space do the same.       |
-| <kbd>Left arrow</kbd>              | In a submenu: closes it and returns focus to the item that opened it.                                           |
-| <kbd>Escape</kbd>                  | Closes the menu, with every open submenu, and returns focus to the trigger.                                     |
-| <kbd>Tab</kbd>                     | Does nothing: focus stays in the menu until it closes.                                                          |
+| Key                                | Action                                                                                                                                         |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| <kbd>Down arrow</kbd>              | Moves focus to the next item. Stops at the last one.                                                                                           |
+| <kbd>Up arrow</kbd>                | Moves focus to the previous item. Stops at the first one.                                                                                      |
+| <kbd>Home</kbd>, <kbd>End</kbd>    | Moves focus to the first item, or the last.                                                                                                    |
+| A letter                           | Moves focus to the next item whose label starts with it. An option is matched by its label, not by its `value`.                                |
+| <kbd>Enter</kbd>, <kbd>Space</kbd> | Activates the item, selects the option or follows the link, and closes the menu. On a `MenuCheckboxItem`: toggles it, and the menu stays open. |
+| <kbd>Right arrow</kbd>             | On an item that opens a submenu: opens it and moves focus to its first item. Enter and Space do the same.                                      |
+| <kbd>Left arrow</kbd>              | In a submenu: closes it and returns focus to the item that opened it.                                                                          |
+| <kbd>Escape</kbd>                  | Closes the menu, with every open submenu, and returns focus to the trigger.                                                                    |
+| <kbd>Tab</kbd>                     | Does nothing: focus stays in the menu until it closes.                                                                                         |
 
 The arrow keys skip a disabled item.
 
@@ -808,8 +946,9 @@ Accessibility (a11y) of the menu:
   where the pattern closes only the submenu. <kbd>Left arrow</kbd>
   closes only the submenu.
 - **Roles and names.** The list has `role="menu"`, and its accessible
-  name is its trigger. An action has `role="menuitem"`, an option
-  `role="menuitemradio"` with `aria-checked`, and a group
+  name is its trigger. An action and a link have `role="menuitem"`, an
+  option `role="menuitemradio"` and a toggle `role="menuitemcheckbox"`,
+  each with `aria-checked`, and a group
   `role="group"`, named by its label. An item that opens a submenu has
   `aria-haspopup="menu"`.
 - **Trigger.** The menu sets `aria-haspopup="menu"`, `aria-expanded`
@@ -824,6 +963,9 @@ Accessibility (a11y) of the menu:
 - **Focus ring.** The [focus ring](../foundations/states.md#focus)
   shows on the item that a key moved to, not on the item under the
   pointer.
+- **Shortcuts.** The keys at the end of an item are hidden from screen
+  readers, and are no part of its name. They are not shown on a touch
+  screen.
 - **Not by color alone.** The selected option has a check mark, a
   shape, which is hidden from screen readers: `aria-checked` carries
   the state.
@@ -847,14 +989,18 @@ every component, and what is not.
 - **A context menu does not listen by itself.** Your app hears the
   `contextmenu` event, and Safari on an iPhone or an iPad sends none on a
   long press: there, only the button opens the items.
-- **No checkbox items.** An item cannot be toggled on and off on its
-  own. A `MenuRadioGroup` selects one option among several.
-- **No link items.** An item is not an `<a>`: `onSelect` runs your
-  code. For navigation, use links.
+- **A shortcut is only shown.** Your app listens for the keys. A
+  `MenuRadioItem` and a `MenuSub` show none.
+- **A link cannot be disabled.** Leave out a link that leads nowhere
+  yet.
+- **<kbd>Cmd</kbd> <kbd>Enter</kbd> on a link opens no tab in WebKit.** In
+  Chromium and Firefox it opens one. Tried in the WebKit that Playwright
+  drives, not in Safari. A click with <kbd>Cmd</kbd> opens one in all
+  three.
 - **Uncontrolled only.** A `Menu` takes no `open` and no `defaultOpen`.
   `onOpenChange` reports the change.
-- **A selection always closes the menu.** There is no way to keep it
-  open after a selection.
+- **A selection always closes the menu.** Only a `MenuCheckboxItem`
+  leaves it open.
 - **Opens under or above its trigger.** There is no `side` prop: the
   list opens under the trigger, and above it when there is no room.
 - **Submenus one level deep.** A submenu inside a submenu is not tested.
@@ -862,8 +1008,7 @@ every component, and what is not.
   on a phone: your app chooses which to render.
 - **A disabled trigger opens nothing.** A trigger that is `disabled`,
   or in the loading state (`busy`), does not open the menu.
-- **No `id` on an item.** `MenuItem` and `MenuRadioItem` take `ref` and
-  `data-*`, and no `id`.
+- **No `id` on an item.** The items take `ref` and `data-*`, and no `id`.
 - **Right-to-left.** The library does not support right-to-left
   layouts yet, so `start` and `end` are documented for left-to-right
   text only.
@@ -896,10 +1041,13 @@ UI's next major version wants the items of a menu in a part of their
 own, a change made by hand and not by its codemod: it stays inside this
 component.
 
-Two behaviors of Ark UI's Menu are worked around, each in one module.
+Three behaviors of Ark UI's Menu are worked around, each in one module.
 Ark UI sets on an option its value as the text that typeahead matches,
-so an option is rendered without that attribute
-(`menu-radio-item.tsx`) and its label is matched, as for any item. And
+so an option and a toggle are rendered without that attribute
+(`typed-against.ts`) and their label is matched, as for any item.
+<kbd>Enter</kbd> on a link makes Ark UI click it with an event that
+cannot be canceled, which a router could not take over: each menu hands
+Ark UI its own way to follow a link (`follow-link.ts`). And
 Ark UI finds an item of a menu by its value alone, so two groups that
 each contained an option with one value shared one item: each group
 prefixes the values that Ark UI sees, and removes the prefix from the
@@ -907,15 +1055,17 @@ value it reports to the app (`menu-radio-group.tsx`).
 
 ### Parts
 
-| Part             | Description                                                             |
-| ---------------- | ----------------------------------------------------------------------- |
-| `Menu`           | The trigger, which is the app's own button, and the list anchored to it |
-| `MenuItem`       | An action                                                               |
-| `MenuGroup`      | Items under a label                                                     |
-| `MenuRadioGroup` | Options of which one is selected, with or without a label               |
-| `MenuRadioItem`  | One of those options. The selected one has a check mark at its end      |
-| `MenuSeparator`  | A line between two sets of items                                        |
-| `MenuSub`        | An item that opens a submenu next to it, and that submenu's items       |
+| Part               | Description                                                                |
+| ------------------ | -------------------------------------------------------------------------- |
+| `Menu`             | The trigger, which is the app's own button, and the list anchored to it    |
+| `MenuItem`         | An action                                                                  |
+| `MenuCheckboxItem` | Something that is on or off. It has a check mark at its end while it is on |
+| `MenuLinkItem`     | A link to a page                                                           |
+| `MenuGroup`        | Items under a label                                                        |
+| `MenuRadioGroup`   | Options of which one is selected, with or without a label                  |
+| `MenuRadioItem`    | One of those options. The selected one has a check mark at its end         |
+| `MenuSeparator`    | A line between two sets of items                                           |
+| `MenuSub`          | An item that opens a submenu next to it, and that submenu's items          |
 
 - The trigger is the app's own [Button](button.md), or its
   [IconButton](icon-button.md), passed as `trigger`. The menu sets
@@ -926,7 +1076,10 @@ value it reports to the app (`menu-radio-group.tsx`).
   the app has one, as a button's is.
 - The check mark of the selected option is rendered by the component,
   16 px, in the color of the item's text: a shape, so that color is not
-  the only signal.
+  the only signal. A toggle keeps the room of its check while it is off,
+  so that the menu, which stays open, keeps its width.
+- The keys of an item are a [Kbd](kbd.md) each, at its end, before the
+  check of a toggle.
 - A `MenuSub` is an item whose label is its `label`, with an arrow at
   its end, 16 px, rendered by the component. Its children are what a
   menu takes: items, groups, separators. It is rendered and tested one
@@ -946,9 +1099,11 @@ value it reports to the app (`menu-radio-group.tsx`).
 | Label     | 12 px on an 18 px line, at weight 500, 8 px at each side, 6 px above it and 4 px under it              |
 | Separator | A line of 1 px from edge to edge of the list, with 4 px above it and under it                          |
 | Check     | 16 px, at the end of its item                                                                          |
+| Shortcut  | At the end of its item, 16 px from the label at least, and 8 px before the check of a toggle           |
 | Submenu   | 4 px from the list, at the end of its item, its first item level with that item                        |
 
-- On touch screens (`pointer: coarse`) an item is 44 px tall at least.
+- On touch screens (`pointer: coarse`) an item is 44 px tall at least,
+  and shows no shortcut.
 - The list is never wider than the viewport less 8 px at each side,
   and never taller than the space the viewport leaves it: then it
   scrolls.
@@ -992,13 +1147,14 @@ menu's:
 
 An item's:
 
-| State    | What the user sees                                                            | What happens                                     |
-| -------- | ----------------------------------------------------------------------------- | ------------------------------------------------ |
-| At rest  | Its label on the list                                                         |                                                  |
-| Active   | A fill in `accent`; and the focus ring inside its edge when a key moved there | Enter, Space or a click activates it             |
-| Selected | A check mark at its end                                                       | An option of a `MenuRadioGroup` only             |
-| Disabled | 50% opacity                                                                   | It cannot be clicked, and the arrow keys skip it |
-| Open     | The fill in `accent` stays, and its submenu is next to it                     | An item of a `MenuSub` only                      |
+| State    | What the user sees                                                            | What happens                                                                           |
+| -------- | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| At rest  | Its label on the list                                                         |                                                                                        |
+| Active   | A fill in `accent`; and the focus ring inside its edge when a key moved there | Enter, Space or a click activates it                                                   |
+| Selected | A check mark at its end                                                       | An option of a `MenuRadioGroup` only                                                   |
+| Checked  | A check mark at its end                                                       | A `MenuCheckboxItem` only. Enter, Space or a click toggles it, and the menu stays open |
+| Disabled | 50% opacity                                                                   | It cannot be clicked, and the arrow keys skip it                                       |
+| Open     | The fill in `accent` stays, and its submenu is next to it                     | An item of a `MenuSub` only                                                            |
 
 - **One item is active at a time**, whether the pointer is over it or
   a key moved to it. Under the pointer only the fill shows; the ring is
@@ -1010,7 +1166,7 @@ An item's:
 - **A context menu** shows the same states. It opens 4 px under its
   point, stays there while it fades out, and moves when the user
   right-clicks elsewhere.
-- **It closes** when an item is selected, with <kbd>Escape</kbd>, with
+- **It closes** when an item is selected or a link followed, with <kbd>Escape</kbd>, with
   a click on its trigger, and with a click outside it. After a click
   on another focusable element, focus stays there.
 - **A submenu opens** when the pointer rests on its item for 200 ms,
@@ -1043,13 +1199,15 @@ An open menu covers part of the page, so each
 trigger that opens it, as a dialog's do, and the contract test clicks
 that trigger (`apps/site/browser/menu.test.ts`). Each is rendered in
 every theme and both color schemes. All but `menu/stacked-accents`,
-`menu/same-value`, `menu/context`, `menu/context-in-dialog` and
-`menu/opens-another` are the examples of this page, in English. Those
-five are in [Vietnamese](../foundations/language.md#vietnamese):
+`menu/same-value`, `menu/context`, `menu/context-in-dialog`,
+`menu/opens-another` and `menu/held` are the examples of this page, in
+English. Those six are in [Vietnamese](../foundations/language.md#vietnamese):
 
 - `menu/actions`, actions: one disabled, a separator, and one that
   deletes;
 - `menu/choices`, two groups of options, each under its label;
+- `menu/toggles`, items that are on or off, two with a shortcut;
+- `menu/links`, an action with a shortcut, and two links;
 - `menu/with-more`, an item that opens a submenu;
 - `menu/at-the-end`, opened from an icon button, at the end of a row,
   with `align="end"`;
@@ -1069,7 +1227,9 @@ five are in [Vietnamese](../foundations/language.md#vietnamese):
 - `menu/context`, a context menu with a submenu, which gives focus to
   the page's text when it closes;
 - `menu/context-in-dialog`, a context menu in a [Dialog](dialog.md);
-- `menu/opens-another`, whose item opens another menu.
+- `menu/opens-another`, whose item opens another menu;
+- `menu/held`, toggles and links in a menu, in a submenu and in a context
+  menu, with a label long enough to wrap beside its shortcut.
 
 How a menu animates and the layer of the overlays, which a menu shares
 with a dialog and a sheet, are stated in

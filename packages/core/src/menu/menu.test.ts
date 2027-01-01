@@ -20,6 +20,7 @@ describe("the recipe of a menu", () => {
       "item",
       "itemIndicator",
       "indicator",
+      "shortcut",
       "separator",
     ]);
   });
@@ -158,6 +159,17 @@ describe("the recipe of a menu", () => {
       "ms-auto",
       "size-4",
       "shrink-0",
+    ]);
+  });
+
+  it("gives the keys at the end of an item the room that its label leaves, 16 px from it with the gap, and hides them on a coarse pointer", () => {
+    expect(classesOf("shortcut")).toStrictEqual([
+      "flex",
+      "shrink-0",
+      "grow",
+      "justify-end",
+      "ps-2",
+      "pointer-coarse:hidden",
     ]);
   });
 

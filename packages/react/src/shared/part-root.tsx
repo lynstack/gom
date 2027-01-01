@@ -8,7 +8,8 @@ import type { ReactNode } from "react";
  */
 type PartRootProps = Readonly<Record<string, unknown>> & {
   readonly app: DataAttributes;
-  readonly as?: "button" | "div" | "hr" | undefined;
+  readonly as?: "a" | "button" | "div" | "hr" | undefined;
+  readonly children?: ReactNode;
   /** An attribute of Ark UI's that the element is drawn without. */
   readonly without?: string | undefined;
 };
@@ -36,6 +37,13 @@ function without(
 function PartRoot(props: PartRootProps): ReactNode {
   const { app, as = "div", without: dropped, ...given } = props;
   const fromArk = without(given, dropped);
+  if (as === "a") {
+    return (
+      <a {...app} {...fromArk}>
+        {props.children}
+      </a>
+    );
+  }
   if (as === "button") {
     return <button {...app} {...fromArk} />;
   }

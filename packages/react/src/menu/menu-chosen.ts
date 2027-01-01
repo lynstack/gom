@@ -6,9 +6,11 @@ function nothing(): void {
 }
 
 /**
- * Tells a menu that a person made a choice in it, or in a menu of more
- * that one of its items opens.
+ * Tells a menu whether what a person just did in it, or in a menu of more
+ * that one of its items opens, is a choice: the toggle of an item that
+ * leaves the menu open is none.
  */
-const MenuChosen: Context<() => void> = createContext(nothing);
+const MenuChosen: Context<(chose: boolean) => void> =
+  createContext<(chose: boolean) => void>(nothing);
 
 export { MenuChosen };

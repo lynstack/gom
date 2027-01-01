@@ -9,6 +9,7 @@ import { MenuAnchor } from "./menu-anchor.tsx";
 import { MenuList } from "./menu-list.tsx";
 import type { Point } from "./menu-anchor.tsx";
 import { dataAttributesOf } from "#src/shared/data-attributes.ts";
+import { followLink } from "./follow-link.ts";
 import { groupId } from "./menu-ids.ts";
 import { useContextFocus } from "./context-focus.ts";
 
@@ -110,6 +111,7 @@ function ContextMenu(props: ContextMenuProps): ReactNode {
       // A menu of its own at each point: Ark UI places one where it opened.
       key={place && `${place.x} ${place.y}`}
       lazyMount
+      navigate={followLink}
       onOpenChange={(details: { readonly open: boolean }) => {
         if (!details.open) {
           onClose();

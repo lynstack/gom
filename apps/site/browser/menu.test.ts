@@ -4,7 +4,7 @@
  * button, so a test presses the button of a case, or a key on it.
  */
 import type { Locator, Page } from "@playwright/test";
-import { NO_TIME, forceColors, pressTab } from "./engines.ts";
+import { NO_TIME, forceColors, pressTab, unableIn } from "./engines.ts";
 import {
   PAGES,
   addressOf,
@@ -32,11 +32,14 @@ const TINT = 10;
 const CASES = [
   ["menu/actions", "Options"],
   ["menu/choices", "English"],
+  ["menu/toggles", "View"],
+  ["menu/links", "Drawing"],
   ["menu/with-more", "Tâm’s voice"],
   ["menu/at-the-end", "More options"],
   ["menu/long", "Choose a voice"],
   ["menu/stacked-accents", "Mở: ẤỄỖỰ ấễỗự"],
   ["menu/groups", "Options"],
+  ["menu/held", "Xem"],
 ] as const;
 
 /** The button named `opens`, which opens the menu of a case. */
@@ -965,4 +968,200 @@ test.describe("at a point", () => {
         .getByRole("menuitem"),
     ).toHaveText(held);
   });
+});
+
+test.describe("items that are checked or not", () => {
+  test("a press toggles one and leaves the menu open, as wide as it was, for the next", async ({
+    page,
+  }: Fixtures) => {
+    const menu = await openCase(page, "menu/toggles", "View");
+    const grid = menu.getByRole("menuitemcheckbox", { name: "Grid" });
+    const rulers = menu.getByRole("menuitemcheckbox", { name: "Rulers" });
+    const before = await boxOf(menu);
+
+    await expect(grid).toBeChecked();
+    await expect(rulers).not.toBeChecked();
+
+    await grid.click();
+    await rulers.click();
+
+    await expect(grid).not.toBeChecked();
+    await expect(rulers).toBeChecked();
+    await expect(menu).toBeVisible();
+    expect(await boxOf(menu)).toStrictEqual(before);
+
+    await page.keyboard.press("Escape");
+    await expect(menu).toHaveCount(0);
+
+    await expect(buttonOf(page, "View")).toBeFocused();
+  });
+
+  test("Space and Enter toggle the one that has the focus, which keeps it, in a menu of more too", async ({
+    page,
+  }: Fixtures) => {
+    await open(page, addressOf("jade", "light", "menu/held"));
+    await buttonOf(page, "Xem").press("Enter");
+    await standsStill(page.getByRole("menu", { name: "Xem" }));
+    await page.keyboard.press("End");
+    await page.keyboard.press("ArrowRight");
+    const more = page.getByRole("menu", { name: "Thêm" });
+    await standsStill(more);
+    const grid = more.getByRole("menuitemcheckbox", { name: /^Hiện KÍCH/u });
+    await expect(grid).toHaveAttribute("data-highlighted");
+
+    await page.keyboard.press("Space");
+
+    await expect(grid).toBeChecked();
+
+    await page.keyboard.press("Enter");
+
+    await expect(grid).not.toBeChecked();
+    await expect(grid).toHaveAttribute("data-highlighted");
+
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("menu")).toHaveCount(0);
+
+    // A toggle is no choice, so the text that the app names for one waits.
+    await expect(buttonOf(page, "Xem")).toBeFocused();
+  });
+
+  test("the check is 16 px at the end of its item, the keys stand 8 px before it, and both stand level in each item", async ({
+    page,
+  }: Fixtures) => {
+    const menu = await openCase(page, "menu/toggles", "View");
+    const grid = menu.getByRole("menuitemcheckbox", { name: "Grid" });
+    const rulers = menu.getByRole("menuitemcheckbox", { name: "Rulers" });
+    const keys = "[data-part=shortcut] > :last-child";
+    const item = await boxOf(grid);
+    const check = await boxOf(grid.locator("[data-part=item-indicator]"));
+    const last = await boxOf(grid.locator(keys));
+    const other = await boxOf(rulers.locator(keys));
+
+    expect({
+      fromCheck: check.left - last.right,
+      fromEnd: item.right - check.right,
+      level: other.right - last.right,
+      width: check.width,
+    }).toStrictEqual({ fromCheck: 8, fromEnd: 8, level: 0, width: 16 });
+  });
+});
+
+test.describe("the keys of an item", () => {
+  test("stand at its end, and are no part of its name", async ({
+    page,
+  }: Fixtures) => {
+    const menu = await openCase(page, "menu/links", "Drawing");
+    const item = menu.getByRole("menuitem").first();
+    const whole = await boxOf(item);
+    const keys = await boxOf(
+      item.locator("[data-part=shortcut] > :last-child"),
+    );
+
+    await expect(item).toHaveAccessibleName("Duplicate");
+    expect(whole.right - keys.right).toBe(8);
+  });
+
+  test("are not shown on a coarse pointer @coarse", async ({
+    page,
+  }: Fixtures) => {
+    const menu = await openCase(page, "menu/links", "Drawing");
+
+    await expect(menu.locator("[data-part=shortcut]").first()).toBeHidden();
+  });
+});
+
+test.describe("items that are links", () => {
+  for (const way of ["a press", "Enter"] as const) {
+    test(`${way} follows one, and the menu closes`, async ({
+      page,
+    }: Fixtures) => {
+      const menu = await openCase(page, "menu/links", "Drawing");
+      const link = menu.getByRole("menuitem", { name: "Help" });
+      const ways = {
+        Enter: async (): Promise<void> => {
+          await page.keyboard.press("End");
+          await page.keyboard.press("Enter");
+        },
+        "a press": async (): Promise<void> => {
+          await link.click();
+        },
+      };
+
+      await ways[way]();
+
+      await expect(page).toHaveURL(/#help$/u);
+      await expect(menu).toHaveCount(0);
+      await expect(buttonOf(page, "Drawing")).toBeFocused();
+    });
+  }
+
+  test("a press with Command or Control held opens one in another tab", async ({
+    page,
+  }: Fixtures) => {
+    const menu = await openCase(page, "menu/links", "Drawing");
+    const opened = page.context().waitForEvent("page");
+
+    await menu
+      .getByRole("menuitem", { name: "Help" })
+      .click({ modifiers: ["ControlOrMeta"] });
+    const other = await opened;
+    await other.waitForURL(/#help$/u);
+    await other.close();
+
+    await expect(page).not.toHaveURL(/#help$/u);
+  });
+
+  test("Enter with Command or Control held opens one in another tab", async ({
+    page,
+  }: Fixtures) => {
+    unableIn(
+      page,
+      "webkit",
+      "It opens no tab for a key that a script sends, as the Limitations of Menu say.",
+    );
+    await openCase(page, "menu/links", "Drawing");
+    const opened = page.context().waitForEvent("page");
+
+    await page.keyboard.press("End");
+    await page.keyboard.press("ControlOrMeta+Enter");
+    const other = await opened;
+    await other.waitForURL(/#help$/u);
+    await other.close();
+
+    await expect(page).not.toHaveURL(/#help$/u);
+  });
+
+  for (const opens of ["Xem", "Thêm", "Bảng"] as const) {
+    test(`Enter in the menu ${opens} tells the app the address of one once, in place of the browser`, async ({
+      page,
+    }: Fixtures) => {
+      await open(page, addressOf("jade", "light", "menu/held"));
+      const ways = {
+        Bảng: async (): Promise<void> => {
+          await page.getByText("Bảng").click({ button: "right" });
+        },
+        Thêm: async (): Promise<void> => {
+          await buttonOf(page, "Xem").click();
+          await page.getByRole("menuitem", { name: "Thêm" }).click();
+        },
+        Xem: async (): Promise<void> => {
+          await buttonOf(page, "Xem").click();
+        },
+      };
+      await ways[opens]();
+      const menu = page.getByRole("menu", { name: opens });
+      await standsStill(menu);
+      await expect(menu).toBeFocused();
+
+      await page.keyboard.press("l");
+      await expect(
+        menu.getByRole("menuitem", { name: "Lịch sử thay đổi" }),
+      ).toHaveAttribute("data-highlighted");
+      await page.keyboard.press("Enter");
+
+      await expect(page.getByRole("status")).toHaveText("#lich-su");
+      await expect(page.getByRole("menu")).toHaveCount(0);
+      await expect(page).not.toHaveURL(/#lich-su$/u);
+    });
+  }
 });

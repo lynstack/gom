@@ -64,7 +64,7 @@ const COMPONENTS: readonly (readonly [string, number, number])[] = [
   ["switch", 7, 6],
   ["dialog", 11, 11],
   ["sheet", 13, 13],
-  ["menu", 7, 7],
+  ["menu", 8, 8],
   ["tooltip", 4, 4],
   ["popover", 8, 8],
   ["banner", 9, 9],

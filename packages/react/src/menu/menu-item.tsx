@@ -7,6 +7,7 @@ import { menuRecipe } from "@lynstack/gom-core/menu";
 import { useId } from "react";
 
 import type { DataAttributes } from "#src/shared/data-attributes.ts";
+import { MenuShortcut } from "./menu-shortcut.tsx";
 import { PartRoot } from "#src/shared/part-root.tsx";
 import { dataAttributesOf } from "#src/shared/data-attributes.ts";
 
@@ -22,6 +23,13 @@ interface MenuItemProps extends DataAttributes {
    * @default "neutral"
    */
   readonly variant?: MenuItemVariant | undefined;
+  /**
+   * The keys that do the same without the menu, each as it is printed on
+   * the keyboard: `["⌘", "D"]`. They are shown at the end of the item,
+   * except on a touch screen, and a screen reader does not read them.
+   * Your app listens for them.
+   */
+  readonly shortcut?: readonly string[] | undefined;
   /**
    * Disables the item, for an action that is not available yet. It
    * cannot be clicked, and the arrow keys skip it.
@@ -55,7 +63,10 @@ function MenuItem(props: MenuItemProps): ReactNode {
       ref={props.ref}
       value={value}
     >
-      <PartRoot app={dataAttributesOf(props)}>{props.children}</PartRoot>
+      <PartRoot app={dataAttributesOf(props)}>
+        {props.children}
+        <MenuShortcut className={classNames.shortcut} keys={props.shortcut} />
+      </PartRoot>
     </ArkMenu.Item>
   );
 }

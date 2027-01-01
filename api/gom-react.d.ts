@@ -1834,14 +1834,16 @@ export type { DataAttributes };
 // @lynstack/gom-react/menu
 import { ContextMenu, ContextMenuProps } from "./context-menu.js";
 import { Menu, MenuProps } from "./menu.js";
+import { MenuCheckboxItem, MenuCheckboxItemProps } from "./menu-checkbox-item.js";
 import { MenuGroup, MenuGroupProps } from "./menu-group.js";
 import { MenuItem, MenuItemProps } from "./menu-item.js";
+import { MenuLinkItem, MenuLinkItemProps } from "./menu-link-item.js";
 import { MenuRadioGroup, MenuRadioGroupProps } from "./menu-radio-group.js";
 import { MenuRadioItem, MenuRadioItemProps } from "./menu-radio-item.js";
 import { MenuSeparator, MenuSeparatorProps } from "./menu-separator.js";
 import { MenuSub, MenuSubProps } from "./menu-sub.js";
 import { MenuItemVariant, menuRecipe } from "@lynstack/gom-core/menu";
-export { ContextMenu, type ContextMenuProps, Menu, MenuGroup, type MenuGroupProps, MenuItem, type MenuItemProps, type MenuItemVariant, type MenuProps, MenuRadioGroup, type MenuRadioGroupProps, MenuRadioItem, type MenuRadioItemProps, MenuSeparator, type MenuSeparatorProps, MenuSub, type MenuSubProps, menuRecipe };
+export { ContextMenu, type ContextMenuProps, Menu, MenuCheckboxItem, type MenuCheckboxItemProps, MenuGroup, type MenuGroupProps, MenuItem, type MenuItemProps, type MenuItemVariant, MenuLinkItem, type MenuLinkItemProps, type MenuProps, MenuRadioGroup, type MenuRadioGroupProps, MenuRadioItem, type MenuRadioItemProps, MenuSeparator, type MenuSeparatorProps, MenuSub, type MenuSubProps, menuRecipe };
 
 // ./context-menu
 import { ReactNode, Ref } from "react";
@@ -1875,6 +1877,21 @@ interface MenuProps extends DataAttributes {
 declare function Menu(props: MenuProps): ReactNode;
 export { Menu, type MenuProps };
 
+// ./menu-checkbox-item
+import { ReactNode, Ref } from "react";
+import { DataAttributes } from "../shared/data-attributes.js";
+interface MenuCheckboxItemProps extends DataAttributes {
+  readonly children: ReactNode;
+  readonly checked: boolean;
+  readonly onCheckedChange: (checked: boolean) => void;
+  readonly shortcut?: readonly string[] | undefined;
+  readonly disabled?: boolean | undefined;
+  readonly className?: string | undefined;
+  readonly ref?: Ref<HTMLDivElement> | undefined;
+}
+declare function MenuCheckboxItem(props: MenuCheckboxItemProps): ReactNode;
+export { MenuCheckboxItem, type MenuCheckboxItemProps };
+
 // ./menu-group
 import { ReactNode, Ref } from "react";
 import { DataAttributes } from "../shared/data-attributes.js";
@@ -1895,12 +1912,27 @@ interface MenuItemProps extends DataAttributes {
   readonly children: ReactNode;
   readonly onSelect: () => void;
   readonly variant?: MenuItemVariant | undefined;
+  readonly shortcut?: readonly string[] | undefined;
   readonly disabled?: boolean | undefined;
   readonly className?: string | undefined;
   readonly ref?: Ref<HTMLDivElement> | undefined;
 }
 declare function MenuItem(props: MenuItemProps): ReactNode;
 export { MenuItem, type MenuItemProps };
+
+// ./menu-link-item
+import { ReactNode, Ref } from "react";
+import { DataAttributes } from "../shared/data-attributes.js";
+interface MenuLinkItemProps extends DataAttributes {
+  readonly children: ReactNode;
+  readonly href: string;
+  readonly onFollow?: ((href: string) => void) | undefined;
+  readonly shortcut?: readonly string[] | undefined;
+  readonly className?: string | undefined;
+  readonly ref?: Ref<HTMLAnchorElement> | undefined;
+}
+declare function MenuLinkItem(props: MenuLinkItemProps): ReactNode;
+export { MenuLinkItem, type MenuLinkItemProps };
 
 // ./menu-radio-group
 import { ReactNode, Ref } from "react";

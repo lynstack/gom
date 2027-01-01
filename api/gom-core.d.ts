@@ -419,7 +419,7 @@ export { type KbdRecipeProps, kbdGroupRecipe, kbdRecipe };
 
 // @lynstack/gom-core/menu
 import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
-type MenuPart = "positioner" | "content" | "itemGroupLabel" | "item" | "itemIndicator" | "indicator" | "separator";
+type MenuPart = "positioner" | "content" | "itemGroupLabel" | "item" | "itemIndicator" | "indicator" | "shortcut" | "separator";
 type MenuItemVariant = "neutral" | "destructive";
 interface MenuRecipeProps {
   readonly variant?: MenuItemVariant | undefined;

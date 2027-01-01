@@ -8,8 +8,10 @@ import { setupUser } from "@gom/vitest-config/user";
 import {
   ContextMenu,
   Menu,
+  MenuCheckboxItem,
   MenuGroup,
   MenuItem,
+  MenuLinkItem,
   MenuRadioGroup,
   MenuRadioItem,
   MenuSeparator,
@@ -22,6 +24,8 @@ import { unnamedParts } from "#src/shared/unnamed-parts.ts";
 type OnSelect = () => void;
 type OnOpenChange = (open: boolean) => void;
 type OnValueChange = (value: string) => void;
+type OnCheckedChange = (checked: boolean) => void;
+type OnFollow = (href: string) => void;
 
 // Where the list stands, what the pointer does over it, and how it looks
 // are tested in a browser (`apps/site/browser/menu.test.ts`): jsdom
@@ -645,7 +649,11 @@ describe(Menu, () => {
     render(
       <Menu className="w-56" trigger={<Button>Tùy chọn</Button>}>
         <MenuGroup label="Giọng đọc">
-          <MenuItem className="justify-between" onSelect={vi.fn<OnSelect>()}>
+          <MenuItem
+            className="justify-between"
+            onSelect={vi.fn<OnSelect>()}
+            shortcut={["F2"]}
+          >
             Đổi tên
           </MenuItem>
         </MenuGroup>
@@ -676,6 +684,8 @@ describe(Menu, () => {
       positioner: menu.parentElement?.className,
       radio: held.className,
       separator: screen.getByRole("separator").className,
+      shortcut: screen.getByText("F2").closest("[data-part=shortcut]")
+        ?.className,
     }).toStrictEqual({
       arrow: neutral.indicator,
       check: neutral.itemIndicator,
@@ -687,6 +697,7 @@ describe(Menu, () => {
       positioner: neutral.positioner,
       radio: neutral.item,
       separator: neutral.separator,
+      shortcut: neutral.shortcut,
     });
 
     expect(unnamedParts(neutral)).toStrictEqual([]);
@@ -1059,6 +1070,334 @@ describe(Menu, () => {
       expect(screen.queryByRole("menu")).not.toBeInTheDocument();
     },
   );
+});
+
+/** A person, whose mouse and keys a test drives. */
+type User = ReturnType<typeof setupUser>;
+
+/** Each way to choose the item that has the focus, whose role is `role`. */
+const WAYS: readonly (readonly [
+  string,
+  (user: User, role: string) => Promise<void>,
+])[] = [
+  [
+    "a press",
+    async (user: User, role: string): Promise<void> => {
+      await user.click(screen.getByRole(role));
+    },
+  ],
+  [
+    "Enter",
+    async (user: User): Promise<void> => {
+      await user.keyboard("{Enter}");
+    },
+  ],
+  [
+    "Space",
+    async (user: User): Promise<void> => {
+      await user.keyboard(" ");
+    },
+  ],
+];
+
+/** Opens the menu with the keyboard, and gives it once its first item has the focus. */
+async function openedByKey(user: User): Promise<HTMLElement> {
+  opener().focus();
+  await user.keyboard("{Enter}");
+  const menu = await opened();
+  await itemReached(menu);
+  return menu;
+}
+
+/** Waits until an item of `menu` has the focus. */
+async function itemReached(menu: Element): Promise<void> {
+  await until(() => itemWithFocus(menu) !== undefined, "an item has the focus");
+}
+
+/** An item that is checked or not. */
+function gridOf(checked: boolean, onCheckedChange: OnCheckedChange): ReactNode {
+  return (
+    <MenuCheckboxItem
+      checked={checked}
+      onCheckedChange={onCheckedChange}
+      shortcut={["⌘", "G"]}
+    >
+      Hiện lưới
+    </MenuCheckboxItem>
+  );
+}
+
+/** The item that is checked or not, on the page. */
+function grid(): HTMLElement {
+  return screen.getByRole("menuitemcheckbox", { name: "Hiện lưới" });
+}
+
+describe(MenuCheckboxItem, () => {
+  it.each(WAYS)(
+    "is toggled by %s, once each time, and leaves the menu open",
+    async (_name, choose) => {
+      expect.assertions(4);
+
+      const user = setupUser();
+      const onCheckedChange = vi.fn<OnCheckedChange>();
+      const { rerender } = render(menuOf(gridOf(false, onCheckedChange)));
+      const menu = await openedByKey(user);
+
+      await choose(user, "menuitemcheckbox");
+
+      expect(grid()).not.toBeChecked();
+
+      rerender(menuOf(gridOf(true, onCheckedChange)));
+
+      expect(grid()).toBeChecked();
+
+      await choose(user, "menuitemcheckbox");
+
+      expect(onCheckedChange.mock.calls).toStrictEqual([[true], [false]]);
+      expect(menu).toBeVisible();
+    },
+  );
+
+  it("toggled and then left by Escape, is no choice: the focus goes back to the button, not to what the app names for one", async () => {
+    expect.assertions(1);
+
+    const user = setupUser();
+    const item = gridOf(false, vi.fn<OnCheckedChange>());
+    render(menuOf(item, () => document.body));
+    await user.click(opener());
+    await opened();
+
+    await user.click(grid());
+    await user.keyboard("{Escape}");
+    await gone();
+    await focused(opener());
+
+    expect(opener()).toHaveFocus();
+  });
+
+  it("toggled in a menu of more, is no choice of the menu it came from either", async () => {
+    expect.assertions(1);
+
+    const user = setupUser();
+    render(
+      menuOf(
+        <MenuSub label="Thêm">
+          {gridOf(false, vi.fn<OnCheckedChange>())}
+        </MenuSub>,
+        () => document.body,
+      ),
+    );
+    await user.click(opener());
+    await opened();
+    await user.click(screen.getByRole("menuitem", { name: "Thêm" }));
+    await opened("Thêm");
+
+    await user.click(grid());
+    await user.keyboard("{Escape}");
+    await gone();
+    await focused(opener());
+
+    expect(opener()).toHaveFocus();
+  });
+
+  it("is found by the first letter of its label", async () => {
+    expect.assertions(1);
+
+    const user = setupUser();
+    const item = gridOf(false, vi.fn<OnCheckedChange>());
+    render(menuOf(item));
+    await user.click(opener());
+    const menu = await opened();
+
+    await user.keyboard("h");
+
+    expect(itemWithFocus(menu)).toMatch(/^Hiện lưới/u);
+  });
+
+  it("disabled, is passed over and takes no press", async () => {
+    expect.assertions(2);
+
+    const user = setupUser();
+    const onCheckedChange = vi.fn<OnCheckedChange>();
+    render(
+      menuOf(
+        <MenuCheckboxItem checked disabled onCheckedChange={onCheckedChange}>
+          Hiện lưới
+        </MenuCheckboxItem>,
+      ),
+    );
+    await user.click(opener());
+    await opened();
+
+    await user.click(grid());
+
+    expect(grid()).toHaveAttribute("aria-disabled", "true");
+    expect(onCheckedChange).not.toHaveBeenCalled();
+  });
+
+  it("wears the classes of the recipe and the app's own, names each part, and keeps the app's ref and data, with the place of its check while it is not checked", async () => {
+    expect.assertions(5);
+
+    const user = setupUser();
+    const ref = createRef<HTMLDivElement>();
+    render(
+      menuOf(
+        <MenuCheckboxItem
+          checked={false}
+          className="justify-between"
+          data-part="của-app"
+          data-testid="lưới"
+          onCheckedChange={vi.fn<OnCheckedChange>()}
+          ref={ref}
+          shortcut={["⌘", "G"]}
+        >
+          Hiện lưới
+        </MenuCheckboxItem>,
+      ),
+    );
+    await user.click(opener());
+    await opened();
+    const classNames = menuRecipe({ classNames: { item: "justify-between" } });
+    const [keys, check] = grid().children;
+
+    expect(ref.current).toBe(grid());
+    expect(signsOf(grid())).toStrictEqual(["lưới", "item", "unchecked"]);
+    expect(grid()).toHaveAttribute("class", classNames.item);
+    expect([keys?.className, keys?.getAttribute("aria-hidden")]).toStrictEqual([
+      classNames.shortcut,
+      "true",
+    ]);
+    expect([check?.className, check?.childElementCount]).toStrictEqual([
+      classNames.itemIndicator,
+      0,
+    ]);
+  });
+});
+
+/** A link in a menu, whose page the app shows itself when it is given `onFollow`. */
+function linkOf(onFollow?: OnFollow): ReactNode {
+  return (
+    <MenuLinkItem
+      data-part="của-app"
+      data-testid="lịch-sử"
+      href="#lich-su"
+      onFollow={onFollow}
+      shortcut={["G", "H"]}
+    >
+      Lịch sử
+    </MenuLinkItem>
+  );
+}
+
+// What the browser does with a link, and one that a key chose with another
+// held, are tested in a browser: jsdom follows none.
+describe(MenuLinkItem, () => {
+  it("is a link that is an item of the menu, named by its label alone, with the app's ref and data", async () => {
+    expect.assertions(4);
+
+    const user = setupUser();
+    const ref = createRef<HTMLAnchorElement>();
+    render(
+      menuOf(
+        <MenuLinkItem data-testid="trợ-giúp" href="#tro-giup" ref={ref}>
+          Trợ giúp
+        </MenuLinkItem>,
+      ),
+    );
+    await user.click(opener());
+    await opened();
+    const link = screen.getByRole("menuitem", { name: "Trợ giúp" });
+
+    expect(link.tagName).toBe("A");
+    expect(link).toHaveAttribute("href", "#tro-giup");
+    expect(signsOf(link)).toStrictEqual(["trợ-giúp", "item", undefined]);
+    expect(ref.current).toBe(link);
+  });
+
+  it.each(WAYS)(
+    "chosen by %s, tells the app its address once in place of the browser, which stays where it is, and the menu closes once",
+    async (_name, choose) => {
+      expect.assertions(3);
+
+      const user = setupUser();
+      const onFollow = vi.fn<OnFollow>();
+      const onOpenChange = vi.fn<OnOpenChange>();
+      render(
+        <Menu onOpenChange={onOpenChange} trigger={<Button>Tùy chọn</Button>}>
+          {linkOf(onFollow)}
+        </Menu>,
+      );
+      await openedByKey(user);
+
+      await choose(user, "menuitem");
+      await gone();
+
+      expect(onFollow).toHaveBeenCalledExactlyOnceWith("#lich-su");
+      expect(globalThis.location.hash).toBe("");
+      expect(onOpenChange.mock.calls).toStrictEqual([[true], [false]]);
+    },
+  );
+
+  it("chosen by Enter in a menu of more, tells the app its address once, and the browser stays where it is", async () => {
+    expect.assertions(2);
+
+    const user = setupUser();
+    const onFollow = vi.fn<OnFollow>();
+    const more = <MenuSub label="Thêm">{linkOf(onFollow)}</MenuSub>;
+    render(menuOf(more));
+    await openedByKey(user);
+    await user.keyboard("{ArrowRight}");
+    await itemReached(await opened("Thêm"));
+
+    await user.keyboard("{Enter}");
+    await gone();
+
+    expect(onFollow).toHaveBeenCalledExactlyOnceWith("#lich-su");
+    expect(globalThis.location.hash).toBe("");
+  });
+
+  it("chosen by Enter in a context menu, tells the app its address once, and its close once", async () => {
+    expect.assertions(3);
+
+    const user = setupUser();
+    const onClose = vi.fn<() => void>();
+    const onFollow = vi.fn<OnFollow>();
+    render(
+      <ContextMenu label="Bảng" onClose={onClose} point={new DOMRect(10, 20)}>
+        {linkOf(onFollow)}
+      </ContextMenu>,
+    );
+    const menu = await opened("Bảng");
+
+    await user.keyboard("{ArrowDown}");
+    await itemReached(menu);
+    await user.keyboard("{Enter}");
+    await until(() => onFollow.mock.calls.length > 0, "the link is followed");
+
+    expect(onFollow).toHaveBeenCalledExactlyOnceWith("#lich-su");
+    expect(globalThis.location.hash).toBe("");
+    expect(onClose).toHaveBeenCalledOnce();
+  });
+
+  it("pressed with Ctrl held, is the browser's to follow, and the app hears nothing", async () => {
+    expect.assertions(2);
+
+    const user = setupUser();
+    const onFollow = vi.fn<OnFollow>();
+    render(menuOf(linkOf(onFollow)));
+    await user.click(opener());
+    await opened();
+
+    await user.keyboard("{Control>}");
+    await user.click(screen.getByRole("menuitem"));
+    await user.keyboard("{/Control}");
+
+    expect(onFollow).not.toHaveBeenCalled();
+    expect(globalThis.location.hash).toBe("#lich-su");
+
+    // The next test starts where this one did.
+    globalThis.history.replaceState(undefined, "", "/");
+  });
 });
 
 type OnClose = () => void;

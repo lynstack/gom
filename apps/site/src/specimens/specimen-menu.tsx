@@ -1,5 +1,6 @@
 import type { ReactElement, ReactNode } from "react";
 import { checkIcon, chevronRightIcon } from "@/chrome/icons.tsx";
+import { Kbd } from "@lynstack/gom-react/kbd";
 import { menuRecipe } from "@lynstack/gom-react/menu";
 
 /** The classes of a menu's parts, as its recipe gives them. */
@@ -23,6 +24,18 @@ function choicesOf(parts: Parts): ReactElement {
   );
 }
 
+/** An item that says which keys do the same. */
+function actionOf(parts: Parts): ReactElement {
+  return (
+    <div className={parts.item}>
+      Duplicate
+      <span className={parts.shortcut} data-part="shortcut">
+        <Kbd>D</Kbd>
+      </span>
+    </div>
+  );
+}
+
 /**
  * A menu standing still, for its anatomy: each part wears the classes of
  * the recipe and carries its name. A real one floats beside its button;
@@ -35,6 +48,7 @@ function SpecimenMenu(): ReactNode {
       <div className={parts.content} data-part="content">
         {choicesOf(parts)}
         <div className={parts.separator} data-part="separator" />
+        {actionOf(parts)}
         <div className={parts.item}>
           Move to folder
           {chevronRightIcon(parts.indicator)}

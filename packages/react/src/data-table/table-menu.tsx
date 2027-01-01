@@ -4,6 +4,7 @@ import type { MenuTarget, TableMenuState } from "./use-table-menu.ts";
 import { Menu as ArkMenu } from "@ark-ui/react/menu";
 import { MenuList } from "#src/menu/menu-list.tsx";
 import type { ReactNode } from "react";
+import { followLink } from "#src/menu/follow-link.ts";
 import { groupId } from "#src/menu/menu-ids.ts";
 
 /** What a TableMenu takes: what opened it, and what it then holds. */
@@ -51,9 +52,10 @@ function TableMenu(props: TableMenuProps): ReactNode {
         fallback(target)
       }
       // Another button is another menu, placed and given the focus anew.
-      key={button}
       ids={{ group: groupId, trigger: button }}
+      key={button}
       lazyMount
+      navigate={followLink}
       onInteractOutside={(event: Outside) => {
         keepForButtons(event);
       }}

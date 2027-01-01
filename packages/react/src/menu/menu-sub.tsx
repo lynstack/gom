@@ -11,6 +11,7 @@ import { MenuChosen } from "./menu-chosen.ts";
 import { MenuList } from "./menu-list.tsx";
 import { PartRoot } from "#src/shared/part-root.tsx";
 import { dataAttributesOf } from "#src/shared/data-attributes.ts";
+import { followLink } from "./follow-link.ts";
 import { groupId } from "./menu-ids.ts";
 
 /** The props of a MenuSub: the label of the item that opens the submenu, and its items. */
@@ -68,7 +69,10 @@ function MenuSub(props: MenuSubProps): ReactNode {
     <ArkMenu.Root
       ids={{ group: groupId, trigger: props.id }}
       lazyMount
-      onSelect={chosen}
+      navigate={followLink}
+      onSelect={() => {
+        chosen(true);
+      }}
       positioning={BESIDE}
       unmountOnExit
     >

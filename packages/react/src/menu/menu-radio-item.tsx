@@ -9,6 +9,7 @@ import { CheckIcon } from "#src/shared/check-icon.tsx";
 import type { DataAttributes } from "#src/shared/data-attributes.ts";
 import { PartRoot } from "#src/shared/part-root.tsx";
 import { RadioScope } from "./menu-ids.ts";
+import { TYPED_AGAINST } from "./typed-against.ts";
 import { dataAttributesOf } from "#src/shared/data-attributes.ts";
 
 /** The props of a MenuRadioItem: its value and its label. */
@@ -33,13 +34,6 @@ interface MenuRadioItemProps extends DataAttributes {
    */
   readonly ref?: Ref<HTMLDivElement> | undefined;
 }
-
-/**
- * The words that Ark UI matches a typed letter against, which it writes
- * on a choice as its value: without them it reads the label, as it does
- * of every other item.
- */
-const TYPED_AGAINST = "data-valuetext";
 
 /** The check at the end of a choice, which Ark UI shows on the one that holds. */
 function checkOf(className: string): ReactNode {

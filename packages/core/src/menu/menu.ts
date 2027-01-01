@@ -15,8 +15,8 @@ import { LAYER } from "#src/parts/layer.ts";
  * `content`, the list; `itemGroupLabel` is the label of a group of
  * items; `item` is an action, an option, or the item that opens a
  * submenu, with `itemIndicator`, the check mark, at the end of the
- * selected option and `indicator`, an arrow, at the end of an item that
- * opens a submenu; `separator` is the line between two sets of items.
+ * selected option, `indicator`, an arrow, at the end of an item that
+ * opens a submenu, and `shortcut`, the keys that do what the item does; `separator` is the line between two sets of items.
  */
 type MenuPart =
   | "positioner"
@@ -25,6 +25,7 @@ type MenuPart =
   | "item"
   | "itemIndicator"
   | "indicator"
+  | "shortcut"
   | "separator";
 
 /** The meaning of an item, shown by its color: `destructive` for an action that deletes. */
@@ -69,6 +70,9 @@ const menuRecipe: SlotRecipe<MenuPart, MenuRecipeProps> = sva({
     positioner: LAYER,
     // From edge to edge of the list, over the room inside it.
     separator: "-mx-1 my-1 border-t border-border",
+    // It takes the room that the label leaves, so that the check of an
+    // item that has both stands right after it. 16 px from the label.
+    shortcut: "flex shrink-0 grow justify-end ps-2 pointer-coarse:hidden",
   },
   defaultVariants: { variant: "neutral" },
   slots: [
@@ -78,6 +82,7 @@ const menuRecipe: SlotRecipe<MenuPart, MenuRecipeProps> = sva({
     "item",
     "itemIndicator",
     "indicator",
+    "shortcut",
     "separator",
   ],
   variants: {
