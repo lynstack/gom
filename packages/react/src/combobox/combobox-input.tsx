@@ -72,6 +72,7 @@ function ComboboxInput(props: { readonly view: ComboboxView }): ReactNode {
       aria-disabled={field.busy === true ? true : undefined}
       aria-required={required ? true : undefined}
       className={classNames.input}
+      data-typed={state.text === "" ? undefined : true}
       onBlur={(event: { readonly currentTarget: Element }) => {
         closeOnceLeft(event.currentTarget, isOpen);
       }}

@@ -908,7 +908,7 @@ list that of a [Select](select.md#size), with the same classes.
 | Chip                     | 28 px tall, with 12 px text at weight 500, and a full corner          | 36 px tall, with 14 px text          |
 | Button of a chip         | 26 px, with a cross of 14 px                                          | 44 px wide, with a 44 px tall target |
 | Space between chips      | 4 px                                                                  | 8 px                                 |
-| Input beside chips       | At least 96 px wide, or on the next line                              | The same                             |
+| Input beside chips       | At least 40 px wide, 96 px once it holds text, or on the next line    | The same                             |
 | Option                   | At least 32 px tall, 8 px at each side                                | At least 44 px tall                  |
 | Description of an option | 12 px on an 18 px line                                                | The same                             |
 | List                     | As wide as the box, up to 320 px when an option needs it, 288 px tall | The same                             |

@@ -202,9 +202,11 @@ const comboboxRecipe: SlotRecipe<ComboboxPart, ComboboxRecipeProps> = sva({
         input: "min-w-0 flex-auto py-1.75",
         inputArea: "gap-2 ps-3",
       },
-      // As tall with one line of chips.
+      // As tall with one line of chips. Beside them the input keeps the
+      // room of its caret, and that of a word once something is typed.
       true: {
-        input: "min-w-24 flex-1 px-1.75 py-0.5 pointer-coarse:py-1",
+        input:
+          "min-w-10 flex-1 data-typed:min-w-24 px-1.75 py-0.5 pointer-coarse:py-1",
         inputArea:
           "flex-wrap gap-1 p-1.25 pointer-coarse:gap-2 pointer-coarse:p-0.75",
       },

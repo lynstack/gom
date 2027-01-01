@@ -77,7 +77,7 @@ function SpecimenComboboxBox(props: SpecimenComboboxBoxProps): ReactNode {
     <div className={parts.control} data-part="control">
       <div className={parts.inputArea} data-part="input-area">
         {chipsOf(props)}
-        <span className={parts.input} data-part="input">
+        <span className={parts.input} data-part="input" data-typed="">
           {typed}
         </span>
       </div>

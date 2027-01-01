@@ -326,6 +326,22 @@ test.describe("its size", () => {
     await expect(box).toHaveCSS("height", "40px");
   });
 
+  test("beside chips that leave it little room the input stays on their line, until something is typed in it", async ({
+    page,
+  }: Fixtures) => {
+    await open(page, addressOf("jade", "light", "combobox/several"));
+    const input = inputOf(page, "Invite people");
+    const box = boxAround(input);
+
+    await expect(page.getByRole("listitem")).toHaveCount(2);
+    await expect(box).toHaveCSS("height", "40px");
+
+    await input.click();
+    await page.keyboard.type("a");
+
+    await expect(box).toHaveCSS("height", "72px");
+  });
+
   test("an icon is before the label in the box, 8 px from it, in a chip, 6 px from it, and in an option, 8 px from it, and makes none of them taller", async ({
     page,
   }: Fixtures) => {
