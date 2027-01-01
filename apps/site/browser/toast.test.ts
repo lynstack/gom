@@ -563,10 +563,11 @@ test.describe("the place the toasts stand in", () => {
     expect(
       await toast.evaluate((node: Element) => {
         const { height, left, top, width } = node.getBoundingClientRect();
+        // 8 px in from two corners: nearer, the round of 14 px is not the toast.
         return [
-          [left + 4, top + 4],
+          [left + 8, top + 8],
           [left + width / 2, top + height / 2],
-          [left + width - 4, top + height - 4],
+          [left + width - 8, top + height - 8],
         ].map(([across = 0, down = 0]: readonly number[]) =>
           node.contains(document.elementFromPoint(across, down)),
         );

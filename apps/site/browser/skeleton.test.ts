@@ -100,7 +100,7 @@ test.describe("a line", () => {
     const line = skeletons(page);
 
     await expect(line).toHaveCSS("height", "20px");
-    await expect(line).toHaveCSS("clip-path", "inset(20% 0px round 6px)");
+    await expect(line).toHaveCSS("clip-path", "inset(20% 0px round 8px)");
     await expect(line).toHaveCSS("display", "block");
   });
 
