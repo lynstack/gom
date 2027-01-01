@@ -36,9 +36,6 @@ const DATA_TABLE_NAMES: Names = {
   own: [
     "toolbar",
     "search",
-    "searchIcon",
-    "searchInput",
-    "searchBusy",
     "narrowSort",
     "columnsText",
     "count",

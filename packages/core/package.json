@@ -134,6 +134,10 @@
       "types": "./dist/scroll/scroll.d.ts",
       "default": "./dist/scroll/scroll.js"
     },
+    "./search-field": {
+      "types": "./dist/search-field/search-field.d.ts",
+      "default": "./dist/search-field/search-field.js"
+    },
     "./segmented-control": {
       "types": "./dist/segmented-control/segmented-control.d.ts",
       "default": "./dist/segmented-control/segmented-control.js"

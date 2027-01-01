@@ -100,6 +100,11 @@ const DRAWERS: Readonly<Record<string, Drawer>> = {
     const { cases } = await import("@cases/radio-group/radio-group.cases.tsx");
     return drawerOf(cases);
   }),
+  "search-field": dynamic(async () => {
+    const { cases } =
+      await import("@cases/search-field/search-field.cases.tsx");
+    return drawerOf(cases);
+  }),
   "segmented-control": dynamic(async () => {
     const { cases } =
       await import("@cases/segmented-control/segmented-control.cases.tsx");

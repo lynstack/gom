@@ -133,7 +133,7 @@ export { type CommandPalettePart, type CommandPaletteRecipeProps, commandPalette
 
 // @lynstack/gom-core/data-table
 import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
-type DataTablePart = "root" | "toolbar" | "search" | "searchIcon" | "searchInput" | "searchBusy" | "narrowSort" | "columnsText" | "count" | "columnsReset" | "banner" | "frame" | "busyLine" | "viewport" | "table" | "header" | "body" | "head" | "headContent" | "sortTrigger" | "headText" | "sortIcon" | "columnTrigger" | "resizeHandle" | "row" | "cell" | "check" | "hiddenInput" | "bone" | "filler" | "noticeCell" | "notice" | "noticeTitle" | "spacer" | "more" | "footer" | "range" | "rangeBusy" | "pageSize" | "pages" | "cursorPages" | "selection" | "selectionText" | "selectionPage" | "selectionActions";
+type DataTablePart = "root" | "toolbar" | "search" | "narrowSort" | "columnsText" | "count" | "columnsReset" | "banner" | "frame" | "busyLine" | "viewport" | "table" | "header" | "body" | "head" | "headContent" | "sortTrigger" | "headText" | "sortIcon" | "columnTrigger" | "resizeHandle" | "row" | "cell" | "check" | "hiddenInput" | "bone" | "filler" | "noticeCell" | "notice" | "noticeTitle" | "spacer" | "more" | "footer" | "range" | "rangeBusy" | "pageSize" | "pages" | "cursorPages" | "selection" | "selectionText" | "selectionPage" | "selectionActions";
 type DataTableValue = string | number | null | undefined;
 type DataTableDirection = "ascending" | "descending";
 type DataTableSide = "end" | "start";
@@ -497,6 +497,23 @@ interface Scroller {
 declare function scrollsUnreached(element: Scroller): boolean;
 declare function tabStopsOf(element: Element): readonly Element[];
 export { type Scroller, scrollsUnreached, tabStopsOf };
+
+// @lynstack/gom-core/search-field
+import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
+import { FieldSize } from "../field-parts-65c55e24.js";
+type SearchFieldPart = "root" | "icon" | "input" | "spinner";
+type SearchFieldSize = FieldSize;
+interface SearchFieldRecipeProps {
+  readonly size?: SearchFieldSize | undefined;
+  readonly classNames?: SlotClasses<SearchFieldPart> | undefined;
+}
+type SearchFieldRecipe = SlotRecipe<SearchFieldPart, SearchFieldRecipeProps>;
+declare const searchFieldRecipe: SearchFieldRecipe;
+export { type SearchFieldPart, type SearchFieldRecipeProps, type SearchFieldSize, searchFieldRecipe };
+
+// ./../field-parts-65c55e24
+type FieldSize = "compact" | "md";
+export type { FieldSize };
 
 // @lynstack/gom-core/segmented-control
 import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";

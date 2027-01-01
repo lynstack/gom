@@ -123,6 +123,7 @@ function EmailField() {
 
 ### When not to use
 
+- To search or filter a list, use a [SearchField](search-field.md).
 - For a password or another secret, use
   [PasswordField](password-field.md), which hides what is typed and has
   a button that shows it.
@@ -554,7 +555,7 @@ every component, and what is not.
 ### Limitations
 
 - Nothing renders inside the input: no leading icon, no prefix or
-  suffix, no clear button.
+  suffix, no clear button. A [SearchField](search-field.md) has an icon.
 - There are two sizes, 36 and 40 px. `size` is the library's: the native
   `size` attribute of an input is not accepted, so give it a width with
   `className`.

@@ -117,6 +117,7 @@ compares Gốm with shadcn/ui and with using Ark UI directly.
 [Toolbar](docs/components/toolbar.md) ·
 [TextField](docs/components/text-field.md) ·
 [PasswordField](docs/components/password-field.md) ·
+[SearchField](docs/components/search-field.md) ·
 [Textarea](docs/components/textarea.md) ·
 [Checkbox](docs/components/checkbox.md) ·
 [RadioGroup](docs/components/radio-group.md) ·

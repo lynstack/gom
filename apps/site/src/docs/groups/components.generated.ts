@@ -23,6 +23,7 @@ import Popover from "@docs/components/popover.md";
 import ProgressBar from "@docs/components/progress-bar.md";
 import QrCode from "@docs/components/qr-code.md";
 import RadioGroup from "@docs/components/radio-group.md";
+import SearchField from "@docs/components/search-field.md";
 import SegmentedControl from "@docs/components/segmented-control.md";
 import Select from "@docs/components/select.md";
 import Sheet from "@docs/components/sheet.md";
@@ -62,6 +63,7 @@ const COMPONENT_GROUPS: readonly DocGroup[] = [
     pages: [
       { Content: TextField, slug: "components/text-field" },
       { Content: PasswordField, slug: "components/password-field" },
+      { Content: SearchField, slug: "components/search-field" },
       { Content: Textarea, slug: "components/textarea" },
       { Content: Checkbox, slug: "components/checkbox" },
       { Content: RadioGroup, slug: "components/radio-group" },

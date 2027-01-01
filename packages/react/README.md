@@ -116,6 +116,7 @@ is no root entry.
 | `@lynstack/gom-react/progress-bar`       | `ProgressBar`, `progressBarRecipe`                                                                                          |
 | `@lynstack/gom-react/qr-code`            | `QrCode`, `qrCodeRecipe`                                                                                                    |
 | `@lynstack/gom-react/radio-group`        | `RadioGroup`, `radioGroupRecipe`                                                                                            |
+| `@lynstack/gom-react/search-field`       | `SearchField`, `searchFieldRecipe`                                                                                          |
 | `@lynstack/gom-react/segmented-control`  | `SegmentedControl`, `segmentedControlRecipe`                                                                                |
 | `@lynstack/gom-react/select`             | `Select`, `selectRecipe`                                                                                                    |
 | `@lynstack/gom-react/sheet`              | `Sheet`, `SheetBody`, `SheetFooter`, `sheetRecipe`                                                                          |

@@ -1,7 +1,7 @@
 import { CELL, CELL_SIZES, HEAD, LIST_ROW, ROW } from "./cell-parts.ts";
 import type { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
 import type { DataTablePart } from "./part-names.ts";
-import { LINE } from "#src/parts/field-parts.ts";
+import { LATE } from "#src/parts/late.ts";
 import { sva } from "@lynstack/class-recipe";
 
 /** The height of a row on one line: 37 or 45 px. */
@@ -34,9 +34,6 @@ interface DataTableRecipeProps {
   /** Classes added to a part, for what the recipe does not set: on `root`, margin and width. */
   readonly classNames?: SlotClasses<DataTablePart> | undefined;
 }
-
-/** What appears only once its wait is felt, 200 ms. */
-const LATE = "animate-data-table-late";
 
 /** A button in the header: on the fill of the header, its ring at its edge. */
 const HEAD_BUTTON =
@@ -99,12 +96,7 @@ const dataTableRecipe: SlotRecipe<DataTablePart, DataTableRecipeProps> = sva({
     root: "group/table @container/table flex w-full min-w-0 flex-col rounded-2xl border border-border bg-card text-card-foreground",
     row: ROW,
     search:
-      "relative me-auto max-w-80 min-w-55 flex-1 @max-[40rem]/table:max-w-none @max-[40rem]/table:basis-full",
-    searchBusy: `pointer-events-none absolute end-8 inset-y-0 flex items-center text-muted-foreground ${LATE}`,
-    searchIcon:
-      "pointer-events-none absolute start-3 inset-y-0 my-auto size-4 text-muted-foreground",
-    // A fill instead of an edge: the sign and the words in it say what it is.
-    searchInput: `w-full rounded-md border border-transparent bg-muted py-1.25 ps-9 pe-3 text-sm/6 text-foreground placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-ring pointer-coarse:py-1.75 pointer-coarse:text-base/7 ${LINE}`,
+      "me-auto max-w-80 min-w-55 flex-1 @max-[40rem]/table:max-w-none @max-[40rem]/table:basis-full",
     selection:
       "sticky bottom-3 z-5 mx-3 mb-3 flex min-w-0 items-center gap-1.5 rounded-xl border border-border bg-popover px-2 py-1.75 text-sm text-popover-foreground shadow-lg @max-[21rem]/table:flex-wrap",
     selectionActions:
@@ -144,9 +136,6 @@ const dataTableRecipe: SlotRecipe<DataTablePart, DataTableRecipeProps> = sva({
     "root",
     "toolbar",
     "search",
-    "searchIcon",
-    "searchInput",
-    "searchBusy",
     "banner",
     "narrowSort",
     "columnsText",

@@ -21,10 +21,10 @@ const SEEN = 2;
 
 /**
  * What may move a part of the component on the stage: a press or a key
- * on it, and the end of what then slides. The page answers after the
- * event, so the parts are measured a frame later.
+ * on it, and the end of what slides or appears late. The page answers
+ * after the event, so the parts are measured a frame later.
  */
-const MOVES = ["click", "keyup", "input", "transitionend"];
+const MOVES = ["animationend", "click", "keyup", "input", "transitionend"];
 
 /** The box of `element` on the stage whose own box is `stage`, or nothing when the eye does not see it. */
 function boxOn(

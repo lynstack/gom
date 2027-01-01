@@ -113,6 +113,11 @@ const RADIO_GROUP_NAMES: Names = {
   ],
   own: [...OF_THE_WORDS, ...OF_A_CHOICE],
 };
+/** Ark UI has no search field: its root and its input take the names of any other. */
+const SEARCH_FIELD_NAMES: Names = {
+  ark: comboboxAnatomy.keys(),
+  own: ["icon", "spinner"],
+};
 const SEGMENTED_CONTROL_NAMES: Names = {
   ark: [...segmentGroupAnatomy.keys(), ITEM_HIDDEN_INPUT, LIST],
   own: OF_THE_WORDS,
@@ -139,6 +144,7 @@ export {
   FILE_UPLOAD_NAMES,
   PASSWORD_FIELD_NAMES,
   RADIO_GROUP_NAMES,
+  SEARCH_FIELD_NAMES,
   SEGMENTED_CONTROL_NAMES,
   SELECT_NAMES,
   SLIDER_NAMES,

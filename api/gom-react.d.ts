@@ -2119,6 +2119,36 @@ export type { RadioOption };
 type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
 export type { DataAttributes };
 
+// @lynstack/gom-react/search-field
+import { SearchField, SearchFieldProps } from "./search-field.js";
+import { SearchFieldSize, searchFieldRecipe } from "@lynstack/gom-core/search-field";
+export { SearchField, type SearchFieldProps, type SearchFieldSize, searchFieldRecipe };
+
+// ./search-field
+import { ReactNode, Ref } from "react";
+import { DataAttributes } from "../shared/data-attributes.js";
+import { SearchFieldSize } from "@lynstack/gom-core/search-field";
+interface SearchFieldProps extends DataAttributes {
+  readonly label: string;
+  readonly value: string;
+  readonly onValueChange: (value: string) => void;
+  readonly onSearch?: ((value: string) => void) | undefined;
+  readonly placeholder?: string | undefined;
+  readonly busy?: boolean | undefined;
+  readonly size?: SearchFieldSize | undefined;
+  readonly disabled?: boolean | undefined;
+  readonly name?: string | undefined;
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLInputElement> | undefined;
+}
+declare function SearchField(props: SearchFieldProps): ReactNode;
+export { SearchField, type SearchFieldProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
 // @lynstack/gom-react/segmented-control
 import { SegmentedControl, SegmentedControlProps } from "./segmented-control.js";
 import { SegmentOption } from "./segment-option.js";

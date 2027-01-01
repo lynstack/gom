@@ -53,6 +53,10 @@ const PLAYGROUNDS: Readonly<Record<string, ComponentType<PlaygroundProps>>> = {
     const loaded = await import("@/playground/definitions/radio-group.tsx");
     return loaded.RadioGroupPlayground;
   }),
+  "search-field": dynamic(async () => {
+    const loaded = await import("@/playground/definitions/search-field.tsx");
+    return loaded.SearchFieldPlayground;
+  }),
   "segmented-control": dynamic(async () => {
     const loaded =
       await import("@/playground/definitions/segmented-control.tsx");

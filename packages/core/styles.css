@@ -120,11 +120,15 @@
 
   /*
    * A data table whose next answer is on its way: a line that runs along
-   * its top edge, and what waits 200 ms to show that the table waits, so
-   * that a quick answer shows nothing.
+   * its top edge.
    */
   --animate-data-table-busy: gom-data-table-busy 1100ms linear infinite;
-  --animate-data-table-late: gom-scrim-in 1ms 200ms backwards;
+
+  /*
+   * What says that an answer is on its way waits 200 ms to appear, so
+   * that a quick answer shows nothing.
+   */
+  --animate-late: gom-scrim-in 1ms 200ms backwards;
 
   @keyframes gom-dialog-in {
     from {

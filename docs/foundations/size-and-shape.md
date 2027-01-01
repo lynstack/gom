@@ -19,6 +19,7 @@ its height.
 
 - What the user types in or chooses from has `compact` and `md`: a
   [TextField](../components/text-field.md), a
+  [SearchField](../components/search-field.md), a
   [Select](../components/select.md) and a
   [Combobox](../components/combobox.md).
 - A [SegmentedControl](../components/segmented-control.md) and a

@@ -24,7 +24,6 @@ const RING_HOLDERS: Readonly<Record<string, Holders>> = {
   },
   dataTableRecipe: {
     columnTrigger: ["headContent", "head", "viewport"],
-    searchInput: ["search", "toolbar", "root"],
     sortTrigger: ["headContent", "head", "viewport"],
     viewport: ["frame", "root"],
   },
@@ -45,6 +44,7 @@ const RING_HOLDERS: Readonly<Record<string, Holders>> = {
     item: ["list", "root"],
     itemControl: ["item", "list", "root"],
   },
+  searchFieldRecipe: { input: ["root"] },
   segmentedControlRecipe: { list: ["root"] },
   selectRecipe: { item: ["content"], trigger: ["root"] },
   sheetRecipe: { body: ["content"], closeTrigger: ["header", "content"] },

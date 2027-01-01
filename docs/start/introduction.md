@@ -81,6 +81,7 @@ components and re-exports the stylesheet, the themes and the recipes of
 | [Toolbar](../components/toolbar.md)                     | A row of tools that is one Tab stop, moved through with the arrow keys |
 | [TextField](../components/text-field.md)                | A one-line input with its label, description and error                 |
 | [PasswordField](../components/password-field.md)        | A field that hides a secret, with a button that shows it               |
+| [SearchField](../components/search-field.md)            | A field that searches or filters a list, with a magnifying glass       |
 | [Textarea](../components/textarea.md)                   | A multi-line input with its label, description and error               |
 | [Checkbox](../components/checkbox.md)                   | One choice, on or off, and `CheckboxGroup` for several                 |
 | [RadioGroup](../components/radio-group.md)              | One choice of a few, as a list or as cards                             |

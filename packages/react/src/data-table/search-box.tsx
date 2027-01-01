@@ -1,16 +1,10 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { SearchIcon } from "#src/icons/search.tsx";
-import { Spinner } from "#src/spinner/spinner.tsx";
+import { SearchField } from "#src/search-field/search-field.tsx";
 import type { TableModel } from "./table-model.ts";
 import { changeQuery } from "@lynstack/gom-core/data-table";
 import { useSearch } from "./use-search.ts";
-
-/** What is read of the input that the user types in. */
-interface Typed {
-  readonly value: string;
-}
 
 /** The field that searches the rows, with a spinner while the answer is on its way. */
 function SearchBox<Row, Filters extends object>(props: {
@@ -21,32 +15,22 @@ function SearchBox<Row, Filters extends object>(props: {
   const search = useSearch(query.search, (text: string) => {
     onQueryChange(changeQuery(query, { search: text }));
   });
-  const waiting = table.busy === true && search.draft !== "";
 
   return (
     <div className={classNames.search} data-part="search">
-      <SearchIcon className={classNames.searchIcon} data-part="search-icon" />
-      <input
-        aria-label={words.search}
-        className={classNames.searchInput}
-        data-part="search-input"
-        onChange={(event: { readonly currentTarget: Typed }) => {
-          search.type(event.currentTarget.value);
+      <SearchField
+        busy={table.busy === true && search.draft !== ""}
+        label={words.search}
+        onSearch={() => {
+          search.send();
         }}
-        onKeyDown={(event: { readonly key: string }) => {
-          if (event.key === "Enter") {
-            search.send();
-          }
+        onValueChange={(text: string) => {
+          search.type(text);
         }}
         placeholder={words.searchPlaceholder}
-        type="search"
+        size="compact"
         value={search.draft}
       />
-      {waiting ? (
-        <span className={classNames.searchBusy} data-part="search-busy">
-          <Spinner size="sm" />
-        </span>
-      ) : undefined}
     </div>
   );
 }

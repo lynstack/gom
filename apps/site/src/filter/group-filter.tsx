@@ -2,7 +2,7 @@
 
 import type { ReactElement, ReactNode } from "react";
 import { Button } from "@lynstack/gom-react/button";
-import { TextField } from "@lynstack/gom-react/text-field";
+import { SearchField } from "@lynstack/gom-react/search-field";
 import { announce } from "@lynstack/gom-react/announce";
 import { plain } from "@/search/search-entry.ts";
 import { useState } from "react";
@@ -143,13 +143,11 @@ function GroupFilter(props: GroupFilterProps): ReactNode {
   return (
     <>
       <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2">
-        <TextField
+        <SearchField
           className="w-full sm:w-80"
           label={`Filter ${words.many}`}
-          labelHidden
           onValueChange={filter}
           placeholder={words.placeholder}
-          type="search"
           value={typed}
         />
         <p className="text-sm text-muted-foreground" data-count>

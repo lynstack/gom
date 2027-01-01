@@ -58,6 +58,7 @@ const COMPONENTS: readonly (readonly [string, number, number])[] = [
   ["tabs", 5, 5],
   ["text-field", 6, 6],
   ["password-field", 9, 9],
+  ["search-field", 4, 4],
   ["textarea", 6, 6],
   ["switch", 7, 6],
   ["dialog", 11, 11],
@@ -82,7 +83,7 @@ const COMPONENTS: readonly (readonly [string, number, number])[] = [
   ["file-upload", 24, 23],
   ["pagination", 9, 7],
   ["table", 9, 9],
-  ["data-table", 45, 21],
+  ["data-table", 42, 19],
 ];
 
 for (const [name, parts, seen] of COMPONENTS) {

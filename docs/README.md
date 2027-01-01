@@ -55,6 +55,7 @@ tokens and measurements).
 [Toolbar](components/toolbar.md) ·
 [TextField](components/text-field.md) ·
 [PasswordField](components/password-field.md) ·
+[SearchField](components/search-field.md) ·
 [Textarea](components/textarea.md) ·
 [Checkbox](components/checkbox.md) ·
 [RadioGroup](components/radio-group.md) ·

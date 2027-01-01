@@ -91,10 +91,7 @@ each part. Most are rendered only where they are needed.
 | ------------------ | -------------------- | ------------ | ------------------------------------------------------------------------------------------- |
 | `root`             | `<DataTable>`        | `div`        | As wide as its container, whose width decides between a table and a list.                   |
 | `toolbar`          | `toolbar`            | `div`        | The search, your own controls and the button that picks the columns.                        |
-| `search`           | `words.search`       | `div`        | The search field.                                                                           |
-| `searchIcon`       |                      | `svg`        | The magnifying glass in the field.                                                          |
-| `searchInput`      | `words.search`       | `input`      | What the user types in. Its accessible name is `words.search`.                              |
-| `searchBusy`       | `busy`               | `span`       | A spinner in the search field, while it waits for its rows.                                 |
+| `search`           | `words.search`       | `div`        | Places the search: a [SearchField](search-field.md), with parts of its own.                 |
 | `narrowSort`       | `words.sort`         | `div`        | In a narrow container, the menu that sorts, since there is no header.                       |
 | `columnsText`      | `words.columns`      | `span`       | The text of the button that picks the columns. A narrow container shows its icon only.      |
 | `count`            | `layout`             | `span`       | How many of the columns are shown, once one is hidden.                                      |

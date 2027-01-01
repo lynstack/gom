@@ -1,6 +1,6 @@
 /**
- * A part of a data table. Above the rows, `toolbar` holds `search`, where
- * the user types in the `searchInput`, `narrowSort`, the sorting of a narrow table, and
+ * A part of a data table. Above the rows, `toolbar` holds `search`, which
+ * places the search field, `narrowSort`, the sorting of a narrow table, and
  * `columnsText` and `count`, in the button that picks the columns. `frame`
  * holds `busyLine`, which moves while an answer is on its way, and
  * `viewport`, which scrolls. In the `table`, a `head` holds its
@@ -18,9 +18,6 @@ type DataTablePart =
   | "root"
   | "toolbar"
   | "search"
-  | "searchIcon"
-  | "searchInput"
-  | "searchBusy"
   | "narrowSort"
   | "columnsText"
   | "count"

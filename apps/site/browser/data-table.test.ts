@@ -132,7 +132,7 @@ for (const [theme, scheme] of PAGES) {
   }: Fixtures) => {
     await open(page, addressOf(theme, scheme, "data-table/selected"));
 
-    await expect(part(page, "search-input")).toHaveCSS(
+    await expect(page.getByRole("searchbox")).toHaveCSS(
       "background-color",
       await colorOf(page, "muted"),
     );

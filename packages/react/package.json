@@ -330,6 +330,10 @@
       "types": "./dist/radio-group/radio-group.entry.d.ts",
       "default": "./dist/radio-group/radio-group.entry.js"
     },
+    "./search-field": {
+      "types": "./dist/search-field/search-field.entry.d.ts",
+      "default": "./dist/search-field/search-field.entry.js"
+    },
     "./segmented-control": {
       "types": "./dist/segmented-control/segmented-control.entry.d.ts",
       "default": "./dist/segmented-control/segmented-control.entry.js"
