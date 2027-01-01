@@ -21,7 +21,7 @@ const NOWHERE = -1;
 /** What parts one word typed from the next. */
 const SPACES = /\s+/u;
 
-/** `text` as it is searched: with no marks and no capitals. */
+/** `text` as it is searched: with no marks and no capitals. What is searched often is prepared with it once. */
 function searched(text: string): string {
   return withoutMarks(text).toLowerCase();
 }
@@ -120,5 +120,6 @@ function partsOf(label: string, query: string): readonly LabelPart[] {
   });
 }
 
-export { answerOf, partsOf, placeOf, wordsOf };
+export { answerOf, partsOf, placeOf, searched, wordsOf };
+export { withoutMarks } from "./without-marks.ts";
 export type { Answer, LabelPart, Place };

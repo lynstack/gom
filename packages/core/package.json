@@ -178,6 +178,10 @@
       "types": "./dist/text-field/text-field.d.ts",
       "default": "./dist/text-field/text-field.js"
     },
+    "./text-match": {
+      "types": "./dist/text-match/text-match.d.ts",
+      "default": "./dist/text-match/text-match.js"
+    },
     "./textarea": {
       "types": "./dist/textarea/textarea.d.ts",
       "default": "./dist/textarea/textarea.js"

@@ -495,6 +495,25 @@ interface TextFieldRecipeProps {
 declare const textFieldRecipe: SlotRecipe<TextFieldPart, TextFieldRecipeProps>;
 export { type TextFieldPart, type TextFieldRecipeProps, textFieldRecipe };
 
+// @lynstack/gom-core/text-match
+declare function withoutMarks(text: string): string;
+interface LabelPart {
+  readonly at: number;
+  readonly matched: boolean;
+  readonly text: string;
+}
+declare function searched(text: string): string;
+declare function wordsOf(query: string): readonly string[];
+interface Place {
+  readonly at: number;
+  readonly starts: boolean;
+}
+declare function placeOf(word: string, text: string): Place;
+type Answer = "absent" | "inside" | "start";
+declare function answerOf(text: string, words: readonly string[]): Answer;
+declare function partsOf(label: string, query: string): readonly LabelPart[];
+export { type Answer, type LabelPart, type Place, answerOf, partsOf, placeOf, searched, withoutMarks, wordsOf };
+
 // @lynstack/gom-core/textarea
 import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
 type TextareaPart = "root" | "text" | "label" | "helperText" | "textarea" | "errorText";

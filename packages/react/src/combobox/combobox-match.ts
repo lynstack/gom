@@ -3,8 +3,8 @@
  * must be in the option's label or in one of its keywords, in any order.
  */
 import type { ComboboxEntry, ComboboxOption } from "./combobox-option.ts";
-import { answerOf, wordsOf } from "#src/shared/text-match.ts";
-import type { Answer } from "#src/shared/text-match.ts";
+import { answerOf, wordsOf } from "@lynstack/gom-core/text-match";
+import type { Answer } from "@lynstack/gom-core/text-match";
 import { isGroup } from "#src/shared/option-groups.ts";
 
 /** How well `option` answers `words`. */

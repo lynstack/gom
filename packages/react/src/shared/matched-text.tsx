@@ -1,6 +1,6 @@
-import type { LabelPart } from "./text-match.ts";
+import type { LabelPart } from "@lynstack/gom-core/text-match";
 import type { ReactNode } from "react";
-import { partsOf } from "./text-match.ts";
+import { partsOf } from "@lynstack/gom-core/text-match";
 
 /** The label of an item of a list that is searched, with what the user typed marked in it. */
 function MatchedText(props: {

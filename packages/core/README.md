@@ -66,54 +66,55 @@ One entry point for each recipe and each utility, and no root entry.
 
 <!-- entries of="@lynstack/gom-core" -->
 
-| Entry                                  | Holds                                                                |
-| -------------------------------------- | -------------------------------------------------------------------- |
-| `@lynstack/gom-core/accordion`         | `accordionRecipe`                                                    |
-| `@lynstack/gom-core/announce`          | `announce`, `mountAnnouncer`                                         |
-| `@lynstack/gom-core/avatar`            | `avatarRecipe`                                                       |
-| `@lynstack/gom-core/badge`             | `badgeRecipe`                                                        |
-| `@lynstack/gom-core/banner`            | `bannerRecipe`                                                       |
-| `@lynstack/gom-core/button`            | `buttonRecipe`                                                       |
-| `@lynstack/gom-core/card`              | `cardRecipe`                                                         |
-| `@lynstack/gom-core/checkbox`          | `checkboxGroupRecipe`, `checkboxRecipe`                              |
-| `@lynstack/gom-core/color`             | `alphaOf`, `contrast`, `inSrgbGamut`, `isColor`, `over`, `sameColor` |
-| `@lynstack/gom-core/combobox`          | `comboboxRecipe`                                                     |
-| `@lynstack/gom-core/command-palette`   | `commandPaletteRecipe`                                               |
-| `@lynstack/gom-core/dialog`            | `dialogRecipe`                                                       |
-| `@lynstack/gom-core/file-drop`         | `takeDroppedFiles`, `tellFiles`                                      |
-| `@lynstack/gom-core/file-upload`       | `fileUploadRecipe`                                                   |
-| `@lynstack/gom-core/focus`             | `takeLostFocus`                                                      |
-| `@lynstack/gom-core/icon-button`       | `iconButtonRecipe`                                                   |
-| `@lynstack/gom-core/kbd`               | `kbdGroupRecipe`, `kbdRecipe`                                        |
-| `@lynstack/gom-core/menu`              | `menuRecipe`                                                         |
-| `@lynstack/gom-core/pagination`        | `pageSlots`, `pageWithin`, `paginationRecipe`                        |
-| `@lynstack/gom-core/password-field`    | `passwordFieldRecipe`                                                |
-| `@lynstack/gom-core/popover`           | `popoverRecipe`                                                      |
-| `@lynstack/gom-core/progress-bar`      | `progressBarRecipe`                                                  |
-| `@lynstack/gom-core/qr-code`           | `qrCodeRecipe`                                                       |
-| `@lynstack/gom-core/radio-group`       | `radioGroupRecipe`                                                   |
-| `@lynstack/gom-core/roving-focus`      | `roveFocus`                                                          |
-| `@lynstack/gom-core/scroll`            | `scrollsUnreached`, `tabStopsOf`                                     |
-| `@lynstack/gom-core/segmented-control` | `segmentedControlRecipe`                                             |
-| `@lynstack/gom-core/select`            | `selectRecipe`                                                       |
-| `@lynstack/gom-core/sheet`             | `sheetRecipe`                                                        |
-| `@lynstack/gom-core/skeleton`          | `skeletonRecipe`                                                     |
-| `@lynstack/gom-core/slider`            | `sliderRecipe`                                                       |
-| `@lynstack/gom-core/spinner`           | `spinnerRecipe`                                                      |
-| `@lynstack/gom-core/split-button`      | `splitButtonRecipe`                                                  |
-| `@lynstack/gom-core/status-screen`     | `statusScreenRecipe`                                                 |
-| `@lynstack/gom-core/switch`            | `switchRecipe`                                                       |
-| `@lynstack/gom-core/table`             | `tableRecipe`                                                        |
-| `@lynstack/gom-core/tabs`              | `tabsRecipe`                                                         |
-| `@lynstack/gom-core/text-field`        | `textFieldRecipe`                                                    |
-| `@lynstack/gom-core/textarea`          | `textareaRecipe`                                                     |
-| `@lynstack/gom-core/toast`             | `toastRecipe`                                                        |
-| `@lynstack/gom-core/toggle-button`     | `toggleButtonRecipe`                                                 |
-| `@lynstack/gom-core/toolbar`           | `toolbarRecipe`                                                      |
-| `@lynstack/gom-core/tooltip`           | `tooltipRecipe`                                                      |
-| `@lynstack/gom-core/styles.css`        | The stylesheet                                                       |
-| `@lynstack/gom-core/themes/jade.css`   | The theme `jade`: an app imports one                                 |
-| `@lynstack/gom-core/themes/violet.css` | The theme `violet`: an app imports one                               |
+| Entry                                  | Holds                                                                   |
+| -------------------------------------- | ----------------------------------------------------------------------- |
+| `@lynstack/gom-core/accordion`         | `accordionRecipe`                                                       |
+| `@lynstack/gom-core/announce`          | `announce`, `mountAnnouncer`                                            |
+| `@lynstack/gom-core/avatar`            | `avatarRecipe`                                                          |
+| `@lynstack/gom-core/badge`             | `badgeRecipe`                                                           |
+| `@lynstack/gom-core/banner`            | `bannerRecipe`                                                          |
+| `@lynstack/gom-core/button`            | `buttonRecipe`                                                          |
+| `@lynstack/gom-core/card`              | `cardRecipe`                                                            |
+| `@lynstack/gom-core/checkbox`          | `checkboxGroupRecipe`, `checkboxRecipe`                                 |
+| `@lynstack/gom-core/color`             | `alphaOf`, `contrast`, `inSrgbGamut`, `isColor`, `over`, `sameColor`    |
+| `@lynstack/gom-core/combobox`          | `comboboxRecipe`                                                        |
+| `@lynstack/gom-core/command-palette`   | `commandPaletteRecipe`                                                  |
+| `@lynstack/gom-core/dialog`            | `dialogRecipe`                                                          |
+| `@lynstack/gom-core/file-drop`         | `takeDroppedFiles`, `tellFiles`                                         |
+| `@lynstack/gom-core/file-upload`       | `fileUploadRecipe`                                                      |
+| `@lynstack/gom-core/focus`             | `takeLostFocus`                                                         |
+| `@lynstack/gom-core/icon-button`       | `iconButtonRecipe`                                                      |
+| `@lynstack/gom-core/kbd`               | `kbdGroupRecipe`, `kbdRecipe`                                           |
+| `@lynstack/gom-core/menu`              | `menuRecipe`                                                            |
+| `@lynstack/gom-core/pagination`        | `pageSlots`, `pageWithin`, `paginationRecipe`                           |
+| `@lynstack/gom-core/password-field`    | `passwordFieldRecipe`                                                   |
+| `@lynstack/gom-core/popover`           | `popoverRecipe`                                                         |
+| `@lynstack/gom-core/progress-bar`      | `progressBarRecipe`                                                     |
+| `@lynstack/gom-core/qr-code`           | `qrCodeRecipe`                                                          |
+| `@lynstack/gom-core/radio-group`       | `radioGroupRecipe`                                                      |
+| `@lynstack/gom-core/roving-focus`      | `roveFocus`                                                             |
+| `@lynstack/gom-core/scroll`            | `scrollsUnreached`, `tabStopsOf`                                        |
+| `@lynstack/gom-core/segmented-control` | `segmentedControlRecipe`                                                |
+| `@lynstack/gom-core/select`            | `selectRecipe`                                                          |
+| `@lynstack/gom-core/sheet`             | `sheetRecipe`                                                           |
+| `@lynstack/gom-core/skeleton`          | `skeletonRecipe`                                                        |
+| `@lynstack/gom-core/slider`            | `sliderRecipe`                                                          |
+| `@lynstack/gom-core/spinner`           | `spinnerRecipe`                                                         |
+| `@lynstack/gom-core/split-button`      | `splitButtonRecipe`                                                     |
+| `@lynstack/gom-core/status-screen`     | `statusScreenRecipe`                                                    |
+| `@lynstack/gom-core/switch`            | `switchRecipe`                                                          |
+| `@lynstack/gom-core/table`             | `tableRecipe`                                                           |
+| `@lynstack/gom-core/tabs`              | `tabsRecipe`                                                            |
+| `@lynstack/gom-core/text-field`        | `textFieldRecipe`                                                       |
+| `@lynstack/gom-core/text-match`        | `answerOf`, `partsOf`, `placeOf`, `searched`, `withoutMarks`, `wordsOf` |
+| `@lynstack/gom-core/textarea`          | `textareaRecipe`                                                        |
+| `@lynstack/gom-core/toast`             | `toastRecipe`                                                           |
+| `@lynstack/gom-core/toggle-button`     | `toggleButtonRecipe`                                                    |
+| `@lynstack/gom-core/toolbar`           | `toolbarRecipe`                                                         |
+| `@lynstack/gom-core/tooltip`           | `tooltipRecipe`                                                         |
+| `@lynstack/gom-core/styles.css`        | The stylesheet                                                          |
+| `@lynstack/gom-core/themes/jade.css`   | The theme `jade`: an app imports one                                    |
+| `@lynstack/gom-core/themes/violet.css` | The theme `violet`: an app imports one                                  |
 
 <!-- /entries -->
 

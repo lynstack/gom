@@ -6,8 +6,8 @@ import {
   joinedIds,
   labelId,
 } from "#src/shared/field-ids.ts";
-import { CheckboxBox } from "./checkbox-box.tsx";
-import { CheckboxInput } from "./checkbox-input.tsx";
+import { CheckboxBox } from "#src/shared/checkbox-box.tsx";
+import { CheckboxInput } from "#src/shared/checkbox-input.tsx";
 import { ControlWords } from "#src/shared/control-words.tsx";
 import type { DataAttributes } from "#src/shared/data-attributes.ts";
 import { checkboxRecipe } from "@lynstack/gom-core/checkbox";
@@ -92,7 +92,9 @@ function CheckboxLine(props: CheckboxLineProps): ReactNode {
         invalid={invalid || group?.invalid === true}
         labelledBy={labelId(id)}
         name={props.name}
-        onCheckedChange={props.onCheckedChange}
+        onCheckedChange={(next: boolean) => {
+          props.onCheckedChange(next);
+        }}
         ref={props.ref}
         required={props.required}
         value={props.value}

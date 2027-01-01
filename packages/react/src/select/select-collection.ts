@@ -1,7 +1,7 @@
 import type { ListCollection } from "@ark-ui/react/select";
 import type { SelectOption } from "./select-option.ts";
 import { createListCollection } from "@ark-ui/react/select";
-import { withoutMarks } from "#src/shared/without-marks.ts";
+import { withoutMarks } from "@lynstack/gom-core/text-match";
 
 /** An option as Ark UI holds it: its value, what a typed letter is held against, and whether it can be chosen. */
 interface Held {

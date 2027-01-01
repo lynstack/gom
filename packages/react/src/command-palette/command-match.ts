@@ -8,8 +8,8 @@ import type {
   CommandPaletteEntry,
   CommandPaletteItem,
 } from "./command-palette-item.ts";
-import { answerOf, wordsOf } from "#src/shared/text-match.ts";
-import type { Answer } from "#src/shared/text-match.ts";
+import { answerOf, wordsOf } from "@lynstack/gom-core/text-match";
+import type { Answer } from "@lynstack/gom-core/text-match";
 import type { ReactNode } from "react";
 
 /** Items that stand together: a group under its heading, or one item alone, which has none. */
