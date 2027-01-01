@@ -1,5 +1,15 @@
 # @lynstack/gom-core
 
+## 0.5.0
+
+### Minor Changes
+
+- e000149: An `AccordionItem` takes `disabled`, and `variant="destructive"` for the row that deletes. Add `AccordionSwitch`, a row that is a switch, with an icon and a description.
+- fecfbad: Add `AvatarGroup`, which shows a few people as a row of avatars that overlap, and the number of the others. Each circle is cut where the next one lies, so the group is right on any surface.
+- 4aedfe4: `Checkbox` takes `labelHidden`, for a row that already shows what the checkbox is for. It is then a square of 32 px, and of 44 px on a touch screen, still named by its label.
+- a977c21: Add `MenuCheckboxItem`, an item of a menu that is on or off and leaves the menu open, and `MenuLinkItem`, an item that is a link, with `onFollow` for the router of your app. `MenuItem`, and both of them, take `shortcut`, the keys to show at the end.
+- fdc22f3: Add `Sidebar`, the main navigation of an app: a column of links in groups, with one level of pages under a row, which collapses to its icons and is a Sheet under 768 px. Add the icon `panel`, for a button of your own that collapses it.
+
 ## 0.4.0
 
 ### Minor Changes

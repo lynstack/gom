@@ -1,5 +1,35 @@
 # @lynstack/gom-react
 
+## 0.5.0
+
+### Minor Changes
+
+- e000149: An `AccordionItem` takes `disabled`, and `variant="destructive"` for the row that deletes. Add `AccordionSwitch`, a row that is a switch, with an icon and a description.
+- fecfbad: Add `AvatarGroup`, which shows a few people as a row of avatars that overlap, and the number of the others. Each circle is cut where the next one lies, so the group is right on any surface.
+- 4aedfe4: `Checkbox` takes `labelHidden`, for a row that already shows what the checkbox is for. It is then a square of 32 px, and of 44 px on a touch screen, still named by its label.
+- 1a206df: The package holds what a coding agent needs to write your app: a skill,
+  `skills/gom/SKILL.md`, with the rules and every component, and the docs of
+  the version you have installed, in `dist/docs`. Point your agent's
+  instructions at the skill: see
+  [Coding agents](https://lynstack.github.io/gom/teal/docs/start/coding-agents).
+
+  With pnpm 12, `pnpm approve` links the skill into the folders your agents
+  read. Until then an install lists the package as awaiting approval, and
+  still succeeds.
+
+- a977c21: Add `MenuCheckboxItem`, an item of a menu that is on or off and leaves the menu open, and `MenuLinkItem`, an item that is a link, with `onFollow` for the router of your app. `MenuItem`, and both of them, take `shortcut`, the keys to show at the end.
+- ca1a9ab: Add `Panel`, your own content behind a button for every screen: a popover next to the button, and a sheet under 640 px.
+- fdc22f3: Add `Sidebar`, the main navigation of an app: a column of links in groups, with one level of pages under a row, which collapses to its icons and is a Sheet under 768 px. Add the icon `panel`, for a button of your own that collapses it.
+
+### Patch Changes
+
+- Updated dependencies [e000149]
+- Updated dependencies [fecfbad]
+- Updated dependencies [4aedfe4]
+- Updated dependencies [a977c21]
+- Updated dependencies [fdc22f3]
+  - @lynstack/gom-core@0.5.0
+
 ## 0.4.0
 
 ### Minor Changes
