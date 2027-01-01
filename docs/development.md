@@ -291,8 +291,10 @@ it draws)`, or with `exampleOf` when it is an example of the docs. A case import
 - **Examples.** A case that shows how an app uses a component is an
   example: a file of its own, `<component>/examples/<name>.tsx`, written
   as an app writes it, which the cases file draws under that name with
-  `exampleOf`. Its words are English, as the docs are, where a case made
-  with `caseOf` has them in Vietnamese
+  `exampleOf`. Where there are too many examples for one file to import, a
+  module of cases beside it draws some, and the cases file still names
+  them: the site reads the names there. Its words are English, as the
+  docs are, where a case made with `caseOf` has them in Vietnamese
   ([Vietnamese](foundations/language.md#vietnamese)). The component's page shows it
   running above its code ([The site](#the-site)).
 - **Contract.** `apps/site/browser/<name>.test.ts` drives the cases of

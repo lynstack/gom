@@ -113,6 +113,7 @@ declare const checkboxGroupRecipe: CheckboxGroupRecipe;
 type CheckboxPart = "root" | "hiddenInput" | "control" | "indicator" | "text" | "label" | "helperText" | "errorText";
 interface CheckboxRecipeProps {
   readonly indeterminate?: boolean | undefined;
+  readonly labelHidden?: boolean | undefined;
   readonly classNames?: SlotClasses<CheckboxPart> | undefined;
 }
 declare const checkboxRecipe: SlotRecipe<CheckboxPart, CheckboxRecipeProps>;

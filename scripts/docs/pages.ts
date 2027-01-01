@@ -13,6 +13,7 @@ import {
 } from "../shared/layout.ts";
 import { anatomyProblems, sectionsLacking, unframed } from "./components.ts";
 import { filesOf, read, readIfThere } from "../shared/files.ts";
+import { drawingOf } from "./cases.ts";
 
 /** The modules of the site that name the pages of `docs` it draws. */
 const SITE_PAGES = "apps/site/src/docs/groups";
@@ -31,7 +32,7 @@ function examplesThatAreNoCase(): readonly string[] {
     const cases = casesFileOf(component);
     const text = readIfThere(cases) ?? "";
     const drawn =
-      text.includes(`"./examples/${name}.tsx"`) &&
+      drawingOf(component).includes(`"./examples/${name}.tsx"`) &&
       new RegExp(String.raw`(?:caseOf|exampleOf)\(\s*"${name}"`, "u").test(
         text,
       );

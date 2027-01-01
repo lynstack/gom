@@ -1,6 +1,6 @@
+import { HIDDEN_LABEL, WORDS } from "#src/parts/field-parts.ts";
 import type { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
 import { CHOICE } from "#src/parts/choice-parts.ts";
-import { WORDS } from "#src/parts/field-parts.ts";
 import { sva } from "@lynstack/class-recipe";
 
 /**
@@ -31,6 +31,14 @@ interface CheckboxRecipeProps {
    */
   readonly indeterminate?: boolean | undefined;
   /**
+   * Hides the label visually: only screen readers reach it. The row is
+   * then as wide as what it shows: with no description and no error, a
+   * square of 32 px around the box, and of 44 px on a coarse pointer.
+   *
+   * @default false
+   */
+  readonly labelHidden?: boolean | undefined;
+  /**
    * Classes added to a part, for what the recipe does not set: on
    * `root`, margin, width, grid placement.
    */
@@ -46,7 +54,7 @@ interface CheckboxRecipeProps {
  * when the input has `aria-invalid="true"`, as each input of an invalid
  * group has, and as disabled when the input is `disabled` or has
  * `aria-disabled="true"`. Only the indeterminate state is a variant,
- * `indeterminate`.
+ * `indeterminate`, beside `labelHidden`.
  */
 const checkboxRecipe: SlotRecipe<CheckboxPart, CheckboxRecipeProps> = sva({
   base: {
@@ -58,13 +66,12 @@ const checkboxRecipe: SlotRecipe<CheckboxPart, CheckboxRecipeProps> = sva({
     // The mark is 16 px at the middle of the box, over its edge too: the
     // box centers what it holds, and does not shrink it.
     indicator: "size-4 shrink-0 text-primary-foreground",
-    label: WORDS.label,
     // A line of 32 px, and 44 px on a coarse pointer, at 14 px. A busy
     // one is dimmed as a disabled one is, and its input keeps the focus.
     root: `${CHOICE.line} has-aria-disabled:pointer-events-none has-aria-disabled:opacity-50 ${CHOICE.padded} text-sm`,
     text: CHOICE.content,
   },
-  defaultVariants: { indeterminate: false },
+  defaultVariants: { indeterminate: false, labelHidden: false },
   slots: [
     "root",
     "hiddenInput",
@@ -89,6 +96,18 @@ const checkboxRecipe: SlotRecipe<CheckboxPart, CheckboxRecipeProps> = sva({
       true: {
         control: "border-transparent bg-primary group-hover:bg-primary/90",
         indicator: "block",
+      },
+    },
+    labelHidden: {
+      false: { label: WORDS.label, root: CHOICE.gap },
+      // The words that are left take the gap with them, so that a box
+      // with none stands in the middle of a square, and does not move
+      // when an error appears beside it.
+      true: {
+        errorText: "ms-2.5",
+        helperText: "ms-2.5",
+        label: HIDDEN_LABEL.label,
+        root: "min-h-8 w-fit px-2 pointer-coarse:min-h-11 pointer-coarse:px-3.5",
       },
     },
   },

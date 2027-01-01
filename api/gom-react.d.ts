@@ -211,6 +211,7 @@ import { ReactNode, Ref } from "react";
 import { DataAttributes } from "../shared/data-attributes.js";
 interface CheckboxProps extends DataAttributes {
   readonly label: ReactNode;
+  readonly labelHidden?: boolean | undefined;
   readonly description?: ReactNode | undefined;
   readonly error?: ReactNode | undefined;
   readonly checked: boolean | "indeterminate";

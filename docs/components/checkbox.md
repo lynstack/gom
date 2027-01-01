@@ -528,25 +528,86 @@ export { CheckboxDisabled };
 
 </Example>
 
+### Hidden label
+
+In a row that already shows what the checkbox is for, hide the label
+with `labelHidden`. It is still the accessible name, so say what
+checking the box does. The checkbox is then a square around its box,
+32 px, and 44 px on a touch screen.
+
+<Example name="checkbox/label-hidden">
+
+```tsx
+"use client";
+
+import { Checkbox } from "@lynstack/gom-react/checkbox";
+import type { ReactNode } from "react";
+import { useState } from "react";
+
+interface Chapter {
+  readonly length: string;
+  readonly name: string;
+}
+
+/** The chapters of a book, each with its length. */
+const CHAPTERS: readonly Chapter[] = [
+  { length: "12 min", name: "Clay" },
+  { length: "18 min", name: "The kiln" },
+  { length: "9 min", name: "Glaze" },
+];
+
+/** Rows with a checkbox each: the row shows the name, so each checkbox hides its label. */
+function CheckboxLabelHidden(): ReactNode {
+  const [chosen, setChosen] = useState<readonly string[]>(["Clay"]);
+  return (
+    <ul className="w-full max-w-80 divide-y divide-border text-sm">
+      {CHAPTERS.map(({ length, name }: Chapter) => (
+        <li className="flex items-center gap-1 py-1" key={name}>
+          <Checkbox
+            checked={chosen.includes(name)}
+            label={`Select ${name}`}
+            labelHidden
+            onCheckedChange={(checked: boolean) => {
+              setChosen(
+                checked
+                  ? [...chosen, name]
+                  : chosen.filter((one: string) => one !== name),
+              );
+            }}
+          />
+          <span className="grow">{name}</span>
+          <span className="text-muted-foreground">{length}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export { CheckboxLabelHidden };
+```
+
+</Example>
+
 ## Props
 
 <Props of="CheckboxProps">
 
-| Prop              | Type                          | Default  | Description                                                                                                                                                                                                                                               |
-| ----------------- | ----------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `label`           | `ReactNode`                   | Required | The label, shown beside the box. It is the checkbox's accessible name.                                                                                                                                                                                    |
-| `description`     | `ReactNode`                   | —        | Help text, shown below the label. Screen readers read it after the name.                                                                                                                                                                                  |
-| `error`           | `ReactNode`                   | —        | The error message, shown below the label and the description, and read after the description. Any rendered value marks the checkbox invalid (`aria-invalid`); `undefined`, `null`, `false` and `""` do not. It is not announced when it appears.          |
-| `checked`         | `boolean \| "indeterminate"`  | Required | Whether it is checked, or `"indeterminate"` for a checkbox that stands for a group in which some options are checked and not all: it shows a dash. The checkbox is controlled: it shows this value.                                                       |
-| `onCheckedChange` | `(checked: boolean) => void`  | Required | Called with the new state when the user toggles the checkbox, so that your app updates `checked`. A click on an indeterminate checkbox gives `true`. Not called while `busy` or `disabled`.                                                               |
-| `name`            | `string`                      | —        | The name the checkbox is submitted under in a form, with the value `on`, while it is checked. Without a name, a form submits nothing for it.                                                                                                              |
-| `required`        | `boolean`                     | `false`  | The native `required` attribute: the browser blocks form submission while the checkbox is not checked, and shows its own validation message. Screen readers announce it as required; nothing visible marks it. To show your own message, pass an `error`. |
-| `busy`            | `boolean`                     | `false`  | The loading state: the change is being saved. The checkbox ignores clicks and Space and is exposed as `aria-disabled`. Unlike `disabled`, it keeps focus.                                                                                                 |
-| `disabled`        | `boolean`                     | `false`  | The native `disabled` attribute, for an option that is not available yet. The checkbox cannot be clicked or focused. For a change that is being saved, use `busy`.                                                                                        |
-| `className`       | `string`                      | —        | Classes for layout only, on the root: margin, width, grid placement.                                                                                                                                                                                      |
-| `id`              | `string`                      | —        | The `id` of the `<input>`. The ids of the label, the description and the error are derived from it. Generated with `useId` when omitted.                                                                                                                  |
-| `ref`             | `Ref<HTMLInputElement>`       | —        | The `<input>`, which is the element that receives focus. Use it to move focus to a checkbox with an error.                                                                                                                                                |
-| `data-*`          | `boolean \| number \| string` | —        | Any `data-*` attribute, such as `data-testid`. It is set on the component's root element (for an overlay, the element that holds its content), and never replaces an attribute the component sets itself.                                                 |
+| Prop              | Type                          | Default  | Description                                                                                                                                                                                                                                                                                                             |
+| ----------------- | ----------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `label`           | `ReactNode`                   | Required | The label, shown beside the box. It is the checkbox's accessible name.                                                                                                                                                                                                                                                  |
+| `labelHidden`     | `boolean`                     | `false`  | Hides the label visually. It is still the accessible name of the checkbox. Use it only where visible text already names the checkbox, such as the row it stands in. With no description and no error, the checkbox is then a square of 32 px around the box, and of 44 px on a touch screen, all of which is clickable. |
+| `description`     | `ReactNode`                   | —        | Help text, shown below the label. Screen readers read it after the name.                                                                                                                                                                                                                                                |
+| `error`           | `ReactNode`                   | —        | The error message, shown below the label and the description, and read after the description. Any rendered value marks the checkbox invalid (`aria-invalid`); `undefined`, `null`, `false` and `""` do not. It is not announced when it appears.                                                                        |
+| `checked`         | `boolean \| "indeterminate"`  | Required | Whether it is checked, or `"indeterminate"` for a checkbox that stands for a group in which some options are checked and not all: it shows a dash. The checkbox is controlled: it shows this value.                                                                                                                     |
+| `onCheckedChange` | `(checked: boolean) => void`  | Required | Called with the new state when the user toggles the checkbox, so that your app updates `checked`. A click on an indeterminate checkbox gives `true`. Not called while `busy` or `disabled`.                                                                                                                             |
+| `name`            | `string`                      | —        | The name the checkbox is submitted under in a form, with the value `on`, while it is checked. Without a name, a form submits nothing for it.                                                                                                                                                                            |
+| `required`        | `boolean`                     | `false`  | The native `required` attribute: the browser blocks form submission while the checkbox is not checked, and shows its own validation message. Screen readers announce it as required; nothing visible marks it. To show your own message, pass an `error`.                                                               |
+| `busy`            | `boolean`                     | `false`  | The loading state: the change is being saved. The checkbox ignores clicks and Space and is exposed as `aria-disabled`. Unlike `disabled`, it keeps focus.                                                                                                                                                               |
+| `disabled`        | `boolean`                     | `false`  | The native `disabled` attribute, for an option that is not available yet. The checkbox cannot be clicked or focused. For a change that is being saved, use `busy`.                                                                                                                                                      |
+| `className`       | `string`                      | —        | Classes for layout only, on the root: margin, width, grid placement.                                                                                                                                                                                                                                                    |
+| `id`              | `string`                      | —        | The `id` of the `<input>`. The ids of the label, the description and the error are derived from it. Generated with `useId` when omitted.                                                                                                                                                                                |
+| `ref`             | `Ref<HTMLInputElement>`       | —        | The `<input>`, which is the element that receives focus. Use it to move focus to a checkbox with an error.                                                                                                                                                                                                              |
+| `data-*`          | `boolean \| number \| string` | —        | Any `data-*` attribute, such as `data-testid`. It is set on the component's root element (for an overlay, the element that holds its content), and never replaces an attribute the component sets itself.                                                                                                               |
 
 </Props>
 
@@ -601,8 +662,8 @@ One entry of a group's `options`.
 
 </Props>
 
-`checkboxRecipe`, exported beside the components, takes
-`indeterminate`, which the browser has no attribute for. For every
+`checkboxRecipe`, exported beside the components, takes `labelHidden`
+and `indeterminate`, which the browser has no attribute for. For every
 other state (checked, focused, disabled, invalid) its classes read the
 input itself, so a checkbox is styled correctly before any JavaScript
 runs. `checkboxGroupRecipe` takes `labelHidden`, and returns the class
@@ -691,8 +752,6 @@ every component, and what is not.
 - There are no nested groups (a tree of checkboxes).
 - There is no minimum or maximum number of checked options beyond
   `required` (at least one): validate in your app and pass an `error`.
-- A single `Checkbox` has no `labelHidden`, for example for a table
-  row. A group has it.
 - `busy` and `error` apply to a whole group, not to one of its options.
 - The options of a group are the `options` array. You cannot pass
   `<Checkbox>` elements as children.
@@ -776,7 +835,7 @@ toggles the checkbox. Each part has the name that Ark UI gives it.
 | `control`     | The box: what is rendered for the input, at the start of the row                                         |
 | `indicator`   | The mark in the box: a check, or a dash when indeterminate                                               |
 | `text`        | The text, in a column after the box                                                                      |
-| `label`       | The label. Always rendered                                                                               |
+| `label`       | The label. Always rendered, and visually hidden with `labelHidden`                                       |
 | `helperText`  | The description, below the label. Optional, and always visible                                           |
 | `errorText`   | The error, below the other text. Rendered only when the app passes one, and then the checkbox is invalid |
 
@@ -814,8 +873,10 @@ A group is one column, in reading order:
 - The mark is displayed only while the box is checked or
   indeterminate, so that forced-colors mode, which drops a fill, still
   tells them from an empty box.
-- A hidden label leaves no gap, as in a
-  [TextField](text-field.md#parts).
+- The hidden label of a group leaves no gap, as in a
+  [TextField](text-field.md#parts). That of a checkbox leaves a square
+  with the box in its middle, and the box does not move when a
+  description or an error appears beside it.
 - The `<Anatomy>` of this page is the checkbox's. The parts of a group
   are a plain table under it: the site renders one anatomy per page,
   with a number beside each part.
@@ -848,6 +909,8 @@ One size, with no `size` prop until an app needs another.
   its size.
 - On touch screens (`pointer: coarse`) the row is at least 44 px tall:
   its text with 12 px above and below.
+- With `labelHidden` the row is as wide as what it shows, with 8 px at
+  each side, and 14 px on touch screens: a square with no other text.
 - The corner is `rounded-xs`, the smallest of the
   [corners](../foundations/size-and-shape.md#shape): the next,
   `rounded-sm`, is 8 px, which on a box of 16 px looks like the circle
@@ -925,14 +988,16 @@ in [Vietnamese](../foundations/language.md#vietnamese):
 - the examples of this page: `checkbox/group`,
   `checkbox/with-description`, `checkbox/invalid`,
   `checkbox/required`, whose form the contract test submits,
-  `checkbox/saving`, `checkbox/select-all`, `checkbox/disabled` and
-  `checkbox/on-or-off`;
+  `checkbox/saving`, `checkbox/select-all`, `checkbox/disabled`,
+  `checkbox/label-hidden` and `checkbox/on-or-off`;
 - `checkbox/unchecked` and `checkbox/checked`, which keep their own
   `checked` in state, so that the contract test checks and clears them;
 - `checkbox/mixed`, `checkbox/checked-busy`, `checkbox/mixed-disabled`
   and `checkbox/checked-disabled`;
 - `checkbox/group-invalid`, with none checked, `checkbox/group-busy`
   and `checkbox/group-disabled`;
+- `checkbox/label-hidden-states`, each state with no label in sight,
+  and one with a description and an error;
 - `checkbox/in-a-form`, a checkbox and a group with a `name`, whose
   form the contract test reads;
 - `checkbox/stacked-accents`, with Ấ, Ễ, ỗ and ự in the label, the

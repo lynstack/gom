@@ -14,6 +14,8 @@ const CHOICE = {
   // The column of a group of them. A fieldset is never narrower than its
   // content unless told so.
   fieldset: "flex min-w-0 flex-col gap-1.5 text-sm",
+  // Between what is drawn for the input and its words: 10 px.
+  gap: "gap-2.5",
   // The edge stays when the choice holds, transparent, for forced colors.
   held: "group-has-checked:border-transparent group-has-checked:bg-primary",
   // The fill of what is hovered, under a pointer anywhere on the line.
@@ -24,7 +26,7 @@ const CHOICE = {
   input: "sr-only",
   // A `<label>`, all of which takes the press, and the mark that what is
   // drawn for the input reads the input's state from.
-  line: "group relative flex cursor-pointer items-start gap-2.5 has-disabled:pointer-events-none has-disabled:opacity-50",
+  line: "group relative flex cursor-pointer items-start has-disabled:pointer-events-none has-disabled:opacity-50",
   // 32 px tall with one line of words, and 44 px on a coarse pointer.
   padded: "py-1.5 pointer-coarse:py-3",
   // The focus ring, 2 px wide and 2 px away.

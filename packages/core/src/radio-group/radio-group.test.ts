@@ -186,9 +186,9 @@ describe("the recipe of a radio group", () => {
         "flex",
         "cursor-pointer",
         "items-start",
-        "gap-2.5",
         "has-disabled:pointer-events-none",
         "has-disabled:opacity-50",
+        "gap-2.5",
         "py-1.5",
         "pointer-coarse:py-3",
       ]);

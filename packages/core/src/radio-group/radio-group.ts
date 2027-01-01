@@ -80,7 +80,7 @@ const radioGroupRecipe: SlotRecipe<RadioGroupPart, RadioGroupRecipeProps> = sva(
       // it, and in the page only while its choice holds.
       indicator:
         "hidden size-0 rounded-full border-3 border-primary-foreground group-has-checked:block",
-      item: CHOICE.line,
+      item: `${CHOICE.line} ${CHOICE.gap}`,
       itemContent: CHOICE.content,
       // The edge of an empty circle is in destructive in an invalid
       // group, which says that it is invalid on its root.

@@ -16,6 +16,8 @@ interface HeldProps {
   /** The choices of a group that are checked first. None when left out. */
   readonly checks?: readonly string[];
   readonly label: ReactNode;
+  /** Of a checkbox alone: its label is hidden. */
+  readonly labelHidden?: boolean;
   readonly name?: string;
   /** The choices of a group. Left out, one checkbox is drawn. */
   readonly options?: readonly CheckboxOption[];
@@ -37,6 +39,7 @@ function Held(props: HeldProps): ReactNode {
       disabled={props.disabled}
       error={props.error}
       label={props.label}
+      labelHidden={props.labelHidden}
       name={props.name}
       onCheckedChange={setChecked}
     />

@@ -1,6 +1,11 @@
 "use client";
 
 import { caseOf, exampleOf } from "#src/shared/cases.ts";
+import {
+  labelHidden,
+  labelHiddenStates,
+  selectAll,
+} from "./checkbox-of-rows.cases.tsx";
 import type { Cases } from "#src/shared/cases.ts";
 import { CheckboxDisabled } from "./examples/disabled.tsx";
 import { CheckboxGroupExample } from "./examples/group.tsx";
@@ -8,7 +13,6 @@ import { CheckboxInvalid } from "./examples/invalid.tsx";
 import { CheckboxOnOrOff } from "./examples/on-or-off.tsx";
 import { CheckboxRequired } from "./examples/required.tsx";
 import { CheckboxSaving } from "./examples/saving.tsx";
-import { CheckboxSelectAll } from "./examples/select-all.tsx";
 import { CheckboxWithDescription } from "./examples/with-description.tsx";
 import { Held } from "./checkbox-held.cases.tsx";
 
@@ -68,7 +72,9 @@ const cases: Cases = [
       <Held disabled holds label="Đồng bộ qua mạng di động" />
     </div>,
   ),
-  exampleOf("select-all", <CheckboxSelectAll />),
+  exampleOf("select-all", selectAll),
+  exampleOf("label-hidden", labelHidden),
+  caseOf("label-hidden-states", labelHiddenStates),
   exampleOf("disabled", <CheckboxDisabled />),
   caseOf(
     "group-invalid",

@@ -39,9 +39,28 @@ describe("the recipe of a checkbox", () => {
 
   it("is not mixed when nothing is said", () => {
     expect(checkboxRecipe()).toStrictEqual(
-      checkboxRecipe({ indeterminate: false }),
+      checkboxRecipe({ indeterminate: false, labelHidden: false }),
     );
   });
+
+  it.each(EITHER)(
+    "mixed %s, hides its label from the eye alone, is as wide as what it shows, a square with no words, and keeps the others 10 px from the box",
+    (indeterminate: boolean) => {
+      const shown = checkboxRecipe({ indeterminate });
+      const hidden = checkboxRecipe({ indeterminate, labelHidden: true });
+
+      expect(hidden).toStrictEqual({
+        ...shown,
+        errorText: `${shown.errorText} ms-2.5`,
+        helperText: `${shown.helperText} ms-2.5`,
+        label: "sr-only",
+        root: shown.root.replace(
+          "gap-2.5",
+          "min-h-8 w-fit px-2 pointer-coarse:min-h-11 pointer-coarse:px-3.5",
+        ),
+      });
+    },
+  );
 
   it.each(EITHER)(
     "mixed %s, makes the line a mark that the box reads the input's state from, 32 px tall at 14 px, and hides the input from the eye alone",
@@ -52,7 +71,6 @@ describe("the recipe of a checkbox", () => {
         "flex",
         "cursor-pointer",
         "items-start",
-        "gap-2.5",
         "has-disabled:pointer-events-none",
         "has-disabled:opacity-50",
         "has-aria-disabled:pointer-events-none",
@@ -60,6 +78,7 @@ describe("the recipe of a checkbox", () => {
         "py-1.5",
         "pointer-coarse:py-3",
         "text-sm",
+        "gap-2.5",
       ]);
       expect(classesOf("hiddenInput", indeterminate)).toStrictEqual([
         "sr-only",
@@ -68,11 +87,11 @@ describe("the recipe of a checkbox", () => {
   );
 
   it("is the line of a choice of a radio group, and is dimmed for aria-disabled too, so that a busy one takes no pointer", () => {
-    const choice = radioGroupRecipe().item;
+    const [shared = ""] = radioGroupRecipe().item.split(" py-");
+    const choice = shared.split(" ");
 
-    expect(
-      checkboxRecipe().root.startsWith(`${choice.split(" py-")[0]} `),
-    ).toBe(true);
+    expect(choice).toContain("relative");
+    expect(classesOf("root")).toStrictEqual(expect.arrayContaining(choice));
     expect(classesOf("root")).toStrictEqual(
       expect.arrayContaining([
         "has-aria-disabled:pointer-events-none",

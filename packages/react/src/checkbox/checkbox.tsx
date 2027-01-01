@@ -14,6 +14,16 @@ interface CheckboxProps extends DataAttributes {
    */
   readonly label: ReactNode;
   /**
+   * Hides the label visually. It is still the accessible name of the
+   * checkbox. Use it only where visible text already names the checkbox,
+   * such as the row it stands in. With no description and no error, the
+   * checkbox is then a square of 32 px around the box, and of 44 px on a
+   * touch screen, all of which is clickable.
+   *
+   * @default false
+   */
+  readonly labelHidden?: boolean | undefined;
+  /**
    * Help text, shown below the label. Screen readers read it after the
    * name.
    */
@@ -84,7 +94,7 @@ interface CheckboxProps extends DataAttributes {
  * container: the box first, then the label, with the description and
  * the error below it. A click anywhere on the row toggles it. The label
  * alone is its accessible name, though the row holds the other text
- * too.
+ * too. With `labelHidden` it is only as wide as what it shows.
  */
 function Checkbox(props: CheckboxProps): ReactNode {
   const id = useControlId(props.id);
@@ -99,6 +109,7 @@ function Checkbox(props: CheckboxProps): ReactNode {
       error={props.error}
       id={id}
       label={props.label}
+      labelHidden={props.labelHidden}
       name={props.name}
       onCheckedChange={props.onCheckedChange}
       ref={props.ref}

@@ -15,6 +15,7 @@ type Shown = Readonly<{
   disabled: boolean;
   error: string;
   label: string;
+  labelHidden: boolean;
   required: boolean;
 }>;
 
@@ -25,6 +26,7 @@ const OPENS: Shown = {
   disabled: false,
   error: "",
   label: "Email me when a reading is done",
+  labelHidden: false,
   required: false,
 };
 
@@ -38,6 +40,7 @@ function preview(props: PreviewProps<Shown>): ReactNode {
       disabled={shown.disabled}
       error={wordsOf(shown.error)}
       label={shown.label}
+      labelHidden={shown.labelHidden}
       onCheckedChange={(next: boolean) => {
         props.change("checked", next);
       }}

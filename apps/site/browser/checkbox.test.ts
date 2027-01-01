@@ -849,6 +849,74 @@ test.describe("a label that is hidden", () => {
   });
 });
 
+/** How far the box stands from each side of its line, and the size of the line, in px. */
+async function squareOf(page: Page, name: string): Promise<unknown> {
+  const { box, line } = partsOf(page, name);
+  const whole = await boxOf(line);
+  const drawn = await boxOf(box);
+  return {
+    end: whole.left + whole.width - (drawn.left + drawn.width),
+    height: whole.height,
+    start: drawn.left - whole.left,
+    top: drawn.top - whole.top,
+    width: whole.width,
+  };
+}
+
+test.describe("a checkbox whose label is hidden", () => {
+  test("is a square of 32 px with the box in its middle, named by its label, and a press at its corner checks it", async ({
+    page,
+  }: Fixtures) => {
+    await open(page, addressOf("jade", "light", "checkbox/label-hidden"));
+    const { checkbox, line } = partsOf(page, "Select The kiln");
+
+    expect(await squareOf(page, "Select The kiln")).toStrictEqual({
+      end: 8,
+      height: 32,
+      start: 8,
+      top: 8,
+      width: 32,
+    });
+
+    const whole = await boxOf(line);
+    await page.mouse.click(whole.left + 1, whole.top + 1);
+
+    await expect(checkbox).toBeChecked();
+  });
+
+  test("on a coarse pointer is a square of 44 px @coarse", async ({
+    page,
+  }: Fixtures) => {
+    await open(page, addressOf("jade", "light", "checkbox/label-hidden"));
+
+    expect(await squareOf(page, "Select The kiln")).toStrictEqual({
+      end: 14,
+      height: 44,
+      start: 14,
+      top: 14,
+      width: 44,
+    });
+  });
+
+  test("keeps its box where it is beside its description and its error, which stand 10 px after it, level with it", async ({
+    page,
+  }: Fixtures) => {
+    await open(
+      page,
+      addressOf("jade", "light", "checkbox/label-hidden-states"),
+    );
+    const { box, line } = partsOf(page, "Chọn chương năm");
+    const drawn = await boxOf(box);
+    const whole = await boxOf(line);
+    const words = await boxOf(page.getByText("Ấn giữ để nghe lại"));
+
+    expect(drawn.left - whole.left).toBe(8);
+    expect(drawn.top - whole.top).toBe(8);
+    expect(words.left - (drawn.left + drawn.width)).toBe(10);
+    expect(words.top - whole.top).toBe(6);
+  });
+});
+
 test.describe("its page of the docs", () => {
   test("says that it is the browser's own element, written with props, though its entry hands on two components", async ({
     page,

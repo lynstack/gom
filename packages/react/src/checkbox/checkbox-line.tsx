@@ -28,6 +28,8 @@ interface CheckboxLineProps {
    */
   readonly id: string;
   readonly label: ReactNode;
+  /** Left out by a choice of a group, whose label is always shown. */
+  readonly labelHidden?: boolean | undefined;
   readonly description?: ReactNode;
   /** What is wrong with a checkbox that stands alone. A choice of a group has none: the group has it. */
   readonly error?: ReactNode;
@@ -63,14 +65,14 @@ interface CheckboxLineProps {
  * anywhere on the line is a press on it.
  */
 function CheckboxLine(props: CheckboxLineProps): ReactNode {
-  const { checked, description, error, group, id } = props;
+  const { checked, description, error, group, id, inputId = id } = props;
   const described = Boolean(description);
   const invalid = Boolean(error);
   const mixed = checked === "indeterminate";
-  const inputId = props.inputId ?? id;
   const classNames = checkboxRecipe({
     classNames: { root: props.className },
     indeterminate: mixed,
+    labelHidden: props.labelHidden,
   });
   return (
     <label

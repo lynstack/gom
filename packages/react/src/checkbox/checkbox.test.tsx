@@ -199,6 +199,33 @@ describe(Checkbox, () => {
     },
   );
 
+  it("with its label hidden, is still named by it, described by its words, and wears the classes of the recipe for it", () => {
+    render(
+      <Checkbox
+        checked={false}
+        className="ms-4"
+        description="Lần sau bạn không cần nhập mã."
+        label="Nhớ thiết bị này"
+        labelHidden
+        onCheckedChange={vi.fn<OnCheckedChange>()}
+      />,
+    );
+    const classNames = checkboxRecipe({
+      classNames: { root: "ms-4" },
+      labelHidden: true,
+    });
+    const element = checkbox("Nhớ thiết bị này");
+
+    expect(element).toHaveAccessibleDescription(
+      "Lần sau bạn không cần nhập mã.",
+    );
+    expect(element.closest("label")).toHaveAttribute("class", classNames.root);
+    expect(screen.getByText("Nhớ thiết bị này")).toHaveAttribute(
+      "class",
+      classNames.label,
+    );
+  });
+
   it.each<[boolean | "indeterminate", string]>([
     [true, "m3.5 8.5 3 3 6-7"],
     ["indeterminate", "M4 8h8"],
