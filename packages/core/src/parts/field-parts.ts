@@ -64,9 +64,11 @@ const BOX: string = [
  * ellipsis. Chromium and WebKit cut the placeholder at a box of its own,
  * as tall as its letters and no taller: it is cut at its sides alone, so
  * that the upper mark of Ễ is whole. WebKit gives that box no padding.
+ * The button that they draw in a search once it holds text is gray, not in
+ * a color of their own.
  */
 const LINE =
-  "text-ellipsis placeholder:overflow-x-clip placeholder:overflow-y-visible";
+  "text-ellipsis placeholder:overflow-x-clip placeholder:overflow-y-visible [&::-webkit-search-cancel-button]:cursor-pointer [&::-webkit-search-cancel-button]:opacity-70 [&::-webkit-search-cancel-button]:grayscale";
 
 /**
  * A box of one line, an input: 40 px tall by its line and its padding,

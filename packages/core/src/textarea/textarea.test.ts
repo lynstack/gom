@@ -9,11 +9,14 @@ function classesOf(part: TextareaPart): readonly string[] {
   return textareaRecipe()[part].split(" ");
 }
 
-/** What only an input of one line wears: the end of a value too long for it, and the box of its placeholder. */
+/** What only an input of one line wears: the end of a value too long for it, the box of its placeholder, and the button that empties a search. */
 const OF_ONE_LINE = new Set([
   "text-ellipsis",
   "placeholder:overflow-x-clip",
   "placeholder:overflow-y-visible",
+  "[&::-webkit-search-cancel-button]:cursor-pointer",
+  "[&::-webkit-search-cancel-button]:opacity-70",
+  "[&::-webkit-search-cancel-button]:grayscale",
 ]);
 
 /** What only a text area wears: its least height, and the corner a person drags. */
