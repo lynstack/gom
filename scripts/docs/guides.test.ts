@@ -38,3 +38,15 @@ test("the docs may name the skill that a package ships, and code", () => {
   ]);
   assert.deepEqual(guideMentions(markdown), []);
 });
+
+test("the page for the agents of an app may name their files, and no workflow skill", () => {
+  const markdown = new Map([
+    [
+      "docs/start/coding-agents.md",
+      "Add this to AGENTS.md or CLAUDE.md.\n\nFollow plan-change.\n",
+    ],
+  ]);
+  assert.deepEqual(guideMentions(markdown), [
+    "docs/start/coding-agents.md:3: names plan-change. A fact that people need goes in docs, and the guide links to it.",
+  ]);
+});

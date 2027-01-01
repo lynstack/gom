@@ -9,7 +9,8 @@
  * list of the components, between `<!-- components -->` and
  * `<!-- /components -->`, and the entries of a package, between
  * `<!-- entries of="@lynstack/gom-core" -->` and `<!-- /entries -->`: a
- * comment, which GitHub does not draw. A file holds them as text, so that
+ * comment, which GitHub does not draw. The skill of a package holds its
+ * catalog, the rules and the guides in the same way. A file holds them as text, so that
  * it reads whole on its own, and the docs checker keeps each equal to its
  * source.
  */
@@ -28,6 +29,12 @@ interface Sources {
   readonly props: (name: string) => string | undefined;
   /** The components, each as a link to its page from the file that holds the list. */
   readonly components: () => string;
+  /** The entries of the package `name` with what each is for, or nothing when the repository has no such package. */
+  readonly catalog: (name: string) => string | undefined;
+  /** The pages that an app reads beside those of the components, each with what it says first. */
+  readonly guides: () => string;
+  /** The rules for code that uses the library, as the page that states them lists them, or nothing when it does not. */
+  readonly rules: () => string | undefined;
   /** The table of the entries of the package `name`, `@lynstack/gom-core`, or nothing when the repository has no such package. */
   readonly entries: (name: string) => string | undefined;
 }
@@ -93,6 +100,10 @@ const LISTS: Readonly<
     }
   >
 > = {
+  catalog: {
+    body: (sources: Sources, named: string) => sources.catalog(named),
+    missing: (named: string) => `no package is named ${named}`,
+  },
   components: {
     body: (sources: Sources) => sources.components(),
     missing: () => "the components cannot be listed",
@@ -100,6 +111,14 @@ const LISTS: Readonly<
   entries: {
     body: (sources: Sources, named: string) => sources.entries(named),
     missing: (named: string) => `no package is named ${named}`,
+  },
+  guides: {
+    body: (sources: Sources) => sources.guides(),
+    missing: () => "the guides cannot be listed",
+  },
+  rules: {
+    body: (sources: Sources) => sources.rules(),
+    missing: () => "no page lists the rules",
   },
 };
 
@@ -113,7 +132,7 @@ const REGION =
   /<(?<tag>Example|Icons|Import|Props|Source) (?:name|of)="(?<named>[^"]+)">\n(?:(?!<\/\k<tag>>)[\s\S])*<\/\k<tag>>/gu;
 
 const LIST =
-  /<!-- (?<tag>components|entries)(?<attribute>(?: of="[^"]+")?) -->\n(?:(?!<!-- \/\k<tag> -->)[\s\S])*<!-- \/\k<tag> -->/gu;
+  /<!-- (?<tag>catalog|components|entries|guides|rules)(?<attribute>(?: of="[^"]+")?) -->\n(?:(?!<!-- \/\k<tag> -->)[\s\S])*<!-- \/\k<tag> -->/gu;
 
 /** `page` with each of its regions written from `sources`, and one line for each whose source is missing. */
 function withRegions(page: string, sources: Sources): Written {

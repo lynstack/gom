@@ -1,7 +1,14 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { componentLinks, entriesTable, iconsIn, iconsTable } from "./lists.ts";
+import {
+  catalogList,
+  componentLinks,
+  entriesTable,
+  iconsIn,
+  iconsTable,
+  pagesList,
+} from "./lists.ts";
 
 const COMPONENTS = [
   { name: "button", title: "Button" },
@@ -33,6 +40,27 @@ test("the entries of a package are a row each, in their order: a module with the
       "| `@lynstack/gom/styles.css` | The stylesheet |",
       "| `@lynstack/gom/themes/jade.css` | The theme `jade`: an app imports one |",
     ].join("\n"),
+  );
+});
+
+test("the catalog names each entry with its values and what its page says first, and says when it has no page", () => {
+  assert.equal(
+    catalogList([
+      {
+        lead: "A button acts.",
+        name: "button",
+        values: ["Button", "buttonRecipe"],
+      },
+      { lead: undefined, name: "announce", values: ["announce"] },
+    ]),
+    "- `button` (`Button`, `buttonRecipe`): A button acts.\n- `announce` (`announce`): No component and no page: its types say what it does.",
+  );
+});
+
+test("the pages are an item each, by their file, with what they say first", () => {
+  assert.equal(
+    pagesList([{ file: "guides/forms.md", lead: "A form." }]),
+    "- `guides/forms.md`: A form.",
   );
 });
 

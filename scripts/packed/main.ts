@@ -6,14 +6,16 @@
  * stylesheets name with `@source`.
  *
  * - The first host has a flat `node_modules`, as npm lays one out: the
- *   packages unpacked beside what they import.
+ *   packages unpacked beside what they import. The package of the
+ *   components must hold its skill there, and each page that it names.
  * - The second installs the tarballs with pnpm, which links each package
  *   into a folder of its own, where it finds only what its manifest
  *   names. Its TypeScript then checks a module that imports three
  *   components by their subpaths (`installed.ts`).
  *
  * So it fails for a package that packs without its stylesheet, its themes
- * or its built files, for an `@source` or an `@import` that only resolves
+ * or its built files, without its skill or a page that the skill names,
+ * for an `@source` or an `@import` that only resolves
  * inside this workspace, for a dependency that a manifest leaves out, and
  * for a declaration that an app cannot resolve. The packages must be
  * built first. The second host is installed from pnpm's store where it
@@ -23,11 +25,12 @@ import { mkdtempSync, realpathSync, rmSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
+import type { Packed, Unpacked } from "./host.ts";
 import { installInto, typeProblems } from "./installed.ts";
 import { linkInto, packInto, unpackInto } from "./host.ts";
 import { packageFolders, packagesFolder } from "../shared/workspace.ts";
-import type { Packed } from "./host.ts";
 import { readingProblems } from "./read.ts";
+import { skillProblems } from "./skill.ts";
 
 /**
  * What the packed packages import and an app installs beside them, each
@@ -41,6 +44,9 @@ const BESIDE = [
   ["@tanstack/react-virtual", path.join(packagesFolder, "react")],
 ] as const;
 
+/** The package that an app installs, and that holds the skill. */
+const BINDING = "@lynstack/gom-react";
+
 /** What fails in a host whose `node_modules` is flat. */
 async function flatProblems(
   host: string,
@@ -51,7 +57,10 @@ async function flatProblems(
   }
   const unpacked = packed.map((one: Packed) => unpackInto(host, one));
   const unread = await readingProblems(host, unpacked);
-  return unread;
+  const agents = unpacked
+    .filter((one: Unpacked) => one.name === BINDING)
+    .flatMap((one: Unpacked) => skillProblems(one.folder));
+  return [...unread, ...agents];
 }
 
 /** What fails in a host that installs the tarballs with pnpm. */

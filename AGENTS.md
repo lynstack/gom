@@ -7,7 +7,8 @@ Tailwind and `@lynstack/class-recipe`, for React first.
 What is true of the project is in `docs/`, which people read too. This
 file says how an agent works here, and links to `docs/`: **never the
 other way**. `pnpm docs:check` fails a page of `docs/` or a README that
-names an agent guide or a workflow skill.
+names an agent guide or a workflow skill. One page may name the files:
+[Coding agents](docs/start/coding-agents.md), which means those of an app.
 
 ## Commands
 

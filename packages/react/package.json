@@ -426,12 +426,13 @@
   },
   "files": [
     "dist",
+    "skills",
     "styles.css",
     "themes",
     "CHANGELOG.md"
   ],
   "scripts": {
-    "build": "tsdown",
+    "build": "tsdown && node ../../scripts/package-docs/main.ts",
     "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.build.json --noEmit",
     "lint": "oxlint",
     "prepack": "pnpm build"

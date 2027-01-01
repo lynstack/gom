@@ -38,7 +38,7 @@ The root `AGENTS.md` applies too, and
   - What is served as a file is a route that is written once, with
     `dynamic = "force-static"`: `llms.txt`, `search.json`, `og.png`,
     `apple-touch-icon.png`, and `docs/[...file]`, each page of the docs
-    as its Markdown. `robots.ts` and `sitemap.ts` are Next.js's own.
+    as plain Markdown, a component's spec in a file of its own. `robots.ts` and `sitemap.ts` are Next.js's own.
 - `src/site` holds what the site says of itself: its name, where it is
   read and what its addresses start with (`site.ts`), the metadata of a
   page (`metadata.ts`), the pictures of a shared link and of the icon
@@ -50,7 +50,7 @@ The root `AGENTS.md` applies too, and
 - `src/docs` draws a page of `docs`: its groups and parts (`docs.ts`,
   `groups/`), its elements (`prose.tsx`), its tags (`page-tags.tsx`),
   the list of its sections, and what a coding agent reads of it
-  (`llms.ts`, `markdown-address.ts`).
+  (`llms.ts`, `plain-doc.ts`, `markdown-address.ts`).
 - `src/home` is the first page: its hero, the showcase of components at
   work (`showcase/`, a panel a file), the form beside its own code
   (`sample-form.tsx`, which the page both runs and shows), what an app

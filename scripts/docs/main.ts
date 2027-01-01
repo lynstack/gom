@@ -4,7 +4,7 @@
  * - every relative link, and every file that an agent guide imports with
  *   `@`, points at a file, a folder, or a heading that exists;
  * - no page of `docs` and no README names an agent guide or a workflow
- *   skill;
+ *   skill, but for the page that tells an app where to put its own;
  * - what a file holds of the sources, the code of an example, the props
  *   of a component, the list of the components and the entries of a
  *   package, is what the sources say;

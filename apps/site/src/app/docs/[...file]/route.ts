@@ -1,6 +1,4 @@
-import type { DocPage } from "@/docs/doc-page.ts";
-import { PAGES } from "@/docs/docs.ts";
-import { sourceOf } from "@/docs/doc-source.ts";
+import { plainDocs } from "@/docs/plain-doc.ts";
 
 /** What Next.js hands the route: the file that the address names, a part for each folder. */
 interface Asked {
@@ -13,21 +11,22 @@ export const dynamic = "force-static";
 /** An address that names no page of the docs has no file: it is not found. */
 export const dynamicParams = false;
 
+/** Every file that the route serves, written once. */
+const FILES = plainDocs();
+
 /**
  * A file for each page of the docs that the site draws, at the path of
- * its file in `docs`: where `markdownOf` says the Markdown of a page is.
+ * its file in `docs`, where `markdownOf` says the Markdown of a page is,
+ * and one beside it for the spec of a component.
  */
 function generateStaticParams(): { readonly file: string[] }[] {
-  return PAGES.map((page: DocPage) => ({
-    file: `${page.slug}.md`.split("/"),
-  }));
+  return [...FILES.keys()].map((file: string) => ({ file: file.split("/") }));
 }
 
-/** The page of the docs that the address names, as the Markdown it is written in. */
+/** The page of the docs that the address names, as plain Markdown. */
 async function GET(_request: unknown, asked: Asked): Promise<Response> {
   const { file } = await asked.params;
-  const slug = file.join("/").replace(/\.md$/u, "");
-  return new Response(sourceOf(slug), {
+  return new Response(FILES.get(file.join("/")), {
     headers: { "content-type": "text/markdown; charset=utf-8" },
   });
 }

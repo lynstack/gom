@@ -4,6 +4,7 @@ import type { ListedIcon } from "@scripts/docs/lists.ts";
 import { anatomyIn } from "@scripts/docs/components.ts";
 import { headingsIn } from "@scripts/docs/markdown.ts";
 import { iconsIn } from "@scripts/docs/lists.ts";
+import { leadIn } from "@scripts/docs/excerpts.ts";
 import path from "node:path";
 import { readFileSync } from "node:fs";
 
@@ -25,35 +26,9 @@ function titleOf(slug: string): string {
   return headingsOf(slug).find((one: Heading) => one.depth === 1)?.text ?? slug;
 }
 
-/**
- * `markdown` as plain words on one line: a link as its words, code and
- * emphasis without their marks, and no tag but one that is code, such
- * as `<html>`.
- */
-function plainOf(markdown: string): string {
-  return markdown
-    .replaceAll(/\[(?<words>[^\]]*)\]\([^)]*\)/gu, "$<words>")
-    .replaceAll(
-      /`(?<code>[^`]*)`|<[^>]+>|\*|(?<![\p{L}\p{N}])_|_(?![\p{L}\p{N}])/gu,
-      (_mark: string, code: string | undefined) => code ?? "",
-    )
-    .replaceAll(/\s+/gu, " ")
-    .trim();
-}
-
-/** What starts a block of a page that is no paragraph: a heading, a quote, a tag, a list, a table or code. */
-const NO_PARAGRAPH = /^(?:[#><|`-]|\d+\.)/u;
-
-/**
- * What the page `slug` says first: the first paragraph under its title,
- * as plain words on one line.
- */
+/** What the page `slug` says first, as plain words on one line. */
 function leadOf(slug: string): string {
-  const lead = sourceOf(slug)
-    .split(/\n{2,}/u)
-    .slice(1)
-    .find((block: string) => !NO_PARAGRAPH.test(block));
-  return plainOf(lead ?? "");
+  return leadIn(sourceOf(slug));
 }
 
 /** The first example of the page `slug`, `button/variants`, or nothing when it has none. */
@@ -79,7 +54,6 @@ export {
   headingsOf,
   iconsOf,
   leadOf,
-  plainOf,
   sourceOf,
   titleOf,
 };

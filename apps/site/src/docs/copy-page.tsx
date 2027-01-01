@@ -18,8 +18,9 @@ async function markdownAt(href: string): Promise<string> {
 }
 
 /**
- * A button of a page of the docs, which copies the page as the Markdown
- * it is written in: what a person hands a coding agent. The site serves
+ * A button of a page of the docs, which copies the page as plain
+ * Markdown: what a person hands a coding agent. Of a component it copies
+ * the guide, which says where the spec is. The site serves
  * the Markdown of each page as a file, and the button fetches it when it
  * is pressed.
  */

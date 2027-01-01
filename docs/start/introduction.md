@@ -178,6 +178,7 @@ parts with Gốm's tokens and recipes
 
 ## Learn more
 
+- [Coding agents](coding-agents.md), if an agent writes your app.
 - [Installation](installation.md), then the guides:
   [Theming](../guides/theming.md), [Dark mode](../guides/dark-mode.md),
   [Forms](../guides/forms.md), [Styling](../guides/styling.md),

@@ -1,7 +1,8 @@
 import { AREAS, pagesOf } from "@/docs/docs.ts";
 import type { DocArea, DocGroup, DocPage } from "@/docs/doc-page.ts";
 import { SITE_NAME, SITE_SAYS, urlOf } from "@/site/site.ts";
-import { leadOf, titleOf } from "@/docs/doc-source.ts";
+import { leadOf, sourceOf, titleOf } from "@/docs/doc-source.ts";
+import { listUnder } from "@scripts/docs/excerpts.ts";
 import { markdownOf } from "@/docs/markdown-address.ts";
 
 /** One page, as the list names it: a link to its Markdown, then what it says first. */
@@ -29,9 +30,15 @@ function sectionsOf(area: DocArea): readonly string[] {
     : [sectionOf(area.name, pagesOf(area))];
 }
 
+/** The rules for code that uses the library, as the page for coding agents lists them. */
+function rulesSaid(): string {
+  return listUnder(sourceOf("start/coding-agents"), "## The rules") ?? "";
+}
+
 /**
  * The pages of the docs as a coding agent reads them, in the form of
- * llms.txt (https://llmstxt.org): what Gốm is, then each page under the
+ * llms.txt (https://llmstxt.org): what Gốm is, the rules for code that uses
+ * it, then each page under the
  * heading of its part, as a link to the Markdown that the site serves of
  * it, with what the page says first.
  */
@@ -41,7 +48,13 @@ function llmsText(): string {
     "",
     `> ${SITE_SAYS}`,
     "",
-    "Each link below is a page of the docs as the Markdown it is written in. A link from one page to another leads to that page's Markdown.",
+    "An app that has installed `@lynstack/gom-react` has these docs, of the version it runs, in `node_modules/@lynstack/gom-react/skills/gom/SKILL.md` and the folder that it names. Read those first.",
+    "",
+    "These are the rules for code that uses it.",
+    "",
+    rulesSaid(),
+    "",
+    "Each link below is a page of the docs as plain Markdown, and its links lead to Markdown too. That of a component is its guide, for who uses it, and ends with a link to its spec, for who changes it.",
     "",
     AREAS.flatMap((area: DocArea) => sectionsOf(area)).join("\n\n"),
     "",

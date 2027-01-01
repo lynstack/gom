@@ -43,6 +43,7 @@ scripts/                 Node.js programs for maintainers, in TypeScript
   directives/            checks that the build kept "use client" in each module
   packed/                checks the packages as an app installs them: packed, in a flat host and in one installed with pnpm
   docs/                  checks the Markdown files (links, what the docs may name), and writes what they hold of the sources
+  package-docs/          writes the docs that an app reads into the built package, as plain Markdown
   registry/              writes the two modules of the site that name every component, and compares them with the disk
   shared/                what several scripts use
 api/                     the public API of each package, one file each
@@ -350,7 +351,8 @@ is what a person reads, and what the browser tests drive.
 
 - **One copy of the words.** A page of the site is a Markdown file of
   `docs`, read as MDX by `@next/mdx`. The same file is what a reader of
-  the repository opens, and what an agent reads.
+  the repository opens, and what the plain Markdown for an agent is
+  written from.
 - **One copy of an example.** What a page holds of the sources, the code
   of an example, a module that examples import, in
   `<Source name="data-table/words">`, and the props of a component, is
@@ -372,7 +374,8 @@ is what a person reads, and what the browser tests drive.
 - **Every page is a file.** Nothing on the site needs a server once it
   is built: an address that leads nowhere is one page, the search reads
   an index written by the build, and each page of the docs is also
-  served as the Markdown it is written in, listed in `llms.txt`.
+  served as plain Markdown, listed in `llms.txt`, and that of a component
+  as two files, its guide and its spec.
 - **The library's own host.** Its header, its navigation and its
   switches are built from the components, and its layout draws the one
   `Toaster`, which every case and example of Toast shows its toasts in.
@@ -695,6 +698,9 @@ module of the site.
 | The links and the headings of a Markdown file, and each link that leads nowhere                                                              | [`docs/markdown.ts`](../scripts/docs/markdown.ts), [`docs/links.ts`](../scripts/docs/links.ts)                                                                                                                                                                                                                                |
 | What a page of the docs and a README may not name                                                                                            | [`docs/guides.ts`](../scripts/docs/guides.ts)                                                                                                                                                                                                                                                                                 |
 | What a Markdown file holds of the sources: the code of an example, the props of a component, the line that imports it, the lists of a README | [`docs/generated.ts`](../scripts/docs/generated.ts), [`docs/props.ts`](../scripts/docs/props.ts), [`docs/components.ts`](../scripts/docs/components.ts), [`docs/lists.ts`](../scripts/docs/lists.ts), read by [`docs/sources.ts`](../scripts/docs/sources.ts) and compared by [`docs/sourced.ts`](../scripts/docs/sourced.ts) |
+| What a page hands on to a list, a search or the skill: its words with no marks, what it says first, a list under a heading                   | [`docs/excerpts.ts`](../scripts/docs/excerpts.ts)                                                                                                                                                                                                                                                                             |
+| A page of the docs as plain Markdown, its guide apart from its spec, for the site and for the package                                        | `plainPage` of [`docs/plain-pages.ts`](../scripts/docs/plain-pages.ts)                                                                                                                                                                                                                                                        |
+| What the skill of the package holds of the docs, and whether the packed package has each page that it names                                  | [`docs/skill.ts`](../scripts/docs/skill.ts), [`packed/skill.ts`](../scripts/packed/skill.ts)                                                                                                                                                                                                                                  |
 | The anatomy of a component as its page lists it, held against the parts of its recipe                                                        | `anatomyIn` and `anatomyProblems` of [`docs/components.ts`](../scripts/docs/components.ts)                                                                                                                                                                                                                                    |
 | What every page of the docs must be: each example a case, each page on the site, a component's page in its frame                             | [`docs/pages.ts`](../scripts/docs/pages.ts)                                                                                                                                                                                                                                                                                   |
 | The modules of the site that name every component and every icon, as text                                                                    | [`registry/registry.ts`](../scripts/registry/registry.ts)                                                                                                                                                                                                                                                                     |
@@ -708,16 +714,17 @@ seen many libraries, and guesses when two ways look alike. Each line
 names what keeps it today; what would keep it better is
 [planned](#planned).
 
-| What holds                                                                                                                                   | Kept by                                                                                                                                             |
-| -------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| There is one way to do each thing: one component for a job, one prop name for an idea                                                        | The spec of each component, approved before it is built; [Names](conventions.md#names-and-docs)                                                     |
-| A component has one form: props for a control, parts for what holds the app's own content ([Props or parts](architecture.md#props-or-parts)) | The spec of each component, which names its form; `api/<package>.d.ts`, where a part or a hook would be seen                                        |
-| The import path is the component's name (`@lynstack/gom-react/segmented-control`)                                                            | `exports`, one entry per component, which the build reads its entries from                                                                          |
-| Every prop has a doc, and its type is a union of literals                                                                                    | `api/<package>.d.ts`, read in the diff                                                                                                              |
-| The tokens are shadcn/ui's, which an agent already knows                                                                                     | [Color](foundations/color.md)                                                                                                                       |
-| A mistake fails to compile, instead of waiting for a review                                                                                  | The types: an unknown variant, an icon button with no label                                                                                         |
-| What can't fail early says what to do instead                                                                                                | A warning in development only, which says what to do instead (`dev-warning.ts` of the binding): a toast that no `Toaster` shows, a second `Toaster` |
-| Every change to the public API is seen                                                                                                       | `api/<package>.d.ts`, which `pnpm check` compares with the build, read in the diff                                                                  |
+| What holds                                                                                                                                              | Kept by                                                                                                                                               |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| There is one way to do each thing: one component for a job, one prop name for an idea                                                                   | The spec of each component, approved before it is built; [Names](conventions.md#names-and-docs)                                                       |
+| A component has one form: props for a control, parts for what holds the app's own content ([Props or parts](architecture.md#props-or-parts))            | The spec of each component, which names its form; `api/<package>.d.ts`, where a part or a hook would be seen                                          |
+| The import path is the component's name (`@lynstack/gom-react/segmented-control`)                                                                       | `exports`, one entry per component, which the build reads its entries from                                                                            |
+| Every prop has a doc, and its type is a union of literals                                                                                               | `api/<package>.d.ts`, read in the diff                                                                                                                |
+| The tokens are shadcn/ui's, which an agent already knows                                                                                                | [Color](foundations/color.md)                                                                                                                         |
+| A mistake fails to compile, instead of waiting for a review                                                                                             | The types: an unknown variant, an icon button with no label                                                                                           |
+| What can't fail early says what to do instead                                                                                                           | A warning in development only, which says what to do instead (`dev-warning.ts` of the binding): a toast that no `Toaster` shows, a second `Toaster`   |
+| The docs of the version that is installed are in the package, and a skill names every component and the rules ([Coding agents](start/coding-agents.md)) | `pnpm docs:check`, which compares the skill with the sources; the build, which writes the docs; `pnpm packed`, which fails for a page that is missing |
+| Every change to the public API is seen                                                                                                                  | `api/<package>.d.ts`, which `pnpm check` compares with the build, read in the diff                                                                    |
 
 ## Planned
 
@@ -733,9 +740,6 @@ package: a page that relies on one of these says so and links here.
   contrast), as test suites that an app runs on its own recipes and
   theme. Until then a theme is checked in a clone of the repository
   ([Theming](guides/theming.md#check-the-contrast)).
-- **A skill in the package**, `skills/gom/SKILL.md`, with a catalog of
-  every component, prop and token written from the sources, and a test
-  that fails when they differ.
 - **The size of each entry**, measured in CI and compared with numbers
   kept in the repository.
 - **Lint rules**: one on the imports of the core, which must name no

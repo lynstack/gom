@@ -1,12 +1,10 @@
-import { PAGES, addressOfPage, pageOf } from "@/docs/docs.ts";
-import { leadOf, titleOf } from "@/docs/doc-source.ts";
+import { PAGES, pageOf } from "@/docs/docs.ts";
 import type { DocPage } from "@/docs/doc-page.ts";
 import { DocView } from "@/docs/doc-view.tsx";
-import { FIRST_THEME } from "@/theme/theme-names.ts";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { isTheme } from "@/theme/themes.ts";
-import { metadataOf } from "@/site/metadata.ts";
+import { metadataOfPage } from "@/docs/doc-metadata.ts";
 import { notFound } from "next/navigation";
 
 /** What Next.js hands the page: the theme, and the page of the docs, that the address names. */
@@ -26,13 +24,7 @@ function generateStaticParams(): { readonly slug: string[] }[] {
 async function generateMetadata(props: Props): Promise<Metadata> {
   const { slug } = await props.params;
   const page = pageOf(slug.join("/"));
-  return page === undefined
-    ? {}
-    : metadataOf({
-        description: leadOf(page.slug),
-        path: addressOfPage(page.slug, FIRST_THEME),
-        title: titleOf(page.slug),
-      });
+  return page === undefined ? {} : metadataOfPage(page.slug);
 }
 
 /** One page of the docs, in the theme that the address names. */

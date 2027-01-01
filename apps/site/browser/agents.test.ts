@@ -45,9 +45,11 @@ test.describe("llms.txt", () => {
     expect(text).toContain(
       `- [Sheet](${SITE}/docs/components/sheet.md): A sheet is a Dialog that comes up`,
     );
+    // The rules come before the pages.
+    expect(text.split("\n## ")[0]).toContain("The package has no root entry.");
     // A tag that is code is a word of the page, and a page says what it is in a whole sentence.
     expect(text).toContain("by setting one class, dark, on <html>.");
-    expect(text).not.toMatch(/:$/mu);
+    expect(text).not.toMatch(/^- \[.+:$/mu);
     expect(linked.toSorted()).toStrictEqual(
       pages
         .map(
@@ -58,7 +60,7 @@ test.describe("llms.txt", () => {
     );
   });
 
-  test("each of its links is the page as its file in the repository writes it, served as Markdown", async ({
+  test("each of its links is a page as plain Markdown, with no tag that only the site draws", async ({
     page,
   }: Fixtures) => {
     const list = await page.request.get("/llms.txt");
@@ -74,7 +76,10 @@ test.describe("llms.txt", () => {
         const right =
           answer.status() === 200 &&
           answer.headers()["content-type"] === "text/markdown; charset=utf-8" &&
-          text.startsWith("# ");
+          text.startsWith("# ") &&
+          !/^<\/?(?:Anatomy|Dont|Do|Example|Guide|Import|Props|Rules|Spec|Views)\b/mu.test(
+            text,
+          );
         return right ? [] : [href];
       }),
     );
@@ -87,6 +92,32 @@ test.describe("llms.txt", () => {
     expect(await sheet.text()).toContain(
       "A sheet is a [Dialog](dialog.md) that comes up",
     );
+  });
+});
+
+test.describe("the Markdown of a component", () => {
+  test("is its guide, and names the file of its spec, which the site serves too", async ({
+    page,
+  }: Fixtures) => {
+    const guide = await page.request.get("/docs/components/sheet.md");
+    const spec = await page.request.get("/docs/components/sheet.spec.md");
+    const [guideSays, specSays] = [await guide.text(), await spec.text()];
+
+    expect(guideSays).toContain("\n## Props\n");
+    expect(guideSays).not.toContain("\n## Spec\n");
+    expect(guideSays).toContain("[its spec](sheet.spec.md#spec)");
+    expect(spec.status()).toBe(200);
+    expect(specSays).toMatch(/^# Sheet\n\n## Spec\n/u);
+  });
+
+  test("is named in the head of its page, in any theme", async ({
+    page,
+  }: Fixtures) => {
+    await open(page, docOf("violet", "components/sheet"));
+
+    await expect(
+      page.locator("link[rel='alternate'][type='text/markdown']"),
+    ).toHaveAttribute("href", `${SITE}/docs/components/sheet.md`);
   });
 });
 

@@ -5,16 +5,20 @@ import { holdsSources, written } from "./generated.ts";
 import type { Sources } from "./generated.ts";
 
 const sources: Sources = {
+  catalog: (name: string) =>
+    name === "gom" ? "- `button`: A button." : undefined,
   components: () => "[Button](docs/components/button.md)",
   entries: (name: string) => (name === "gom" ? "| Entry |" : undefined),
   example: (name: string) =>
     name === "button/sizes" ? "const sizes = 3;\n" : undefined,
+  guides: () => "- `guides/forms.md`: Forms.",
   icons: (name: string) => (name === "gom" ? "| Icon |" : undefined),
   imported: (name: string) =>
     name === "button" ? 'import { Button } from "gom/button";' : undefined,
   module: (name: string) =>
     name === "button/words" ? "const WORDS = {};\n" : undefined,
   props: (name: string) => (name === "ButtonProps" ? "| Prop |" : undefined),
+  rules: () => "- One rule.",
 };
 
 test("an example is written as the code of its file, and props as their table, whatever the region held", () => {
@@ -48,6 +52,19 @@ test("the icons of a package are written as their table, and a package that has 
     {
       problems: ["no package with icons is named none"],
       text: '<Icons of="gom">\n\n| Icon |\n\n</Icons>\n<Icons of="none">\n</Icons>\n',
+    },
+  );
+});
+
+test("the catalog, the rules and the guides of a skill are written between their comments, and a package that is missing is named", () => {
+  assert.deepEqual(
+    written(
+      '<!-- catalog of="gom" -->\nold\n<!-- /catalog -->\n<!-- rules -->\n<!-- /rules -->\n<!-- guides -->\n<!-- /guides -->\n<!-- catalog of="none" -->\n<!-- /catalog -->\n',
+      sources,
+    ),
+    {
+      problems: ["no package is named none"],
+      text: '<!-- catalog of="gom" -->\n\n- `button`: A button.\n\n<!-- /catalog -->\n<!-- rules -->\n\n- One rule.\n\n<!-- /rules -->\n<!-- guides -->\n\n- `guides/forms.md`: Forms.\n\n<!-- /guides -->\n<!-- catalog of="none" -->\n<!-- /catalog -->\n',
     },
   );
 });

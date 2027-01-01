@@ -43,6 +43,40 @@ function holdsOf(entry: PackageEntry): string {
     : entry.values.map((name: string) => `\`${name}\``).join(", ");
 }
 
+/** One entry of a package as the catalog of its skill names it: `button`, the names it exports as values, and what its page says first, or nothing when it has no page. */
+interface CatalogEntry {
+  readonly lead: string | undefined;
+  readonly name: string;
+  readonly values: readonly string[];
+}
+
+/**
+ * The catalog of `entries` in Markdown, an item for each, in their order.
+ * It is a list and no table, whose cells would be padded to the longest
+ * of them: an agent reads each character.
+ */
+function catalogList(entries: readonly CatalogEntry[]): string {
+  return entries
+    .map(({ lead, name, values }: CatalogEntry) => {
+      const held = values.map((value: string) => `\`${value}\``).join(", ");
+      return `- \`${name}\` (${held}): ${lead ?? "No component and no page: its types say what it does."}`;
+    })
+    .join("\n");
+}
+
+/** One page of the docs: its path from the folder of the docs, and what it says first. */
+interface ListedPage {
+  readonly file: string;
+  readonly lead: string;
+}
+
+/** `pages` in Markdown, an item for each, in their order. */
+function pagesList(pages: readonly ListedPage[]): string {
+  return pages
+    .map((page: ListedPage) => `- \`${page.file}\`: ${page.lead}`)
+    .join("\n");
+}
+
 /** What the subpath of every icon starts with: `./icons/copy`. */
 const ICONS_PATH = "./icons/";
 
@@ -99,5 +133,12 @@ function iconsIn(page: string): readonly ListedIcon[] {
   );
 }
 
-export { componentLinks, entriesTable, iconsIn, iconsTable };
-export type { Listed, ListedIcon, PackageEntry };
+export {
+  catalogList,
+  componentLinks,
+  entriesTable,
+  iconsIn,
+  iconsTable,
+  pagesList,
+};
+export type { CatalogEntry, Listed, ListedIcon, ListedPage, PackageEntry };

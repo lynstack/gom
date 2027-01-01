@@ -6,10 +6,11 @@ these files.
 
 ## Get started
 
-| Page                                  | Holds                                                                    |
-| ------------------------------------- | ------------------------------------------------------------------------ |
-| [Introduction](start/introduction.md) | What Gốm is, who it is for, what is in it and what is not yet            |
-| [Installation](start/installation.md) | Every step for Next.js and Vite: Tailwind, the stylesheet, a theme, font |
+| Page                                    | Holds                                                                              |
+| --------------------------------------- | ---------------------------------------------------------------------------------- |
+| [Introduction](start/introduction.md)   | What Gốm is, who it is for, what is in it and what is not yet                      |
+| [Installation](start/installation.md)   | Every step for Next.js and Vite: Tailwind, the stylesheet, a theme, font           |
+| [Coding agents](start/coding-agents.md) | For an agent that writes your app: the skill in the package, the rules, `llms.txt` |
 
 ## Guides
 

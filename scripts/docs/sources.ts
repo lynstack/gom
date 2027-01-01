@@ -14,19 +14,18 @@ import {
   exampleModuleFileOf,
   iconFileOf,
   pageFileOf,
-  sourceFilesOf,
 } from "../shared/layout.ts";
-import type { ListedIcon, PackageEntry } from "./lists.ts";
+import { catalogOf, guidesList, rules } from "./skill.ts";
 import { componentLinks, entriesTable, iconsTable } from "./lists.ts";
 import { declaredIn, propsTableOf } from "./every-prop.ts";
 import { exists, filesOf, read, readIfThere } from "../shared/files.ts";
 import { importLine, valuesOf } from "./components.ts";
 import { COMPONENT_ORDER } from "../../apps/site/src/docs/groups/components-order.ts";
 import type { Heading } from "./markdown.ts";
+import type { ListedIcon } from "./lists.ts";
 import type { Sources } from "./generated.ts";
+import { entriesOfPackage } from "./entries.ts";
 import { headingsIn } from "./markdown.ts";
-import { isRecord } from "../shared/json.ts";
-import { packageFolders } from "../shared/workspace.ts";
 
 /** The source of each module of the binding and of the core, where a prop's type may be declared. */
 const declared = declaredIn(
@@ -46,40 +45,6 @@ function entryOf(name: string): string | undefined {
 function titleOf(name: string): string {
   const [first] = headingsIn(readIfThere(pageFileOf(name)) ?? "");
   return (first satisfies Heading | undefined)?.text ?? name;
-}
-
-/** The manifest of the package in the folder `folder` of `packages`. */
-function manifestOf(folder: string): Readonly<Record<string, unknown>> {
-  const manifest: unknown = JSON.parse(read(`packages/${folder}/package.json`));
-  return isRecord(manifest) ? manifest : {};
-}
-
-/** The names that the module `built` of the package in `folder` exports as values, as its source writes them. */
-function valuesBuiltAs(folder: string, built: string): readonly string[] {
-  const source = sourceFilesOf(built)
-    .map((file: string) => `packages/${folder}/${file}`)
-    .find((file: string) => exists(file));
-  return source === undefined ? [] : valuesOf(read(source));
-}
-
-/**
- * The entries of the package in `folder`, as its `exports` names them,
- * in their order: every subpath but its own manifest, which no app
- * imports.
- */
-function entriesOf(folder: string): readonly PackageEntry[] {
-  const { exports } = manifestOf(folder);
-  return Object.entries(isRecord(exports) ? exports : {})
-    .filter(
-      ([subpath]: readonly [string, unknown]) => !subpath.endsWith(".json"),
-    )
-    .map(([subpath, target]: readonly [string, unknown]) => {
-      const built = isRecord(target) ? target["default"] : undefined;
-      return {
-        subpath,
-        values: typeof built === "string" ? valuesBuiltAs(folder, built) : [],
-      };
-    });
 }
 
 /** The package that holds the icons. */
@@ -102,6 +67,7 @@ function iconsOf(): readonly ListedIcon[] {
 /** What the Markdown file `file`, a path from the root, is written from. */
 function sourcesFor(file: string): Sources {
   return {
+    catalog: catalogOf,
     components: (): string =>
       componentLinks(
         COMPONENT_ORDER.map((name: string) => ({ name, title: titleOf(name) })),
@@ -109,17 +75,14 @@ function sourcesFor(file: string): Sources {
         COMPONENT_PAGES,
       ),
     entries: (name: string): string | undefined => {
-      const folder = packageFolders().find(
-        (one: string) => manifestOf(one)["name"] === name,
-      );
-      return folder === undefined
-        ? undefined
-        : entriesTable(name, entriesOf(folder));
+      const entries = entriesOfPackage(name);
+      return entries === undefined ? undefined : entriesTable(name, entries);
     },
     example: (name: string): string | undefined => {
       const [component = "", example = ""] = name.split("/");
       return readIfThere(exampleFileOf(component, example));
     },
+    guides: guidesList,
     icons: (name: string): string | undefined =>
       name === ICONS_PACKAGE ? iconsTable(iconsOf()) : undefined,
     imported: (name: string): string | undefined => {
@@ -131,6 +94,7 @@ function sourcesFor(file: string): Sources {
       return readIfThere(exampleModuleFileOf(component, module));
     },
     props: (name: string): string | undefined => propsTableOf(name, declared),
+    rules,
   };
 }
 

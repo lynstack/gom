@@ -50,6 +50,8 @@ export function Subscribe(props: { onSubscribe: (email: string) => void }) {
   state (`busy`) that keeps the focus a disabled button would drop.
 - **Only what you import.** One entry point for each component, and no
   root entry.
+- **Ready for your coding agent.** The package holds the docs of its own
+  version and a skill that names every component and the rules.
 - **No built-in text.** Every visible or announced string is a prop, so
   your app speaks its own language.
 
@@ -82,6 +84,21 @@ Then load the font, set the `dark` class on `<html>` for dark mode, and
 mount one `Toaster`. [Installation](https://lynstack.github.io/gom/teal/docs/start/installation) has each
 step for Next.js and for Vite, and what the stylesheet changes in your
 app.
+
+## With a coding agent
+
+Add this to the file where your project keeps its instructions for
+coding agents:
+
+```md
+The controls of this app come from `@lynstack/gom-react`. Before you
+write or change a screen, read
+`node_modules/@lynstack/gom-react/skills/gom/SKILL.md`, then the page of
+each component you use.
+```
+
+[Coding agents](https://lynstack.github.io/gom/teal/docs/start/coding-agents)
+has the rules, and what to check in what it wrote.
 
 ## Entries
 

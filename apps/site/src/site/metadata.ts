@@ -13,6 +13,8 @@ import { VERIFICATION } from "@/site/verification.ts";
 interface Said {
   /** What the page is about, in a sentence or two of plain words. */
   readonly description: string;
+  /** The address of the page as Markdown, `/docs/start/introduction.md`, or nothing when it has none: a coding agent that reads the page finds it there. */
+  readonly markdown?: string;
   /**
    * The address of the page, `/teal/docs/start/introduction`, in the
    * first theme: a page is drawn once for each theme, and the first is
@@ -61,7 +63,12 @@ function metadataOf(said: Said): Metadata {
     said.title === undefined ? SITE_TITLE : `${said.title} · ${SITE_NAME}`;
   const shown = { description: said.description, images: [CARD], title };
   return {
-    alternates: { canonical: urlOf(said.path) },
+    alternates: {
+      canonical: urlOf(said.path),
+      ...(said.markdown === undefined
+        ? {}
+        : { types: { "text/markdown": urlOf(said.markdown) } }),
+    },
     description: said.description,
     openGraph: {
       ...shown,

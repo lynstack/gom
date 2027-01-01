@@ -1,8 +1,9 @@
 import { PAGES, groupNameOf } from "@/docs/docs.ts";
-import { headingsOf, leadOf, plainOf, titleOf } from "@/docs/doc-source.ts";
+import { headingsOf, leadOf, titleOf } from "@/docs/doc-source.ts";
 import type { DocPage } from "@/docs/doc-page.ts";
 import type { Heading } from "@scripts/docs/markdown.ts";
 import type { SearchEntry } from "@/search/search-entry.ts";
+import { plainOf } from "@scripts/docs/excerpts.ts";
 
 /** The depth of a section of a page, and of a part of one: the headings that the search finds. */
 const SECTION = 2;
