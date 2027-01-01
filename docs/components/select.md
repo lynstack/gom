@@ -724,8 +724,9 @@ Accessibility (a11y) of the select:
   is after a click. When the list closes, focus returns to the trigger.
 - **Focus ring.** The [focus ring](../foundations/states.md#focus) shows
   on the trigger's border on keyboard focus (`:focus-visible`), as on a
-  text field's, and in the list inside the edge of the active option,
-  until the pointer moves over an option.
+  text field's, and in the list inside the edge of the active option. A
+  list opened by a click has none until a key is pressed, nor has the
+  option under the pointer.
 - **Not color alone.** The selected option has a check mark, a shape,
   and an invalid select differs by its error message, which is text.
 - **Loading state.** A `busy` select has `aria-disabled="true"` on its
@@ -1004,21 +1005,20 @@ trigger's:
 
 An option's:
 
-| State    | What the user sees                                                                   | Behavior                                   |
-| -------- | ------------------------------------------------------------------------------------ | ------------------------------------------ |
-| At rest  | Its label on the list                                                                |                                            |
-| Active   | A fill in `accent`, and the focus ring inside its edge unless the pointer is over it | Enter, Space or a click selects it         |
-| Selected | A check mark at its end                                                              | `aria-selected="true"`                     |
-| Disabled | Half as opaque                                                                       | It cannot be clicked, and the keys skip it |
+| State    | What the user sees                                                             | Behavior                                   |
+| -------- | ------------------------------------------------------------------------------ | ------------------------------------------ |
+| At rest  | Its label on the list                                                          |                                            |
+| Active   | A fill in `accent`, and the focus ring inside its edge while the keys are used | Enter, Space or a click selects it         |
+| Selected | A check mark at its end                                                        | `aria-selected="true"`                     |
+| Disabled | Half as opaque                                                                 | It cannot be clicked, and the keys skip it |
 
 - **One option is selected at a time**, or none while `value` is
   `undefined`. The user cannot return to none.
 - **One option is active at a time**, whether the pointer is over it or
   a key moved to it. Under the pointer only the fill shows, as in a
   [Menu](menu.md#states).
-- **When the list opens, the selected option is active**, and shows the
-  ring, also after a click, until the pointer moves over an option.
-  With none selected, the first option is active when a key opened the
+- **When the list opens, the selected option is active**, with the ring
+  when a key opened it, and with its fill alone after a click. With none selected, the first option is active when a key opened the
   list, or the last with the up arrow, and no option is after a click.
 - **Moving through the list selects nothing.** The selection changes
   with Enter, Space or a click, and the list then closes.

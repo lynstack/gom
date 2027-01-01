@@ -13,8 +13,12 @@ type ClassNames = Readonly<Record<SelectPart, string>>;
 
 /** What a SelectList takes: the options, and the `value` of the selected one. */
 interface SelectListProps {
+  /** Whether a pointer opened the list, and no key has been pressed since: the option with the focus then has no ring. */
+  readonly byPointer: boolean;
   readonly classNames: ClassNames;
   readonly entries: readonly SelectEntry[];
+  /** Called when a key is pressed in the list. */
+  readonly onKey: () => void;
   readonly selected: string | undefined;
 }
 
@@ -56,7 +60,11 @@ function entryOf(props: SelectListProps, entry: SelectEntry): ReactElement {
 /** The list itself, which takes the focus while it is open. */
 function contentOf(props: SelectListProps): ReactElement {
   return (
-    <ArkSelect.Content className={props.classNames.content}>
+    <ArkSelect.Content
+      className={props.classNames.content}
+      data-by-pointer={props.byPointer ? true : undefined}
+      onKeyDown={props.onKey}
+    >
       {props.entries.map((entry: SelectEntry) => entryOf(props, entry))}
     </ArkSelect.Content>
   );

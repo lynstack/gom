@@ -9,6 +9,7 @@ import { SelectList } from "./select-list.tsx";
 import type { SelectPart } from "@lynstack/gom-core/select";
 import { SelectTrigger } from "./select-trigger.tsx";
 import { describedBy } from "#src/shared/field-ids.ts";
+import { useState } from "react";
 
 /** What a SelectField takes: the words of the select, its options, and what it says of itself. */
 interface SelectFieldProps {
@@ -36,6 +37,7 @@ interface SelectFieldProps {
  */
 function SelectField(props: SelectFieldProps): ReactNode {
   const { classNames, description, error, held, id } = props;
+  const [byPointer, setByPointer] = useState(false);
   return (
     <FieldWords
       classNames={classNames}
@@ -53,13 +55,18 @@ function SelectField(props: SelectFieldProps): ReactNode {
         classNames={classNames}
         describedBy={describedBy(id, description, error)}
         held={held}
+        onPress={setByPointer}
         placeholder={props.placeholder}
         triggerRef={props.triggerRef}
       />
       <SelectHidden selected={held?.value} />
       <SelectList
+        byPointer={byPointer}
         classNames={classNames}
         entries={props.entries}
+        onKey={() => {
+          setByPointer(false);
+        }}
         selected={held?.value}
       />
     </FieldWords>

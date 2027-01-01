@@ -49,13 +49,14 @@ const ARROW_TIP = "border [clip-path:polygon(0_0,100%_0,0_100%)]";
  * How an item of a list shows its state, whatever its measures. Ark UI
  * marks the one that has the focus with `data-highlighted`: the focus
  * ring shows inside its edge, unless the pointer is over it, since the
- * ring is for the keys, and unless it holds a list of its own open
- * (`data-state="open"`), where the focus then is. There its outline is
- * transparent, so that forced colors, which drops a fill, still draws the
+ * ring is for the keys, unless a pointer opened the list and no key has
+ * been pressed since (`data-by-pointer` on the list), and unless it holds
+ * a list of its own open (`data-state="open"`), where the focus then is.
+ * There its outline is transparent, so that forced colors, which drops a fill, still draws the
  * item. One that is disabled (`data-disabled`) is half as opaque.
  */
 const ITEM_STATES =
-  "flex cursor-pointer items-center data-disabled:cursor-default data-disabled:opacity-50 data-highlighted:outline-2 data-highlighted:-outline-offset-2 data-highlighted:not-hover:not-data-[state=open]:outline-ring data-highlighted:hover:outline-transparent data-highlighted:data-[state=open]:outline-transparent";
+  "flex cursor-pointer items-center data-disabled:cursor-default data-disabled:opacity-50 data-highlighted:outline-2 data-highlighted:-outline-offset-2 data-highlighted:not-hover:not-data-[state=open]:not-[[data-by-pointer]_*]:outline-ring in-data-by-pointer:data-highlighted:outline-transparent data-highlighted:hover:outline-transparent data-highlighted:data-[state=open]:outline-transparent";
 
 /**
  * An item of a list that floats: 32 px tall at least, and 44 px on a

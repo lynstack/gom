@@ -311,11 +311,9 @@ for (const [theme, scheme] of PAGES) {
     test("the option that has the focus is on accent in accent-foreground, with the ring inside its edge, and no other is", async ({
       page,
     }: Fixtures) => {
-      const list = await openList(
-        page,
-        addressOf(theme, scheme, "select/chosen"),
-        "Ngôn ngữ",
-      );
+      await open(page, addressOf(theme, scheme, "select/chosen"));
+      await triggerOf(page, "Ngôn ngữ").press("Enter");
+      const list = listOf(page, "Ngôn ngữ");
       const held = list.getByRole("option", { name: "Tiếng Việt" });
 
       await expect(held).toHaveCSS(
@@ -1388,4 +1386,32 @@ test.describe("in a dialog", () => {
     await expect(trigger).toBeFocused();
     await expect(dialog).toBeVisible();
   });
+});
+
+test("opened by a pointer, the option with the focus has no ring, a key gives it one, and opened by a key it has one from the start", async ({
+  page,
+}: Fixtures) => {
+  const list = await openCase(page, "select/groups", "Voice");
+  const ring = await colorOf(page, "ring");
+
+  await expect(list.getByRole("option", { name: "Lan" })).toHaveCSS(
+    "outline-color",
+    TRANSPARENT,
+  );
+
+  await page.keyboard.press("ArrowDown");
+
+  await expect(list.getByRole("option", { name: "Minh" })).toHaveCSS(
+    "outline-color",
+    ring,
+  );
+
+  await page.keyboard.press("Escape");
+  await expect(list).toHaveCount(0);
+  await page.keyboard.press("Enter");
+
+  await expect(list.getByRole("option", { name: "Lan" })).toHaveCSS(
+    "outline-color",
+    ring,
+  );
 });

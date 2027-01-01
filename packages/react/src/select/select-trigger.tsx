@@ -22,6 +22,8 @@ interface SelectTriggerProps {
   readonly describedBy: string | undefined;
   /** The selected option, or nothing while there is none. */
   readonly held: SelectOption | undefined;
+  /** Called at each press of the trigger, with whether a pointer or a key makes it. */
+  readonly onPress: (byPointer: boolean) => void;
   readonly placeholder: string | undefined;
   readonly triggerRef: Ref<HTMLButtonElement> | undefined;
 }
@@ -63,6 +65,12 @@ function SelectTrigger(props: SelectTriggerProps): ReactNode {
       aria-disabled={busy ? true : undefined}
       className={classNames.trigger}
       onClick={takeFocus}
+      onKeyDown={() => {
+        props.onPress(false);
+      }}
+      onPointerDown={() => {
+        props.onPress(true);
+      }}
       ref={props.triggerRef}
     >
       {held?.icon}

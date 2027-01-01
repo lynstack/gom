@@ -131,7 +131,8 @@ describe("the recipe of a menu", () => {
     ).toStrictEqual([
       "data-highlighted:outline-2",
       "data-highlighted:-outline-offset-2",
-      "data-highlighted:not-hover:not-data-[state=open]:outline-ring",
+      "data-highlighted:not-hover:not-data-[state=open]:not-[[data-by-pointer]_*]:outline-ring",
+      "in-data-by-pointer:data-highlighted:outline-transparent",
       "data-highlighted:hover:outline-transparent",
       "data-highlighted:data-[state=open]:outline-transparent",
     ]);
