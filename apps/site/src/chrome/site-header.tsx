@@ -7,21 +7,11 @@ import { SiteNav } from "@/chrome/site-nav.tsx";
 import { SiteParts } from "@/chrome/site-parts.tsx";
 import { SkipLink } from "@/chrome/skip-link.tsx";
 import type { Theme } from "@/theme/themes.ts";
-import { ThemeSwitch } from "@/theme/theme-switch.tsx";
 
-/**
- * The navigation as a narrow screen has it: behind a button, in a sheet.
- * On a phone it also holds the switch of theme, unless the page is
- * `lost`.
- */
-function sheetOf(theme: Theme, lost: boolean): ReactNode {
+/** The navigation as a narrow screen has it: behind a button, in a sheet. */
+function sheetOf(theme: Theme): ReactNode {
   return (
     <MobileNav>
-      {lost ? undefined : (
-        <div className="mb-4 flex sm:hidden">
-          <ThemeSwitch current={theme} />
-        </div>
-      )}
       <SiteNav label="Pages, in a sheet" lists="whole" theme={theme} />
     </MobileNav>
   );
@@ -42,10 +32,9 @@ function nameOf(theme: Theme): ReactNode {
 
 /**
  * The top of every page of the site: a link past it, its name, its
- * parts, the search, what it says of the project, and the switches of
- * theme and scheme. On the page of an address that leads nowhere, which
- * is `lost`, it has no switch of theme: there is no page to show in
- * another.
+ * parts, the search, what it says of the project, and how the site
+ * looks. On the page of an address that leads nowhere, which is `lost`,
+ * it offers no theme: there is no page to show in another.
  */
 function SiteHeader(props: {
   readonly lost?: boolean;
@@ -56,7 +45,7 @@ function SiteHeader(props: {
     <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur-md">
       <SkipLink />
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 sm:gap-6 sm:px-6">
-        {sheetOf(theme, props.lost === true)}
+        {sheetOf(theme)}
         {nameOf(theme)}
         <SiteParts theme={theme} />
         <HeaderEnd lost={props.lost === true} theme={theme} />

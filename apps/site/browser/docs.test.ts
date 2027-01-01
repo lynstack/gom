@@ -385,46 +385,6 @@ test.describe("the parts of the site", () => {
   });
 });
 
-test.describe("the switches", () => {
-  test("of theme goes to the same page in the other theme, whose colors it then has", async ({
-    page,
-  }: Fixtures) => {
-    await open(page, docOf("jade", "components/button"));
-    const jade = await colorOf(page, "primary");
-
-    await page
-      .getByRole("navigation", { name: "Theme" })
-      .getByRole("link", { name: "violet" })
-      .click();
-
-    await expect(page).toHaveURL(/\/violet\/docs\/components\/button$/u);
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "violet");
-    await expect
-      .poll(async () => {
-        const violet = await colorOf(page, "primary");
-        return violet;
-      })
-      .not.toBe(jade);
-  });
-
-  test("of scheme puts the page in dark at once, and keeps the choice for the next page", async ({
-    page,
-  }: Fixtures) => {
-    await open(page, docOf("jade", "components/button"));
-
-    await expect(page.locator("html")).not.toHaveClass(/dark/u);
-
-    await page.getByRole("button", { name: "Scheme" }).click();
-    await page.getByRole("menuitemradio", { name: "Dark" }).click();
-
-    await expect(page.locator("html")).toHaveClass(/dark/u);
-
-    await open(page, docOf("jade", "components/switch"));
-
-    await expect(page.locator("html")).toHaveClass(/dark/u);
-  });
-});
-
 test.describe("the ground that an example stands on", () => {
   test("changes nothing of how the example lays itself out, on the page of every component", async ({
     page,

@@ -1,29 +1,32 @@
 "use client";
 
-import { choiceOf, choose, useSchemeChoice } from "@/theme/scheme-choice.ts";
+import { THEME_NAMES, labelOf, lookOf } from "@/theme/theme-names.ts";
 import { useEffect, useRef } from "react";
-import type { Choice } from "@/theme/scheme-choice.ts";
 import type { ReactNode } from "react";
-import { SegmentedControl } from "@lynstack/gom-react/segmented-control";
+import { SchemeControl } from "@/theme/scheme-control.tsx";
+import { Select } from "@lynstack/gom-react/select";
+import type { SelectOption } from "@lynstack/gom-react/select";
 import type { Theme } from "@/theme/theme-names.ts";
 import { useRouter } from "next/navigation";
 
-const THEMES: readonly { readonly label: string; readonly value: Theme }[] = [
-  { label: "Teal", value: "teal" },
-  { label: "Jade", value: "jade" },
-  { label: "Violet", value: "violet" },
-];
-
-const SCHEMES: readonly { readonly label: string; readonly value: Choice }[] = [
-  { label: "Light", value: "light" },
-  { label: "Dark", value: "dark" },
-  { label: "System", value: "system" },
-];
+/** Each theme, with a dot in its main color. */
+const THEMES: readonly SelectOption<Theme>[] = THEME_NAMES.map(
+  (theme: Theme) => ({
+    icon: (
+      <span
+        aria-hidden="true"
+        className={`${lookOf(theme)} size-4 rounded-full border border-transparent bg-primary`}
+      />
+    ),
+    label: labelOf(theme),
+    value: theme,
+  }),
+);
 
 /**
  * Whether the theme was just changed here: the page of the other theme
  * is another address, whose showcase then takes the focus back, so that
- * the arrow keys go on from where they were.
+ * a person goes on from where they were.
  */
 let changedHere = false;
 
@@ -34,22 +37,19 @@ let changedHere = false;
  */
 function LookSwitch(props: { readonly theme: Theme }): ReactNode {
   const router = useRouter();
-  const scheme = useSchemeChoice();
-  const themes = useRef<HTMLInputElement>(null);
+  const themes = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (changedHere) {
       changedHere = false;
-      themes.current
-        ?.closest("fieldset")
-        ?.querySelector<HTMLElement>("input:checked")
-        ?.focus();
+      themes.current?.focus({ preventScroll: true });
     }
   }, []);
 
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-      <SegmentedControl
+      <Select
+        className="w-32"
         label="Theme"
         labelHidden
         onValueChange={(theme: Theme) => {
@@ -58,19 +58,10 @@ function LookSwitch(props: { readonly theme: Theme }): ReactNode {
         }}
         options={THEMES}
         ref={themes}
-        size="sm"
+        size="compact"
         value={props.theme}
       />
-      <SegmentedControl
-        label="Color scheme"
-        labelHidden
-        onValueChange={(value: Choice) => {
-          choose(choiceOf(value));
-        }}
-        options={SCHEMES}
-        size="sm"
-        value={scheme}
-      />
+      <SchemeControl labelHidden size="compact" />
     </div>
   );
 }

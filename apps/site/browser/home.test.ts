@@ -228,24 +228,32 @@ test.describe("the showcase of the first page", () => {
     page,
   }: Fixtures) => {
     await open(page, "/jade");
-    const themes = page.getByRole("radiogroup", { name: "Theme" });
+    const themes = page.getByRole("combobox", { name: "Theme" });
     const jade = await colorOf(page, "primary");
 
-    await themes.scrollIntoViewIfNeeded();
+    // By keyboard: a click of Playwright may scroll the page on its own.
+    await themes.focus();
+    await page.keyboard.press("Enter");
+
+    await expect(page.getByRole("option", { name: "Jade" })).toBeVisible();
+
     const down = await scrolledOn(page);
-    await themes.getByText("Violet", { exact: true }).click();
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("Enter");
 
     await expect(page).toHaveURL(/\/violet$/u);
     await expect(page.locator("html")).toHaveAttribute("data-theme", "violet");
-    await expect(themes.getByRole("radio", { name: "Violet" })).toBeFocused();
+    await expect(themes).toBeFocused();
+    await expect(themes).toHaveText("Violet");
     expect(await colorOf(page, "primary")).not.toBe(jade);
     expect(await scrolledOn(page)).toBe(down);
 
-    // The arrows go on from the theme that holds: back to the first.
-    await page.keyboard.press("ArrowLeft");
+    await themes.click();
+    await page.getByRole("option", { name: "Jade" }).click();
 
     await expect(page).toHaveURL(/\/jade$/u);
-    await expect(themes.getByRole("radio", { name: "Jade" })).toBeFocused();
+    await expect(themes).toBeFocused();
+    await expect(themes).toHaveText("Jade");
     // The sheet of the theme before is gone with it: the page has the
     // colors of the theme that its address names.
     expect(await colorOf(page, "primary")).toBe(jade);

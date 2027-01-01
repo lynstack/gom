@@ -48,4 +48,4 @@ function ThemeScopes(): ReactNode {
   );
 }
 
-export { ThemeScopes, scopeOf };
+export { ThemeScopes, bodyOf, scopeOf };

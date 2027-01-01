@@ -1,11 +1,11 @@
 /**
  * What stands around every page of the site: the header and the foot,
- * the page of an address that leads nowhere, the switches of theme and
- * scheme, and what a page says of itself to a search engine.
+ * the page of an address that leads nowhere, and what a page says of itself to a search engine.
  */
-import type { Page, Response } from "@playwright/test";
+import { changeTheme, openAppearance } from "./appearance.ts";
 import { docOf, foundIn } from "./pages.ts";
 import { open, test, violationsOf } from "./site.ts";
+import type { Page } from "@playwright/test";
 import { expect } from "@playwright/test";
 import { pressTab } from "./engines.ts";
 import { readFileSync } from "node:fs";
@@ -36,14 +36,6 @@ async function saidAs(page: Page, name: string): Promise<string | null> {
     .locator(`meta[name="${name}"], meta[property="${name}"]`)
     .getAttribute("content");
   return said;
-}
-
-/** Whether the document says that the machine is Apple's, whose key for a shortcut is Command. */
-async function markOfApple(page: Page): Promise<boolean> {
-  const marked = await page
-    .locator("html")
-    .evaluate((root: Element) => root.matches("[data-apple]"));
-  return marked;
 }
 
 test.describe("the header", () => {
@@ -109,24 +101,6 @@ test.describe("the header", () => {
       "Develop",
       "Project",
     ]);
-  });
-
-  test("on a phone, where it has no room for the themes, the sheet changes the theme, and no page is wider than the screen @coarse", async ({
-    page,
-  }: Fixtures) => {
-    await open(page, docOf("jade", "components/button"));
-    const themes = page.getByRole("navigation", { name: "Theme" });
-
-    await expect(themes).toBeHidden();
-    expect(
-      await page.evaluate(() => document.documentElement.scrollWidth),
-    ).toBe(320);
-
-    await page.getByRole("button", { name: "Menu" }).click();
-    await themes.getByRole("link", { name: "violet" }).click();
-
-    await expect(page).toHaveURL(/\/violet\/docs\/components\/button$/u);
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "violet");
   });
 });
 
@@ -196,12 +170,20 @@ test.describe("an address that leads nowhere", () => {
     await expect(
       page.getByRole("button", { exact: true, name: "Search" }),
     ).toBeVisible();
-    // There is no page to show in another theme.
-    await expect(page.getByRole("navigation", { name: "Theme" })).toHaveCount(
-      0,
-    );
     expect(await saidAs(page, "robots")).toBe("noindex");
     expect(await violationsOf(page)).toStrictEqual([]);
+
+    // There is no page to show in another theme.
+    const appearance = await openAppearance(page);
+
+    await expect(
+      appearance.getByRole("radiogroup", { name: "Color scheme" }),
+    ).toBeVisible();
+    await expect(
+      appearance.getByRole("navigation", { name: "Theme" }),
+    ).toHaveCount(0);
+
+    await page.keyboard.press("Escape");
 
     await page.getByRole("link", { name: "Browse the components" }).click();
 
@@ -239,151 +221,10 @@ test.describe("the address with no theme", () => {
     );
     expect(await violationsOf(page)).toStrictEqual([]);
 
-    await page
-      .getByRole("navigation", { name: "Theme" })
-      .getByRole("link", { name: "violet" })
-      .click();
+    await changeTheme(page, "Violet");
 
     await expect(page).toHaveURL(/\/violet$/u);
     await expect(page.locator("html")).toHaveAttribute("data-theme", "violet");
-  });
-});
-
-test.describe("the switch of theme", () => {
-  test("leads to the first page of a theme at its own address, which the server answers with no way on to another", async ({
-    page,
-  }: Fixtures) => {
-    const sentOn: string[] = [];
-    page.on("response", (answer: Readonly<Response>) => {
-      if (answer.status() >= 300 && answer.status() < 400) {
-        sentOn.push(new URL(answer.url()).pathname);
-      }
-    });
-    await open(page, "/jade");
-
-    await page
-      .getByRole("navigation", { name: "Theme" })
-      .getByRole("link", { name: "violet" })
-      .click();
-
-    await expect(page).toHaveURL(/\/violet$/u);
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "violet");
-    expect(sentOn).toStrictEqual([]);
-  });
-
-  test("keeps the heading that the address points at", async ({
-    page,
-  }: Fixtures) => {
-    await open(
-      page,
-      `${docOf("jade", "components/tabs")}#keyboard-interactions`,
-    );
-    const violet = page
-      .getByRole("navigation", { name: "Theme" })
-      .getByRole("link", { name: "violet" });
-
-    await expect(violet).toHaveAttribute(
-      "href",
-      "/violet/docs/components/tabs#keyboard-interactions",
-    );
-
-    await page
-      .getByRole("navigation", { name: "On this page" })
-      .getByRole("link", { exact: true, name: "Colors" })
-      .click();
-
-    await expect(violet).toHaveAttribute(
-      "href",
-      "/violet/docs/components/tabs#colors",
-    );
-
-    await violet.click();
-
-    await expect(page).toHaveURL(/\/violet\/docs\/components\/tabs#colors$/u);
-    await expect(
-      page.getByRole("heading", { exact: true, name: "Colors" }),
-    ).toBeInViewport();
-  });
-});
-
-test.describe("the scheme", () => {
-  for (const chosen of ["System", "Dark"] as const) {
-    test(`stays dark when the theme changes, with ${chosen} chosen on a dark system, and the search keeps the key of the machine`, async ({
-      page,
-    }: Fixtures) => {
-      await page.emulateMedia({ colorScheme: "dark" });
-      await open(page, docOf("jade", "components/button"));
-      await page.getByRole("button", { name: "Scheme" }).click();
-      await page.getByRole("menuitemradio", { name: chosen }).click();
-      const key = await markOfApple(page);
-
-      await page
-        .getByRole("navigation", { name: "Theme" })
-        .getByRole("link", { name: "violet" })
-        .click();
-
-      await expect(page.locator("html")).toHaveAttribute(
-        "data-theme",
-        "violet",
-      );
-      await expect(page.locator("html")).toHaveClass(/dark/u);
-      expect(await markOfApple(page)).toBe(key);
-    });
-  }
-
-  test("follows the system while the page is open, until a person chooses one", async ({
-    page,
-  }: Fixtures) => {
-    await page.emulateMedia({ colorScheme: "light" });
-    await open(page, docOf("jade", "components/button"));
-
-    await expect(page.locator("html")).not.toHaveClass(/dark/u);
-
-    await page.emulateMedia({ colorScheme: "dark" });
-
-    await expect(page.locator("html")).toHaveClass(/dark/u);
-
-    await page.getByRole("button", { name: "Scheme" }).click();
-
-    await expect(
-      page.getByRole("menuitemradio", { name: "System" }),
-    ).toHaveAttribute("aria-checked", "true");
-
-    await page.getByRole("menuitemradio", { name: "Light" }).click();
-
-    await expect(page.locator("html")).not.toHaveClass(/dark/u);
-
-    await page.emulateMedia({ colorScheme: "light" });
-    await page.emulateMedia({ colorScheme: "dark" });
-
-    await expect(page.locator("html")).not.toHaveClass(/dark/u);
-  });
-
-  test("is still set, and still chosen, in a browser that keeps nothing for the site", async ({
-    page,
-  }: Fixtures) => {
-    await page.addInitScript(() => {
-      Object.defineProperty(globalThis, "localStorage", {
-        get(): never {
-          throw new DOMException("The site may keep nothing.", "SecurityError");
-        },
-      });
-    });
-    await page.emulateMedia({ colorScheme: "dark" });
-    await open(page, docOf("jade", "components/button"));
-
-    await expect(page.locator("html")).toHaveClass(/dark/u);
-
-    await page.getByRole("button", { name: "Scheme" }).click();
-    await page.getByRole("menuitemradio", { name: "Light" }).click();
-
-    await expect(page.locator("html")).not.toHaveClass(/dark/u);
-
-    await page.getByRole("button", { name: "Scheme" }).click();
-
-    await expect(
-      page.getByRole("menuitemradio", { name: "Light" }),
-    ).toHaveAttribute("aria-checked", "true");
   });
 });
 

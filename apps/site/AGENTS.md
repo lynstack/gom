@@ -104,7 +104,8 @@ The root `AGENTS.md` applies too, and
 - **Every page builds as a file.** Nothing reads a request: no cookie,
   no header, no search parameter on the server. The scheme and the kind
   of machine are set by the two scripts of the document, before the
-  first paint.
+  first paint, and again by `KeptMarks` when a change of theme puts a
+  new `<html>` in place of the other.
 - **A page has one `<h1>`.** A component that draws a page, and so a
   heading, is shown standing still (`DRAW_A_PAGE` of
   `src/cases/drawn.tsx`). The browser tests count the headings of every
@@ -124,7 +125,9 @@ The root `AGENTS.md` applies too, and
   theme writes over it. A sheet that the browser kept, as one with a
   `precedence` is, would stay under the next and win over the first
   again. A part of a page that shows another theme, or both color
-  schemes, scopes it with `scopeOf` (`src/theme/theme-scope.tsx`).
+  schemes, scopes it with `scopeOf` (`src/theme/theme-scope.tsx`). Where
+  themes are only offered, each is shown in its own colors by the class
+  of `lookOf`: three colors a theme, which every page has.
 - **A picture of the foundations is drawn from what it shows.** A color
   is read from the theme's file, a contrast is computed with the core's
   own math and pairs, a state that only a pointer brings about is
