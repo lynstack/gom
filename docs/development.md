@@ -276,7 +276,9 @@ proves each guard by running a test written to trip it.
 it draws)`, or with `exampleOf` when it is an example of the docs. A case imports its component as an app does, by the
   package's own path. The site draws each one under a stable address,
   `/jade/cases/button/primary?scheme=dark`, and every case of every
-  component on one page, `/jade/cases`. A case of what covers the page, a
+  component on one page, `/jade/cases`. That page only names the cases of
+  a component that needs the width of a page, a data table, and the tests
+  read each of those on its own page. A case of what covers the page, a
   dialog or a sheet, draws the button that opens it, and its contract
   test presses that button. The cases are the one source for the site
   and for the browser tests, so a state that is drawn is a state that is

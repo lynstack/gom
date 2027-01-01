@@ -6,6 +6,7 @@ import {
   PAGES,
   addressOf,
   open,
+  overflowOf,
   standsStill,
   test,
   violationsOf,
@@ -102,7 +103,66 @@ async function smallIn(page: Page, cases: string): Promise<readonly string[]> {
   return small;
 }
 
+/**
+ * The cases that the page of every case only names, each by its
+ * address: a component that needs the width of a page. Each is checked
+ * on the page that draws it alone.
+ */
+async function aloneOn(page: Page): Promise<readonly string[]> {
+  const addresses = await page
+    .locator("[data-alone]")
+    .evaluateAll((named: readonly Element[]) =>
+      named.map((one: Element) =>
+        one instanceof HTMLElement ? (one.dataset["alone"] ?? "") : "",
+      ),
+    );
+  return addresses;
+}
+
 for (const [theme, scheme] of PAGES) {
+  test(`${theme} ${scheme}: no rule of axe fails in any case that a page draws alone for its width`, async ({
+    page,
+  }: Fixtures) => {
+    // Axe reads a page for each case.
+    test.slow();
+    await open(page, addressOf(theme, scheme));
+    const alone = await aloneOn(page);
+    const failed = await readOnEach(
+      page,
+      alone,
+      async (tab: Page, address: string) => {
+        await open(tab, addressOf(theme, scheme, address));
+        const found = await violationsOf(tab);
+        return found.map((line: string) => `${address}: ${line}`);
+      },
+    );
+
+    expect(alone.length).toBeGreaterThan(0);
+    expect(failed.flat()).toStrictEqual([]);
+  });
+
+  test(`${theme} ${scheme}: every case that a page draws alone fits 320 px, and each of its controls is at least 44 px each way @coarse`, async ({
+    page,
+  }: Fixtures) => {
+    await open(page, addressOf(theme, scheme));
+    const alone = await aloneOn(page);
+    const wrong = await readOnEach(
+      page,
+      alone,
+      async (tab: Page, address: string) => {
+        await open(tab, addressOf(theme, scheme, address));
+        const past = await overflowOf(tab.locator("html"));
+        const small = await smallIn(tab, "main");
+        return [...(past > 0 ? [`${past} px too wide`] : []), ...small].map(
+          (line: string) => `${address}: ${line}`,
+        );
+      },
+    );
+
+    expect(alone.length).toBeGreaterThan(0);
+    expect(wrong.flat()).toStrictEqual([]);
+  });
+
   test(`${theme} ${scheme}: no rule of axe fails in any case`, async ({
     page,
   }: Fixtures) => {
