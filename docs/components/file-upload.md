@@ -430,7 +430,9 @@ says when to show that files can be dropped. Dropping cannot be done with
 a keyboard, so give the user a `FileUploadButton` too.
 
 A FileUpload inside the element takes the files dropped on it, and the
-element takes the rest.
+element takes the rest. It also leaves files to anything inside it that
+calls `preventDefault()` on their drag. A code editor often does, and
+takes none: pass `takePrevented` to take the files dropped on it too.
 
 <Example name="file-upload/drop-anywhere">
 

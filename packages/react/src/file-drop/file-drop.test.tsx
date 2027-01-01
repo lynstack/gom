@@ -118,6 +118,11 @@ function pageOf(rules: Partial<FileDropOptions> = {}): Page {
   return { beside, inside, place, ...listen(place, rules) };
 }
 
+/** Does what a code editor does to a drag, so that the browser does nothing with it. */
+function prevent(event: { readonly preventDefault: () => void }): void {
+  event.preventDefault();
+}
+
 describe(takeDroppedFiles, () => {
   it("takes the files dropped on the element, and tells that they came and left", () => {
     const { inside, told } = pageOf();
@@ -238,6 +243,40 @@ describe(takeDroppedFiles, () => {
 
     expect(told).toStrictEqual(["over", "away"]);
     expect(inner.told).toStrictEqual(["over", "away", "bao-cao.pdf"]);
+  });
+
+  it.each<[string, boolean | undefined, readonly string[]]>([
+    ["leaves", undefined, []],
+    ["told to take them, takes", true, ["over", "away", "bao-cao.pdf"]],
+  ])(
+    "%s the files whose drag something inside the element prevented",
+    (
+      _does: string,
+      takePrevented: boolean | undefined,
+      expected: readonly string[],
+    ) => {
+      const { inside, told } = pageOf({ takePrevented });
+      for (const type of ["dragover", "drop"]) {
+        inside.addEventListener(type, prevent);
+      }
+      tell(inside, "dragOver");
+      tell(inside, "drop");
+
+      expect(told).toStrictEqual(expected);
+    },
+  );
+
+  it("told to take what was prevented, still leaves their files to a place inside it and to a file input", () => {
+    const { inside, place, told } = pageOf({ takePrevented: true });
+    const inner = listen(inside);
+    const input = document.createElement("input");
+    input.type = "file";
+    place.append(input);
+    tell(inside, "drop");
+    tell(input, "drop");
+
+    expect(told).toStrictEqual([]);
+    expect(inner.told).toStrictEqual(["bao-cao.pdf"]);
   });
 
   it("does nothing once it is stopped, and tells that the files are away", () => {
