@@ -503,8 +503,8 @@ One entry of the group's `options`.
   `<fieldset>`. They never replace a part's own `data-part`.
 
 `radioGroupRecipe`, exported beside the component, takes `variant`,
-`orientation` and `labelHidden`. For every state, its classes read the
-radio buttons themselves.
+`orientation`, `labelHidden` and `classNames`. For every state, its
+classes read the radio buttons themselves.
 
 ## Keyboard interactions
 
@@ -529,7 +529,8 @@ Accessibility (a11y) of the radio group:
 - **Pattern.** It follows the
   [APG Radio Group pattern](https://www.w3.org/WAI/ARIA/apg/patterns/radio/).
   The keyboard behavior is the browser's own, for native radio buttons
-  that share one `name`: the component adds no key handling.
+  that share one `name`. The component adds one thing: in WebKit, which
+  stops at each end, the arrow keys go round too.
 - **Descriptions.** Each radio button is described by its own
   description, then by the description and the error of the group, so
   a screen reader user who lands on an option without reading the
@@ -758,7 +759,7 @@ validation message that blocks a form is the browser's own.
 ### Cases
 
 Each [case](../development.md#what-checks-a-components-styles) is
-rendered in both themes and both color schemes. The examples of this
+rendered in every theme and both color schemes. The examples of this
 page have their text in English, and every other case in
 [Vietnamese](../foundations/language.md#vietnamese):
 

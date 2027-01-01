@@ -231,6 +231,9 @@ import { Button } from "@lynstack/gom-react/button";
 import type { ReactNode } from "react";
 import { useState } from "react";
 
+/** How long this save takes to fail again. Yours ends when your server answers. */
+const TAKES_MS = 1500;
+
 /** What failed, what happened to the user's work, and the one action that retries. */
 function BannerWithAction(): ReactNode {
   const [saving, setSaving] = useState(false);
@@ -241,11 +244,14 @@ function BannerWithAction(): ReactNode {
           busy={saving}
           onClick={() => {
             setSaving(true);
+            setTimeout(() => {
+              setSaving(false);
+            }, TAKES_MS);
           }}
           size="sm"
           variant="outline"
         >
-          Try again
+          {saving ? "Saving…" : "Try again"}
         </Button>
       }
       className="w-full max-w-xl"
@@ -585,7 +591,7 @@ reaches screen readers.
 - **Testing.** Tested in Chromium, WebKit and Firefox with Playwright and axe: the content
   of the announcer's live regions after a banner appears, the tab
   order, the close button by pointer and by keyboard, and axe on every
-  state in both themes and both color schemes. Not tested with a screen
+  state in every theme and both color schemes. Not tested with a screen
   reader.
 
 [Icons](../guides/icons.md) has the icon size for each component.
@@ -853,7 +859,7 @@ text. The label of an action is the app's own button's.
 ### Cases
 
 Each [case](../development.md#what-checks-a-components-styles) is
-rendered in both themes and both color schemes. The examples of this
+rendered in every theme and both color schemes. The examples of this
 page are in English, and the others in
 [Vietnamese](../foundations/language.md#vietnamese):
 

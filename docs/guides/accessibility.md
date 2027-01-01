@@ -73,7 +73,7 @@ Automated tests run on every change, against the built documentation
 site, in three browser engines: Chromium, WebKit and Firefox
 ([Browser support](browser-support.md#what-is-tested)):
 
-- **axe** on every state of every component, in both themes, in light
+- **axe** on every state of every component, in every theme, in light
   and dark mode, and again on each overlay once it is open.
 - **Keyboard and focus** for each component: the keys its page lists,
   where focus lands when an overlay opens and closes, and that the focus

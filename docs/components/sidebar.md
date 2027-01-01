@@ -176,6 +176,11 @@ function SidebarApp(): ReactNode {
   const [at, setAt] = useState(INBOX.href);
   const [collapsed, setCollapsed] = useState(false);
   const [open, setOpen] = useState(false);
+  // A link closes the sheet of a phone by itself, and an item of the account's menu does not.
+  const handleFollow = (href: string): void => {
+    setAt(href);
+    setOpen(false);
+  };
   return (
     <div className="flex h-130 w-full overflow-hidden rounded-2xl border border-border bg-background">
       <Sidebar
@@ -188,7 +193,7 @@ function SidebarApp(): ReactNode {
         onOpenChange={setOpen}
         open={open}
       >
-        {parts({ handleFollow: setAt, open: at })}
+        {parts({ handleFollow, open: at })}
       </Sidebar>
       {content(at, () => {
         setOpen(true);
@@ -314,7 +319,9 @@ account in the footer, in sight at any height.
 
 </Rules>
 
-## Collapsed
+## Examples
+
+### Collapsed
 
 With `collapsed`, `onCollapsedChange`, `collapseLabel` and `expandLabel`,
 the sidebar has a button under its links that collapses it to a column of
@@ -327,7 +334,7 @@ renders the page with the right width at once.
 There is no shortcut: <kbd>Ctrl</kbd> <kbd>B</kbd> is bold in an editor.
 If your app has one, change `collapsed` from it.
 
-### With a button of your own
+### Collapsed by a button of your own
 
 To collapse the sidebar from elsewhere, such as the header of the page,
 pass `collapsed` alone. The sidebar then has no such button. Your button
@@ -431,7 +438,7 @@ export { SidebarOwnButton };
 
 </Example>
 
-## Pages under a row
+### Pages under a row
 
 A `SidebarSubmenu` is a row that opens the pages under it. Its links take
 no icon, and hold no other submenu.
@@ -445,7 +452,7 @@ no icon, and hold no other submenu.
 - While its pages are out of sight, and one of them is the page that is
   open, the row takes the look of that page.
 
-## On a phone
+### On a phone
 
 Under 768 px there is no room for a column, and the sidebar is a
 [Sheet](sheet.md). The button that opens it is yours, since it stands in
@@ -453,25 +460,17 @@ the header of your page: an [IconButton](icon-button.md) with
 `className="md:hidden"`, which sets `open`. Following a link closes the
 sheet: `onOpenChange` is called with `false`.
 
+Only a `SidebarLink` does that. A `SidebarButton` leaves the sheet open,
+since it may be the trigger of a menu, which opens over the sheet. So when
+the user chooses in that menu, or presses a button that leads elsewhere,
+set `open` to `false` yourself, as the first example does in
+`handleFollow`.
+
 The sheet is never collapsed, and leaves out the header and the collapse
 button.
 
 Before JavaScript loads, a phone shows neither the column nor the sheet.
 Keep a link to what matters most in the page.
-
-## Keyboard
-
-| Key               | Does                                                    |
-| ----------------- | ------------------------------------------------------- |
-| <kbd>Tab</kbd>    | Moves to the next row, as between any links             |
-| <kbd>Enter</kbd>  | Follows the link, or opens and closes a submenu         |
-| <kbd>Space</kbd>  | Opens and closes a submenu, presses the collapse button |
-| <kbd>Escape</kbd> | Closes the popover of a submenu, or the sheet           |
-
-It is a list of links and not a menu, so the arrow keys scroll the page,
-as the
-[ARIA pattern for navigation](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/)
-has it.
 
 ## Props
 
@@ -555,7 +554,7 @@ has it.
 | `children`  | `string`                                         | Required | The name of the button. It is cut with an ellipsis where it does not fit.                                                                                                                                 |
 | `icon`      | `Readonly<ReactElement>`                         | Required | The icon, 20 px whatever its own size, or an Avatar of size `md`. Collapsed, the sidebar shows it alone.                                                                                                  |
 | `count`     | `ReactNode`                                      | —        | How many things wait there, at the end of the row. Collapsed, a dot stands for it, and the tooltip holds it. It is part of the accessible name.                                                           |
-| `onClick`   | `(event: MouseEvent<HTMLButtonElement>) => void` | —        | Called on a click. A `Menu` or a `Popover` whose trigger it is opens by itself.                                                                                                                           |
+| `onClick`   | `(event: MouseEvent<HTMLButtonElement>) => void` | —        | Called on a click. A `Menu` or a `Popover` whose trigger it is opens by itself. On a phone it leaves the sheet open: if it leads elsewhere, set `open` to `false`.                                        |
 | `className` | `string`                                         | —        | Classes for layout only, on the button.                                                                                                                                                                   |
 | `id`        | `string`                                         | —        | The `id` of the button. Leave it out for a trigger, which takes its own.                                                                                                                                  |
 | `ref`       | `Ref<HTMLButtonElement>`                         | —        | A ref to the `<button>`.                                                                                                                                                                                  |
@@ -595,6 +594,56 @@ has it.
 | `data-*`    | `boolean \| number \| string` | —        | Any `data-*` attribute, such as `data-testid`. It is set on the component's root element (for an overlay, the element that holds its content), and never replaces an attribute the component sets itself. |
 
 </Props>
+
+## Keyboard interactions
+
+| Key               | Action                                                  |
+| ----------------- | ------------------------------------------------------- |
+| <kbd>Tab</kbd>    | Moves to the next row, as between any links             |
+| <kbd>Enter</kbd>  | Follows the link, or opens and closes a submenu         |
+| <kbd>Space</kbd>  | Opens and closes a submenu, presses the collapse button |
+| <kbd>Escape</kbd> | Closes the popover of a submenu, or the sheet           |
+
+It is a list of links and not a menu, so the arrow keys scroll the page.
+The
+[ARIA example of a navigation](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/)
+leaves them optional.
+
+## Accessibility
+
+- **Role and name.** It is a `<nav>` named by `label`. Each group is a
+  list, named by the `label` of the group when it has one.
+- **The page that is open** has `aria-current="page"`. Mark one link.
+- **Collapsed, every row keeps its name.** The words leave the screen and
+  not the page, and a tooltip shows them on hover and on focus. A `count`
+  is part of the name either way.
+- **A submenu** is a button with `aria-expanded`, which controls the pages
+  under it. Collapsed, it opens a named dialog beside the row, and
+  <kbd>Escape</kbd> returns focus to the row.
+- **Focus stays** on the button that collapses the sidebar, which is the
+  same element before and after.
+- **On a phone** it is a modal dialog, as any [Sheet](sheet.md#accessibility),
+  and each row is 44 px tall on a touch screen.
+- **Motion and forced colors.** With reduced motion the width changes at
+  once. In forced-colors mode the page that is open has the system's
+  selection color.
+
+Add a link that skips the sidebar, before it in the page: with many
+links, a keyboard user otherwise goes through all of them on each page.
+
+Automated tests cover the names, the keyboard, focus, the sheet, forced
+colors, and axe on every state. Not tested with a screen reader.
+
+### Limitations
+
+- **One level under a row.** A submenu holds no other submenu.
+- **One breakpoint.** The sidebar becomes a sheet under 768 px, which you
+  cannot change.
+- **Two widths.** 256 px and 60 px: the user cannot drag its edge.
+- **It remembers nothing.** Your app keeps `collapsed` and `open`.
+- **No shortcut.** Your app listens for its own.
+- **Nothing on a phone before JavaScript loads**
+  ([On a phone](#on-a-phone)).
 
 </Guide>
 

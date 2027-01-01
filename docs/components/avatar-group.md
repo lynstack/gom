@@ -76,8 +76,9 @@ An avatar group has four parts. You write one component, `<AvatarGroup>`.
   and the `initials`, `src` and `identity` of an
   [Avatar](avatar.md#usage).
 - At most `max` circles are shown, the number among them: four unless
-  you say otherwise. With one person too many, the group shows a number
-  of two, never "+1": the circle that it takes could show the person.
+  you say otherwise. When `avatars` holds one person too many, the
+  number is "+2" and not "+1": the circle that it takes could show that
+  person.
 - When your server sends only the first few, give `count`, how many
   people there are ([Some of many](#some-of-many)).
 - `label` is a sentence for a screen reader, which hears nothing of an
@@ -293,6 +294,40 @@ export { AvatarGroupSizes };
 | `identity` | `AvatarIdentity` | —        | The color of their ring. When omitted, the ring is a plain border.    |
 
 </Props>
+
+## Keyboard interactions
+
+| Key            | Action                                |
+| -------------- | ------------------------------------- |
+| <kbd>Tab</kbd> | Skips the group. It is not focusable. |
+
+In a [Button](button.md), the button receives focus
+([With the names](#with-the-names)).
+
+## Accessibility
+
+- **Name.** A screen reader reads `label` as text where the group stands.
+  The avatars and the number are hidden from it. In a button, `label` is
+  the name of the button.
+- **Color.** The color of a ring is never the only signal: the initials
+  tell two people apart too.
+- **Motion.** Nothing animates.
+
+Automated tests cover the name, the size of each circle, a button that
+holds a group, and axe on every state. Not tested with a screen reader.
+
+[Accessibility](../guides/accessibility.md) says what is tested across
+every component, and what is not.
+
+### Limitations
+
+- **`label` is yours to write.** The component does not make a sentence of
+  the initials, since each language writes its own.
+- **The number is not formatted.** It is written as "+1200", with no
+  separator.
+- **No names on hover.** Show them in a [Popover](popover.md).
+- **No `mark`.** An avatar of a group has none: the next circle would cut
+  it.
 
 </Guide>
 

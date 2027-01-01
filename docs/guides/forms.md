@@ -73,6 +73,7 @@ export function Handle() {
 Both also take the native `onChange`, `onBlur` and `ref`, which is what
 a form library asks for.
 
+[SearchField](../components/search-field.md),
 [Checkbox](../components/checkbox.md), `CheckboxGroup`,
 [RadioGroup](../components/radio-group.md),
 [Select](../components/select.md),
@@ -96,6 +97,7 @@ on does. A disabled control submits nothing.
 | ------------------ | -------------------------------------------------------------------------------------------------------------------------- |
 | `TextField`        | Its text                                                                                                                   |
 | `PasswordField`    | Its text, shown or hidden                                                                                                  |
+| `SearchField`      | Its text                                                                                                                   |
 | `Textarea`         | Its text                                                                                                                   |
 | `Checkbox`         | `on` while it is checked. Nothing while it is unchecked or indeterminate                                                   |
 | `CheckboxGroup`    | One entry for each checked option, with the option's `value`: read them with `formData.getAll(name)`                       |
@@ -112,7 +114,9 @@ generated one, and a native form submits the selected value under it. So
 give them a `name` in any form the browser submits. A `Select` submits
 through a native `<select>` that it keeps visually hidden.
 
-A form with each of them, posted by the browser:
+A form with the most common ones, posted by the browser. Its choices are
+checkboxes, which wait for the form to be submitted: a
+[Switch](../components/switch.md) applies at once.
 
 ```tsx
 "use client";
@@ -120,7 +124,6 @@ A form with each of them, posted by the browser:
 import { Checkbox, CheckboxGroup } from "@lynstack/gom-react/checkbox";
 import { Button } from "@lynstack/gom-react/button";
 import { RadioGroup } from "@lynstack/gom-react/radio-group";
-import { Switch } from "@lynstack/gom-react/switch";
 import { TextField } from "@lynstack/gom-react/text-field";
 import { useState } from "react";
 
@@ -157,9 +160,9 @@ export function SignUpForm() {
         ]}
         value={topics}
       />
-      <Switch
+      <Checkbox
         checked={digest}
-        label="Weekly digest"
+        label="Send me a weekly digest"
         name="digest"
         onCheckedChange={setDigest}
       />

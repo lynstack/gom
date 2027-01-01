@@ -15,26 +15,35 @@ action, so a key already on its way down deletes nothing.
 ```tsx
 "use client";
 
-import { Dialog, DialogFooter } from "@lynstack/gom-react/dialog";
+import { Dialog, DialogBody, DialogFooter } from "@lynstack/gom-react/dialog";
 import { useRef, useState } from "react";
+import { Banner } from "@lynstack/gom-react/banner";
 import { Button } from "@lynstack/gom-react/button";
 
 export function DeleteProject(props: { onDelete: () => Promise<void> }) {
   const [open, setOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [failed, setFailed] = useState(false);
   const cancel = useRef<HTMLButtonElement>(null);
 
   async function confirm(): Promise<void> {
     setDeleting(true);
-    await props.onDelete();
-    setDeleting(false);
-    setOpen(false);
+    setFailed(false);
+    try {
+      await props.onDelete();
+      setOpen(false);
+    } catch {
+      setFailed(true);
+    } finally {
+      setDeleting(false);
+    }
   }
 
   return (
     <>
       <Button
         onClick={() => {
+          setFailed(false);
           setOpen(true);
         }}
         variant="destructive-ghost"
@@ -52,6 +61,13 @@ export function DeleteProject(props: { onDelete: () => Promise<void> }) {
         size="sm"
         title="Delete this project?"
       >
+        {failed && (
+          <DialogBody>
+            <Banner announce="assertive" variant="destructive">
+              The project is not deleted. Check your connection and try again.
+            </Banner>
+          </DialogBody>
+        )}
         <DialogFooter>
           <Button
             onClick={() => {
@@ -79,6 +95,9 @@ export function DeleteProject(props: { onDelete: () => Promise<void> }) {
 
 - Name each action for what it does ("Delete project", "Keep project"),
   not "OK" and "Cancel".
+- When the request fails, the dialog stays open and says so. `finally`
+  ends the loading state either way: without it, a failure leaves the
+  button busy for good.
 - The loading state (`busy`) keeps focus on the button while the request
   runs, and ignores a second click.
 - <kbd>Esc</kbd> and the close button still close it. When it closes,

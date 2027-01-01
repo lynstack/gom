@@ -66,7 +66,7 @@ function lookOf(theme: Theme, scheme: Scheme): ReactElement {
 function ThemesCompared(): ReactNode {
   return (
     <Figure
-      caption="Each theme in light and in dark, side by side. An app imports one theme; this page scopes all four to compare them."
+      caption="Each theme in light and in dark, side by side. An app imports one theme; this page scopes every one to compare them."
       className="grid gap-3 sm:grid-cols-2"
       name="themes-compared"
     >

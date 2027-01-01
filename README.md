@@ -79,7 +79,7 @@ it works.
   contrast of every pair of colors in the shipped ones.
 - **Accessible by default.** Every control is at least 44 px on touch
   screens, shows a focus ring, and works from the keyboard. axe runs on
-  every state of every component, in both themes, light and dark.
+  every state of every component, in every theme, light and dark.
 - **Strict types.** A wrong variant, or a text field with no label,
   fails to compile. That suits a team, and the coding agents that write
   code against it.

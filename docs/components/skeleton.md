@@ -261,7 +261,7 @@ region is yours to provide.
 - **Testing.** Tested in Chromium, WebKit and Firefox with Playwright and axe: a skeleton
   is absent from the accessibility tree, <kbd>Tab</kbd> skips it, it
   does not pulse with reduced motion, and every state passes axe in
-  both themes and both color schemes. Not tested with a screen reader:
+  every theme and both color schemes. Not tested with a screen reader:
   how each one reads a region marked `aria-busy` is not verified.
 
 [Accessibility](../guides/accessibility.md) says what is tested across
@@ -378,7 +378,7 @@ placed in the region of the page that is loading.
 ### Cases
 
 Each [case](../development.md#what-checks-a-components-styles) is
-rendered in both themes and both color schemes:
+rendered in every theme and both color schemes:
 
 - the examples of this page: `skeleton/of-a-note`,
   `skeleton/of-a-toolbar`, `skeleton/of-a-list`, and

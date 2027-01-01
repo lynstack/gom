@@ -7,6 +7,7 @@ import {
   componentsOf,
   importLine,
   partsOfRecipe,
+  sectionsLacking,
   unframed,
   valuesOf,
 } from "./components.ts";
@@ -76,6 +77,32 @@ test("a page whose spec stands before its guide is not framed", () => {
     .replace("</Spec>", "</Guide>")
     .replace("</S>", "</Spec>");
   assert.deepEqual(unframed(swapped, "tabs"), ["its tags in their order"]);
+});
+
+const WHOLE =
+  "# Tabs\n\n## Usage\n\n### When to use\n\n### When not to use\n\n### Do and don't\n\n## Examples\n\n### Sizes\n\n## Props\n\n## Keyboard interactions\n\n## Accessibility\n\n### Limitations\n\n## Spec\n\n### Form\n\n### Cases\n";
+
+test("a page with every section in its order lacks none, whatever stands between them", () => {
+  assert.deepEqual(sectionsLacking(WHOLE), []);
+});
+
+test("a page lacks each section that it names otherwise, or only in code", () => {
+  const page = WHOLE.replace("## Keyboard interactions", "## Keyboard").replace(
+    "### Limitations",
+    "```md\n### Limitations\n```",
+  );
+  assert.deepEqual(sectionsLacking(page), [
+    'the section "## Keyboard interactions"',
+    'the section "### Limitations"',
+  ]);
+});
+
+test("a page whose props stand before its examples lacks the order", () => {
+  const page = WHOLE.replace("## Props\n\n", "").replace(
+    "## Examples",
+    "## Props\n\n## Examples",
+  );
+  assert.deepEqual(sectionsLacking(page), ["its sections in their order"]);
 });
 
 const RECIPE = `const tabsRecipe = sva({

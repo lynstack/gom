@@ -1,13 +1,8 @@
 # Browser support
 
-Gốm supports the browsers that
-[Tailwind CSS 4 supports](https://tailwindcss.com/docs/compatibility):
-
-| Browser | From version |
-| ------- | ------------ |
-| Chrome  | 111          |
-| Safari  | 16.4         |
-| Firefox | 128          |
+Gốm supports Chrome from version 111, Safari from 16.4 and Firefox from
+128: the browsers that
+[Tailwind CSS 4 supports](https://tailwindcss.com/docs/compatibility).
 
 The baseline is Tailwind's because your Tailwind build writes the
 components' styles. The colors are in OKLCH, tints use `color-mix()`,

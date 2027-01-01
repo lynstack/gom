@@ -71,8 +71,8 @@ import { Badge } from "@lynstack/gom-react/badge";
 - For a sentence, or for a message the user must read before they
   continue, use a [Banner](banner.md). A badge is a word or two.
 - For something the user removes or selects, such as a filter or an
-  attached file. That is a chip, which this version does not have
-  ([Limitations](#limitations)).
+  attached file: a badge cannot be removed. For several options that the
+  user picks, a [MultiCombobox](combobox.md) shows each as a chip.
 
 ### Do and don't
 
@@ -300,8 +300,8 @@ export { BadgeAsListItem };
 A badge also accepts every prop of a `<span>`: `ref`, `id`, `data-*`
 attributes such as `data-testid`, `aria-*` and `role`.
 
-`badgeRecipe` takes `variant` and `className` and returns the classes
-of a badge.
+`badgeRecipe` takes `variant`, `outlined` and `className` and returns
+the classes of a badge.
 
 ## Keyboard interactions
 
@@ -333,7 +333,7 @@ label.
   [ARIA Authoring Practices Guide](https://www.w3.org/WAI/ARIA/apg/patterns/)
   applies to a static label.
 - **Testing.** Tested in Chromium, WebKit and Firefox with Playwright and axe: every state
-  passes axe in both themes and both color schemes, <kbd>Tab</kbd>
+  passes axe in every theme and both color schemes, <kbd>Tab</kbd>
   skips the badge, and forced-colors mode renders its border. Not
   tested with a screen reader.
 
@@ -436,7 +436,7 @@ and changes none: a count over a limit is the app's to write ("99+").
 ### Cases
 
 Each [case](../development.md#what-checks-a-components-styles) is
-rendered in both themes and both color schemes. The examples of this
+rendered in every theme and both color schemes. The examples of this
 page are in English, and every other case is in
 [Vietnamese](../foundations/language.md#vietnamese):
 
@@ -444,7 +444,8 @@ page are in English, and every other case is in
   `badge/beside-a-name`, `badge/with-icon`, `badge/count`, with one, two
   and three characters, `badge/as-list-item`, and `badge/sentence`,
   which shows what not to do;
-- one for each variant: `badge/neutral` to `badge/destructive`;
+- one for each variant: `badge/neutral`, `badge/primary`,
+  `badge/success`, `badge/warning` and `badge/destructive`;
 - `badge/stacked-accents`, with the Vietnamese diacritics (stacked tone
   marks) Ấ, Ễ, ỗ and ự;
 - `badge/long-label`, in a narrow column, where the label wraps.

@@ -93,5 +93,5 @@ what is not a color, such as a logo with two files, use `dark:`:
 ## What is tested
 
 Every state of every component is checked with axe in light and in dark,
-in both themes, and the themes' contrast is measured in both color
+in every theme, and the themes' contrast is measured in both color
 schemes ([Accessibility](accessibility.md)).

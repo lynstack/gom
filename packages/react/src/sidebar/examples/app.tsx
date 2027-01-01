@@ -146,6 +146,11 @@ function SidebarApp(): ReactNode {
   const [at, setAt] = useState(INBOX.href);
   const [collapsed, setCollapsed] = useState(false);
   const [open, setOpen] = useState(false);
+  // A link closes the sheet of a phone by itself, and an item of the account's menu does not.
+  const handleFollow = (href: string): void => {
+    setAt(href);
+    setOpen(false);
+  };
   return (
     <div className="flex h-130 w-full overflow-hidden rounded-2xl border border-border bg-background">
       <Sidebar
@@ -158,7 +163,7 @@ function SidebarApp(): ReactNode {
         onOpenChange={setOpen}
         open={open}
       >
-        {parts({ handleFollow: setAt, open: at })}
+        {parts({ handleFollow, open: at })}
       </Sidebar>
       {content(at, () => {
         setOpen(true);

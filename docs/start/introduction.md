@@ -105,6 +105,7 @@ components and re-exports the stylesheet, the themes and the recipes of
 | [Tooltip](../components/tooltip.md)                     | A short description of a control, on hover and on focus                |
 | [Accordion](../components/accordion.md)                 | Rows that open and close what is under them                            |
 | [Avatar](../components/avatar.md)                       | A person's picture or initials                                         |
+| [AvatarGroup](../components/avatar-group.md)            | A few people as a row of avatars, and the number of the others         |
 | [Badge](../components/badge.md)                         | A short status, kind or count                                          |
 | [Card](../components/card.md)                           | A surface that sets one thing apart                                    |
 | [Kbd](../components/kbd.md)                             | A key of the keyboard, and `KbdGroup` for the keys of a shortcut       |
@@ -113,6 +114,7 @@ components and re-exports the stylesheet, the themes and the recipes of
 | [DataTable](../components/data-table.md)                | Rows from a server or an app, to search, sort, filter and select       |
 | [VirtualDataTable](../components/virtual-data-table.md) | The same with no pages, for thousands of rows                          |
 | [Pagination](../components/pagination.md)               | The pages of a long list                                               |
+| [Sidebar](../components/sidebar.md)                     | The main navigation of an app, which is a sheet on a phone             |
 | [Tabs](../components/tabs.md)                           | Several views in one place, one shown at a time                        |
 
 Each component has one page, with two views:

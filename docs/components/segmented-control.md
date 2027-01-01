@@ -450,9 +450,9 @@ One entry of the control's `options`.
   state in the form's `onReset`. There is no `required`, because one
   segment is always selected.
 
-`segmentedControlRecipe`, exported beside the component, takes `size`
-and `labelHidden`. For every state, its classes read the radio buttons
-themselves.
+`segmentedControlRecipe`, exported beside the component, takes `size`,
+`variant`, `labelHidden` and `classNames`. For every state, its classes
+read the radio buttons themselves.
 
 ## Keyboard interactions
 
@@ -486,7 +486,7 @@ Accessibility (a11y) of the segmented control:
   has 3:1 against what it stands beside: see
   [Limitations](#limitations).
 - **Target size.** On touch screens (`pointer: coarse`) each segment is
-  at least 44 px tall and 44 px wide, in either size.
+  at least 44 px tall and 44 px wide, in every size.
 - **Forced colors and reduced motion.** In forced-colors mode the
   track is shown by its border, and the selected segment has an
   outline that no other segment has. With `prefers-reduced-motion` the
@@ -592,9 +592,9 @@ Each part has the name that Ark UI gives it.
 | Text                              | 14 px on a 20 px line, at weight 500 | 14 px on a 20 px line, at weight 500 | 12 px on an 18 px line, at weight 500 |
 
 - The corner of a segment is the track's less the gap between them
-  ([Shape](../foundations/size-and-shape.md#shape)): 10 px less 4 px,
-  and 8 px less 2 px. That of `compact` is 6 px too, 1 px over the 5 px of
-  the rule.
+  ([Shape](../foundations/size-and-shape.md#shape)): 12 px less 4 px,
+  and 10 px less 2 px. That of `compact` is 8 px too, 1 px over the 7 px
+  of the rule.
 - The label is that of a [TextField](text-field.md#size), 6 px above
   the track.
 - The control is as wide as its labels need, and never wider than its
@@ -670,7 +670,7 @@ component ships no built-in text.
 ### Cases
 
 Each [case](../development.md#what-checks-a-components-styles) is
-rendered in both themes and both color schemes. The examples of this
+rendered in every theme and both color schemes. The examples of this
 page have their text in English, and every other case in
 [Vietnamese](../foundations/language.md#vietnamese):
 

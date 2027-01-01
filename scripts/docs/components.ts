@@ -4,6 +4,8 @@
  * site draws the page in.
  */
 
+import { proseLines } from "./markdown.ts";
+
 /** The package that an app imports a component from, by the component's path. */
 const PACKAGE = "@lynstack/gom-react";
 
@@ -26,6 +28,25 @@ const FRAME = [
   "<Spec>",
   "</Spec>",
   "</Views>",
+];
+
+/**
+ * The sections that the page of every component has, in this order, so
+ * that a reader finds the same thing in the same place on each.
+ */
+const SECTIONS = [
+  "## Usage",
+  "### When to use",
+  "### When not to use",
+  "### Do and don't",
+  "## Examples",
+  "## Props",
+  "## Keyboard interactions",
+  "## Accessibility",
+  "### Limitations",
+  "## Spec",
+  "### Form",
+  "### Cases",
 ];
 
 /**
@@ -77,6 +98,24 @@ function unframed(page: string, name: string): readonly string[] {
   return missing.length > 0 || from >= 0
     ? missing
     : ["its tags in their order"];
+}
+
+/**
+ * What the page of a component lacks of its sections: each that it does
+ * not have, or their order. Code is no heading. None when it has them all.
+ */
+function sectionsLacking(page: string): readonly string[] {
+  const headings = proseLines(page).map(([, line]) => line.trimEnd());
+  const missing = SECTIONS.filter(
+    (section: string) => !headings.includes(section),
+  );
+  const places = SECTIONS.map((section: string) => headings.indexOf(section));
+  const ordered = places.every(
+    (place: number, at: number) => at === 0 || place > (places[at - 1] ?? 0),
+  );
+  return missing.length > 0 || ordered
+    ? missing.map((section: string) => `the section "${section}"`)
+    : ["its sections in their order"];
 }
 
 /** One part of a component, as its page lists it: its name, what an app writes for it, its element, and what it is. */
@@ -202,6 +241,7 @@ export {
   componentsOf,
   importLine,
   partsOfRecipe,
+  sectionsLacking,
   unframed,
   valuesOf,
 };

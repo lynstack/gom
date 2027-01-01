@@ -1,7 +1,8 @@
 /**
  * What a Markdown file holds that is written from the sources. A page of
  * the docs holds the code of an example, in
- * `<Example name="button/sizes">`, the props of a component, in
+ * `<Example name="button/sizes">`, of a module that examples import, in
+ * `<Source name="data-table/words">`, the props of a component, in
  * `<Props of="ButtonProps">`, the line that imports a component, in
  * `<Import of="button">`, and the icons, in
  * `<Icons of="@lynstack/gom-react">`. A file that GitHub draws, a README, holds the
@@ -21,7 +22,9 @@ interface Sources {
   readonly icons: (name: string) => string | undefined;
   /** The line that imports the components of the entry `name`, `button`, or nothing when the binding has no such entry. */
   readonly imported: (name: string) => string | undefined;
-  /** The table of the props that the interface `name` declares, or nothing when no source declares it. */
+  /** The code of the module `name` that stands beside the examples and that they import, `data-table/words`, or nothing when there is none. */
+  readonly module: (name: string) => string | undefined;
+  /** The table of the props that a caller may give the interface `name`, or nothing when no source declares it. */
   readonly props: (name: string) => string | undefined;
   /** The components, each as a link to its page from the file that holds the list. */
   readonly components: () => string;
@@ -32,6 +35,11 @@ interface Sources {
 /** Code as a page holds it: the source of an example, or the line of an import. */
 function fenced(source: string): string {
   return `\`\`\`tsx\n${source.trimEnd()}\n\`\`\``;
+}
+
+/** The source of a module with no JSX, as a page holds it. */
+function fencedModule(source: string): string {
+  return `\`\`\`ts\n${source.trimEnd()}\n\`\`\``;
 }
 
 /** What a region is written with, by its tag: the attribute that names its source, how its text is read, and what is said when there is none. */
@@ -67,6 +75,12 @@ const REGIONS: Readonly<
     body: (sources: Sources, named: string) => sources.props(named),
     missing: (named: string) => `no source declares the props ${named}`,
   },
+  Source: {
+    attribute: "name",
+    body: (sources: Sources, named: string) =>
+      sources.module(named)?.replace(/[\s\S]*/u, fencedModule),
+    missing: (named: string) => `no module beside an example is named ${named}`,
+  },
 };
 
 /** What a list is written with, by its name in the comment that opens it: how its text is read, and what is said when there is none. */
@@ -96,7 +110,7 @@ interface Written {
 }
 
 const REGION =
-  /<(?<tag>Example|Icons|Import|Props) (?:name|of)="(?<named>[^"]+)">\n(?:(?!<\/\k<tag>>)[\s\S])*<\/\k<tag>>/gu;
+  /<(?<tag>Example|Icons|Import|Props|Source) (?:name|of)="(?<named>[^"]+)">\n(?:(?!<\/\k<tag>>)[\s\S])*<\/\k<tag>>/gu;
 
 const LIST =
   /<!-- (?<tag>components|entries)(?<attribute>(?: of="[^"]+")?) -->\n(?:(?!<!-- \/\k<tag> -->)[\s\S])*<!-- \/\k<tag> -->/gu;

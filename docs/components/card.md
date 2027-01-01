@@ -321,7 +321,7 @@ content.
 - **Testing.** Tested in Chromium, WebKit and Firefox with Playwright and axe: a card has
   no role and receives no focus, the field variant shows the focus ring
   for a `<textarea>` and for a `contenteditable` element, forced-colors
-  mode renders the border, and every state passes axe in both themes
+  mode renders the border, and every state passes axe in every theme
   and both color schemes. Not tested with a screen reader.
 
 [Accessibility](../guides/accessibility.md) says what is tested across
@@ -376,7 +376,7 @@ One element, a `<div>`. Its content is the app's own.
   text, tint and ring on, so content on a card has its contrast
   already.
 - The border of `plain` separates a card, with the fill: in dark mode
-  of both themes `card` is lighter than the page. It marks no control,
+  of every theme `card` is lighter than the page. It marks no control,
   and is held to no contrast.
 - The border of `field` is
   [the border of a control](../foundations/color.md), as a text field's
@@ -436,7 +436,7 @@ None: the content of a card is the app's.
 ### Cases
 
 Each [case](../development.md#what-checks-a-components-styles) is
-rendered in both themes and both color schemes. The examples of this
+rendered in every theme and both color schemes. The examples of this
 page are in English, and every other case is in
 [Vietnamese](../foundations/language.md#vietnamese):
 

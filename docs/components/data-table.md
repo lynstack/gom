@@ -206,6 +206,10 @@ more to read than the rows.
 
 ## Examples
 
+They import two files of their own: `./words.ts`, every word of the
+table ([Words](#words)), and `./orders.ts`, the rows, the columns and the
+first query ([Rows and columns](#rows-and-columns)).
+
 ### From a server
 
 Ask for the rows each time `query` changes, and pass `busy` until the
@@ -433,10 +437,12 @@ const all = {
 ### Your own filters
 
 Put the controls in `toolbar`, and change their part of the query with
-`changeQuery`, which goes back to the first page. The search field and the
-buttons beside it have the size `compact`, 36 px, and a fill with no
-border: give your controls `size="compact"` too, with `secondary` on a
-Button and `muted` on a SegmentedControl.
+`changeQuery`, which goes back to the first page. It puts the `filters`
+that you give in place of all of them: with more than one filter, pass
+`{ ...query.filters, status }`. The search field and the buttons beside
+it have the size `compact`, 36 px, and a fill with no border: give your
+controls `size="compact"` too, with `secondary` on a Button and `muted`
+on a SegmentedControl.
 
 <Example name="data-table/filters">
 
@@ -578,7 +584,7 @@ in the query.
 "use client";
 
 import { COLUMNS, FIRST, ORDERS } from "./orders.ts";
-import { DataTable } from "@lynstack/gom-react/data-table";
+import { DataTable, queryRows } from "@lynstack/gom-react/data-table";
 import type { ReactNode } from "react";
 import { WORDS } from "./words.ts";
 import { useState } from "react";
@@ -586,6 +592,11 @@ import { useState } from "react";
 /** A server that pages by cursor says where the next page starts, and need not count its rows. */
 function DataTableCursorsOfAServer(): ReactNode {
   const [query, setQuery] = useState(FIRST);
+  const { rows } = queryRows(ORDERS, COLUMNS, {
+    ...query,
+    page: 1,
+    pageSize: ORDERS.length,
+  });
   const from = Number(query.cursor ?? 0);
   const to = from + query.pageSize;
   return (
@@ -595,13 +606,13 @@ function DataTableCursorsOfAServer(): ReactNode {
       label="Orders by cursor"
       onQueryChange={setQuery}
       pages={{
-        next: to < ORDERS.length ? `${to}` : undefined,
+        next: to < rows.length ? `${to}` : undefined,
         previous: `${Math.max(from - query.pageSize, 0)}`,
       }}
       query={query}
       rowId={(order) => order.id}
       rowName={(order) => `${order.customer}, ${order.item}`}
-      rows={ORDERS.slice(from, to)}
+      rows={rows.slice(from, to)}
       words={WORDS}
     />
   );
@@ -673,8 +684,10 @@ export { DataTableInANarrowPlace };
 
 ## Words
 
-The table has no text of its own. These are all the words that the
-examples of this page share:
+The table has no text of its own. The examples import theirs from
+`./words.ts`, as an app writes them once for all its tables:
+
+<Source name="data-table/words">
 
 ```ts
 import type { DataTableWords } from "@lynstack/gom-react/data-table";
@@ -743,9 +756,59 @@ const WORDS: DataTableWords = {
 export { WORDS };
 ```
 
-And these are their columns:
+</Source>
+
+## Rows and columns
+
+The examples import their rows, their columns and their first query from
+`./orders.ts`:
+
+<Source name="data-table/orders">
 
 ```ts
+import type {
+  DataTableColumn,
+  DataTableQuery,
+} from "@lynstack/gom-react/data-table";
+
+/** An order of a pottery shop. */
+interface Order {
+  readonly customer: string;
+  readonly date: string;
+  readonly id: string;
+  readonly item: string;
+  readonly status: string;
+  readonly total: number;
+}
+
+const CUSTOMERS = ["Mai Trần", "Jonas Weber", "Ana Costa", "Hải Nguyễn"];
+const ITEMS = ["Teapot", "Rice bowl", "Lotus plate"];
+const STATUSES = ["Paid", "Shipped", "Waiting", "Paid", "Refunded"];
+
+/** How many orders the shop has. */
+const COUNT = 58;
+/** The number of the newest order. */
+const NEWEST = 1058;
+const DAY_MS = 86_400_000;
+/** How many letters of a time its day takes. */
+const DAY = "2026-12-28".length;
+const LAST_DAY = Date.parse("2026-12-28");
+/** What makes the totals differ, in dollars. */
+const PRICES = { least: 18, most: 240, step: 37 } as const;
+
+/** The orders of the shop, the newest first. */
+const ORDERS: readonly Order[] = Array.from(
+  { length: COUNT },
+  (_none: unknown, at: number) => ({
+    customer: CUSTOMERS[at % CUSTOMERS.length] ?? "",
+    date: new Date(LAST_DAY - at * DAY_MS).toISOString().slice(0, DAY),
+    id: `${NEWEST - at}`,
+    item: ITEMS[at % ITEMS.length] ?? "",
+    status: STATUSES[at % STATUSES.length] ?? "",
+    total: PRICES.least + ((at * PRICES.step) % PRICES.most),
+  }),
+);
+
 /** The columns. They are outside the component, so that they are the same array on every render. */
 const COLUMNS: readonly DataTableColumn<Order>[] = [
   {
@@ -755,6 +818,7 @@ const COLUMNS: readonly DataTableColumn<Order>[] = [
     searchable: true,
     sort: { ascending: "A to Z", descending: "Z to A" },
     value: (order) => order.customer,
+    width: 130,
   },
   {
     header: "Item",
@@ -762,14 +826,14 @@ const COLUMNS: readonly DataTableColumn<Order>[] = [
     narrow: "meta",
     searchable: true,
     value: (order) => order.item,
-    width: 180,
+    width: 108,
   },
   {
     filter: (order, status: string) => order.status === status,
     header: "Status",
     id: "status",
     value: (order) => order.status,
-    width: 110,
+    width: 90,
   },
   {
     header: "Date",
@@ -780,7 +844,7 @@ const COLUMNS: readonly DataTableColumn<Order>[] = [
       first: "descending",
     },
     value: (order) => order.date,
-    width: 120,
+    width: 112,
   },
   {
     cell: (order) => `$${order.total}`,
@@ -794,61 +858,87 @@ const COLUMNS: readonly DataTableColumn<Order>[] = [
       first: "descending",
     },
     value: (order) => order.total,
-    width: 100,
+    width: 80,
   },
 ];
+
+/** What a table asks for when it opens. */
+const FIRST: DataTableQuery = {
+  filters: {},
+  page: 1,
+  pageSize: 5,
+  search: "",
+  sort: { column: "date", direction: "descending" },
+};
+
+export { COLUMNS, FIRST, ORDERS };
+export type { Order };
 ```
+
+</Source>
 
 ## Props
 
-<Props of="DataTableSharedProps">
-
-| Prop               | Type                                                                                   | Default  | Description                                                                                                                                                                                                                   |
-| ------------------ | -------------------------------------------------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `label`            | `string`                                                                               | Required | The accessible name of the table, which is not shown: "Orders".                                                                                                                                                               |
-| `columns`          | `readonly DataTableColumn<Row>[]`                                                      | Required | The columns, in the order they stand. Keep the array out of the component, or in `useMemo`: with a new one on each render every row is drawn again. The table warns of it in development.                                     |
-| `rowId`            | `(row: Row) => string`                                                                 | Required | The id of a row, which a selection holds. No other row has it.                                                                                                                                                                |
-| `rowName`          | `(row: Row) => string`                                                                 | Required | The name of a row, by which a screen reader tells its checkbox and its menu from the others.                                                                                                                                  |
-| `query`            | `DataTableQuery<Filters>`                                                              | Required | What the table asks for. It shows the search, the order and the page of it.                                                                                                                                                   |
-| `onQueryChange`    | `(query: DataTableQuery<Filters>) => void`                                             | Required | Called once with the next query when the user searches, sorts or turns a page. Set `query` from it, and ask your server for it, or `queryRows`.                                                                               |
-| `rows`             | `readonly Row[] \| undefined`                                                          | Required | The rows that answer the query. With neither rows nor an error the table is loading, and shows a placeholder for each. While the next answer is on its way, keep the rows of the last one.                                    |
-| `rowCount`         | `number`                                                                               | —        | How many rows match the query in all. `undefined` where the server does not count them.                                                                                                                                       |
-| `busy`             | `boolean`                                                                              | `false`  | Whether the next answer is on its way. The rows stay usable, and a line runs over them once it has taken 200 ms.                                                                                                              |
-| `error`            | `ReactNode`                                                                            | —        | What went wrong, in the words of the app. It stands in place of the rows, or over them where there are some.                                                                                                                  |
-| `onRetry`          | `() => void`                                                                           | —        | Called when the user presses "Try again" beside the error. Left out, there is no such button.                                                                                                                                 |
-| `selected`         | `DataTableSelection<Filters>`                                                          | —        | Which rows are selected. With it each row has a checkbox. Start from `NOTHING_SELECTED`, and pass it together with `onSelectedChange`.                                                                                        |
-| `onSelectedChange` | `(selected: DataTableSelection<Filters>) => void`                                      | —        | Called with the next selection when the user changes it. Set `selected` from it.                                                                                                                                              |
-| `selectAll`        | `"matching" \| "page"`                                                                 | `"page"` | What the user can select at once: the rows of the `page`, or then every row that matches too, for a server that can act on a search and its filters.                                                                          |
-| `bulkActions`      | `( selection: DataTableSelection<Filters>, count: number \| undefined, ) => ReactNode` | —        | The actions of the selected rows, as buttons in a bar that stands under the table while some are. It is given the selection, and how many rows it holds: `undefined` for all that match where the server does not count them. |
-| `layout`           | `DataTableLayout`                                                                      | —        | How the user arranged the columns: hidden ones, widths and pins. `{}` is as the columns say.                                                                                                                                  |
-| `onLayoutChange`   | `(layout: DataTableLayout) => void`                                                    | —        | Called with the next layout when the user arranges the columns. Set `layout` from it, and save it if it should last. With it each header has a menu and an edge to drag.                                                      |
-| `toolbar`          | `ReactNode`                                                                            | —        | Your own controls beside the search field, such as filters. Change their part of the query with `changeQuery`.                                                                                                                |
-| `rowActions`       | `(row: Row) => ReactNode`                                                              | —        | The `MenuItem`s of the menu of a row. Left out, the rows have none. They are drawn when the menu opens.                                                                                                                       |
-| `empty`            | `ReactNode`                                                                            | Required | What stands in place of the rows when none match, or there are none yet: a few words, and a button that helps.                                                                                                                |
-| `narrow`           | `"list" \| "scroll"`                                                                   | `"list"` | What the table becomes where it is narrower than 640 px: a `list` of its rows, or a table to `scroll` sideways with its title in sight.                                                                                       |
-| `size`             | `"sm" \| "md"`                                                                         | `"md"`   | The height of a row on one line: 37 or 45 px.                                                                                                                                                                                 |
-| `className`        | `string`                                                                               | —        | Classes for layout only: margin, greatest width, grid placement. The table is as wide as its container.                                                                                                                       |
-| `id`               | `string`                                                                               | —        | The `id` of the root element. When omitted, it has none.                                                                                                                                                                      |
-| `ref`              | `Ref<HTMLDivElement>`                                                                  | —        | A ref to the root element, a `<div>`.                                                                                                                                                                                         |
-| `data-*`           | `boolean \| number \| string`                                                          | —        | Any `data-*` attribute, such as `data-testid`. It is set on the component's root element (for an overlay, the element that holds its content), and never replaces an attribute the component sets itself.                     |
-
-</Props>
-
-Those of a table with pages, which a
-[VirtualDataTable](virtual-data-table.md) does not have:
-
 <Props of="DataTableProps">
 
-| Prop        | Type                | Default  | Description                                                                                                                                                                                                                                                      |
-| ----------- | ------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `pages`     | `DataTableCursors`  | —        | The cursors of the pages beside this one, for a server that pages by cursor: `{ next, previous }`, whose `next` is `undefined` on the last page. The table then shows two arrows in place of the numbers of the pages, and hands the cursor back in the `query`. |
-| `pageSizes` | `readonly number[]` | —        | The page sizes that the user can choose from. Left out, the size stays as the `query` says.                                                                                                                                                                      |
-| `words`     | `DataTableWords`    | Required | Every word that the table says.                                                                                                                                                                                                                                  |
+| Prop               | Type                                                                                   | Default  | Description                                                                                                                                                                                                                                                      |
+| ------------------ | -------------------------------------------------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pages`            | `DataTableCursors`                                                                     | —        | The cursors of the pages beside this one, for a server that pages by cursor: `{ next, previous }`, whose `next` is `undefined` on the last page. The table then shows two arrows in place of the numbers of the pages, and hands the cursor back in the `query`. |
+| `pageSizes`        | `readonly number[]`                                                                    | —        | The page sizes that the user can choose from. Left out, the size stays as the `query` says.                                                                                                                                                                      |
+| `words`            | `DataTableWords`                                                                       | Required | Every word that the table says.                                                                                                                                                                                                                                  |
+| `label`            | `string`                                                                               | Required | The accessible name of the table, which is not shown: "Orders".                                                                                                                                                                                                  |
+| `columns`          | `readonly DataTableColumn<Row>[]`                                                      | Required | The columns, in the order they stand. Keep the array out of the component, or in `useMemo`: with a new one on each render every row is drawn again. The table warns of it in development.                                                                        |
+| `rowId`            | `(row: Row) => string`                                                                 | Required | The id of a row, which a selection holds. No other row has it.                                                                                                                                                                                                   |
+| `rowName`          | `(row: Row) => string`                                                                 | Required | The name of a row, by which a screen reader tells its checkbox and its menu from the others.                                                                                                                                                                     |
+| `query`            | `DataTableQuery<Filters>`                                                              | Required | What the table asks for. It shows the search, the order and the page of it.                                                                                                                                                                                      |
+| `onQueryChange`    | `(query: DataTableQuery<Filters>) => void`                                             | Required | Called once with the next query when the user searches, sorts or turns a page. Set `query` from it, and ask your server for it, or `queryRows`.                                                                                                                  |
+| `rows`             | `readonly Row[] \| undefined`                                                          | Required | The rows that answer the query. With neither rows nor an error the table is loading, and shows a placeholder for each. While the next answer is on its way, keep the rows of the last one.                                                                       |
+| `rowCount`         | `number`                                                                               | —        | How many rows match the query in all. `undefined` where the server does not count them.                                                                                                                                                                          |
+| `busy`             | `boolean`                                                                              | `false`  | Whether the next answer is on its way. The rows stay usable, and a line runs over them once it has taken 200 ms.                                                                                                                                                 |
+| `error`            | `ReactNode`                                                                            | —        | What went wrong, in the words of the app. It stands in place of the rows, or over them where there are some.                                                                                                                                                     |
+| `onRetry`          | `() => void`                                                                           | —        | Called when the user presses "Try again" beside the error. Left out, there is no such button.                                                                                                                                                                    |
+| `selected`         | `DataTableSelection<Filters>`                                                          | —        | Which rows are selected. With it each row has a checkbox. Start from `NOTHING_SELECTED`, and pass it together with `onSelectedChange`.                                                                                                                           |
+| `onSelectedChange` | `(selected: DataTableSelection<Filters>) => void`                                      | —        | Called with the next selection when the user changes it. Set `selected` from it.                                                                                                                                                                                 |
+| `selectAll`        | `"matching" \| "page"`                                                                 | `"page"` | What the user can select at once: the rows of the `page`, or then every row that matches too, for a server that can act on a search and its filters.                                                                                                             |
+| `bulkActions`      | `( selection: DataTableSelection<Filters>, count: number \| undefined, ) => ReactNode` | —        | The actions of the selected rows, as buttons in a bar that stands under the table while some are. It is given the selection, and how many rows it holds: `undefined` for all that match where the server does not count them.                                    |
+| `layout`           | `DataTableLayout`                                                                      | —        | How the user arranged the columns: hidden ones, widths and pins. `{}` is as the columns say.                                                                                                                                                                     |
+| `onLayoutChange`   | `(layout: DataTableLayout) => void`                                                    | —        | Called with the next layout when the user arranges the columns. Set `layout` from it, and save it if it should last. With it each header has a menu and an edge to drag.                                                                                         |
+| `toolbar`          | `ReactNode`                                                                            | —        | Your own controls beside the search field, such as filters. Change their part of the query with `changeQuery`.                                                                                                                                                   |
+| `rowActions`       | `(row: Row) => ReactNode`                                                              | —        | The `MenuItem`s of the menu of a row. Left out, the rows have none. They are drawn when the menu opens.                                                                                                                                                          |
+| `empty`            | `ReactNode`                                                                            | Required | What stands in place of the rows when none match, or there are none yet: a few words, and a button that helps.                                                                                                                                                   |
+| `narrow`           | `"list" \| "scroll"`                                                                   | `"list"` | What the table becomes where it is narrower than 640 px: a `list` of its rows, or a table to `scroll` sideways with its title in sight.                                                                                                                          |
+| `size`             | `"sm" \| "md"`                                                                         | `"md"`   | The height of a row on one line: 37 or 45 px.                                                                                                                                                                                                                    |
+| `className`        | `string`                                                                               | —        | Classes for layout only: margin, greatest width, grid placement. The table is as wide as its container.                                                                                                                                                          |
+| `id`               | `string`                                                                               | —        | The `id` of the root element. When omitted, it has none.                                                                                                                                                                                                         |
+| `ref`              | `Ref<HTMLDivElement>`                                                                  | —        | A ref to the root element, a `<div>`.                                                                                                                                                                                                                            |
+| `data-*`           | `boolean \| number \| string`                                                          | —        | Any `data-*` attribute, such as `data-testid`. It is set on the component's root element (for an overlay, the element that holds its content), and never replaces an attribute the component sets itself.                                                        |
 
 </Props>
 
 `selected` needs `onSelectedChange`, `onLayoutChange` needs `layout`, and
 the table needs `rowCount` or `pages`: without them it does not compile.
+
+### The query
+
+What `query` holds, and what `onQueryChange` is called with. It is a plain
+object, so that your app can send it to a server or write it in an
+address:
+
+<Props of="DataTableQuery">
+
+| Prop       | Type            | Default  | Description                                                                                             |
+| ---------- | --------------- | -------- | ------------------------------------------------------------------------------------------------------- |
+| `search`   | `string`        | Required | What the user typed, without the spaces around it. Empty when they look for nothing.                    |
+| `filters`  | `Filters`       | Required | The values of the app's own filters, by the name of each. One that is `undefined` filters nothing.      |
+| `sort`     | `DataTableSort` | —        | The order of the rows. Left out, it is the server's own.                                                |
+| `page`     | `number`        | Required | The page, from 1.                                                                                       |
+| `pageSize` | `number`        | Required | How many rows a page has.                                                                               |
+| `cursor`   | `string`        | —        | Where the page starts, as the server named it, where the pages have cursors. Nothing on the first page. |
+
+</Props>
+
+`sort` is the `id` of a column with a direction,
+`{ column: "date", direction: "descending" }`, or `"ascending"`.
 
 ### The columns
 

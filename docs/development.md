@@ -352,10 +352,12 @@ is what a person reads, and what the browser tests drive.
   `docs`, read as MDX by `@next/mdx`. The same file is what a reader of
   the repository opens, and what an agent reads.
 - **One copy of an example.** What a page holds of the sources, the code
-  of an example and the props of a component, is text written from
-  them: `pnpm docs:check` fails when either differs, and `--update`
-  writes them. Examples written by hand in the docs, beside the cases
-  that drew the same things, would have been a second copy.
+  of an example, a module that examples import, in
+  `<Source name="data-table/words">`, and the props of a component, is
+  text written from them: `pnpm docs:check` fails when either differs,
+  and `--update` writes them. Examples written by hand in the docs,
+  beside the cases that drew the same things, would have been a second
+  copy.
 - **Drawn on a server first.** Every page is rendered on the server when
   the site is built, then hydrated. An app on Next.js renders its
   components on a server too, so each case meets here what such an app
@@ -419,21 +421,24 @@ something that can be checked.
 1. **Spec.** A page under `docs/components`, in two parts, which the
    site shows as two views. Its guide, in `<Guide>`: what it is for, its
    examples, its props, what the keyboard does. Its spec, in `<Spec>`:
-   its parts, its states ([States](foundations/states.md)), each value it
-   is drawn with, and the words it takes. Both stand in `<Views>`, under
-   the lead and `<Import of="<name>">`, the line that imports it. A key
-   of the keyboard is written as `<kbd>Tab</kbd>`. A component whose
-   recipe has parts lists them in `<Anatomy of="<name>"
-example="<name>/<example>">`: a table of each part, with what an app
-   writes for it, its element and what it is, then the code that writes
-   them. The site draws the example with a number beside each part, and
-   `pnpm docs:check` fails for a part of the recipe that the table
-   leaves out. A component that floats is drawn standing still, from
-   its recipe (`apps/site/src/specimens/specimens.tsx`), and a browser test keeps
+   its parts, its states ([States](foundations/states.md)), each value
+   it is drawn with, and the words it takes. Both stand in `<Views>`,
+   under the lead and `<Import of="<name>">`, the line that imports it.
+   A key of the keyboard is written as `<kbd>Tab</kbd>`. A component
+   whose recipe has parts lists them in
+   `<Anatomy of="<name>" example="…">`: a table of each part, with what
+   an app writes for it, its element and what it is, then the code that
+   writes them. The site draws the example with a number beside each
+   part, and `pnpm docs:check` fails for a part of the recipe that the
+   table leaves out. It fails too for a page that lacks one of the
+   sections that every component has, or has them in another order
+   (`SECTIONS` in `scripts/docs/components.ts`). A component that floats
+   is drawn standing still, from its recipe
+   (`apps/site/src/specimens/specimens.tsx`), and a browser test keeps
    its parts in the classes of a real one. The guide holds the rules of
-   its use in `<Rules>`: a `<Do example="…">` and a `<Dont
-example="…">`, each an example over a sentence that starts with
-   **Do** or **Don't**. What not to do is an example too, in
+   its use in `<Rules>`: a `<Do example="…">` and a
+   `<Dont example="…">`, each an example over a sentence that starts
+   with **Do** or **Don't**. What not to do is an example too, in
    `<name>/examples`, so it is drawn and tested as any other.
 2. **Drawing.** The maintainer approves a drawing of it, in each theme
    and scheme: plain HTML and CSS, made to be looked at once. It is not
@@ -772,17 +777,12 @@ component. What it settled:
 4. **Themes.** `teal`, `jade` and `violet` are in
    `packages/core/themes`, each value held by sRGB and each pair at its
    contrast, kept by `themes.test.ts`.
-5. **The cost of a page.** Too early to say. The one DOM file, of 21
-   tests, takes 1.4 s alone, of which vitest reports 59% for setting up
-   jsdom; in the whole run of 159 tests, 1.3 to 3 s, that share is 22 to
-   32%. Measure again with the sixth component before changing how a
-   page is set up.
-6. **Cases.** [Above](#what-checks-a-components-styles). A case is a name
+5. **Cases.** [Above](#what-checks-a-components-styles). A case is a name
    and an element. The site has an address for each theme, as a host
    imports one theme, and a module that `pnpm registry --update` writes
    names the cases file of each component. The browser tests name the
    cases they drive.
-7. **Fonts.** A host loads Be Vietnam Pro itself
+6. **Fonts.** A host loads Be Vietnam Pro itself
    ([Installation](start/installation.md#4-load-the-font-and-set-up-the-document)).
    The site declares six `@font-face` rules in `apps/site/src/fonts.css`,
    a Latin and a Vietnamese file of `@fontsource/be-vietnam-pro` for each
@@ -793,9 +793,9 @@ Every component since has followed the same path.
 
 ## CI
 
-`.github/workflows/ci.yml` runs on each push to `main` and on each pull
-request, in jobs side by side, so that the run takes as long as the
-slowest one:
+`.github/workflows/ci.yml` runs on each push to `main` and to `next`,
+and on each pull request, in jobs side by side, so that the run takes as
+long as the slowest one:
 
 | Job          | Runs                                                                                                                                 |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------ |

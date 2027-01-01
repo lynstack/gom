@@ -27,13 +27,16 @@ function titleOf(slug: string): string {
 
 /**
  * `markdown` as plain words on one line: a link as its words, code and
- * emphasis without their marks, and no tag.
+ * emphasis without their marks, and no tag but one that is code, such
+ * as `<html>`.
  */
 function plainOf(markdown: string): string {
   return markdown
     .replaceAll(/\[(?<words>[^\]]*)\]\([^)]*\)/gu, "$<words>")
-    .replaceAll(/<[^>]+>/gu, "")
-    .replaceAll(/[`*]|(?<![\p{L}\p{N}])_|_(?![\p{L}\p{N}])/gu, "")
+    .replaceAll(
+      /`(?<code>[^`]*)`|<[^>]+>|\*|(?<![\p{L}\p{N}])_|_(?![\p{L}\p{N}])/gu,
+      (_mark: string, code: string | undefined) => code ?? "",
+    )
     .replaceAll(/\s+/gu, " ")
     .trim();
 }

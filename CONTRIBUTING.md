@@ -27,11 +27,13 @@ a component is added.
 
 ## Check it
 
-Run `pnpm check` before every commit. CI runs the same command. Every
-behavior has a test that fails when the behavior breaks: break the line
-your test guards, see it fail, and restore it. A test never waits in
-real time and is never retried: [Tests](docs/development.md#tests) says
-what keeps the tests fast and what fails a flaky one.
+Run `pnpm check` before every commit, and `pnpm test:browser` after a
+change to a component, a recipe, a theme or the site: `pnpm check` does
+not drive a browser. CI runs both. Every behavior has a test that fails
+when the behavior breaks: break the line your test guards, see it fail,
+and restore it. A test never waits in real time and is never retried:
+[Tests](docs/development.md#tests) says what keeps the tests fast and
+what fails a flaky one.
 
 A change to what a person sees is looked at before it is submitted, as
 [Looking at a component](docs/development.md#looking-at-a-component)

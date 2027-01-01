@@ -42,7 +42,7 @@ async function openCase(
 /** Each case: its address, the name of the button that opens it, and the title of its dialog. */
 const CASES = [
   ["dialog/with-field", "Rename the voice", "Rename the voice"],
-  ["dialog/question", "Delete the voice", "Delete this voice?"],
+  ["dialog/question", "Publish the voice", "Publish this voice?"],
   ["dialog/long-body", "Read the terms", "Terms for saved voices"],
   [
     "dialog/stacked-accents",
@@ -118,7 +118,7 @@ test.describe("its size", () => {
     const { surface: window } = await openCase(
       page,
       "dialog/question",
-      "Delete the voice",
+      "Publish the voice",
     );
 
     await expect(window).toHaveCSS("width", "448px");
@@ -143,9 +143,9 @@ test.describe("its size", () => {
     const { close, surface: window } = await openCase(
       page,
       "dialog/question",
-      "Delete the voice",
+      "Publish the voice",
     );
-    const title = page.getByRole("heading", { name: "Delete this voice?" });
+    const title = page.getByRole("heading", { name: "Publish this voice?" });
 
     await expect(title).toHaveCSS("font-size", "18px");
     await expect(title).toHaveCSS("line-height", "28px");
@@ -184,7 +184,7 @@ test.describe("its size", () => {
     const { close, surface: window } = await openCase(
       page,
       "dialog/question",
-      "Delete the voice",
+      "Publish the voice",
     );
 
     await expect(window).toHaveCSS("width", "288px");
@@ -207,7 +207,7 @@ test.describe("opening", () => {
     const { scrim, surface: window } = await openCase(
       page,
       "dialog/question",
-      "Delete the voice",
+      "Publish the voice",
     );
 
     await expect(window).toHaveCSS("animation-name", "gom-dialog-in");
@@ -225,7 +225,7 @@ test.describe("opening", () => {
     const { surface: window } = await openCase(
       page,
       "dialog/question",
-      "Delete the voice",
+      "Publish the voice",
     );
 
     await expect(window).toHaveCSS("animation-duration", NO_TIME);
@@ -241,7 +241,7 @@ test.describe("opening", () => {
     const { surface: window } = await openCase(
       page,
       "dialog/question",
-      "Delete the voice",
+      "Publish the voice",
     );
 
     await expect(window).toBeFocused();
@@ -260,10 +260,10 @@ test.describe("opening", () => {
   test("leaves the page behind out of a screen reader's reach, and unable to scroll or to be pressed", async ({
     page,
   }: Fixtures) => {
-    await openCase(page, "dialog/question", "Delete the voice");
+    await openCase(page, "dialog/question", "Publish the voice");
 
     await expect(
-      page.getByRole("button", { name: "Delete the voice", exact: true }),
+      page.getByRole("button", { name: "Publish the voice", exact: true }),
     ).toHaveCount(0);
     await expect(page.locator("body")).toHaveCSS("overflow", "hidden");
     await expect(page.locator("main")).toHaveCSS("pointer-events", "none");
@@ -274,7 +274,7 @@ test.describe("the keyboard", () => {
   test("Tab goes round the controls of the dialog, and Shift and Tab the other way, never out of it", async ({
     page,
   }: Fixtures) => {
-    await openCase(page, "dialog/question", "Delete the voice");
+    await openCase(page, "dialog/question", "Publish the voice");
     const seen = [
       await focusAfter(page, pressTab),
       await focusAfter(page, pressTab),
@@ -286,11 +286,11 @@ test.describe("the keyboard", () => {
 
     expect(seen).toStrictEqual([
       "Close",
-      "Cancel",
-      "Delete forever",
+      "Keep it private",
+      "Publish",
       "Close",
-      "Delete forever",
-      "Cancel",
+      "Publish",
+      "Keep it private",
     ]);
   });
 
@@ -300,7 +300,7 @@ test.describe("the keyboard", () => {
     const { close } = await openCase(
       page,
       "dialog/question",
-      "Delete the voice",
+      "Publish the voice",
     );
 
     await pressTab(page);
@@ -333,7 +333,7 @@ test.describe("closing", () => {
       const { close } = await openCase(
         page,
         "dialog/question",
-        "Delete the voice",
+        "Publish the voice",
       );
       const ways = {
         Escape: async (): Promise<void> => {
@@ -343,7 +343,7 @@ test.describe("closing", () => {
           await page.mouse.click(8, 8);
         },
         "an action of the app": async (): Promise<void> => {
-          await page.getByRole("button", { name: "Cancel" }).click();
+          await page.getByRole("button", { name: "Keep it private" }).click();
         },
         "its button": async (): Promise<void> => {
           await close.click();
@@ -354,7 +354,7 @@ test.describe("closing", () => {
 
       await expect(page.getByRole("dialog")).toHaveCount(0);
       await expect(
-        page.getByRole("button", { name: "Delete the voice", exact: true }),
+        page.getByRole("button", { name: "Publish the voice", exact: true }),
       ).toBeFocused();
       await expect(page.locator("body")).not.toHaveCSS("overflow", "hidden");
       await expect(drawnInBody(page)).toHaveCount(1);
@@ -469,7 +469,7 @@ test.describe("in forced colors", () => {
     const { surface: window } = await openCase(
       page,
       "dialog/question",
-      "Delete the voice",
+      "Publish the voice",
     );
 
     await expect(window).toHaveCSS("border-top-width", "1px");

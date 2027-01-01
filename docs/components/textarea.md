@@ -461,7 +461,7 @@ place of the `<input>`. A hidden label leaves no gap, as in a TextField.
 | Text area                               | Its rows, each a line of 24 px, with 7 px of padding above and below and a 1 px border: 88 px at three rows |
 | Rows                                    | 3 by default. Never under 2: 64 px                                                                          |
 | Text and placeholder                    | 14 px on a 24 px line, at weight 400                                                                        |
-| Padding, border, corner                 | Those of a TextField: 12 px at each side, 1 px, 10 px                                                       |
+| Padding, border, corner                 | Those of a TextField: 12 px at each side, 1 px, 12 px                                                       |
 | Label, description, error, and the gaps | Those of a TextField                                                                                        |
 
 - On touch screens (`pointer: coarse`) its text is 16 px on a 28 px
@@ -494,7 +494,7 @@ looks as at rest.
 ### Cases
 
 Each [case](../development.md#what-checks-a-components-styles) is
-rendered in both themes and both color schemes:
+rendered in every theme and both color schemes:
 
 - the examples of this page, in English: `textarea/with-description`,
   `textarea/invalid`, `textarea/rows`, `textarea/label-hidden`, with no

@@ -52,6 +52,11 @@ function exampleFileOf(name: string, example: string): string {
   return `${examplesFolderOf(name)}/${example}.tsx`;
 }
 
+/** The module `module`, with no JSX, that the examples of the component `name` import: `words` of `data-table`. */
+function exampleModuleFileOf(name: string, module: string): string {
+  return `${examplesFolderOf(name)}/${module}.ts`;
+}
+
 /** The module of the icon `name`, `chevron-down`. */
 function iconFileOf(name: string): string {
   return `${ICONS}/${name}.tsx`;
@@ -82,6 +87,7 @@ export {
   componentFileOf,
   entryFilesOf,
   exampleFileOf,
+  exampleModuleFileOf,
   examplesFolderOf,
   iconFileOf,
   pageFileOf,

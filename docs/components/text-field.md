@@ -133,8 +133,8 @@ function EmailField() {
   [SegmentedControl](segmented-control.md), and out of a longer list a
   [Select](select.md). For on or off, use
   [Switch](switch.md) or [Checkbox](checkbox.md).
-- For a file, render your own native file input, opened from a
-  [Button](button.md): TextField has no `type="file"`.
+- For a file, use [FileUpload](file-upload.md), or `FileUploadButton`
+  where there is room for a button only. TextField has no `type="file"`.
 
 ### Do and don't
 
@@ -495,11 +495,11 @@ It does not accept what it sets itself: `aria-invalid`; the native
 `size`, whose name is the height's; `aria-label`
 and `aria-labelledby`, because its label names it; and `children`.
 
-`textFieldRecipe`, exported beside the component, takes `labelHidden`
-and `classNames`, and returns the class names of each part. The classes
-style the input from its own state (focused, invalid, disabled), so a
-field looks right before any JavaScript runs. If you need your own
-markup, put the classes of each part on your own elements.
+`textFieldRecipe`, exported beside the component, takes `size`,
+`labelHidden` and `classNames`, and returns the class names of each
+part. The classes style the input from its own state (focused, invalid,
+disabled), so a field looks right before any JavaScript runs. If you
+need your own markup, put the classes of each part on your own elements.
 
 ## Keyboard interactions
 
@@ -644,7 +644,7 @@ rest is the same.
   when the input loses focus.
 - **A `number`, a `date` and a `time` are as tall as any other type**,
   filled or empty, with the same text. Measured in Playwright's builds
-  of Chromium, WebKit and Firefox, in both themes: 40 px, and 44 px on
+  of Chromium, WebKit and Firefox, in every theme: 40 px, and 44 px on
   touch screens. The contract test repeats the measure in the three. What
   the browser renders inside is its own: Chromium and Firefox render a
   button for the picker, and the spin buttons of a number only under a
@@ -708,7 +708,7 @@ rules for a required field and for the placeholder.
 ### Cases
 
 Each [case](../development.md#what-checks-a-components-styles) is
-rendered in both themes and both color schemes. The examples of this
+rendered in every theme and both color schemes. The examples of this
 page have their text in English, as the page has, and every other case
 in [Vietnamese](../foundations/language.md#vietnamese):
 

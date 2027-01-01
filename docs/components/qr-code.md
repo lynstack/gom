@@ -255,7 +255,7 @@ text.
 ### Cases
 
 Each [case](../development.md#what-checks-a-components-styles) is
-rendered in both themes and both color schemes:
+rendered in every theme and both color schemes:
 
 - the examples of this page: `qr-code/a-link`, `qr-code/small`, and
   `qr-code/alone`, which shows what not to do;

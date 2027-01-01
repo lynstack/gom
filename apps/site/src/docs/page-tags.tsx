@@ -30,6 +30,11 @@ function propsTable(held: Holds): ReactNode {
   );
 }
 
+/** A module that the examples of a page import, which the page holds as code. */
+function source(held: Holds): ReactNode {
+  return held.children;
+}
+
 /** The line that imports a component, which the page holds as code, over what the component is. */
 function imported(held: Holds & { readonly of: string }): ReactNode {
   return <ImportStrip of={held.of}>{held.children}</ImportStrip>;
@@ -71,7 +76,8 @@ function views(held: Holds): ReactNode {
 /**
  * What draws each tag that a page of the docs writes beside its
  * Markdown: an `<Example>`, a case drawn live over its code; the
- * `<Props>` of a component; the `<Icons>` of the library, in the place
+ * `<Source>` of a module that examples import; the `<Props>` of a
+ * component; the `<Icons>` of the library, in the place
  * of their table; the `<Import>` of one, over what it is; the
  * `<Anatomy>` of one, which the site draws from what the page of `slug`
  * lists; its `<Rules>`, each a `<Do>` or a `<Dont>` with its example; and
@@ -98,6 +104,7 @@ function tagsOf(slug: string, theme: Theme): MDXComponents {
     Import: imported,
     Props: propsTable,
     Rules: rules,
+    Source: source,
     Spec: spec,
     Views: views,
   };

@@ -469,7 +469,7 @@ where focus goes.
 - **Testing.** Tested in Chromium, WebKit and Firefox with Playwright
   and axe: where focus goes when the screen appears, by keyboard and by
   pointer, that the page does not scroll, and axe on every state in
-  both themes and both color schemes. Not tested with a screen reader,
+  every theme and both color schemes. Not tested with a screen reader,
   and no test covers the behavior described for Safari below: a click
   on a button that stays in the page.
 
@@ -601,7 +601,7 @@ component ships no built-in text.
 ### Cases
 
 Each [case](../development.md#what-checks-a-components-styles) is
-rendered in both themes and both color schemes. The examples of this
+rendered in every theme and both color schemes. The examples of this
 page are in English, and the others in
 [Vietnamese](../foundations/language.md#vietnamese):
 

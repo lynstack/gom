@@ -151,8 +151,9 @@ A table has nine parts, and you write a component for most of them.
   `TableHead`: `w-40`, or `min-w-40` where the table may scroll.
 - A table wider than its container scrolls sideways in itself. The page
   never does.
-- Every part takes the native attributes of its element: `colSpan`,
-  `aria-sort`, `onClick`.
+- Every part inside the table takes the native attributes of its element:
+  `colSpan`, `aria-sort`, `onClick`. `Table` itself takes its own props
+  alone.
 
 ### When to use
 

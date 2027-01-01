@@ -9,9 +9,9 @@ import { useState } from "react";
 function answers(close: () => void): ReactNode {
   return (
     <DialogFooter>
-      <Button onClick={close}>Cancel</Button>
-      <Button onClick={close} variant="destructive">
-        Delete forever
+      <Button onClick={close}>Keep it private</Button>
+      <Button onClick={close} variant="primary">
+        Publish
       </Button>
     </DialogFooter>
   );
@@ -30,14 +30,14 @@ function DialogQuestion(): ReactNode {
           setOpen(true);
         }}
       >
-        Delete the voice
+        Publish the voice
       </Button>
       <Dialog
         closeLabel="Close"
-        description="Lan's voice and everything read in it will be deleted forever."
+        description="Anyone with the link will be able to use Lan's voice."
         onOpenChange={setOpen}
         open={open}
-        title="Delete this voice?"
+        title="Publish this voice?"
       >
         {answers(close)}
       </Dialog>

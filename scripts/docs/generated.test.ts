@@ -12,6 +12,8 @@ const sources: Sources = {
   icons: (name: string) => (name === "gom" ? "| Icon |" : undefined),
   imported: (name: string) =>
     name === "button" ? 'import { Button } from "gom/button";' : undefined,
+  module: (name: string) =>
+    name === "button/words" ? "const WORDS = {};\n" : undefined,
   props: (name: string) => (name === "ButtonProps" ? "| Prop |" : undefined),
 };
 
@@ -22,6 +24,19 @@ test("an example is written as the code of its file, and props as their table, w
     problems: [],
     text: '# Button\n\n<Example name="button/sizes">\n\n```tsx\nconst sizes = 3;\n```\n\n</Example>\n\n<Props of="ButtonProps">\n\n| Prop |\n\n</Props>\n',
   });
+});
+
+test("a module that examples import is written as the code of its file, and one that is missing is named", () => {
+  assert.deepEqual(
+    written(
+      '<Source name="button/words">\nold\n</Source>\n<Source name="button/none">\n</Source>\n',
+      sources,
+    ),
+    {
+      problems: ["no module beside an example is named button/none"],
+      text: '<Source name="button/words">\n\n```ts\nconst WORDS = {};\n```\n\n</Source>\n<Source name="button/none">\n</Source>\n',
+    },
+  );
 });
 
 test("the icons of a package are written as their table, and a package that has none is named", () => {

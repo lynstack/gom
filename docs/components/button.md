@@ -440,7 +440,7 @@ apply to a button on its own.
 ### Cases
 
 Each [case](../development.md#what-checks-a-components-styles) is
-rendered in both themes and both color schemes. The examples of this
+rendered in every theme and both color schemes. The examples of this
 page have their text in English, as the page has, and every other case
 in [Vietnamese](../foundations/language.md#vietnamese):
 

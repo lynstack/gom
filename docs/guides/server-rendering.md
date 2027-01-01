@@ -68,9 +68,11 @@ passes:
   element, and the `Toaster`. A server action is the one function that
   can be passed, as a form's `action` ([Forms](forms.md#server-actions)).
 
-`Badge`, `Card`, `Skeleton` and `Spinner` have no directive: they are
-plain functions of their props, and add no JavaScript to the browser
-when a server component renders them.
+`Badge`, `Card`, `Kbd`, `ProgressBar`, `Skeleton` and `Spinner` have no
+directive: they are plain functions of their props, and add no
+JavaScript to the browser when a server component renders them.
+`AvatarGroup` and `Pagination` have none either, but the avatars and the
+buttons in them do.
 
 ## Recipes on the server
 

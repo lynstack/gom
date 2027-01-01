@@ -653,10 +653,10 @@ options that you build outside the JSX.
 Select does not accept what would be a second way to use it: `children`,
 `defaultValue` and `open`. No hook and no part of Ark UI is exported.
 
-`selectRecipe`, exported from the same entry, takes `labelHidden` and
-`classNames`, and returns the class names of each part of a select. The
-classes style each part from its own state, so the recipe has no
-variant for it.
+`selectRecipe`, exported from the same entry, takes `size`,
+`labelHidden` and `classNames`, and returns the class names of each part
+of a select. The classes style each part from its own state, so the
+recipe has no variant for it.
 
 ## Keyboard interactions
 
@@ -1075,7 +1075,7 @@ placeholder.
 An open list covers part of the page, so each
 [case](../development.md#what-checks-a-components-styles) renders the
 select closed, and the contract test opens it
-(`apps/site/browser/select.test.ts`). Each is rendered in both themes
+(`apps/site/browser/select.test.ts`). Each is rendered in every theme
 and both color schemes. The examples of this page have their text in
 English, as the page has, and every other case in
 [Vietnamese](../foundations/language.md#vietnamese):
@@ -1084,8 +1084,8 @@ English, as the page has, and every other case in
   scrolls, `select/invalid`, with nothing selected, `select/groups`,
   which has a disabled option, `select/with-icons`, `select/in-a-form`,
   a text field and a select in one row of a form that the contract test
-  submits and resets, `select/busy`, `select/label-hidden`, and
-  `select/few-options`, what not to do;
+  submits and resets, `select/busy`, `select/label-hidden`,
+  `select/compact`, and `select/few-options`, what not to do;
 - `select/none`, with a placeholder, and `select/chosen`, which keep
   their own selection, so that the contract test selects in them with a
   click and with each key: the options of `select/none` have Vietnamese

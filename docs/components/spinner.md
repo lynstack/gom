@@ -336,7 +336,7 @@ text next to it.
   [ProgressBar](progress-bar.md).
 - **Testing.** Tested in Chromium, WebKit and Firefox with Playwright and axe: the spinner
   is absent from the accessibility tree, <kbd>Tab</kbd> skips it, it is
-  static with reduced motion, and every state passes axe in both themes
+  static with reduced motion, and every state passes axe in every theme
   and both color schemes. Not tested with a screen reader.
 
 [Accessibility](../guides/accessibility.md) says what is tested across
@@ -413,9 +413,10 @@ rotate.
 | One full rotation | 800 ms, at a linear speed, for as long as the spinner is shown |
 
 - It animates `rotate` alone ([Motion](../foundations/motion.md#what-may-change)).
-- It is one of the two infinite animations, with a
-  [Skeleton](skeleton.md)'s: both show work in progress, and both stop
-  when the work does, because the app removes them.
+- It is one of the three infinite animations, with a
+  [Skeleton](skeleton.md)'s and the line over a busy
+  [DataTable](data-table.md): each shows work in progress, and stops
+  when the work does.
 - With `prefers-reduced-motion` the stylesheet's rule ends the
   animation at once, and the ring is static, with its quarter at the
   top right.
@@ -434,7 +435,7 @@ None. The text next to it is the app's own.
 ### Cases
 
 Each [case](../development.md#what-checks-a-components-styles) is
-rendered in both themes and both color schemes:
+rendered in every theme and both color schemes:
 
 - the examples of this page: `spinner/beside-a-word`,
   `spinner/in-a-button`, `spinner/in-an-icon-button`,

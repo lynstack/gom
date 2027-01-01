@@ -309,7 +309,7 @@ keyboard access.
 - **Testing.** Tested in Chromium, WebKit and Firefox with Playwright and axe: opening by
   keyboard focus and by hover, <kbd>Escape</kbd> alone and inside a
   dialog, the `aria-describedby` reference, and axe on an open tooltip
-  in both themes and both color schemes. Not tested with a screen
+  in every theme and both color schemes. Not tested with a screen
   reader.
 
 [Accessibility](../guides/accessibility.md) says what is tested across
@@ -469,7 +469,7 @@ Of the [states](../foundations/states.md), those that apply:
 A tooltip opens above the page, so each
 [case](../development.md#what-checks-a-components-styles) renders the
 trigger, and the contract test moves to it by keyboard and by pointer
-(`apps/site/browser/tooltip.test.ts`). Each is rendered in both themes
+(`apps/site/browser/tooltip.test.ts`). Each is rendered in every theme
 and both color schemes. The examples of this page are in English, and
 the others in [Vietnamese](../foundations/language.md#vietnamese):
 

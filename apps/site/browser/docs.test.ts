@@ -701,7 +701,7 @@ test.describe("the rules of a component", () => {
     await open(page, docOf("jade", "components/dialog"));
     const rules = page.locator("figure[data-kind]");
 
-    await expect(rules.nth(0).getByText("Delete forever")).toBeVisible();
+    await expect(rules.nth(0).getByText("Keep it private")).toBeVisible();
     await expect(rules.nth(1).getByText("OK", { exact: true })).toBeVisible();
     await expect(rules.locator("[inert]")).toHaveCount(2);
   });

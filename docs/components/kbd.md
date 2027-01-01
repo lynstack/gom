@@ -184,7 +184,7 @@ of a key and of a group.
   [ARIA Authoring Practices Guide](https://www.w3.org/WAI/ARIA/apg/patterns/)
   applies to static text.
 - **Testing.** Tested in Chromium, WebKit and Firefox with Playwright
-  and axe: every case passes axe in both themes and both color schemes.
+  and axe: every case passes axe in every theme and both color schemes.
   Not tested with a screen reader.
 
 [Accessibility](../guides/accessibility.md) says what is tested across
@@ -258,7 +258,7 @@ translates none.
 ### Cases
 
 Each [case](../development.md#what-checks-a-components-styles) is
-rendered in both themes and both color schemes:
+rendered in every theme and both color schemes:
 
 - the examples of this page: `kbd/keys`, `kbd/in-a-sentence`,
   `kbd/in-a-tooltip`, and `kbd/one-key`, which shows what not to do;

@@ -45,6 +45,9 @@ test.describe("llms.txt", () => {
     expect(text).toContain(
       `- [Sheet](${SITE}/docs/components/sheet.md): A sheet is a Dialog that comes up`,
     );
+    // A tag that is code is a word of the page, and a page says what it is in a whole sentence.
+    expect(text).toContain("by setting one class, dark, on <html>.");
+    expect(text).not.toMatch(/:$/mu);
     expect(linked.toSorted()).toStrictEqual(
       pages
         .map(

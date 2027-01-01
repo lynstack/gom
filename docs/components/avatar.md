@@ -349,7 +349,7 @@ next to it.
 - **Testing.** Tested in Chromium, WebKit and Firefox with Playwright and axe: the avatar
   is absent from the accessibility tree, <kbd>Tab</kbd> skips it, every
   ring is rendered in forced-colors mode, and every state passes axe in
-  both themes and both color schemes. Not tested with a screen reader.
+  every theme and both color schemes. Not tested with a screen reader.
 
 [Accessibility](../guides/accessibility.md) says what is tested across
 every component, and what is not.
@@ -358,8 +358,8 @@ every component, and what is not.
 
 - **No accessible name.** An avatar cannot stand alone: there is no
   `alt` or `label` prop. Write the name next to it.
-- **No avatar group.** There is no component for a stack of avatars:
-  overlap them in a row with a negative margin of your own.
+- **One person.** For several, use an [AvatarGroup](avatar-group.md),
+  which overlaps them and says how many more there are.
 - **No initials from a name.** Which letters represent a name depends
   on the language: a Vietnamese given name comes last. You pass them.
 - **No identity from a key.** You map your own key to one of the five
@@ -466,7 +466,7 @@ component ships no built-in text.
 ### Cases
 
 Each [case](../development.md#what-checks-a-components-styles) is
-rendered in both themes and both color schemes. The examples of this
+rendered in every theme and both color schemes. The examples of this
 page are in English, and the others in
 [Vietnamese](../foundations/language.md#vietnamese):
 

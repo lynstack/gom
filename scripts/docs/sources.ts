@@ -11,51 +11,31 @@ import {
   ICONS,
   entryFilesOf,
   exampleFileOf,
+  exampleModuleFileOf,
   iconFileOf,
   pageFileOf,
   sourceFilesOf,
 } from "../shared/layout.ts";
 import type { ListedIcon, PackageEntry } from "./lists.ts";
 import { componentLinks, entriesTable, iconsTable } from "./lists.ts";
+import { declaredIn, propsTableOf } from "./every-prop.ts";
 import { exists, filesOf, read, readIfThere } from "../shared/files.ts";
-import {
-  extendedBy,
-  interfaceBody,
-  patternProp,
-  propsIn,
-  tableOf,
-  unionsIn,
-} from "./props.ts";
 import { importLine, valuesOf } from "./components.ts";
 import { COMPONENT_ORDER } from "../../apps/site/src/docs/groups/components-order.ts";
 import type { Heading } from "./markdown.ts";
-import type { Prop } from "./props.ts";
 import type { Sources } from "./generated.ts";
 import { headingsIn } from "./markdown.ts";
 import { isRecord } from "../shared/json.ts";
 import { packageFolders } from "../shared/workspace.ts";
 
 /** The source of each module of the binding and of the core, where a prop's type may be declared. */
-const modules = [CORE, BINDING].flatMap((folder: string) =>
-  [...filesOf(folder, ".ts"), ...filesOf(folder, ".tsx")].map((file: string) =>
-    read(`${folder}/${file}`),
+const declared = declaredIn(
+  [CORE, BINDING].flatMap((folder: string) =>
+    [...filesOf(folder, ".ts"), ...filesOf(folder, ".tsx")].map(
+      (file: string) => read(`${folder}/${file}`),
+    ),
   ),
 );
-const unions = unionsIn(modules.join("\n"));
-
-/**
- * The prop of each type among `types` that holds attributes under one
- * prefix, as `DataAttributes` holds every `data-*`: what a component's
- * props take by extending it.
- */
-function patternPropsOf(types: readonly string[]): readonly Prop[] {
-  return types.flatMap((type: string) =>
-    modules
-      .map((source: string) => patternProp(source, type, unions))
-      .filter((prop: Prop | undefined) => prop !== undefined)
-      .slice(0, 1),
-  );
-}
 
 /** The module that hands on the component `name`: its entry, or its own file when it has none. */
 function entryOf(name: string): string | undefined {
@@ -146,17 +126,11 @@ function sourcesFor(file: string): Sources {
       const entry = entryOf(name);
       return entry === undefined ? undefined : importLine(read(entry), name);
     },
-    props: (name: string): string | undefined => {
-      const declaring = modules.find(
-        (source: string) => interfaceBody(source, name) !== undefined,
-      );
-      return declaring === undefined
-        ? undefined
-        : tableOf([
-            ...propsIn(interfaceBody(declaring, name) ?? "", unions),
-            ...patternPropsOf(extendedBy(declaring, name)),
-          ]);
+    module: (name: string): string | undefined => {
+      const [component = "", module = ""] = name.split("/");
+      return readIfThere(exampleModuleFileOf(component, module));
     },
+    props: (name: string): string | undefined => propsTableOf(name, declared),
   };
 }
 

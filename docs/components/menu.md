@@ -185,7 +185,8 @@ export function VoiceOptions(props: VoiceOptionsProps) {
   [Popover](popover.md). A menu contains only items.
 - For a question, or a form that must block the page, use a
   [Dialog](dialog.md) or a [Sheet](sheet.md).
-- For the navigation of a site, use links in a `<nav>`.
+- For the navigation of an app, use a [Sidebar](sidebar.md), and for that
+  of a site, links in a `<nav>`.
 
 ### Do and don't
 
@@ -1041,9 +1042,10 @@ An open menu covers part of the page, so each
 [case](../development.md#what-checks-a-components-styles) renders the
 trigger that opens it, as a dialog's do, and the contract test clicks
 that trigger (`apps/site/browser/menu.test.ts`). Each is rendered in
-both themes and both color schemes. All but `menu/stacked-accents`,
-`menu/same-value` and `menu/context` are the examples of this page, in
-English. Those three are in [Vietnamese](../foundations/language.md#vietnamese):
+every theme and both color schemes. All but `menu/stacked-accents`,
+`menu/same-value`, `menu/context`, `menu/context-in-dialog` and
+`menu/opens-another` are the examples of this page, in English. Those
+five are in [Vietnamese](../foundations/language.md#vietnamese):
 
 - `menu/actions`, actions: one disabled, a separator, and one that
   deletes;
@@ -1065,7 +1067,9 @@ English. Those three are in [Vietnamese](../foundations/language.md#vietnamese):
 - `menu/at-a-point`, a row with a context menu and a button that opens
   the same items;
 - `menu/context`, a context menu with a submenu, which gives focus to
-  the page's text when it closes.
+  the page's text when it closes;
+- `menu/context-in-dialog`, a context menu in a [Dialog](dialog.md);
+- `menu/opens-another`, whose item opens another menu.
 
 How a menu animates and the layer of the overlays, which a menu shares
 with a dialog and a sheet, are stated in

@@ -186,6 +186,27 @@ test.describe("the search", () => {
     ).toBeInViewport();
   });
 
+  for (const [asked, found] of [
+    ["modal", /^Dialog/u],
+    ["dropdown", /^Select/u],
+    ["autocomplete", /^Combobox/u],
+    ["drawer", /^Sheet/u],
+    ["nextjs", /^Installation/u],
+  ] as const) {
+    test(`finds a page by another name that it says first: ${asked}`, async ({
+      page,
+    }: Fixtures) => {
+      await open(page, docOf("jade", "start/introduction"));
+      const search = await openByKey(page);
+
+      await page.keyboard.type(asked);
+
+      await expect(search.options.filter({ hasText: found })).not.toHaveCount(
+        0,
+      );
+    });
+  }
+
   test("finds a word without its accents, and says so when nothing holds what was typed", async ({
     page,
   }: Fixtures) => {

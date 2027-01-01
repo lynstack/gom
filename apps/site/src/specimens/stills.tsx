@@ -17,11 +17,11 @@ const FRAME = "h-60";
 const TALL = "h-80";
 
 const NAMED: DialogWords = {
-  description: "Lan’s voice and everything read in it will be deleted forever.",
-  main: "Delete forever",
-  quiet: "Cancel",
-  title: "Delete this voice?",
-  variant: "destructive",
+  description: "Anyone with the link will be able to use Lan’s voice.",
+  main: "Publish",
+  quiet: "Keep it private",
+  title: "Publish this voice?",
+  variant: "primary",
 };
 
 const VAGUE: DialogWords = {

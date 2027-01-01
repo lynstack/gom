@@ -1022,7 +1022,7 @@ button that shows the toast, and the contract test clicks that button
 its three strings in English, and a test of the sources fails for a case
 that renders another. So the bottom center has no case: the component's
 test asserts where Ark UI puts the region, and the recipe's test where
-the button that dismisses them all ends. Each is rendered in both themes
+the button that dismisses them all ends. Each is rendered in every theme
 and both color schemes. The examples of this page are in English, and
 the others in [Vietnamese](../foundations/language.md#vietnamese):
 

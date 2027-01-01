@@ -5,6 +5,7 @@
  */
 import type { Locator, Page } from "@playwright/test";
 import { addressOf, open, test, violationsOf } from "./site.ts";
+import { docOf } from "./pages.ts";
 import { expect } from "@playwright/test";
 import { pressTab } from "./engines.ts";
 
@@ -403,4 +404,14 @@ test.describe("a page with an anatomy", () => {
       expect([wide, out]).toStrictEqual([0, 0]);
     });
   }
+});
+
+test("says what a part is in words alone, with no link written as Markdown", async ({
+  page,
+}: Fixtures) => {
+  await open(page, docOf("jade", "components/data-table"));
+  const parts = page.getByRole("list", { name: "Parts" });
+
+  await expect(parts).toContainText("a SearchField, with parts of its own");
+  await expect(parts).not.toContainText("](");
 });

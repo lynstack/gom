@@ -22,7 +22,11 @@ interface SidebarButtonProps extends DataAttributes {
    * name.
    */
   readonly count?: ReactNode | undefined;
-  /** Called on a click. A `Menu` or a `Popover` whose trigger it is opens by itself. */
+  /**
+   * Called on a click. A `Menu` or a `Popover` whose trigger it is opens by
+   * itself. On a phone it leaves the sheet open: if it leads elsewhere, set
+   * `open` to `false`.
+   */
   readonly onClick?:
     ((event: MouseEvent<HTMLButtonElement>) => void) | undefined;
   /** Classes for layout only, on the button. */

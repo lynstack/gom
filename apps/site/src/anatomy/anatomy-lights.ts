@@ -53,11 +53,12 @@ function litLines(
   });
 }
 
-/** Each of `parts` as the list draws it. */
+/** Each of `parts` as the list draws it: a link is its words, since a part is a button, which holds no link. */
 function drawnParts(parts: readonly ListedPart[]): readonly DrawnPart[] {
   return parts.map((part: ListedPart) => ({
     ...part,
     runs: part.says
+      .replaceAll(/\[(?<words>[^\]]*)\]\([^)]*\)/gu, "$<words>")
       .split(/(?<code>`[^`]*`)/u)
       .filter((piece: string) => piece !== "")
       .map((piece: string) => ({

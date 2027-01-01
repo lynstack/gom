@@ -11,7 +11,7 @@ import {
   casesFileOf,
   recipeFileOf,
 } from "../shared/layout.ts";
-import { anatomyProblems, unframed } from "./components.ts";
+import { anatomyProblems, sectionsLacking, unframed } from "./components.ts";
 import { filesOf, read, readIfThere } from "../shared/files.ts";
 
 /** The modules of the site that name the pages of `docs` it draws. */
@@ -93,7 +93,7 @@ function pagesOffTheSite(
 /** What the path of the page of a component starts with: a page of `docs/components` for each. */
 const COMPONENT_PAGE = `${COMPONENT_PAGES}/`;
 
-/** One line for each page of a component that lacks its import, or a tag of its two views. */
+/** One line for each page of a component that lacks its import, a tag of its two views, or a section. */
 function pagesUnframed(
   markdown: ReadonlyMap<string, string>,
 ): readonly string[] {
@@ -102,9 +102,10 @@ function pagesUnframed(
       file.startsWith(COMPONENT_PAGE),
     )
     .flatMap(([file, page]: readonly [string, string]) =>
-      unframed(page, file.slice(COMPONENT_PAGE.length, -".md".length)).map(
-        (lacked: string) => `${file} lacks ${lacked}.`,
-      ),
+      [
+        ...unframed(page, file.slice(COMPONENT_PAGE.length, -".md".length)),
+        ...sectionsLacking(page),
+      ].map((lacked: string) => `${file} lacks ${lacked}.`),
     );
 }
 

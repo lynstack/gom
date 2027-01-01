@@ -323,10 +323,11 @@ The differences:
 - **Motion and forced colors.** With reduced motion the sheet appears
   and disappears with no animation, and still follows the pointer that
   drags it. In forced-colors mode the handle stays visible.
-  Automated tests cover the role and the name, where focus goes on open
-  and on close, each way of closing, a drag with a mouse pointer, and axe
-  on the open sheet. Not tested with a screen reader, and not tested with
-  a touch pointer on a physical device.
+
+Automated tests cover the role and the name, where focus goes on open
+and on close, each way of closing, a drag with a mouse pointer, and axe
+on the open sheet. Not tested with a screen reader, and not tested with
+a touch pointer on a physical device.
 
 [Patterns](../guides/patterns.md#a-form-in-a-sheet) has a complete form
 in a sheet.
@@ -434,13 +435,14 @@ A sheet's states are a dialog's, except for how it moves:
 
 ### Cases
 
-Each [case](../development.md#what-checks-a-components-styles) renders
-a button that opens the sheet, as a dialog's do. Each is rendered in
-both themes and both color schemes. The first is the example of this
+Each [case](../development.md#what-checks-a-components-styles) renders a
+button that opens the sheet, as a dialog's do. Each is rendered in every
+theme and both color schemes. The first two are the examples of this
 page, in English. The others are in
 [Vietnamese](../foundations/language.md#vietnamese):
 
 - `sheet/list`, a list and one full-width action;
+- `sheet/long-form`, a form too long for a sheet, what not to do;
 - `sheet/long-body`, taller than 85% of the viewport, whose body
   scrolls, with Vietnamese diacritics (stacked tone marks) in a title
   long enough to wrap;

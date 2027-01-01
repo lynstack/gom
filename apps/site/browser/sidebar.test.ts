@@ -375,6 +375,21 @@ test.describe("on a phone", () => {
     await expect(page.getByText("Đang mở #hop-thu")).toBeVisible();
   });
 
+  test("@coarse the example closes the sheet when a page is chosen in the menu of the account", async ({
+    page,
+  }: Fixtures) => {
+    await openCase(page, "app");
+    await button(page, "Open the menu").click();
+    const sheet = page.getByRole("dialog", { name: "Studio" });
+    await standsStill(sheet);
+
+    await button(page, "Linh Nguyen").click();
+    await page.getByRole("menuitem", { name: "Settings" }).click();
+
+    await expect(sheet).toBeHidden();
+    await expect(page.getByText("The page at /settings")).toBeVisible();
+  });
+
   test("@coarse it opens a submenu in place, with no button to collapse it", async ({
     page,
   }: Fixtures) => {

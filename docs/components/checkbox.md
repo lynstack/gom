@@ -251,40 +251,38 @@ export { CheckboxWithDescription };
 A checkbox is invalid while you pass it an `error`, as a
 [TextField](text-field.md) is: the border of its empty box turns
 `destructive`, and the message shows below its text. This example
-validates when the form is submitted.
+validates when the form is submitted, and starts as it is after that.
 
 <Example name="checkbox/invalid">
 
 ```tsx
 "use client";
 
+import type { ReactNode, SyntheticEvent } from "react";
 import { Button } from "@lynstack/gom-react/button";
 import { Checkbox } from "@lynstack/gom-react/checkbox";
-import type { ReactNode } from "react";
 import { useState } from "react";
 
-/** A checkbox the user must check: the error message shows once the form was submitted without it. */
+/** A checkbox the user must check: the error message shows once the form was submitted without it, as here. */
 function CheckboxInvalid(): ReactNode {
   const [agreed, setAgreed] = useState(false);
   const [sent, setSent] = useState(true);
+  function send(event: SyntheticEvent<HTMLFormElement>): void {
+    event.preventDefault();
+    setSent(true);
+  }
   return (
-    <div className="grid w-full max-w-80 gap-3">
+    <form className="grid w-full max-w-80 gap-3" noValidate onSubmit={send}>
       <Checkbox
         checked={agreed}
         error={sent && !agreed ? "Agree to the terms to go on." : undefined}
         label="I agree to the terms of use"
         onCheckedChange={setAgreed}
       />
-      <Button
-        className="justify-self-start"
-        onClick={() => {
-          setSent(true);
-        }}
-        variant="primary"
-      >
+      <Button className="justify-self-start" type="submit" variant="primary">
         Create the account
       </Button>
-    </div>
+    </form>
   );
 }
 
@@ -920,7 +918,7 @@ blocks a form is the browser's own.
 ### Cases
 
 Each [case](../development.md#what-checks-a-components-styles) is
-rendered in both themes and both color schemes. The examples of this
+rendered in every theme and both color schemes. The examples of this
 page have their text in English, as the page has, and every other case
 in [Vietnamese](../foundations/language.md#vietnamese):
 

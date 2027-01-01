@@ -11,7 +11,7 @@ const SAMPLE = path.join(process.cwd(), "src/home/sample-form.tsx");
 /** What the sample does that its code does not have to write. */
 const GIVEN: readonly { readonly name: string; readonly says: string }[] = [
   {
-    name: "Labelled",
+    name: "Labeled",
     says: "The label, the description and the error are wired to the input for screen readers.",
   },
   {

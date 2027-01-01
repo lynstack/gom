@@ -136,8 +136,8 @@ export function VoiceSettings() {
 
 ### When not to use
 
-- For the pages of your app, use links in a `<nav>`, which the user can
-  open in a new browser tab.
+- For the pages of your app, use a [Sidebar](sidebar.md) or links in a
+  `<nav>`, which the user can open in a new browser tab.
 - For one value among a few that a form submits, use a
   [SegmentedControl](segmented-control.md) or a
   [RadioGroup](radio-group.md).
@@ -671,7 +671,7 @@ no built-in text.
 ### Cases
 
 Each [case](../development.md#what-checks-a-components-styles) is
-rendered in both themes and both color schemes. The examples of this
+rendered in every theme and both color schemes. The examples of this
 page are in English, and the others in
 [Vietnamese](../foundations/language.md#vietnamese):
 

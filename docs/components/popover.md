@@ -516,9 +516,9 @@ with `onOpenChange` or not at all. A wrapper typed
 
 No hook and no part of Ark UI is exported.
 
-`popoverRecipe`, exported from the same entry, takes `size` and
-`classNames`, and returns the classes of each part of a popover. If you
-need a box of another width, put the recipe's classes on your own
+`popoverRecipe`, exported from the same entry, takes `size`, `padding`
+and `classNames`, and returns the classes of each part of a popover. If
+you need a box of another width, put the recipe's classes on your own
 elements, or on Ark UI's parts
 ([Styling](../guides/styling.md#on-ark-uis-parts)).
 
@@ -746,7 +746,7 @@ An open popover covers part of the page, so each
 [case](../development.md#what-checks-a-components-styles) renders the
 trigger that opens it, as a menu's do, and the contract test clicks
 that trigger (`apps/site/browser/popover.test.ts`). Each is rendered in
-both themes and both color schemes. The examples of this page are in
+every theme and both color schemes. The examples of this page are in
 English, and the others in
 [Vietnamese](../foundations/language.md#vietnamese):
 

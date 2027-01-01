@@ -438,7 +438,8 @@ every component, and what is not.
   and opens above the button (below it when there is no room above):
   there is no prop for another text or for its side.
 - Touch screens show no tooltip.
-- There are no `link` and `destructive-ghost` variants.
+- There are no `link`, `destructive-ghost` and `destructive-outline`
+  variants.
 - There is no round shape: every icon button is a square with rounded
   corners.
 - The recipe does not size the icon: your app renders it at the size
@@ -466,8 +467,8 @@ recipe is `@lynstack/gom-core/icon-button`, and the component
 ### Colors
 
 Those of a [Button](button.md#colors), variant by variant, without
-`link` and `destructive-ghost`. So is the 1 px border, transparent on
-all but `outline`.
+`link`, `destructive-ghost` and `destructive-outline`. So is the 1 px
+border, transparent on all but `outline`.
 
 ### Measures
 
@@ -513,13 +514,13 @@ pressed, busy and disabled, rendered the same way. What differs:
 ### Cases
 
 Each [case](../development.md#what-checks-a-components-styles) is
-rendered in both themes and both color schemes. The examples of this
+rendered in every theme and both color schemes. The examples of this
 page have their text in English, and every other case in
 [Vietnamese](../foundations/language.md#vietnamese):
 
 - the examples of this page: `icon-button/variants`,
-  `icon-button/sizes`, `icon-button/toolbar`, `icon-button/saving` and
-  `icon-button/main-action`;
+  `icon-button/sizes`, `icon-button/toolbar`, `icon-button/shortcut`,
+  `icon-button/saving` and `icon-button/main-action`;
 - one for each variant, at `md`: `icon-button/primary` to
   `icon-button/destructive`, then `icon-button/active`,
   `icon-button/success` and `icon-button/warning`;

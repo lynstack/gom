@@ -569,7 +569,7 @@ group. An item may stand once only, so leave it out of its own group.
 
 ### Props of an item
 
-An item has `onSelect`, `href` or both.
+An item has all of these, and then `onSelect`, `href` or both.
 
 <Props of="CommandPaletteItemBase">
 
@@ -584,6 +584,8 @@ An item has `onSelect`, `href` or both.
 | `disabled`    | `boolean`           | `false`  | The item cannot be selected. It cannot be clicked, and the arrow keys skip it.                                                                                                                                                          |
 
 </Props>
+
+Each of these two is required only without the other:
 
 <Props of="CommandPaletteItemAction">
 
