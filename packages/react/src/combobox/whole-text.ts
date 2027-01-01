@@ -14,17 +14,35 @@ interface WholeText {
 }
 
 /**
- * How long Ark UI takes to write the text of a new choice and to give
- * the input the focus, in ms: a few frames.
+ * How many frames Ark UI has to write the text of a new choice and to
+ * give the input the focus, which moves the caret to the end. Frames,
+ * and not a time: on a slow device its frame comes later than any.
  */
-const WRITTEN_AFTER_MS = 50;
+const FRAMES = 3;
+
+/** Runs `act` once `frames` frames are over, with the one it waits for in `wait`. */
+function afterFrames(
+  frames: number,
+  wait: RefObject<number | undefined>,
+  act: () => void,
+): void {
+  wait.current = requestAnimationFrame(() => {
+    if (frames > 1) {
+      afterFrames(frames - 1, wait, act);
+    } else {
+      act();
+    }
+  });
+}
 
 /** Selects the whole text of `input` when asked, unless the user types first. */
 function useWholeText(input: RefObject<HTMLInputElement | null>): WholeText {
-  const wait = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const wait = useRef<number>(undefined);
   const whole = useMemo((): WholeText => {
     function leave(): void {
-      clearTimeout(wait.current);
+      if (wait.current !== undefined) {
+        cancelAnimationFrame(wait.current);
+      }
       wait.current = undefined;
     }
     function selectNow(): void {
@@ -38,7 +56,7 @@ function useWholeText(input: RefObject<HTMLInputElement | null>): WholeText {
       leave,
       select: (): void => {
         leave();
-        wait.current = setTimeout(selectNow, WRITTEN_AFTER_MS);
+        afterFrames(FRAMES, wait, selectNow);
       },
       settle: (): void => {
         if (wait.current !== undefined) {

@@ -45,6 +45,9 @@ function boxAround(input: Readonly<Locator>): Locator {
   return input.locator("xpath=ancestor::*[@data-part='control']");
 }
 
+/** How late a slow device draws a frame, in ms. */
+const LATE_FRAME_MS = 100;
+
 /** The panel that holds the open list. */
 function panelOf(page: Page): Locator {
   return page.locator("[data-part='content']");
@@ -588,6 +591,46 @@ test.describe("what a person types", () => {
         return selected.text;
       })
       .toBe("TP. Hồ Chí Minh");
+  });
+
+  test("on a device whose frames come late, the label of a new choice is still selected whole, and what is typed next replaces it", async ({
+    page,
+  }: Fixtures) => {
+    await page.addInitScript((late: number) => {
+      globalThis.requestAnimationFrame = (run: FrameRequestCallback): number =>
+        Number(
+          setTimeout(() => {
+            run(performance.now());
+          }, late),
+        );
+      globalThis.cancelAnimationFrame = (frame: number): void => {
+        clearTimeout(frame);
+      };
+    }, LATE_FRAME_MS);
+    const input = await openList(page, "combobox/none");
+    await page.keyboard.type("sai gon");
+    await expect(page.getByRole("option")).toHaveText(["TP. Hồ Chí Minh"]);
+    await expect(input).toHaveAttribute("aria-activedescendant", /./u);
+    await page.keyboard.press("Enter");
+    await expect(input).toHaveValue("TP. Hồ Chí Minh");
+
+    // Ark UI moves the caret in a frame of its own, and is done by then.
+    await page.evaluate((frames: number) => {
+      let left = frames;
+      function next(): void {
+        left -= 1;
+        if (left < 0) {
+          document.body.dataset["frames"] = "over";
+        } else {
+          requestAnimationFrame(next);
+        }
+      }
+      next();
+    }, 6);
+    await expect(page.locator("body")).toHaveAttribute("data-frames", "over");
+    await page.keyboard.type("h");
+
+    await expect(input).toHaveValue("h");
   });
 });
 
