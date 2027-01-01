@@ -33,24 +33,39 @@ function namesIn(source: string): readonly string[] {
 }
 
 /**
- * Every case that the files of the binding name, in the order of the
- * components' names, then as each file lists them: a component is a
- * folder of the binding that holds its `<name>.cases.tsx`. A cases file
- * is a module of the browser, which the server cannot read as a module,
- * so it is read as text: the page of all cases shows a case named here
- * that the browser does not know.
+ * Each component that has cases, by its folder, in the order of their
+ * names: a component is a folder of the binding that holds its
+ * `<name>.cases.tsx`.
  */
-function casesOnDisk(): readonly CaseAddress[] {
+function componentsWithCases(): readonly string[] {
   return readdirSync(SOURCES, { withFileTypes: true })
     .filter((entry: Readonly<Dirent>) => entry.isDirectory())
     .map((entry: Readonly<Dirent>) => entry.name)
     .filter((component: string) => existsSync(casesFileIn(component)))
-    .toSorted((one: string, other: string) => one.localeCompare(other, "en"))
-    .flatMap((component: string) => {
-      const source = readFileSync(casesFileIn(component), "utf8");
-      return namesIn(source).map((name: string) => ({ component, name }));
-    });
+    .toSorted((one: string, other: string) => one.localeCompare(other, "en"));
 }
 
-export { casesOnDisk };
+/**
+ * Every case that the file of `component` names, as the file lists them,
+ * and none for a component that has no such file. A cases file is a
+ * module of the browser, which the server cannot read as a module, so it
+ * is read as text: the page of a component's cases shows a case named
+ * here that the browser does not know.
+ */
+function casesOf(component: string): readonly CaseAddress[] {
+  return componentsWithCases().includes(component)
+    ? namesIn(readFileSync(casesFileIn(component), "utf8")).map(
+        (name: string) => ({ component, name }),
+      )
+    : [];
+}
+
+/** Every case of every component. */
+function casesOnDisk(): readonly CaseAddress[] {
+  return componentsWithCases().flatMap((component: string) =>
+    casesOf(component),
+  );
+}
+
+export { casesOf, casesOnDisk, componentsWithCases };
 export type { CaseAddress };

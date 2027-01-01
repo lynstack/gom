@@ -45,7 +45,8 @@ const PAGES: readonly (readonly [Theme, Scheme])[] = THEMES.flatMap(
 
 /**
  * The address of the page that draws one case alone, `button/primary`, or
- * every case when none is named.
+ * the cases of one component, `button`, or that leads to them all when
+ * none is named.
  */
 function addressOf(theme: Theme, scheme: Scheme, address?: string): string {
   const page = `/${theme}/cases${address === undefined ? "" : `/${address}`}`;

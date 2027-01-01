@@ -58,13 +58,15 @@ const CASES = [
 ] as const;
 
 /**
- * A page of each kind that the site draws: the first page, the page of
- * every case, Toast's page of the docs, a page of the docs that draws no
- * component, a case of Toast alone, and a case of another component.
+ * A page of each kind that the site draws: the first page, the page that
+ * leads to every case, the cases of Toast, its page of the docs, a page
+ * of the docs that draws no component, a case of Toast alone, and a case
+ * of another component.
  */
 const EVERY_KIND = [
   "/jade",
   "/jade/cases",
+  "/jade/cases/toast",
   "/jade/docs/components/toast",
   "/jade/docs/architecture",
   "/jade/cases/toast/saved",
@@ -453,10 +455,10 @@ test.describe("the place the toasts stand in", () => {
     });
   }
 
-  test("shows a toast once, and reads it once, on the page of every case, where no case draws a Toaster of its own", async ({
+  test("shows a toast once, and reads it once, on the page of its cases, where no case draws a Toaster of its own", async ({
     page,
   }: Fixtures) => {
-    await open(page, addressOf("jade", "light"));
+    await open(page, addressOf("jade", "light", "toast"));
     await press(page, "Sao chép liên kết");
     await allStill(page);
 

@@ -5,11 +5,9 @@ import type { ReactNode } from "react";
 import type { Theme } from "@/theme/themes.ts";
 
 /**
- * The components that need the width of a page, and hold hundreds of
- * elements in each case: in a frame, a third of a page wide, a table is
- * a list, and with all of their cases the page is twice as heavy. The
- * page of every case names each of their cases, and a browser test reads
- * each on the page that draws it alone.
+ * The components that need the width of a page: in a frame, a third of a
+ * page wide, a table is a list. The page of its cases names each one,
+ * and a browser test reads each on the page that draws it alone.
  */
 const NEED_A_PAGE: ReadonlySet<string> = new Set([
   "data-table",

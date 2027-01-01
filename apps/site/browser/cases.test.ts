@@ -11,31 +11,127 @@ import {
   test,
   violationsOf,
 } from "./site.ts";
+import type { Scheme, Theme } from "./site.ts";
+import { readOnEach, violationsInside } from "./pages.ts";
 import type { Page } from "@playwright/test";
 import { expect } from "@playwright/test";
 import { pressTab } from "./engines.ts";
-import { readOnEach } from "./pages.ts";
 
 /** What Playwright hands a test. */
 interface Fixtures {
   readonly page: Page;
 }
 
-/**
- * The cases that the page of every case shows standing still, each by
- * its address: a component that draws a page. Nothing of one is read
- * there, or takes a press, so each is checked on the page that draws it
- * alone.
- */
-async function stillOn(page: Page): Promise<readonly string[]> {
+/** The page of the cases of each component, as the page that leads to them all names it: `button`. */
+async function componentsOn(page: Page): Promise<readonly string[]> {
   const addresses = await page
-    .locator("[data-still]")
-    .evaluateAll((stills: readonly Element[]) =>
-      stills.map((still: Element) =>
-        still instanceof HTMLElement ? (still.dataset["still"] ?? "") : "",
+    .locator("main li a")
+    .evaluateAll((links: readonly Element[]) =>
+      links.map(
+        (link: Element) => link.getAttribute("href")?.split("/").at(-1) ?? "",
       ),
     );
   return addresses;
+}
+
+/**
+ * The cases that the page of a component does not show as they are, each
+ * by its address, and that are so read on the page that draws each alone:
+ * a component that draws a page stands still there, and takes no press,
+ * and one that needs the width of a page is only named.
+ */
+async function apartOn(page: Page): Promise<readonly string[]> {
+  const addresses = await page
+    .locator("[data-still], [data-alone]")
+    .evaluateAll((apart: readonly Element[]) =>
+      apart.map((one: Element) =>
+        one instanceof HTMLElement
+          ? (one.dataset["still"] ?? one.dataset["alone"] ?? "")
+          : "",
+      ),
+    );
+  return addresses;
+}
+
+/**
+ * The quarters of the components: a walk takes one, since all of them
+ * are more than the time of a test on a machine of two cores.
+ */
+const QUARTERS = [1, 2, 3, 4] as const;
+
+type Quarter = (typeof QUARTERS)[number];
+
+/** The components of `all` that are in `quarter`: every fourth, which shares out the few that take long. */
+function within(all: readonly string[], quarter: Quarter): readonly string[] {
+  return all.filter(
+    (_component: string, at: number) => at % QUARTERS.length === quarter - 1,
+  );
+}
+
+/** Which cases a walk reads: those of which components, and in which look. */
+interface Walk {
+  readonly quarter: Quarter;
+  readonly scheme: Scheme;
+  readonly theme: Theme;
+}
+
+/** What the page of a component tells a walk: the cases it draws apart, and what is wrong on it. */
+interface Shown {
+  readonly apart: readonly string[];
+  readonly wrong: readonly string[];
+}
+
+/** What a walk over the cases found wrong, and how many components it read. */
+interface Walked {
+  readonly components: number;
+  readonly wrong: readonly string[];
+}
+
+/**
+ * What `read` finds wrong in every case of every component of `quarter`, in
+ * `theme` and `scheme`: on the page of each component, whose cases are in a
+ * `figure` each, then on the page of each case that is drawn apart, whose
+ * case is in `main`.
+ */
+async function walkEveryCase(
+  page: Page,
+  { quarter, scheme, theme }: Walk,
+  read: (tab: Page, cases: "figure" | "main") => Promise<readonly string[]>,
+): Promise<Walked> {
+  async function readAt(
+    tab: Page,
+    address: string,
+    cases: "figure" | "main",
+  ): Promise<readonly string[]> {
+    await open(tab, addressOf(theme, scheme, address));
+    await expect(tab.locator(cases).first()).toBeVisible();
+    const found = await read(tab, cases);
+    return found.map((line: string) => `${address}: ${line}`);
+  }
+
+  await open(page, addressOf(theme, scheme));
+  const components = within(await componentsOn(page), quarter);
+  const shown = await readOnEach(
+    page,
+    components,
+    async (tab: Page, address: string) => {
+      const wrong = await readAt(tab, address, "figure");
+      return { apart: await apartOn(tab), wrong };
+    },
+  );
+  const apart = shown.flatMap((one: Shown) => one.apart);
+  const alone = await readOnEach(
+    page,
+    apart,
+    async (tab: Page, address: string) => {
+      const wrong = await readAt(tab, address, "main");
+      return wrong;
+    },
+  );
+  return {
+    components: components.length,
+    wrong: [...shown.flatMap((one: Shown) => one.wrong), ...alone.flat()],
+  };
 }
 
 /**
@@ -103,130 +199,69 @@ async function smallIn(page: Page, cases: string): Promise<readonly string[]> {
   return small;
 }
 
-/**
- * The cases that the page of every case only names, each by its
- * address: a component that needs the width of a page. Each is checked
- * on the page that draws it alone.
- */
-async function aloneOn(page: Page): Promise<readonly string[]> {
-  const addresses = await page
-    .locator("[data-alone]")
-    .evaluateAll((named: readonly Element[]) =>
-      named.map((one: Element) =>
-        one instanceof HTMLElement ? (one.dataset["alone"] ?? "") : "",
-      ),
-    );
-  return addresses;
-}
-
 for (const [theme, scheme] of PAGES) {
-  test(`${theme} ${scheme}: no rule of axe fails in any case that a page draws alone for its width`, async ({
-    page,
-  }: Fixtures) => {
-    // Axe reads a page for each case.
-    test.slow();
-    await open(page, addressOf(theme, scheme));
-    const alone = await aloneOn(page);
-    const failed = await readOnEach(
+  for (const quarter of QUARTERS) {
+    test(`${theme} ${scheme}: no rule of axe fails in any case of quarter ${quarter} of the components, and each page of cases has one heading and one Toaster`, async ({
       page,
-      alone,
-      async (tab: Page, address: string) => {
-        await open(tab, addressOf(theme, scheme, address));
-        const found = await violationsOf(tab);
-        return found.map((line: string) => `${address}: ${line}`);
-      },
-    );
+    }: Fixtures) => {
+      // Axe reads a page for each component, and for each case drawn apart.
+      test.slow();
+      const walked = await walkEveryCase(
+        page,
+        { quarter, scheme, theme },
+        async (tab: Page, cases: "figure" | "main") => {
+          const headings = await tab.locator("h1:not([inert] *)").count();
+          const toasters = await tab.locator("[data-gom-toaster]").count();
+          return [
+            ...(cases === "figure" && headings !== 1
+              ? [`${headings} headings`]
+              : []),
+            ...(toasters === 1 ? [] : [`${toasters} Toasters`]),
+            ...(await violationsInside(tab)),
+          ];
+        },
+      );
 
-    expect(alone.length).toBeGreaterThan(0);
-    expect(failed.flat()).toStrictEqual([]);
-  });
+      expect(walked.components).toBeGreaterThan(5);
+      expect(walked.wrong).toStrictEqual([]);
+      // The page that leads to them, with what stands around each.
+      expect(await violationsOf(page)).toStrictEqual([]);
+    });
 
-  test(`${theme} ${scheme}: every case that a page draws alone fits 320 px, and each of its controls is at least 44 px each way @coarse`, async ({
-    page,
-  }: Fixtures) => {
-    await open(page, addressOf(theme, scheme));
-    const alone = await aloneOn(page);
-    const wrong = await readOnEach(
+    test(`${theme} ${scheme}: every case of quarter ${quarter} of the components fits 320 px with no horizontal scroll, and each of its controls is at least 44 px each way on a coarse pointer @coarse`, async ({
       page,
-      alone,
-      async (tab: Page, address: string) => {
-        await open(tab, addressOf(theme, scheme, address));
-        const past = await overflowOf(tab.locator("html"));
-        const small = await smallIn(tab, "main");
-        return [...(past > 0 ? [`${past} px too wide`] : []), ...small].map(
-          (line: string) => `${address}: ${line}`,
-        );
-      },
-    );
+    }: Fixtures) => {
+      // A page for each component, and for each case drawn apart.
+      test.slow();
+      const walked = await walkEveryCase(
+        page,
+        { quarter, scheme, theme },
+        async (tab: Page, cases: "figure" | "main") => {
+          const past = await overflowOf(tab.locator("html"));
+          return [
+            ...(past > 0 ? [`${past} px too wide`] : []),
+            ...(await smallIn(tab, cases)),
+          ];
+        },
+      );
 
-    expect(alone.length).toBeGreaterThan(0);
-    expect(wrong.flat()).toStrictEqual([]);
-  });
-
-  test(`${theme} ${scheme}: no rule of axe fails in any case`, async ({
-    page,
-  }: Fixtures) => {
-    // Axe reads every case of every component on one page: Firefox
-    // takes most of the time of a test for it, and more on a busy
-    // machine.
-    test.slow();
-    await open(page, addressOf(theme, scheme));
-    await expect(page.locator("figure").first()).toBeVisible();
-
-    expect(await violationsOf(page)).toStrictEqual([]);
-
-    const stills = await stillOn(page);
-    const failed = await readOnEach(
-      page,
-      stills,
-      async (tab: Page, address: string) => {
-        await open(tab, addressOf(theme, scheme, address));
-        const found = await violationsOf(tab);
-        return found.map((line: string) => `${address}: ${line}`);
-      },
-    );
-
-    expect(stills.length).toBeGreaterThan(0);
-    expect(failed.flat()).toStrictEqual([]);
-  });
-
-  test(`${theme} ${scheme}: every case fits 320 px with no horizontal scroll @coarse`, async ({
-    page,
-  }: Fixtures) => {
-    await open(page, addressOf(theme, scheme));
-    await expect(page.locator("figure").first()).toBeVisible();
-
-    const widths = await page.evaluate(() => [
-      document.documentElement.scrollWidth,
-      document.documentElement.clientWidth,
-    ]);
-
-    expect(widths).toStrictEqual([320, 320]);
-  });
-
-  test(`${theme} ${scheme}: every control is at least 44 px each way on a coarse pointer @coarse`, async ({
-    page,
-  }: Fixtures) => {
-    await open(page, addressOf(theme, scheme));
-    await expect(page.locator("figure").first()).toBeVisible();
-
-    expect(await smallIn(page, "figure")).toStrictEqual([]);
-
-    const stills = await stillOn(page);
-    const small = await readOnEach(
-      page,
-      stills,
-      async (tab: Page, address: string) => {
-        await open(tab, addressOf(theme, scheme, address));
-        const found = await smallIn(tab, "main");
-        return found.map((line: string) => `${address}: ${line}`);
-      },
-    );
-
-    expect(stills.length).toBeGreaterThan(0);
-    expect(small.flat()).toStrictEqual([]);
-  });
+      expect(walked.components).toBeGreaterThan(5);
+      expect(walked.wrong).toStrictEqual([]);
+    });
+  }
 }
+
+test("the walk reads each case of a table of data, and of a component that draws a page, on the page that draws it alone", async ({
+  page,
+}: Fixtures) => {
+  await open(page, addressOf("jade", "light", "data-table"));
+
+  expect(await apartOn(page)).toContain("data-table/orders");
+
+  await open(page, addressOf("jade", "light", "status-screen"));
+
+  expect(await apartOn(page)).toContain("status-screen/failed");
+});
 
 test("a tooltip that shows is outside every landmark, and fails no rule of axe: it is read from its control", async ({
   page,

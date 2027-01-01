@@ -44,9 +44,24 @@ async function docAddresses(page: Page): Promise<readonly string[]> {
 /** The tabs that a test which walks many pages keeps open at once. */
 const TABS_AT_ONCE = 4;
 
+/** What `read` answers for each of `addresses`, one after the other, in the one `tab`. */
+async function readInTurn<Read>(
+  tab: Page,
+  addresses: readonly string[],
+  read: (tab: Page, address: string) => Promise<Read>,
+): Promise<readonly Read[]> {
+  const [address, ...after] = addresses;
+  if (address === undefined) {
+    return [];
+  }
+  const answer = await read(tab, address);
+  const rest = await readInTurn(tab, after, read);
+  return [answer, ...rest];
+}
+
 /**
- * What `read` answers in a tab of its own for each of `addresses`, in
- * their order, a few tabs at a time. With a tab for every page at once,
+ * What `read` answers for each of `addresses`, in their order, each
+ * loaded in one of a few tabs. With a tab for every page at once,
  * Firefox and WebKit take longer than the time of a test on a machine
  * of two cores, and longer with each page that the site gains.
  */
@@ -55,20 +70,24 @@ async function readOnEach<Read>(
   addresses: readonly string[],
   read: (tab: Page, address: string) => Promise<Read>,
 ): Promise<readonly Read[]> {
-  const first = addresses.slice(0, TABS_AT_ONCE);
-  if (first.length === 0) {
-    return [];
-  }
+  const tabs = Array.from({ length: TABS_AT_ONCE }, (_tab, at) => at);
   const answers = await Promise.all(
-    first.map(async (address: string) => {
+    tabs.map(async (at: number) => {
+      const own = addresses.filter(
+        (_address: string, place: number) => place % TABS_AT_ONCE === at,
+      );
       const tab = await page.context().newPage();
-      const answer = await read(tab, address);
+      const found = await readInTurn(tab, own, read);
       await tab.close();
-      return answer;
+      return found;
     }),
   );
-  const rest = await readOnEach(page, addresses.slice(TABS_AT_ONCE), read);
-  return [...answers, ...rest];
+  return addresses.flatMap((_address: string, place: number) =>
+    (answers[place % TABS_AT_ONCE] ?? []).slice(
+      Math.floor(place / TABS_AT_ONCE),
+      Math.floor(place / TABS_AT_ONCE) + 1,
+    ),
+  );
 }
 
 /** What the announcer has said to a screen reader on the page, a line for each thing said. */
@@ -81,6 +100,16 @@ async function saidOn(page: Page): Promise<readonly string[]> {
 interface Failed {
   readonly id: string;
   readonly nodes: readonly { readonly target: readonly unknown[] }[];
+}
+
+/** One line for each rule of axe in `violations`, as `color-contrast: main > p`. */
+function linesOf(violations: readonly Failed[]): readonly string[] {
+  return violations.map((failed: Failed) => {
+    const places = failed.nodes.map((node: Failed["nodes"][number]) =>
+      node.target.join(" "),
+    );
+    return `${failed.id}: ${places.join(", ")}`;
+  });
 }
 
 /**
@@ -97,12 +126,25 @@ async function violationsWithin(
   const { violations } = await new AxeBuilder({ page })
     .include(selector)
     .analyze();
-  return violations.map((failed: Failed) => {
-    const places = failed.nodes.map((node: Failed["nodes"][number]) =>
-      node.target.join(" "),
-    );
-    return `${failed.id}: ${places.join(", ")}`;
-  });
+  return linesOf(violations);
+}
+
+/**
+ * One line for each rule of axe that the page fails, whatever stands
+ * around it left out: for a test that walks many pages, and reads what is
+ * the same around each of them once. Axe runs here in the page alone. By
+ * default it opens an empty page after each, to join what it found in
+ * frames of other sites, which no case has: most of the time of a walk.
+ */
+async function violationsInside(page: Page): Promise<readonly string[]> {
+  await hasAppeared(page);
+  const { violations } = await new AxeBuilder({ page })
+    .setLegacyMode()
+    .exclude("header:not(main *)")
+    .exclude("nav:not(main *)")
+    .exclude("footer:not(main *)")
+    .analyze();
+  return linesOf(violations);
 }
 
 /**
@@ -195,5 +237,6 @@ export {
   refuseTheClipboard,
   saidOn,
   shownAsItLeaves,
+  violationsInside,
   violationsWithin,
 };

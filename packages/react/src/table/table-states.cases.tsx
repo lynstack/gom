@@ -11,7 +11,7 @@ import { Button } from "@lynstack/gom-react/button";
 import type { ReactNode } from "react";
 import type { TableProps } from "@lynstack/gom-react/table";
 
-/** How a case looks, and its name, which tells it from the others on the page of every case. */
+/** How a case looks, and its name, which tells it from the others on the page of its cases. */
 type Look = Omit<TableProps, "children" | "ref">;
 
 /** The names of columns of words, each as wide as `className` asks. */

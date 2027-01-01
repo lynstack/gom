@@ -138,6 +138,7 @@ test.describe("an address that leads nowhere", () => {
 
   for (const address of [
     "/jade/docs/components/nothing",
+    "/jade/cases/nothing",
     "/jade/cases/button/nothing",
     "/jade/cases/x/y",
     "/violet/nothing",
@@ -342,9 +343,13 @@ test.describe("what a page says of itself", () => {
     ]);
   });
 
-  test("the page of a case alone is listed by no search engine, and the list of the pages leaves it out, with every page of another theme", async ({
+  test("a page of cases is listed by no search engine, and the list of the pages leaves it out, with every page of another theme", async ({
     page,
   }: Fixtures) => {
+    await open(page, "/jade/cases/button");
+
+    expect(await saidAs(page, "robots")).toBe("noindex, nofollow");
+
     await open(page, "/jade/cases/button/primary");
 
     expect(await saidAs(page, "robots")).toBe("noindex, nofollow");

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { isAt } from "@/chrome/is-at.ts";
 import { usePathname } from "next/navigation";
 
 /** A link of the header to a part of the site, which says when a person is in that part. */
@@ -11,7 +12,10 @@ function HeaderLink(props: {
   /** Every address of the part. */
   readonly within: readonly string[];
 }): ReactNode {
-  const within = props.within.includes(usePathname() ?? "");
+  const pathname = usePathname();
+  const within = props.within.some((address: string) =>
+    isAt(address, pathname),
+  );
   return (
     <Link
       aria-current={within ? "true" : undefined}

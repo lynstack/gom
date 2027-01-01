@@ -15,8 +15,8 @@ export const dynamic = "force-static";
 /**
  * The pages that a search engine lists, each at its one address: the
  * first page, the overview of the components, then each page of the
- * docs and the page of every case, in the first theme. The page of a case alone is left out: it is for the
- * tests.
+ * docs and the page that leads to every case, in the first theme. The
+ * pages of the cases are left out: they are for the tests.
  */
 function sitemap(): MetadataRoute.Sitemap {
   return [

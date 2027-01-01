@@ -28,8 +28,8 @@ The root `AGENTS.md` applies too, and
   and hands on to a module of `src/<part>`.
   - `(root)` is the address with no theme, the first page in the first
     theme. `[theme]` is every page under a theme: `(home)`, `(site)` for
-    the docs and the page of every case, beside the navigation, and
-    `(bare)` for one case alone, which the tests drive.
+    the docs and the cases of each component, beside the navigation,
+    and `(bare)` for one case alone, which the tests drive.
   - `global-not-found.tsx` is the page of every address that leads
     nowhere. The layout of `[theme]` sets `dynamicParams = false` for
     every route under it, as `docs/[...file]` does for itself, so an

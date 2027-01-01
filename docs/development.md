@@ -153,8 +153,8 @@ is drawn on a server first and then hydrated, as an app on Next.js draws
 it. They are not part of `pnpm check`: CI
 runs them in a job of their own, beside it. They take the same rules as
 the others: no retry, no sleep, and an assertion that waits for what it
-asserts. A test that walks every case or every page opens a few tabs
-at a time (`readOnEach`) and is given three times the time of another
+asserts. A test that walks many cases or pages loads them in a few tabs
+(`readOnEach`), takes a part of them where all are too many, and is given three times the time of another
 (`test.slow()`), which Firefox and WebKit need most of on a machine of
 two cores. A test that fails leaves its trace in
 `apps/site/test-results`, which CI keeps for three days.
@@ -275,10 +275,11 @@ proves each guard by running a test written to trip it.
   cases, in the order they are shown, each made with `caseOf(name, what
 it draws)`, or with `exampleOf` when it is an example of the docs. A case imports its component as an app does, by the
   package's own path. The site draws each one under a stable address,
-  `/teal/cases/button/primary?scheme=dark`, and every case of every
-  component on one page, `/teal/cases`. That page only names the cases of
-  a component that needs the width of a page, a data table, and the tests
-  read each of those on its own page. A case of what covers the page, a
+  `/teal/cases/button/primary?scheme=dark`, and the cases of each
+  component on one page, `/teal/cases/button`, to which `/teal/cases`
+  leads. That page only names the cases of a component that needs the
+  width of a page, a data table, and the tests read each of those on its
+  own page. A case of what covers the page, a
   dialog or a sheet, draws the button that opens it, and its contract
   test presses that button. The cases are the one source for the site
   and for the browser tests, so a state that is drawn is a state that is
@@ -364,7 +365,7 @@ is what a person reads, and what the browser tests drive.
   set by a script before the first paint.
 - **Three parts**, each with a navigation of its own beside the page:
   the docs, the components, each group under its heading, and, apart,
-  what whoever changes the library reads, with the page of every case.
+  what whoever changes the library reads, with the way to every case.
   The sheet of a narrow screen lists them all.
 - **Every page is a file.** Nothing on the site needs a server once it
   is built: an address that leads nowhere is one page, the search reads
@@ -822,9 +823,10 @@ setup runs it (Settings, Advanced Security).
 
 `pnpm site` builds the packages and the site, and serves it at
 `http://localhost:4318`: `/teal`, `/jade` and `/violet`, each with the
-docs, every case on one page (`/teal/cases`), a link to each case alone,
-and a panel that changes the theme and the scheme. A change is looked at there in each theme and
-scheme, at phone and desktop width, by keyboard, with Vietnamese text.
+docs, the cases of each component on one page (`/teal/cases` leads to
+them), a link to each case alone, and a panel that changes the theme and
+the scheme. A change is looked at there in each theme and scheme, at
+phone and desktop width, by keyboard, with Vietnamese text.
 The site draws the built packages, so build again after a change, or run
 `pnpm --filter @gom/site dev` beside
 `pnpm --filter "./packages/*" build --watch`.

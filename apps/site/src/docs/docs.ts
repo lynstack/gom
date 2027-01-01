@@ -82,9 +82,14 @@ function addressOfPage(slug: string, theme: string): string {
   return `/${theme}/docs/${slug}`;
 }
 
-/** The address of the page of every case in `theme`. */
+/** The address of the page that leads to every case in `theme`. */
 function addressOfCases(theme: string): string {
   return `/${theme}/cases`;
+}
+
+/** The address of the page of the cases of `component` in `theme`, which stands under it. */
+function addressOfCasesOf(component: string, theme: string): string {
+  return `${addressOfCases(theme)}/${component}`;
 }
 
 /** The address of the overview of the components in `theme`. */
@@ -95,7 +100,8 @@ function addressOfComponents(theme: string): string {
 /**
  * Every address of the part `area` in `theme`: the overview of the
  * components when the part starts with it, its pages, in the order of
- * its navigation, then the page of every case when the part lists it.
+ * its navigation, then the page that leads to every case when the part
+ * lists it. What stands under one of them is in the part too (`isAt`).
  */
 function addressesOf(area: DocArea, theme: string): readonly string[] {
   return [
@@ -109,6 +115,7 @@ export {
   AREAS,
   PAGES,
   addressOfCases,
+  addressOfCasesOf,
   addressOfComponents,
   addressOfPage,
   addressesOf,

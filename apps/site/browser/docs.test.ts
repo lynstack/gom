@@ -308,7 +308,7 @@ test.describe("the parts of the site", () => {
     expect(await violationsOf(page)).toStrictEqual([]);
   });
 
-  test("the page of every case is in the part for who changes the library", async ({
+  test("the page of every case is in the part for who changes the library, and so is the page of the cases of a component, which it leads to", async ({
     page,
   }: Fixtures) => {
     await open(page, "/jade/cases");
@@ -316,6 +316,21 @@ test.describe("the parts of the site", () => {
     await expect(navLink(page, "Every case")).toHaveAttribute(
       "aria-current",
       "page",
+    );
+
+    await page
+      .getByRole("main")
+      .getByRole("link", { name: /^IconButton/u })
+      .click();
+
+    await expect(page).toHaveURL(/\/jade\/cases\/icon-button$/u);
+    // Its name, as its page of the docs writes it.
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      "IconButton",
+    );
+    await expect(navLink(page, "Every case")).toHaveAttribute(
+      "aria-current",
+      "true",
     );
     await expect(navLink(page, "Architecture")).toBeVisible();
     await expect(navLink(page, "Button")).toHaveCount(0);
@@ -802,19 +817,6 @@ test.describe("the heading of a page", () => {
     await expect(
       page.getByRole("link", { name: "status-screen/failed" }),
     ).toHaveAttribute("href", "/jade/cases/status-screen/failed");
-  });
-
-  test("of the cases of a component is the component's name, as its page writes it", async ({
-    page,
-  }: Fixtures) => {
-    await open(page, "/jade/cases");
-
-    await expect(
-      page.getByRole("heading", { exact: true, level: 2, name: "IconButton" }),
-    ).toBeVisible();
-    await expect(
-      page.getByRole("heading", { level: 2, name: /icon-button/iu }),
-    ).toHaveCount(0);
   });
 });
 

@@ -14,7 +14,7 @@ import type { Cases } from "#src/shared/cases.ts";
 /**
  * Three rows of settings: closed, open, and closed, with a detail each,
  * one of them too long for its row. `days` is in every detail, so that no
- * two accordions name a region the same on the page of every case.
+ * two accordions name a region the same on the page of its cases.
  */
 function rows(days: string): ReactNode {
   return (

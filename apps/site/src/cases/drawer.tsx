@@ -16,7 +16,7 @@ type Drawer = ComponentType<DrawerProps>;
  * file makes them. The site is in English, so a case whose words are
  * Vietnamese says so around what it draws, in a box that takes no room
  * of its own. A name that no case has is said in the case's place: the
- * page of all cases reads the names from the files, as text.
+ * page of a component's cases reads the names from the files, as text.
  */
 function drawerOf(cases: Cases): Drawer {
   return function Drawer(props: DrawerProps): ReactNode {

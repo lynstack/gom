@@ -10,7 +10,7 @@ import { PaginationLinks } from "./examples/links.tsx";
 import { PaginationNarrow } from "./examples/narrow.tsx";
 import { PaginationSizes } from "./examples/sizes.tsx";
 
-/** Where a case is in its pages, how tall it is, and the name that tells it from the others on the page of every case. */
+/** Where a case is in its pages, how tall it is, and the name that tells it from the others on the page of its cases. */
 type Place = Pick<PaginationProps, "label" | "page" | "pageCount" | "size">;
 
 /** The address of a page of a case: the page itself, so that a press leads nowhere else. */

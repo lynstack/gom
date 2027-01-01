@@ -16,7 +16,7 @@ function sidebarOf(theme: Theme): ReactNode {
   );
 }
 
-/** A page of the docs, or the page of every case: under the header, beside the navigation. */
+/** A page of the docs, or of the cases of a component: under the header, beside the navigation. */
 async function DocsLayout(
   props: ThemeParams & { readonly children: ReactNode },
 ): Promise<ReactNode> {
