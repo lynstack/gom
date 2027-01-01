@@ -287,6 +287,10 @@ export type { CheckboxOption };
 type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
 export type { DataAttributes };
 
+// @lynstack/gom-react/color
+import { alphaOf, contrast, inSrgbGamut, isColor, over, sameColor } from "@lynstack/gom-core/color";
+export { alphaOf, contrast, inSrgbGamut, isColor, over, sameColor };
+
 // @lynstack/gom-react/combobox
 import { Combobox, ComboboxProps } from "./combobox.js";
 import { MultiCombobox, MultiComboboxProps } from "./multi-combobox.js";

@@ -62,6 +62,10 @@
       "types": "./dist/checkbox/checkbox.entry.d.ts",
       "default": "./dist/checkbox/checkbox.entry.js"
     },
+    "./color": {
+      "types": "./dist/color/color.entry.d.ts",
+      "default": "./dist/color/color.entry.js"
+    },
     "./combobox": {
       "types": "./dist/combobox/combobox.entry.d.ts",
       "default": "./dist/combobox/combobox.entry.js"

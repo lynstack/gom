@@ -73,6 +73,19 @@ those surfaces. In dark mode that makes it a light color with a dark
 foreground. [Check the contrast](#check-the-contrast) before you ship
 it.
 
+When your app reads the color from a setting or from a user, measure it
+in code, with `@lynstack/gom-react/color`. It reads six-digit hex and
+`oklch()`, and throws for any other form, which `isColor` tells first:
+
+```ts
+import { contrast, isColor } from "@lynstack/gom-react/color";
+
+/** Whether `color` reads as text on `surface`. */
+export function readsOn(color: string, surface: string): boolean {
+  return isColor(color) && contrast(color, surface) >= 4.5;
+}
+```
+
 ## Change the radius
 
 Every corner is computed from `--radius`, which is `0.75rem` (12 px).
