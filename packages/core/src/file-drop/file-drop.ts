@@ -13,6 +13,16 @@ interface FileDropOptions extends FileHandlers, FileRules {
    * knows where to let go.
    */
   readonly onDraggingChange?: ((dragging: boolean) => void) | undefined;
+  /**
+   * Whether it takes files also where something inside the element has
+   * called `preventDefault()` on the drag, as a code editor does to keep
+   * a dropped file from being read as text. By default that says that
+   * the files are taken already. Another place that takes dropped files,
+   * and a file input, keep theirs either way.
+   *
+   * @default false
+   */
+  readonly takePrevented?: boolean | undefined;
 }
 
 /** An item of a drag, as the browser holds it. */
@@ -73,11 +83,19 @@ function filesOf(event: Drag): Carried | undefined {
   return carried?.types.includes("Files") === true ? carried : undefined;
 }
 
-/** Whether nothing under the pointer takes the files of `event`: no other place of the page, and no file input. */
-function isFree(event: Drag): boolean {
+/** The drags that a place has answered: a place around it leaves them to it. */
+const answered = new WeakSet<Drag>();
+
+/**
+ * Whether nothing under the pointer takes the files of `event`: no other
+ * place of the page, no file input, and unless `evenPrevented`, nothing
+ * that prevented what the browser does with them.
+ */
+function isFree(event: Drag, evenPrevented = false): boolean {
   const { target } = event;
   return (
-    !event.defaultPrevented &&
+    !answered.has(event) &&
+    (evenPrevented || !event.defaultPrevented) &&
     !(target instanceof Element && target.matches(FILE_INPUT))
   );
 }
@@ -85,6 +103,7 @@ function isFree(event: Drag): boolean {
 /** Says that what `event` carries may be let go here, as a copy, or that it may not. */
 function answer(event: Drag, carried: Carried, taken: boolean): void {
   event.preventDefault();
+  answered.add(event);
   Object.assign(carried, { dropEffect: taken ? "copy" : "none" });
 }
 
@@ -143,10 +162,14 @@ function placeOf(options: FileDropOptions): Place {
     show(false);
   }
 
+  function isMine(event: Drag): boolean {
+    return isFree(event, options.takePrevented);
+  }
+
   return {
     drop: (event: Drag): void => {
       const carried = filesOf(event);
-      const free = isFree(event);
+      const free = isMine(event);
       release();
       if (carried !== undefined && free) {
         answer(event, carried, true);
@@ -158,7 +181,7 @@ function placeOf(options: FileDropOptions): Place {
       if (carried === undefined) {
         return;
       }
-      const free = isFree(event);
+      const free = isMine(event);
       over = event.target;
       if (free) {
         answer(event, carried, true);

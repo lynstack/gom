@@ -330,6 +330,7 @@ interface OfferedFile {
 declare function tellFiles(offered: readonly OfferedFile[], options: FileHandlers & FileRules): void;
 interface FileDropOptions extends FileHandlers, FileRules {
   readonly onDraggingChange?: ((dragging: boolean) => void) | undefined;
+  readonly takePrevented?: boolean | undefined;
 }
 interface DraggedItem {
   readonly getAsFile: () => Readonly<File> | null;
