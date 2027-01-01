@@ -18,20 +18,23 @@ interface AccordionContentClasses {
 interface AccordionContentProps {
   readonly children: ReactNode;
   readonly classNames: AccordionContentClasses;
+  /** The user cannot open the item, and neither does what the browser finds. */
+  readonly disabled: boolean;
   readonly value: string;
 }
 
 /** What an item opens. It stays in the page while it is closed. */
 function AccordionContent(props: AccordionContentProps): ReactNode {
-  const { classNames, value } = props;
+  const { classNames, disabled, value } = props;
   const { single } = use(OfAccordion);
   const accordion = useAccordionContext();
   const content = useRef<HTMLDivElement>(null);
 
   function openIt(): void {
     // What is found in an accordion inside this content is told here
-    // too, where the item may be open already.
-    if (!accordion.value.includes(value)) {
+    // too, where the item may be open already. A disabled one may be told
+    // before it is hidden from the search.
+    if (!disabled && !accordion.value.includes(value)) {
       accordion.setValue(single ? [value] : [...accordion.value, value]);
     }
   }
@@ -42,7 +45,7 @@ function AccordionContent(props: AccordionContentProps): ReactNode {
       className={classNames.itemContent}
       ref={content}
     >
-      <FindableContent content={content} onFound={openIt}>
+      <FindableContent content={content} findable={!disabled} onFound={openIt}>
         <div className={classNames.body} data-part="body">
           {props.children}
         </div>

@@ -109,7 +109,7 @@ is no root entry.
 
 | Entry                                    | Holds                                                                                                                                                           |
 | ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@lynstack/gom-react/accordion`          | `Accordion`, `AccordionItem`, `accordionRecipe`                                                                                                                 |
+| `@lynstack/gom-react/accordion`          | `Accordion`, `AccordionItem`, `accordionRecipe`, `AccordionSwitch`                                                                                              |
 | `@lynstack/gom-react/announce`           | `announce`, `mountAnnouncer`                                                                                                                                    |
 | `@lynstack/gom-react/avatar`             | `Avatar`, `avatarRecipe`                                                                                                                                        |
 | `@lynstack/gom-react/avatar-group`       | `AvatarGroup`, `avatarGroupRecipe`                                                                                                                              |

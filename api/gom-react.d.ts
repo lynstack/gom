@@ -1,9 +1,10 @@
 // @lynstack/gom-react/accordion
 import { Accordion, AccordionProps } from "./accordion.js";
 import { AccordionItem, AccordionItemProps } from "./accordion-item.js";
+import { AccordionSwitch, AccordionSwitchProps } from "./accordion-switch.js";
 import { AccordionHeadingLevel } from "./accordion-style.js";
-import { AccordionVariant, accordionRecipe } from "@lynstack/gom-core/accordion";
-export { Accordion, type AccordionHeadingLevel, AccordionItem, type AccordionItemProps, type AccordionProps, type AccordionVariant, accordionRecipe };
+import { AccordionItemVariant, AccordionVariant, accordionRecipe } from "@lynstack/gom-core/accordion";
+export { Accordion, type AccordionHeadingLevel, AccordionItem, type AccordionItemProps, type AccordionItemVariant, type AccordionProps, AccordionSwitch, type AccordionSwitchProps, type AccordionVariant, accordionRecipe };
 
 // ./accordion
 import { ReactNode, Ref } from "react";
@@ -27,12 +28,15 @@ export { Accordion, type AccordionProps };
 
 // ./accordion-item
 import { ReactNode, Ref } from "react";
+import { AccordionItemVariant } from "@lynstack/gom-core/accordion";
 import { DataAttributes } from "../shared/data-attributes.js";
 interface AccordionItemProps extends DataAttributes {
   readonly value: string;
   readonly title: ReactNode;
   readonly icon?: ReactNode | undefined;
   readonly detail?: ReactNode | undefined;
+  readonly variant?: AccordionItemVariant | undefined;
+  readonly disabled?: boolean | undefined;
   readonly children: ReactNode;
   readonly className?: string | undefined;
   readonly id?: string | undefined;
@@ -40,6 +44,25 @@ interface AccordionItemProps extends DataAttributes {
 }
 declare function AccordionItem(props: AccordionItemProps): ReactNode;
 export { AccordionItem, type AccordionItemProps };
+
+// ./accordion-switch
+import { ReactNode, Ref } from "react";
+import { DataAttributes } from "../shared/data-attributes.js";
+interface AccordionSwitchProps extends DataAttributes {
+  readonly label: ReactNode;
+  readonly description?: ReactNode | undefined;
+  readonly icon?: ReactNode | undefined;
+  readonly checked: boolean;
+  readonly onCheckedChange: (checked: boolean) => void;
+  readonly name?: string | undefined;
+  readonly busy?: boolean | undefined;
+  readonly disabled?: boolean | undefined;
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLInputElement> | undefined;
+}
+declare function AccordionSwitch(props: AccordionSwitchProps): ReactNode;
+export { AccordionSwitch, type AccordionSwitchProps };
 
 // ./accordion-style
 import "@lynstack/gom-core/accordion";

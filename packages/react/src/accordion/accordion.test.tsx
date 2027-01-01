@@ -1,6 +1,7 @@
 import {
   Accordion,
   AccordionItem,
+  AccordionSwitch,
   accordionRecipe,
 } from "./accordion.entry.ts";
 import { act, fireEvent, render, screen } from "@testing-library/react";
@@ -10,10 +11,12 @@ import type { AccordionProps } from "./accordion.entry.ts";
 import type { ReactNode } from "react";
 import { renderToString } from "react-dom/server";
 import { setupUser } from "@gom/vitest-config/user";
+import { switchRecipe } from "@lynstack/gom-core/switch";
 
 import { unnamedParts } from "#src/shared/unnamed-parts.ts";
 
 type OnValueChange = (value: readonly string[]) => void;
+type OnCheckedChange = (checked: boolean) => void;
 
 // How an item opens over time, and what the browser's find in page does,
 // are tested in a browser (`apps/site/browser/accordion.test.ts`): jsdom
@@ -369,6 +372,11 @@ describe(AccordionItem, () => {
           >
             Chọn cách mã hóa.
           </AccordionItem>
+          <AccordionSwitch
+            checked
+            label="Sao lưu"
+            onCheckedChange={vi.fn<OnCheckedChange>()}
+          />
         </Accordion>,
       );
 
@@ -476,6 +484,279 @@ describe(AccordionItem, () => {
 
     expect(screen.getByRole("status")).toHaveTextContent("mot");
   });
+});
+
+/** An accordion of a row that is open, one that is closed, and one more, where the first two are `disabled` or not. */
+function lockable(
+  disabled: boolean,
+  given: Readonly<Omit<AccordionProps, "children">> = {},
+): ReactNode {
+  const children = (
+    <>
+      <AccordionItem disabled={disabled} title="Một" value="mot">
+        Nội dung một.
+      </AccordionItem>
+      <AccordionItem disabled={disabled} title="Hai" value="hai">
+        Nội dung hai.
+      </AccordionItem>
+      <AccordionItem title="Ba" value="ba">
+        Nội dung ba.
+      </AccordionItem>
+    </>
+  );
+  const props: AccordionProps = { children, defaultValue: ["mot"], ...given };
+  return createElement(Accordion, props);
+}
+
+/** How what the row "Hai" opens is hidden, as `hidden` says. */
+function hiddenAs(): string | null {
+  return contentOf("Nội dung hai.").getAttribute("hidden");
+}
+
+describe("an item that is disabled", () => {
+  it("is a disabled button that Tab, the arrow keys and a press pass by, and stays as it was, open or closed", async () => {
+    expect.assertions(5);
+
+    const user = setupUser();
+    const onValueChange = vi.fn<OnValueChange>();
+    await drawn(lockable(true, { onValueChange }));
+
+    expect(
+      screen
+        .getAllByRole("button")
+        .filter((button: Element) => button.matches(":enabled")),
+    ).toStrictEqual([row("Ba")]);
+
+    await user.tab();
+
+    expect(row("Ba")).toHaveFocus();
+
+    await user.keyboard("{ArrowDown}");
+
+    expect(row("Ba")).toHaveFocus();
+
+    await press(user, "Hai");
+
+    expect(opened()).toStrictEqual(["Một"]);
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
+
+  it("with single, is closed by another that opens", async () => {
+    expect.assertions(1);
+
+    const user = setupUser();
+    await drawn(lockable(true, { single: true }));
+
+    await press(user, "Ba");
+
+    expect(opened()).toStrictEqual(["Ba"]);
+  });
+
+  it("is hidden from the browser's find in page, and is found again once it is not disabled", async () => {
+    expect.assertions(3);
+
+    const { rerender } = await drawn(lockable(false));
+
+    expect(hiddenAs()).toBe("until-found");
+
+    rerender(lockable(true));
+
+    expect(hiddenAs()).toBe("");
+
+    rerender(lockable(false));
+
+    expect(hiddenAs()).toBe("until-found");
+  });
+
+  it("is not opened by what the browser found in it", async () => {
+    expect.assertions(1);
+
+    const onValueChange = vi.fn<OnValueChange>();
+    await drawn(lockable(true, { onValueChange }));
+
+    fireEvent(
+      contentOf("Nội dung hai."),
+      new Event("beforematch", { bubbles: true }),
+    );
+    await settle();
+
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
+});
+
+describe("an item that deletes", () => {
+  it.each(["plain", "card"] as const)(
+    "wears the classes of its recipe for it, in %s",
+    async (variant: "card" | "plain") => {
+      expect.assertions(3);
+
+      await drawn(
+        <Accordion variant={variant}>
+          <AccordionItem title="Xóa" value="xoa" variant="destructive">
+            Không lấy lại được.
+          </AccordionItem>
+        </Accordion>,
+      );
+      const classNames = accordionRecipe({
+        itemVariant: "destructive",
+        variant,
+      });
+
+      expect(row("Xóa")).toHaveAttribute("class", classNames.itemTrigger);
+      expect(screen.getByText("Xóa")).toHaveAttribute(
+        "class",
+        classNames.title,
+      );
+      expect(row("Xóa")).toHaveAccessibleName("Xóa");
+    },
+  );
+});
+
+/** The switch of a row, whose name is `name`. */
+function switchOf(name: string): HTMLElement {
+  return screen.getByRole("switch", { name });
+}
+
+describe(AccordionSwitch, () => {
+  it("is a switch named by its label and described by its description, which tells the app what a press anywhere on the row chose", async () => {
+    expect.assertions(4);
+
+    const user = setupUser();
+    const onCheckedChange = vi.fn<OnCheckedChange>();
+    await drawn(
+      <Accordion>
+        <AccordionSwitch
+          checked={false}
+          description="Khách đặt được ngay."
+          label="Nhận đơn mới"
+          name="nhan-don"
+          onCheckedChange={onCheckedChange}
+        />
+      </Accordion>,
+    );
+
+    await user.click(screen.getByText("Khách đặt được ngay."));
+
+    expect(onCheckedChange).toHaveBeenCalledExactlyOnceWith(true);
+    expect(switchOf("Nhận đơn mới")).not.toBeChecked();
+    expect(switchOf("Nhận đơn mới")).toHaveAccessibleDescription(
+      "Khách đặt được ngay.",
+    );
+    expect(switchOf("Nhận đơn mới")).toHaveAttribute("name", "nhan-don");
+  });
+
+  it("while it is busy keeps the focus and tells the app nothing, and disabled takes none", async () => {
+    expect.assertions(4);
+
+    const user = setupUser();
+    const onCheckedChange = vi.fn<OnCheckedChange>();
+    await drawn(
+      <Accordion>
+        <AccordionSwitch
+          busy
+          checked
+          label="Đang lưu"
+          onCheckedChange={onCheckedChange}
+        />
+        <AccordionSwitch
+          checked
+          disabled
+          label="Chưa có"
+          onCheckedChange={onCheckedChange}
+        />
+      </Accordion>,
+    );
+
+    await user.tab();
+
+    expect(switchOf("Đang lưu")).toHaveFocus();
+    expect(switchOf("Đang lưu")).toHaveAttribute("aria-disabled", "true");
+
+    await user.keyboard(" ");
+    await user.click(switchOf("Chưa có"));
+
+    expect(onCheckedChange).not.toHaveBeenCalled();
+    expect(switchOf("Chưa có")).toBeDisabled();
+  });
+
+  it("is a Tab stop that the arrow keys, which go from row to row, pass by", async () => {
+    expect.assertions(2);
+
+    const user = setupUser();
+    await drawn(
+      <Accordion>
+        <AccordionItem title="Một" value="mot">
+          Nội dung một.
+        </AccordionItem>
+        <AccordionSwitch
+          checked
+          label="Nhận đơn mới"
+          onCheckedChange={vi.fn<OnCheckedChange>()}
+        />
+        <AccordionItem title="Hai" value="hai">
+          Nội dung hai.
+        </AccordionItem>
+      </Accordion>,
+    );
+    await user.tab();
+    await user.tab();
+
+    expect(switchOf("Nhận đơn mới")).toHaveFocus();
+
+    await user.tab({ shift: true });
+    await user.keyboard("{ArrowDown}");
+
+    expect(row("Hai")).toHaveFocus();
+  });
+
+  it.each(["plain", "card"] as const)(
+    "wears the classes of the recipes of an accordion and of a switch, in %s, and gives its ref and its id to the input, its data and its classes to the item",
+    async (variant: "card" | "plain") => {
+      expect.assertions(5);
+
+      const ref = createRef<HTMLInputElement>();
+      await drawn(
+        <Accordion variant={variant}>
+          <AccordionSwitch
+            checked
+            className="col-span-2"
+            data-part="của-app"
+            data-testid="nhan-don"
+            icon={<svg aria-hidden="true" />}
+            id="nhan-don"
+            label="Nhận đơn mới"
+            onCheckedChange={vi.fn<OnCheckedChange>()}
+            ref={ref}
+          />
+        </Accordion>,
+      );
+      const { icon, item, switchRow } = accordionRecipe({ variant });
+      const { control, hiddenInput, label, text, thumb } = switchRecipe();
+
+      expect(
+        unnamedParts({
+          control,
+          hiddenInput,
+          icon,
+          item,
+          label,
+          switchRow,
+          text,
+          thumb,
+        }),
+      ).toStrictEqual([]);
+      expect(screen.getByTestId("nhan-don")).toHaveAttribute(
+        "class",
+        `${item} col-span-2`,
+      );
+      expect(screen.getByTestId("nhan-don")).toHaveAttribute(
+        "data-part",
+        "item",
+      );
+      expect(ref.current).toBe(switchOf("Nhận đơn mới"));
+      expect(ref.current).toHaveAttribute("id", "nhan-don");
+    },
+  );
 });
 
 /** An accordion that an app holds, which writes what is open. */

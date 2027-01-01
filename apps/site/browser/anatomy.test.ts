@@ -81,7 +81,7 @@ const COMPONENTS: readonly (readonly [string, number, number])[] = [
   ["progress-bar", 3, 2],
   ["qr-code", 3, 3],
   ["slider", 11, 10],
-  ["accordion", 9, 9],
+  ["accordion", 10, 10],
   ["file-upload", 24, 23],
   ["pagination", 9, 7],
   ["sidebar", 23, 19],

@@ -3,10 +3,10 @@ import { accordionAnatomy } from "@ark-ui/react/accordion";
 import { avatarAnatomy } from "@ark-ui/react/avatar";
 import { qrCodeAnatomy } from "@ark-ui/react/qr-code";
 
-/** Ark UI has no name for what stands in the row of an accordion, nor for what holds its content. */
+/** Ark UI has no name for what stands in the row of an accordion, nor for what holds its content, nor for a row that is a switch. */
 const ACCORDION_NAMES: Names = {
   ark: accordionAnatomy.keys(),
-  own: ["icon", "title", "detail", "body"],
+  own: ["icon", "title", "detail", "body", "switchRow"],
 };
 
 /** Ark UI has no name for where the app's own sign stands in an avatar. */

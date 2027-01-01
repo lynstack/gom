@@ -12,6 +12,8 @@ import {
   overflowOf,
   standsStill,
   test,
+  tintOf,
+  violationsOf,
 } from "./site.ts";
 import { expect } from "@playwright/test";
 
@@ -69,7 +71,14 @@ interface Animated {
   readonly name: string;
 }
 
-/** Waits until `content` runs an animation, held at its start, reads it, and lets it end. */
+/** A few frames of the page, in ms. */
+const FRAMES_MS = 50;
+
+/**
+ * Waits until `content` runs an animation, held at its start, reads it,
+ * and lets it end. Ark UI listens for the end from the frame after the
+ * one that started it, so an end before that would be told to no one.
+ */
 async function animatedOf(content: Readonly<Locator>): Promise<Animated> {
   await expect(content).toHaveCSS("animation-name", /^gom-accordion-/u);
   await expect
@@ -80,7 +89,7 @@ async function animatedOf(content: Readonly<Locator>): Promise<Animated> {
       return height;
     })
     .not.toBe("0px");
-  const read = await content.evaluate((node: Element) => {
+  const { animated, since } = await content.evaluate((node: Element) => {
     const [animation] = node.getAnimations();
     const heights = [0, 100, 199].map((time: number) => {
       if (animation !== undefined) {
@@ -90,10 +99,21 @@ async function animatedOf(content: Readonly<Locator>): Promise<Animated> {
     });
     const name = getComputedStyle(node).animationName;
     const duration = animation?.effect?.getTiming().duration;
-    animation?.finish();
-    return { duration, heights, name };
+    return {
+      animated: { duration, heights, name },
+      since: Number(document.timeline.currentTime),
+    };
   });
-  return read;
+  await content
+    .page()
+    .waitForFunction(
+      (until: number) => Number(document.timeline.currentTime) > until,
+      since + FRAMES_MS,
+    );
+  await content.evaluate((node: Element) => {
+    node.getAnimations()[0]?.finish();
+  });
+  return animated;
 }
 
 for (const [theme, scheme] of PAGES) {
@@ -369,3 +389,186 @@ for (const [kind, title] of [
     await expect(arrow).toHaveCSS("width", "16px");
   });
 }
+
+/** How opaque a row that deletes lays its token under its words when hovered, in percent. */
+const TINT = 10;
+
+/** The switch whose name starts with `name`. */
+function switchOf(page: Page, name: string): Locator {
+  return page.getByRole("switch", { name: new RegExp(`^${name}`, "u") });
+}
+
+/** The line of that switch, which takes the press. */
+function lineOf(page: Page, name: string): Locator {
+  return page
+    .locator("[data-part=switch-row]")
+    .filter({ has: switchOf(page, name) });
+}
+
+/** Where the left and the right edge, and the middle from the top, of what `locator` finds are, in px. */
+async function placeOf(locator: Readonly<Locator>): Promise<{
+  readonly left: number;
+  readonly middle: number;
+  readonly right: number;
+}> {
+  const place = await locator.evaluate((node: Element) => {
+    const { bottom, left, right, top } = node.getBoundingClientRect();
+    return { left, middle: (bottom + top) / 2, right };
+  });
+  return place;
+}
+
+for (const [theme, scheme] of PAGES) {
+  for (const name of ["kinds-plain", "kinds-card"] as const) {
+    test(`${theme} ${scheme}: ${name}, no rule of axe fails, as it is and with its last rows disabled`, async ({
+      page,
+    }: Fixtures) => {
+      await open(page, addressOf(theme, scheme, `accordion/${name}`));
+
+      expect(await violationsOf(page)).toStrictEqual([]);
+
+      await page.getByRole("button", { name: "Khóa hai hàng cuối" }).click();
+      await expect(rowOf(page, "Xóa xưởng")).toBeDisabled();
+
+      expect(await violationsOf(page)).toStrictEqual([]);
+    });
+  }
+
+  test(`${theme} ${scheme}: a row that deletes has its icon and its title in destructive, and in a card is on a tint of it when hovered, while the row of a switch is on accent`, async ({
+    page,
+  }: Fixtures) => {
+    await open(page, addressOf(theme, scheme, "accordion/kinds-card"));
+    const row = rowOf(page, "Xóa xưởng");
+    const line = lineOf(page, "Ẩn");
+    const destructive = await colorOf(page, "destructive");
+
+    await expect(row.locator("[data-part=icon]")).toHaveCSS(
+      "color",
+      destructive,
+    );
+    await expect(row.locator("[data-part=title]")).toHaveCSS(
+      "color",
+      destructive,
+    );
+    await expect(row.locator("[data-part=detail]")).toHaveCSS(
+      "color",
+      await colorOf(page, "muted-foreground"),
+    );
+
+    await row.hover();
+
+    await expect(row).toHaveCSS(
+      "background-color",
+      await tintOf(page, "destructive", TINT),
+    );
+
+    await line.hover();
+
+    await expect(line).toHaveCSS(
+      "background-color",
+      await colorOf(page, "accent"),
+    );
+  });
+}
+
+test("a row that is disabled is half as opaque, takes no press, and is passed by the keys", async ({
+  page,
+}: Fixtures) => {
+  await openCase(page, "kinds-card");
+  const row = rowOf(page, "Mã số thuế");
+  const box = await placeOf(row);
+
+  await expect(row).toBeDisabled();
+  await expect(row).toHaveCSS("opacity", "0.5");
+
+  await page.mouse.click(box.left + 30, box.middle);
+
+  await expect(row).toHaveAttribute("aria-expanded", "false");
+
+  await rowOf(page, "Giờ mở cửa").press("ArrowDown");
+
+  await expect(rowOf(page, "Xuất hóa đơn")).toBeFocused();
+});
+
+test("rows disabled while the page is open stay as they are, and a link to what is in the closed one does not open it", async ({
+  page,
+}: Fixtures) => {
+  await openCase(page, "kinds-card");
+  await page.getByRole("button", { name: "Khóa hai hàng cuối" }).click();
+  const closed = contentOf(page, "Xóa xưởng");
+
+  await expect(rowOf(page, "Xuất hóa đơn")).toBeDisabled();
+  await expect(rowOf(page, "Xuất hóa đơn")).toHaveAttribute(
+    "aria-expanded",
+    "true",
+  );
+  await expect(closed).toHaveAttribute("hidden", "");
+
+  await closed.evaluate((node: Element) => {
+    node.firstElementChild?.setAttribute("id", "trong-hang-khoa");
+    location.hash = "trong-hang-khoa";
+  });
+
+  await expect(page).toHaveURL(/#trong-hang-khoa$/u);
+  await expect(rowOf(page, "Xóa xưởng")).toHaveAttribute(
+    "aria-expanded",
+    "false",
+  );
+});
+
+for (const [name, sides] of [
+  ["kinds-plain", 0],
+  ["kinds-card", 16],
+] as const) {
+  test(`${name}, the row of a switch is 44 px tall with one line of words, its track ${sides} px from its end, level with its icon and its first line`, async ({
+    page,
+  }: Fixtures) => {
+    await openCase(page, name);
+    const long = lineOf(page, "Ẩn");
+    const line = await placeOf(long);
+    const track = await placeOf(long.locator("[data-part=control]"));
+    const icon = await placeOf(long.locator("[data-part=icon]"));
+
+    expect(await heightOf(lineOf(page, "Nghỉ"))).toBe(44);
+    expect(line.right - track.right).toBe(sides);
+    expect(icon.left - line.left).toBe(sides);
+    expect(icon.middle).toBe(track.middle);
+    expect(await overflowOf(page.locator("[data-part=root]").first())).toBe(0);
+  });
+}
+
+test("a press anywhere on the row of a switch toggles it, and so does Space", async ({
+  page,
+}: Fixtures) => {
+  await openCase(page, "kinds-card");
+  const line = lineOf(page, "Ẩn");
+  const control = switchOf(page, "Ẩn");
+  const box = await placeOf(line);
+
+  await page.mouse.click(box.left + 4, box.middle);
+
+  await expect(control).toBeChecked();
+
+  await control.press("Space");
+
+  await expect(control).not.toBeChecked();
+});
+
+test("a switch on keyboard focus has its ring around the track, whole inside the card", async ({
+  page,
+}: Fixtures) => {
+  await openCase(page, "kinds-card");
+  await pressTab(page);
+  await pressTab(page);
+  const line = lineOf(page, "Ẩn");
+
+  await expect(switchOf(page, "Ẩn")).toBeFocused();
+  await expect(line.locator("[data-part=control]")).toHaveCSS(
+    "outline-width",
+    "2px",
+  );
+  await expect(line.locator("[data-part=control]")).toHaveCSS(
+    "outline-color",
+    await colorOf(page, "ring"),
+  );
+});

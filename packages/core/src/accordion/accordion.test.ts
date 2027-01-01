@@ -1,6 +1,7 @@
 import type { AccordionPart, AccordionVariant } from "./accordion.ts";
 import { describe, expect, it } from "vitest";
 import { accordionRecipe } from "./accordion.ts";
+import { switchRecipe } from "#src/switch/switch.ts";
 
 /** The classes of one part of an accordion, one by one, in `variant`. */
 function classesOf(
@@ -22,12 +23,17 @@ describe("the recipe of an accordion", () => {
       "itemIndicator",
       "itemContent",
       "body",
+      "switchRow",
     ]);
   });
 
   it("is plain, with no detail, when nothing is chosen", () => {
     expect(accordionRecipe()).toStrictEqual(
-      accordionRecipe({ detailed: false, variant: "plain" }),
+      accordionRecipe({
+        detailed: false,
+        itemVariant: "neutral",
+        variant: "plain",
+      }),
     );
   });
 
@@ -49,13 +55,15 @@ describe("the recipe of an accordion", () => {
     );
   });
 
-  it("marks an item by a name, never as a plain group, which a control that an app puts in it would read", () => {
+  it("marks an item by a name, and no part that holds what an app puts in it as a plain group, which a control there would read: the line of a switch alone is one", () => {
     expect(classesOf("item")).toContain("group/accordion");
     expect(
-      Object.values(accordionRecipe({ variant: "card" }))
-        .flatMap((classes: string) => classes.split(" "))
-        .filter((name: string) => name === "group"),
-    ).toStrictEqual([]);
+      Object.entries(accordionRecipe({ variant: "card" }))
+        .filter(([, classes]: readonly [string, string]) =>
+          classes.split(" ").includes("group"),
+        )
+        .map(([part]: readonly [string, string]) => part),
+    ).toStrictEqual(["switchRow"]);
   });
 
   it("makes a row 44 px tall at least, all of it the button, with its title at 14 px and weight 500", () => {
@@ -74,7 +82,7 @@ describe("the recipe of an accordion", () => {
 
   it.each<[AccordionVariant, readonly string[]]>([
     ["plain", ["hover:underline", "focus-visible:outline-offset-2"]],
-    ["card", ["hover:bg-accent", "focus-visible:-outline-offset-2"]],
+    ["card", ["focus-visible:-outline-offset-2", "hover:bg-accent"]],
   ])(
     "%s shows a hovered row and the focus ring with %j",
     (variant: AccordionVariant, drawn: readonly string[]) => {
@@ -88,6 +96,60 @@ describe("the recipe of an accordion", () => {
           "focus-visible:outline-2",
           "focus-visible:outline-ring",
         ]),
+      );
+    },
+  );
+
+  it.each<[AccordionVariant, readonly string[]]>([
+    ["plain", ["hover:underline"]],
+    ["card", ["hover:bg-destructive/10"]],
+  ])(
+    "%s draws the icon and the title of a destructive row in destructive, and a hovered one with %j, and leaves its detail and its arrow as they are",
+    (variant: AccordionVariant, hovered: readonly string[]) => {
+      const neutral = accordionRecipe({ variant });
+      const row = accordionRecipe({ itemVariant: "destructive", variant });
+
+      expect(row.icon).toBe("shrink-0 *:size-4 text-destructive");
+      expect(neutral.icon).toBe("shrink-0 *:size-4 text-muted-foreground");
+      expect(row.title.split(" ")).toContain("text-destructive");
+      expect([row.detail, row.itemIndicator]).toStrictEqual([
+        neutral.detail,
+        neutral.itemIndicator,
+      ]);
+      expect(
+        row.itemTrigger
+          .split(" ")
+          .filter((name: string) => name.startsWith("hover:")),
+      ).toStrictEqual(hovered);
+    },
+  );
+
+  it("shows a disabled row half as opaque, and it takes no pointer", () => {
+    expect(classesOf("itemTrigger")).toStrictEqual(
+      expect.arrayContaining([
+        "disabled:pointer-events-none",
+        "disabled:opacity-50",
+      ]),
+    );
+  });
+
+  it.each<[AccordionVariant, readonly string[]]>([
+    ["plain", []],
+    [
+      "card",
+      ["px-4", "[transition:background-color_150ms]", "hover:bg-accent"],
+    ],
+  ])(
+    "%s makes the row of a switch the line of a switch, 44 px tall at least, with its icon level with the first line, and %j",
+    (variant: AccordionVariant, own: readonly string[]) => {
+      const line = switchRecipe().root.replace(" pointer-coarse:py-2.5", "");
+
+      expect(accordionRecipe({ variant }).switchRow).toBe(
+        [
+          line,
+          "min-h-11 py-2.5 *:data-[part=icon]:mt-1 *:data-[part=text]:flex-1",
+          ...own,
+        ].join(" "),
       );
     },
   );

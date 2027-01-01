@@ -1,54 +1,19 @@
 import { Accordion, AccordionItem } from "@lynstack/gom-react/accordion";
-import { ClockIcon } from "@lynstack/gom-react/icons/clock";
-import { LockIcon } from "@lynstack/gom-react/icons/lock";
-import type { ReactNode } from "react";
-import { TextField } from "@lynstack/gom-react/text-field";
 
 import { caseOf, exampleOf } from "#src/shared/cases.ts";
 import { AccordionHidesAnError } from "./examples/hides-an-error.tsx";
 import { AccordionQuestions } from "./examples/questions.tsx";
 import { AccordionSettings } from "./examples/settings.tsx";
 import { AccordionSingle } from "./examples/single.tsx";
+import { AccordionWorkshop } from "./examples/workshop.tsx";
 import type { Cases } from "#src/shared/cases.ts";
-
-/**
- * Three rows of settings: closed, open, and closed, with a detail each,
- * one of them too long for its row. `days` is in every detail, so that no
- * two accordions name a region the same on the page of its cases.
- */
-function rows(days: string): ReactNode {
-  return (
-    <>
-      <AccordionItem
-        detail={`Tắt từ ${days} ngày trước`}
-        icon={<LockIcon />}
-        title="Mã hóa"
-        value="ma-hoa"
-      >
-        Chọn cách mã hóa trước khi gửi link.
-      </AccordionItem>
-      <AccordionItem
-        detail={`Còn ${days} ngày`}
-        icon={<ClockIcon />}
-        title="Thời hạn"
-        value="thoi-han"
-      >
-        <TextField label="Số ngày" />
-      </AccordionItem>
-      <AccordionItem
-        detail={`MacBook của Hằng, iPhone của Bưởi và máy khác, từ ${days} ngày trước`}
-        title="Thiết bị"
-        value="thiet-bi"
-      >
-        Năm thiết bị đang mở bản ghi này.
-      </AccordionItem>
-    </>
-  );
-}
+import { kinds } from "./accordion-kinds.cases.tsx";
+import { rows } from "./accordion-rows.cases.tsx";
 
 const cases: Cases = [
   exampleOf("questions", <AccordionQuestions />),
   exampleOf("settings", <AccordionSettings />),
+  exampleOf("workshop", <AccordionWorkshop />),
   exampleOf("single", <AccordionSingle />),
   exampleOf("hides-an-error", <AccordionHidesAnError />),
   caseOf(
@@ -109,6 +74,8 @@ const cases: Cases = [
       </AccordionItem>
     </Accordion>,
   ),
+  caseOf("kinds-plain", kinds("plain", "7")),
+  caseOf("kinds-card", kinds("card", "8")),
 ];
 
 export { cases };

@@ -16,7 +16,7 @@ import { useGivenIds } from "#src/shared/given-ids.ts";
 
 /** The props of an Accordion: how it looks, which of its items are open, and the items. */
 interface AccordionProps extends DataAttributes {
-  /** The `AccordionItem`s. */
+  /** The `AccordionItem`s, and the `AccordionSwitch`es among them. */
   readonly children: ReactNode;
   /**
    * What surrounds the rows: `plain`, a line above and below each, for

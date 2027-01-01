@@ -1,14 +1,16 @@
 // @lynstack/gom-core/accordion
 import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
-type AccordionPart = "root" | "item" | "itemTrigger" | "icon" | "title" | "detail" | "itemIndicator" | "itemContent" | "body";
+type AccordionPart = "root" | "item" | "itemTrigger" | "icon" | "title" | "detail" | "itemIndicator" | "itemContent" | "body" | "switchRow";
 type AccordionVariant = "plain" | "card";
+type AccordionItemVariant = "neutral" | "destructive";
 interface AccordionRecipeProps {
   readonly variant?: AccordionVariant | undefined;
+  readonly itemVariant?: AccordionItemVariant | undefined;
   readonly detailed?: boolean | undefined;
   readonly classNames?: SlotClasses<AccordionPart> | undefined;
 }
 declare const accordionRecipe: SlotRecipe<AccordionPart, AccordionRecipeProps>;
-export { type AccordionPart, type AccordionRecipeProps, type AccordionVariant, accordionRecipe };
+export { type AccordionItemVariant, type AccordionPart, type AccordionRecipeProps, type AccordionVariant, accordionRecipe };
 
 // @lynstack/gom-core/announce
 type Politeness = "assertive" | "polite";

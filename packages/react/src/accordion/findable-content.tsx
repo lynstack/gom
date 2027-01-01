@@ -4,6 +4,8 @@ import { useEffect, useLayoutEffect } from "react";
 /** What FindableContent takes: its element, what opens it, and what Ark UI hands the part. */
 type FindableContentProps = Readonly<Record<string, unknown>> & {
   readonly content: RefObject<HTMLDivElement | null>;
+  /** Whether the browser may search it while it is closed. */
+  readonly findable: boolean;
   readonly hidden?: boolean | undefined;
   /** Called when the browser found a word inside while it was closed, or was led there by a link. */
   readonly onFound: () => void;
@@ -17,14 +19,14 @@ type FindableContentProps = Readonly<Record<string, unknown>> & {
  * browser that does not know the value hides the element as before.
  */
 function FindableContent(props: FindableContentProps): ReactNode {
-  const { content, onFound, ...given } = props;
+  const { content, findable, onFound, ...given } = props;
   const { hidden } = given;
 
   useLayoutEffect(() => {
     if (hidden === true) {
-      content.current?.setAttribute("hidden", "until-found");
+      content.current?.setAttribute("hidden", findable ? "until-found" : "");
     }
-  }, [content, hidden]);
+  }, [content, findable, hidden]);
 
   useEffect(() => {
     const element = content.current;

@@ -73,7 +73,7 @@ component's classes, for an element of your own
 
 <!-- catalog of="@lynstack/gom-react" -->
 
-- `accordion` (`Accordion`, `AccordionItem`, `accordionRecipe`): An accordion is a set of rows that open and close what is under them: common questions, groups of settings.
+- `accordion` (`Accordion`, `AccordionItem`, `accordionRecipe`, `AccordionSwitch`): An accordion is a set of rows that open and close what is under them: common questions, groups of settings.
 - `announce` (`announce`, `mountAnnouncer`): No component and no page: its types say what it does.
 - `avatar` (`Avatar`, `avatarRecipe`): An avatar represents a person or a device: an image, or initials as a fallback while the image loads and when there is none. Its ring can take one of five colors, which distinguish one avatar from another. It is decorative: the name it represents is written next to it.
 - `avatar-group` (`AvatarGroup`, `avatarGroupRecipe`): An avatar group shows a few people as a row of avatars, and the number of the others: who works on a project, who listened to a recording.
