@@ -48,6 +48,10 @@ const RING_HOLDERS: Readonly<Record<string, Holders>> = {
   segmentedControlRecipe: { list: ["root"] },
   selectRecipe: { item: ["content"], trigger: ["root"] },
   sheetRecipe: { body: ["content"], closeTrigger: ["header", "content"] },
+  sidebarRecipe: {
+    item: ["list", "itemGroup", "body", "root"],
+    triggerItem: ["list", "itemGroup", "body", "root"],
+  },
   sliderRecipe: { thumb: ["rail", "control", "root"] },
   splitButtonRecipe: { actionTrigger: ["root"], trigger: ["root"] },
   statusScreenRecipe: { title: ["root"] },

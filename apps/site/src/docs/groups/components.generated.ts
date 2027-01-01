@@ -28,6 +28,7 @@ import SearchField from "@docs/components/search-field.md";
 import SegmentedControl from "@docs/components/segmented-control.md";
 import Select from "@docs/components/select.md";
 import Sheet from "@docs/components/sheet.md";
+import Sidebar from "@docs/components/sidebar.md";
 import Skeleton from "@docs/components/skeleton.md";
 import Slider from "@docs/components/slider.md";
 import Spinner from "@docs/components/spinner.md";
@@ -103,8 +104,8 @@ const COMPONENT_GROUPS: readonly DocGroup[] = [
     pages: [
       { Content: Accordion, slug: "components/accordion" },
       { Content: Avatar, slug: "components/avatar" },
-      { Content: Badge, slug: "components/badge" },
       { Content: AvatarGroup, slug: "components/avatar-group" },
+      { Content: Badge, slug: "components/badge" },
       { Content: Card, slug: "components/card" },
       { Content: DataTable, slug: "components/data-table" },
       { Content: VirtualDataTable, slug: "components/virtual-data-table" },
@@ -117,6 +118,7 @@ const COMPONENT_GROUPS: readonly DocGroup[] = [
     name: "Navigation",
     pages: [
       { Content: Pagination, slug: "components/pagination" },
+      { Content: Sidebar, slug: "components/sidebar" },
       { Content: Tabs, slug: "components/tabs" },
     ],
   },

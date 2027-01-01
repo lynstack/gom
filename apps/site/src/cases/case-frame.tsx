@@ -6,11 +6,13 @@ import type { Theme } from "@/theme/themes.ts";
 
 /**
  * The components that need the width of a page: in a frame, a third of a
- * page wide, a table is a list. The page of its cases names each one,
- * and a browser test reads each on the page that draws it alone.
+ * page wide, a table is a list, and a sidebar leaves no room for what
+ * stands beside it. The page of its cases names each one, and a browser
+ * test reads each on the page that draws it alone.
  */
 const NEED_A_PAGE: ReadonlySet<string> = new Set([
   "data-table",
+  "sidebar",
   "virtual-data-table",
 ]);
 

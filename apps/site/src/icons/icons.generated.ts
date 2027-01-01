@@ -35,6 +35,7 @@ import { MonitorIcon } from "@lynstack/gom-react/icons/monitor";
 import { MoonIcon } from "@lynstack/gom-react/icons/moon";
 import { MoreIcon } from "@lynstack/gom-react/icons/more";
 import { OutdentIcon } from "@lynstack/gom-react/icons/outdent";
+import { PanelIcon } from "@lynstack/gom-react/icons/panel";
 import { PaperclipIcon } from "@lynstack/gom-react/icons/paperclip";
 import { PlusIcon } from "@lynstack/gom-react/icons/plus";
 import { QrCodeIcon } from "@lynstack/gom-react/icons/qr-code";
@@ -92,6 +93,7 @@ const ICONS: readonly (readonly [string, (props: IconProps) => ReactNode])[] = [
   ["moon", MoonIcon],
   ["more", MoreIcon],
   ["outdent", OutdentIcon],
+  ["panel", PanelIcon],
   ["paperclip", PaperclipIcon],
   ["plus", PlusIcon],
   ["qr-code", QrCodeIcon],

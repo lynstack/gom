@@ -28,6 +28,7 @@ import {
 } from "./control-ark-names.ts";
 import {
   PAGINATION_NAMES,
+  SIDEBAR_NAMES,
   SPLIT_BUTTON_NAMES,
   TOOLBAR_NAMES,
 } from "./button-ark-names.ts";
@@ -65,8 +66,8 @@ const COMMAND_PALETTE_NAMES: Names = {
  */
 const ARK_NAMES: Readonly<Record<string, Names>> = {
   accordionRecipe: ACCORDION_NAMES,
-  avatarRecipe: AVATAR_NAMES,
   avatarGroupRecipe: AVATAR_GROUP_NAMES,
+  avatarRecipe: AVATAR_NAMES,
   bannerRecipe: BANNER_NAMES,
   checkboxGroupRecipe: CHECKBOX_GROUP_NAMES,
   checkboxRecipe: CHECKBOX_NAMES,
@@ -86,6 +87,7 @@ const ARK_NAMES: Readonly<Record<string, Names>> = {
   segmentedControlRecipe: SEGMENTED_CONTROL_NAMES,
   selectRecipe: SELECT_NAMES,
   sheetRecipe: { ark: drawerAnatomy.keys(), own: OF_A_WINDOW },
+  sidebarRecipe: SIDEBAR_NAMES,
   sliderRecipe: SLIDER_NAMES,
   splitButtonRecipe: SPLIT_BUTTON_NAMES,
   statusScreenRecipe: STATUS_SCREEN_NAMES,

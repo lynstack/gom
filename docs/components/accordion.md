@@ -408,7 +408,7 @@ content at weight 400. The icon and the arrow are 16 px.
 | An item opens or closes | 200 ms, `ease-out`: its height, as the content fades |
 | The arrow turns         | 150 ms, `ease-out`                                   |
 
-It is the only component that animates a height
+Only it and the submenu of a [Sidebar](sidebar.md) animate a height
 ([Motion](../foundations/motion.md#what-may-change)). An item that is
 open when the page loads does not animate.
 

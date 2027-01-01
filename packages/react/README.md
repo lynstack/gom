@@ -90,55 +90,57 @@ is no root entry.
 
 <!-- entries of="@lynstack/gom-react" -->
 
-| Entry                                    | Holds                                                                                                                       |
-| ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `@lynstack/gom-react/accordion`          | `Accordion`, `AccordionItem`, `accordionRecipe`                                                                             |
-| `@lynstack/gom-react/announce`           | `announce`, `mountAnnouncer`                                                                                                |
-| `@lynstack/gom-react/avatar`             | `Avatar`, `avatarRecipe`                                                                                                    |
-| `@lynstack/gom-react/badge`              | `Badge`, `badgeRecipe`                                                                                                      |
-| `@lynstack/gom-react/banner`             | `Banner`, `bannerRecipe`                                                                                                    |
-| `@lynstack/gom-react/button`             | `Button`, `buttonRecipe`                                                                                                    |
-| `@lynstack/gom-react/card`               | `Card`, `cardRecipe`                                                                                                        |
-| `@lynstack/gom-react/checkbox`           | `Checkbox`, `CheckboxGroup`, `checkboxGroupRecipe`, `checkboxRecipe`                                                        |
-| `@lynstack/gom-react/combobox`           | `Combobox`, `comboboxRecipe`, `MultiCombobox`                                                                               |
-| `@lynstack/gom-react/command-palette`    | `CommandPalette`, `commandPaletteRecipe`                                                                                    |
-| `@lynstack/gom-react/data-table`         | `changeQuery`, `DataTable`, `dataTableRecipe`, `NOTHING_SELECTED`, `queryRows`, `selectedRows`                              |
-| `@lynstack/gom-react/dialog`             | `Dialog`, `DialogBody`, `DialogFooter`, `dialogRecipe`                                                                      |
-| `@lynstack/gom-react/file-drop`          | `takeDroppedFiles`                                                                                                          |
-| `@lynstack/gom-react/file-upload`        | `FileUpload`, `FileUploadButton`, `FileUploadItem`, `fileUploadRecipe`                                                      |
-| `@lynstack/gom-react/icon-button`        | `IconButton`, `iconButtonRecipe`                                                                                            |
-| `@lynstack/gom-react/icons/<name>`       | One icon each, 53 in all, such as `AlertIcon`                                                                               |
-| `@lynstack/gom-react/kbd`                | `Kbd`, `KbdGroup`, `kbdGroupRecipe`, `kbdRecipe`                                                                            |
-| `@lynstack/gom-react/menu`               | `ContextMenu`, `Menu`, `MenuGroup`, `MenuItem`, `MenuRadioGroup`, `MenuRadioItem`, `menuRecipe`, `MenuSeparator`, `MenuSub` |
-| `@lynstack/gom-react/pagination`         | `Pagination`, `paginationRecipe`                                                                                            |
-| `@lynstack/gom-react/password-field`     | `PasswordField`, `passwordFieldRecipe`                                                                                      |
-| `@lynstack/gom-react/popover`            | `Popover`, `popoverRecipe`                                                                                                  |
-| `@lynstack/gom-react/progress-bar`       | `ProgressBar`, `progressBarRecipe`                                                                                          |
-| `@lynstack/gom-react/qr-code`            | `QrCode`, `qrCodeRecipe`                                                                                                    |
-| `@lynstack/gom-react/radio-group`        | `RadioGroup`, `radioGroupRecipe`                                                                                            |
-| `@lynstack/gom-react/search-field`       | `SearchField`, `searchFieldRecipe`                                                                                          |
-| `@lynstack/gom-react/segmented-control`  | `SegmentedControl`, `segmentedControlRecipe`                                                                                |
-| `@lynstack/gom-react/select`             | `Select`, `selectRecipe`                                                                                                    |
-| `@lynstack/gom-react/sheet`              | `Sheet`, `SheetBody`, `SheetFooter`, `sheetRecipe`                                                                          |
-| `@lynstack/gom-react/skeleton`           | `Skeleton`, `skeletonRecipe`                                                                                                |
-| `@lynstack/gom-react/slider`             | `Slider`, `sliderRecipe`                                                                                                    |
-| `@lynstack/gom-react/spinner`            | `Spinner`, `spinnerRecipe`                                                                                                  |
-| `@lynstack/gom-react/split-button`       | `SplitButton`, `splitButtonRecipe`                                                                                          |
-| `@lynstack/gom-react/status-screen`      | `StatusScreen`, `statusScreenRecipe`                                                                                        |
-| `@lynstack/gom-react/switch`             | `Switch`, `switchRecipe`                                                                                                    |
-| `@lynstack/gom-react/table`              | `Table`, `TableBody`, `TableCell`, `TableFooter`, `TableHead`, `TableHeader`, `tableRecipe`, `TableRow`                     |
-| `@lynstack/gom-react/tabs`               | `Tab`, `TabList`, `TabPanel`, `Tabs`, `tabsRecipe`                                                                          |
-| `@lynstack/gom-react/text-field`         | `TextField`, `textFieldRecipe`                                                                                              |
-| `@lynstack/gom-react/textarea`           | `Textarea`, `textareaRecipe`                                                                                                |
-| `@lynstack/gom-react/toast`              | `dismissToast`, `toast`, `Toaster`, `toastRecipe`                                                                           |
-| `@lynstack/gom-react/toggle-button`      | `ToggleButton`, `toggleButtonRecipe`                                                                                        |
-| `@lynstack/gom-react/toolbar`            | `Toolbar`, `toolbarRecipe`, `ToolbarSeparator`                                                                              |
-| `@lynstack/gom-react/tooltip`            | `Tooltip`, `tooltipRecipe`                                                                                                  |
-| `@lynstack/gom-react/virtual-data-table` | `VirtualDataTable`                                                                                                          |
-| `@lynstack/gom-react/styles.css`         | The stylesheet                                                                                                              |
-| `@lynstack/gom-react/themes/jade.css`    | The theme `jade`: an app imports one                                                                                        |
-| `@lynstack/gom-react/themes/teal.css`    | The theme `teal`: an app imports one                                                                                        |
-| `@lynstack/gom-react/themes/violet.css`  | The theme `violet`: an app imports one                                                                                      |
+| Entry                                    | Holds                                                                                                                                         |
+| ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@lynstack/gom-react/accordion`          | `Accordion`, `AccordionItem`, `accordionRecipe`                                                                                               |
+| `@lynstack/gom-react/announce`           | `announce`, `mountAnnouncer`                                                                                                                  |
+| `@lynstack/gom-react/avatar`             | `Avatar`, `avatarRecipe`                                                                                                                      |
+| `@lynstack/gom-react/avatar-group`       | `AvatarGroup`, `avatarGroupRecipe`                                                                                                            |
+| `@lynstack/gom-react/badge`              | `Badge`, `badgeRecipe`                                                                                                                        |
+| `@lynstack/gom-react/banner`             | `Banner`, `bannerRecipe`                                                                                                                      |
+| `@lynstack/gom-react/button`             | `Button`, `buttonRecipe`                                                                                                                      |
+| `@lynstack/gom-react/card`               | `Card`, `cardRecipe`                                                                                                                          |
+| `@lynstack/gom-react/checkbox`           | `Checkbox`, `CheckboxGroup`, `checkboxGroupRecipe`, `checkboxRecipe`                                                                          |
+| `@lynstack/gom-react/combobox`           | `Combobox`, `comboboxRecipe`, `MultiCombobox`                                                                                                 |
+| `@lynstack/gom-react/command-palette`    | `CommandPalette`, `commandPaletteRecipe`                                                                                                      |
+| `@lynstack/gom-react/data-table`         | `changeQuery`, `DataTable`, `dataTableRecipe`, `NOTHING_SELECTED`, `queryRows`, `selectedRows`                                                |
+| `@lynstack/gom-react/dialog`             | `Dialog`, `DialogBody`, `DialogFooter`, `dialogRecipe`                                                                                        |
+| `@lynstack/gom-react/file-drop`          | `takeDroppedFiles`                                                                                                                            |
+| `@lynstack/gom-react/file-upload`        | `FileUpload`, `FileUploadButton`, `FileUploadItem`, `fileUploadRecipe`                                                                        |
+| `@lynstack/gom-react/icon-button`        | `IconButton`, `iconButtonRecipe`                                                                                                              |
+| `@lynstack/gom-react/icons/<name>`       | One icon each, 54 in all, such as `AlertIcon`                                                                                                 |
+| `@lynstack/gom-react/kbd`                | `Kbd`, `KbdGroup`, `kbdGroupRecipe`, `kbdRecipe`                                                                                              |
+| `@lynstack/gom-react/menu`               | `ContextMenu`, `Menu`, `MenuGroup`, `MenuItem`, `MenuRadioGroup`, `MenuRadioItem`, `menuRecipe`, `MenuSeparator`, `MenuSub`                   |
+| `@lynstack/gom-react/pagination`         | `Pagination`, `paginationRecipe`                                                                                                              |
+| `@lynstack/gom-react/password-field`     | `PasswordField`, `passwordFieldRecipe`                                                                                                        |
+| `@lynstack/gom-react/popover`            | `Popover`, `popoverRecipe`                                                                                                                    |
+| `@lynstack/gom-react/progress-bar`       | `ProgressBar`, `progressBarRecipe`                                                                                                            |
+| `@lynstack/gom-react/qr-code`            | `QrCode`, `qrCodeRecipe`                                                                                                                      |
+| `@lynstack/gom-react/radio-group`        | `RadioGroup`, `radioGroupRecipe`                                                                                                              |
+| `@lynstack/gom-react/search-field`       | `SearchField`, `searchFieldRecipe`                                                                                                            |
+| `@lynstack/gom-react/segmented-control`  | `SegmentedControl`, `segmentedControlRecipe`                                                                                                  |
+| `@lynstack/gom-react/select`             | `Select`, `selectRecipe`                                                                                                                      |
+| `@lynstack/gom-react/sheet`              | `Sheet`, `SheetBody`, `SheetFooter`, `sheetRecipe`                                                                                            |
+| `@lynstack/gom-react/sidebar`            | `Sidebar`, `SidebarBody`, `SidebarButton`, `SidebarFooter`, `SidebarGroup`, `SidebarHeader`, `SidebarLink`, `sidebarRecipe`, `SidebarSubmenu` |
+| `@lynstack/gom-react/skeleton`           | `Skeleton`, `skeletonRecipe`                                                                                                                  |
+| `@lynstack/gom-react/slider`             | `Slider`, `sliderRecipe`                                                                                                                      |
+| `@lynstack/gom-react/spinner`            | `Spinner`, `spinnerRecipe`                                                                                                                    |
+| `@lynstack/gom-react/split-button`       | `SplitButton`, `splitButtonRecipe`                                                                                                            |
+| `@lynstack/gom-react/status-screen`      | `StatusScreen`, `statusScreenRecipe`                                                                                                          |
+| `@lynstack/gom-react/switch`             | `Switch`, `switchRecipe`                                                                                                                      |
+| `@lynstack/gom-react/table`              | `Table`, `TableBody`, `TableCell`, `TableFooter`, `TableHead`, `TableHeader`, `tableRecipe`, `TableRow`                                       |
+| `@lynstack/gom-react/tabs`               | `Tab`, `TabList`, `TabPanel`, `Tabs`, `tabsRecipe`                                                                                            |
+| `@lynstack/gom-react/text-field`         | `TextField`, `textFieldRecipe`                                                                                                                |
+| `@lynstack/gom-react/textarea`           | `Textarea`, `textareaRecipe`                                                                                                                  |
+| `@lynstack/gom-react/toast`              | `dismissToast`, `toast`, `Toaster`, `toastRecipe`                                                                                             |
+| `@lynstack/gom-react/toggle-button`      | `ToggleButton`, `toggleButtonRecipe`                                                                                                          |
+| `@lynstack/gom-react/toolbar`            | `Toolbar`, `toolbarRecipe`, `ToolbarSeparator`                                                                                                |
+| `@lynstack/gom-react/tooltip`            | `Tooltip`, `tooltipRecipe`                                                                                                                    |
+| `@lynstack/gom-react/virtual-data-table` | `VirtualDataTable`                                                                                                                            |
+| `@lynstack/gom-react/styles.css`         | The stylesheet                                                                                                                                |
+| `@lynstack/gom-react/themes/jade.css`    | The theme `jade`: an app imports one                                                                                                          |
+| `@lynstack/gom-react/themes/teal.css`    | The theme `teal`: an app imports one                                                                                                          |
+| `@lynstack/gom-react/themes/violet.css`  | The theme `violet`: an app imports one                                                                                                        |
 
 <!-- /entries -->
 

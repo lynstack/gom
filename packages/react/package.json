@@ -226,6 +226,10 @@
       "types": "./dist/icons/outdent.d.ts",
       "default": "./dist/icons/outdent.js"
     },
+    "./icons/panel": {
+      "types": "./dist/icons/panel.d.ts",
+      "default": "./dist/icons/panel.js"
+    },
     "./icons/paperclip": {
       "types": "./dist/icons/paperclip.d.ts",
       "default": "./dist/icons/paperclip.js"
@@ -349,6 +353,10 @@
     "./sheet": {
       "types": "./dist/sheet/sheet.entry.d.ts",
       "default": "./dist/sheet/sheet.entry.js"
+    },
+    "./sidebar": {
+      "types": "./dist/sidebar/sidebar.entry.d.ts",
+      "default": "./dist/sidebar/sidebar.entry.js"
     },
     "./skeleton": {
       "types": "./dist/skeleton/skeleton.d.ts",

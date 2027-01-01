@@ -83,6 +83,7 @@ const COMPONENTS: readonly (readonly [string, number, number])[] = [
   ["accordion", 9, 9],
   ["file-upload", 24, 23],
   ["pagination", 9, 7],
+  ["sidebar", 23, 19],
   ["table", 9, 9],
   ["data-table", 42, 19],
 ];

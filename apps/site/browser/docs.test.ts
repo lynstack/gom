@@ -751,6 +751,7 @@ test.describe("the components in the navigation", () => {
     ]);
     await expect(groups.last().getByRole("link")).toHaveText([
       "Pagination",
+      "Sidebar",
       "Tabs",
     ]);
     // The last of one group leads to the first of the next.

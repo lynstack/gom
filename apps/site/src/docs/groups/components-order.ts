@@ -79,7 +79,7 @@ const COMPONENT_GROUPS: readonly ComponentGroup[] = [
     ],
     name: "Data display",
   },
-  { components: ["pagination", "tabs"], name: "Navigation" },
+  { components: ["pagination", "sidebar", "tabs"], name: "Navigation" },
 ];
 
 /** Every component, in the order of the groups: what a list of them all follows. */

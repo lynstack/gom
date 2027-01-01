@@ -318,8 +318,8 @@ it draws)`, or with `exampleOf` when it is an example of the docs. A case import
   token is given only an opacity whose contrast the themes are
   measured at, whatever it colors (`theme-checks.ts`), that no shadow is
   one of Tailwind's own ([Elevation](foundations/elevation.md)), and that a
-  transition names only a transform, an opacity or a color
-  (`motion-checks.ts`). `rings.test.ts` reads, from the same
+  transition names only a transform, an opacity or a color, but for the
+  width of a sidebar (`motion-checks.ts`). `rings.test.ts` reads, from the same
   classes, each ground that a focus ring is drawn on, and fails for one
   whose pair with `ring` the themes are not measured at
   (`ring-checks.ts`): a ring that stands away from its part is on the

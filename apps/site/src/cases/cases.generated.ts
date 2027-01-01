@@ -123,6 +123,10 @@ const DRAWERS: Readonly<Record<string, Drawer>> = {
     const { cases } = await import("@cases/sheet/sheet.cases.tsx");
     return drawerOf(cases);
   }),
+  sidebar: dynamic(async () => {
+    const { cases } = await import("@cases/sidebar/sidebar.cases.tsx");
+    return drawerOf(cases);
+  }),
   skeleton: dynamic(async () => {
     const { cases } = await import("@cases/skeleton/skeleton.cases.tsx");
     return drawerOf(cases);

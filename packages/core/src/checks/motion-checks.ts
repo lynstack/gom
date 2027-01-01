@@ -87,13 +87,23 @@ function transitionedProperties(css: string): readonly string[] {
 }
 
 /**
+ * The recipes that may change a width over time too, by name: a sidebar,
+ * beside which the page must make room as it expands.
+ */
+const MAY_WIDEN = new Set(["sidebarRecipe"]);
+
+/**
  * Each property that a transition of `css` names and that may not change
  * over time, empty when there is none. `all` is one: it names every
  * property.
+ *
+ * @param recipe The name of the recipe whose classes `css` holds, for the
+ *   one that may change a width.
  */
-function wrongTransitions(css: string): readonly string[] {
+function wrongTransitions(css: string, recipe?: string): readonly string[] {
+  const widens = recipe !== undefined && MAY_WIDEN.has(recipe);
   return transitionedProperties(css).filter(
-    (name: string) => !MAY_CHANGE.has(name),
+    (name: string) => !MAY_CHANGE.has(name) && !(widens && name === "width"),
   );
 }
 

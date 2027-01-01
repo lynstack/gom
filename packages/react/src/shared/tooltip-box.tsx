@@ -40,6 +40,12 @@ interface TooltipBoxProps {
   readonly ref?: Ref<HTMLDivElement> | undefined;
   /** The `id` of the box. Ark UI's own when left out. */
   readonly id?: string | undefined;
+  /**
+   * Whether the box never shows, for a control that says its name itself
+   * for now. The control is the same element either way, so it keeps the
+   * focus when that changes.
+   */
+  readonly disabled?: boolean | undefined;
   /** What the app writes on the box for its own use. */
   readonly data?: DataAttributes | undefined;
 }
@@ -174,6 +180,7 @@ function TooltipBox(props: TooltipBoxProps): ReactNode {
     <ArkTooltip.Root
       closeDelay={STAYS}
       closeOnScroll={false}
+      disabled={props.disabled}
       ids={{ content: props.id, trigger: props.trigger }}
       interactive
       lazyMount

@@ -89,6 +89,7 @@ tokens and measurements).
 [QrCode](components/qr-code.md) ·
 [Table](components/table.md) ·
 [Pagination](components/pagination.md) ·
+[Sidebar](components/sidebar.md) ·
 [Tabs](components/tabs.md)
 
 <!-- /components -->

@@ -580,6 +580,18 @@ interface SheetRecipeProps {
 declare const sheetRecipe: SlotRecipe<SheetPart, SheetRecipeProps>;
 export { type SheetPart, type SheetRecipeProps, sheetRecipe };
 
+// @lynstack/gom-core/sidebar
+import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
+type SidebarPart = "root" | "header" | "headerIcon" | "headerText" | "body" | "collapse" | "footer" | "itemGroup" | "itemGroupLabel" | "separator" | "list" | "item" | "submenu" | "triggerItem" | "icon" | "itemText" | "count" | "mark" | "itemIndicator" | "itemContent" | "itemBody" | "popoverLabel" | "popoverBody";
+interface SidebarRecipeProps {
+  readonly collapsed?: boolean | undefined;
+  readonly sheet?: boolean | undefined;
+  readonly nested?: boolean | undefined;
+  readonly classNames?: SlotClasses<SidebarPart> | undefined;
+}
+declare const sidebarRecipe: SlotRecipe<SidebarPart, SidebarRecipeProps>;
+export { type SidebarPart, type SidebarRecipeProps, sidebarRecipe };
+
 // @lynstack/gom-core/skeleton
 import { Recipe } from "@lynstack/class-recipe";
 type SkeletonShape = "line" | "box" | "pill";

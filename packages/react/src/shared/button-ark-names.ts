@@ -1,4 +1,5 @@
 import type { Names } from "./control-ark-names.ts";
+import { accordionAnatomy } from "@ark-ui/react/accordion";
 import { menuAnatomy } from "@ark-ui/react/menu";
 import { paginationAnatomy } from "@ark-ui/react/pagination";
 import { toastAnatomy } from "@ark-ui/react/toast";
@@ -35,4 +36,28 @@ const TOOLBAR_NAMES: Names = {
   own: [],
 };
 
-export { PAGINATION_NAMES, SPLIT_BUTTON_NAMES, TOOLBAR_NAMES };
+/**
+ * A sidebar takes the names of Ark UI's Menu for its rows and its groups,
+ * those of its Accordion for what a row opens in place, and that of its
+ * Tabs for a list.
+ */
+const SIDEBAR_NAMES: Names = {
+  ark: [...menuAnatomy.keys(), ...accordionAnatomy.keys(), "list"],
+  own: [
+    "header",
+    "headerIcon",
+    "headerText",
+    "body",
+    "collapse",
+    "footer",
+    "submenu",
+    "icon",
+    "count",
+    "mark",
+    "itemBody",
+    "popoverLabel",
+    "popoverBody",
+  ],
+};
+
+export { PAGINATION_NAMES, SIDEBAR_NAMES, SPLIT_BUTTON_NAMES, TOOLBAR_NAMES };

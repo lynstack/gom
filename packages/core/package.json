@@ -154,6 +154,10 @@
       "types": "./dist/sheet/sheet.d.ts",
       "default": "./dist/sheet/sheet.js"
     },
+    "./sidebar": {
+      "types": "./dist/sidebar/sidebar.d.ts",
+      "default": "./dist/sidebar/sidebar.js"
+    },
     "./skeleton": {
       "types": "./dist/skeleton/skeleton.d.ts",
       "default": "./dist/skeleton/skeleton.js"

@@ -68,6 +68,7 @@ own, or come from another package: [Other icons](#other-icons).
 | `MoonIcon`          | `icons/moon`          | A crescent: the dark scheme.                                                  |
 | `MoreIcon`          | `icons/more`          | Three dots in a row: more to do.                                              |
 | `OutdentIcon`       | `icons/outdent`       | Lines with an arrowhead that points away: move out a level.                   |
+| `PanelIcon`         | `icons/panel`         | A page with a column at its start: collapse or expand the sidebar.            |
 | `PaperclipIcon`     | `icons/paperclip`     | A paper clip: attach.                                                         |
 | `PlusIcon`          | `icons/plus`          | A plus: add, or make new.                                                     |
 | `QrCodeIcon`        | `icons/qr-code`       | The corners of a QR code: show the code.                                      |

@@ -82,11 +82,11 @@ describe("the recipes", () => {
   });
 
   it.each(Object.entries(RECIPES))(
-    "%s changes over time only a transform, an opacity or a color",
-    (_name: string, recipe: ClassRecipe) => {
+    "%s changes over time only a transform, an opacity or a color, and the width of a sidebar",
+    (name: string, recipe: ClassRecipe) => {
       const css = cssOfRecipe(recipe, build);
 
-      expect(wrongTransitions(css)).toStrictEqual([]);
+      expect(wrongTransitions(css, name)).toStrictEqual([]);
     },
   );
 });

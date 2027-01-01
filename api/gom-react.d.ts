@@ -1396,6 +1396,26 @@ export type { IconProps };
 type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
 export type { DataAttributes };
 
+// @lynstack/gom-react/icons/panel
+import { IconProps } from "../shared/icon-frame.js";
+import { ReactNode } from "react";
+declare function PanelIcon(props: IconProps): ReactNode;
+export { type IconProps, PanelIcon };
+
+// ./../shared/icon-frame
+import { Ref } from "react";
+import { DataAttributes } from "./data-attributes.js";
+interface IconProps extends DataAttributes {
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<SVGSVGElement> | undefined;
+}
+export type { IconProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
 // @lynstack/gom-react/icons/paperclip
 import { IconProps } from "../shared/icon-frame.js";
 import { ReactNode } from "react";
@@ -2326,6 +2346,161 @@ interface SheetPartProps extends DataAttributes {
   readonly ref?: Ref<HTMLDivElement> | undefined;
 }
 export type { SheetPartProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/sidebar
+import { Sidebar, SidebarBaseProps, SidebarCollapseProps, SidebarProps } from "./sidebar.js";
+import { SidebarBody } from "./sidebar-body.js";
+import { SidebarButton, SidebarButtonProps } from "./sidebar-button.js";
+import { SidebarFooter } from "./sidebar-footer.js";
+import { SidebarGroup, SidebarGroupProps } from "./sidebar-group.js";
+import { SidebarHeader, SidebarHeaderProps } from "./sidebar-header.js";
+import { SidebarLink, SidebarLinkProps } from "./sidebar-link.js";
+import { SidebarPartProps } from "./sidebar-part-props.js";
+import { SidebarSubmenu, SidebarSubmenuBaseProps, SidebarSubmenuOpenProps, SidebarSubmenuProps } from "./sidebar-submenu.js";
+import { sidebarRecipe } from "@lynstack/gom-core/sidebar";
+export { Sidebar, type SidebarBaseProps, SidebarBody, SidebarButton, type SidebarButtonProps, type SidebarCollapseProps, SidebarFooter, SidebarGroup, type SidebarGroupProps, SidebarHeader, type SidebarHeaderProps, SidebarLink, type SidebarLinkProps, type SidebarPartProps, type SidebarProps, SidebarSubmenu, type SidebarSubmenuBaseProps, type SidebarSubmenuOpenProps, type SidebarSubmenuProps, sidebarRecipe };
+
+// ./sidebar
+import { ReactNode, Ref } from "react";
+import { DataAttributes } from "../shared/data-attributes.js";
+interface SidebarBaseProps extends DataAttributes {
+  readonly label: string;
+  readonly open: boolean;
+  readonly onOpenChange: (open: boolean) => void;
+  readonly closeLabel: string;
+  readonly collapsed?: boolean | undefined;
+  readonly onCollapsedChange?: ((collapsed: boolean) => void) | undefined;
+  readonly collapseLabel?: string | undefined;
+  readonly expandLabel?: string | undefined;
+  readonly children: ReactNode;
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLElement> | undefined;
+}
+type SidebarCollapseProps = {
+  readonly collapseLabel: string;
+  readonly collapsed: boolean;
+  readonly expandLabel: string;
+  readonly onCollapsedChange: (collapsed: boolean) => void;
+} | {
+  readonly collapseLabel?: undefined;
+  readonly expandLabel?: undefined;
+  readonly onCollapsedChange?: undefined;
+};
+type SidebarProps = SidebarBaseProps & SidebarCollapseProps;
+declare function Sidebar(props: SidebarProps): ReactNode;
+export { Sidebar, type SidebarBaseProps, type SidebarCollapseProps, type SidebarProps };
+
+// ./sidebar-body
+import { ReactNode } from "react";
+import { SidebarPartProps } from "./sidebar-part-props.js";
+declare function SidebarBody(props: SidebarPartProps): ReactNode;
+export { SidebarBody };
+
+// ./sidebar-button
+import { MouseEvent, ReactElement, ReactNode, Ref } from "react";
+import { DataAttributes } from "../shared/data-attributes.js";
+interface SidebarButtonProps extends DataAttributes {
+  readonly children: string;
+  readonly icon: Readonly<ReactElement>;
+  readonly count?: ReactNode | undefined;
+  readonly onClick?: ((event: MouseEvent<HTMLButtonElement>) => void) | undefined;
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLButtonElement> | undefined;
+}
+declare function SidebarButton(props: SidebarButtonProps): ReactNode;
+export { SidebarButton, type SidebarButtonProps };
+
+// ./sidebar-footer
+import { ReactNode } from "react";
+import { SidebarPartProps } from "./sidebar-part-props.js";
+declare function SidebarFooter(props: SidebarPartProps): ReactNode;
+export { SidebarFooter };
+
+// ./sidebar-group
+import { ReactNode, Ref } from "react";
+import { DataAttributes } from "../shared/data-attributes.js";
+interface SidebarGroupProps extends DataAttributes {
+  readonly label?: string | undefined;
+  readonly children: ReactNode;
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLDivElement> | undefined;
+}
+declare function SidebarGroup(props: SidebarGroupProps): ReactNode;
+export { SidebarGroup, type SidebarGroupProps };
+
+// ./sidebar-header
+import { ReactElement, ReactNode, Ref } from "react";
+import { DataAttributes } from "../shared/data-attributes.js";
+interface SidebarHeaderProps extends DataAttributes {
+  readonly icon: Readonly<ReactElement>;
+  readonly children: ReactNode;
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLDivElement> | undefined;
+}
+declare function SidebarHeader(props: SidebarHeaderProps): ReactNode;
+export { SidebarHeader, type SidebarHeaderProps };
+
+// ./sidebar-link
+import { ReactElement, ReactNode, Ref } from "react";
+import { DataAttributes } from "../shared/data-attributes.js";
+interface SidebarLinkProps extends DataAttributes {
+  readonly href: string;
+  readonly children: string;
+  readonly icon?: Readonly<ReactElement> | undefined;
+  readonly current?: boolean | undefined;
+  readonly count?: ReactNode | undefined;
+  readonly onFollow?: ((href: string) => void) | undefined;
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLAnchorElement> | undefined;
+}
+declare function SidebarLink(props: SidebarLinkProps): ReactNode;
+export { SidebarLink, type SidebarLinkProps };
+
+// ./sidebar-part-props
+import { ReactNode, Ref } from "react";
+import { DataAttributes } from "../shared/data-attributes.js";
+interface SidebarPartProps extends DataAttributes {
+  readonly children: ReactNode;
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLDivElement> | undefined;
+}
+export type { SidebarPartProps };
+
+// ./sidebar-submenu
+import { ReactElement, ReactNode, Ref } from "react";
+import { DataAttributes } from "../shared/data-attributes.js";
+interface SidebarSubmenuBaseProps extends DataAttributes {
+  readonly label: string;
+  readonly icon: Readonly<ReactElement>;
+  readonly defaultOpen?: boolean | undefined;
+  readonly open?: boolean | undefined;
+  readonly onOpenChange?: ((open: boolean) => void) | undefined;
+  readonly children: ReactNode;
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLButtonElement> | undefined;
+}
+type SidebarSubmenuOpenProps = {
+  readonly defaultOpen?: undefined;
+  readonly onOpenChange: (open: boolean) => void;
+  readonly open: boolean;
+} | {
+  readonly onOpenChange?: ((open: boolean) => void) | undefined;
+  readonly open?: undefined;
+};
+type SidebarSubmenuProps = SidebarSubmenuBaseProps & SidebarSubmenuOpenProps;
+declare function SidebarSubmenu(props: SidebarSubmenuProps): ReactNode;
+export { SidebarSubmenu, type SidebarSubmenuBaseProps, type SidebarSubmenuOpenProps, type SidebarSubmenuProps };
 
 // ./../shared/data-attributes
 type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;

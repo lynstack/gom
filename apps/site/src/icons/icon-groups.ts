@@ -25,7 +25,14 @@ const ICON_GROUPS = [
     name: "Actions",
   },
   {
-    icons: ["menu", "more", "chevron-down", "chevron-right", "sliders"],
+    icons: [
+      "menu",
+      "panel",
+      "more",
+      "chevron-down",
+      "chevron-right",
+      "sliders",
+    ],
     name: "Menus and navigation",
   },
   {
@@ -90,6 +97,7 @@ const ALSO_CALLED: ReadonlyMap<string, string> = new Map<IconName, string>([
   ["monitor", "desktop"],
   ["moon", "night theme"],
   ["more", "ellipsis overflow options"],
+  ["panel", "layout drawer"],
   ["plus", "create"],
   ["refresh", "reload sync"],
   ["renew", "repeat loop recurring"],

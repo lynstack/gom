@@ -5,28 +5,30 @@ running layout again.
 
 ## Durations
 
-| What                                                             | Duration                                                    |
-| ---------------------------------------------------------------- | ----------------------------------------------------------- |
-| A color changes                                                  | 150 ms                                                      |
-| The thumb of a switch slides                                     | 150 ms                                                      |
-| A control scales down while it is pressed                        | 120 ms, to a scale of 0.97                                  |
-| The thumb of a slider grows while it is held                     | 120 ms, to a scale of 1.2, `ease-out`                       |
-| The arrow of a file upload rises while files are over it         | 150 ms, `ease-out`                                          |
-| An item of an accordion opens and closes                         | 200 ms, `ease-out`, by its height, as its content fades     |
-| The arrow of an accordion turns                                  | 150 ms, `ease-out`                                          |
-| A menu, and the list of a select or a combobox, enters and exits | 140 ms, with a scale from 0.97, from its trigger            |
-| A tooltip enters, and exits                                      | 140 ms, with a scale from 0.97, from its arrow              |
-| A popover enters, and exits                                      | 140 ms, with a scale from 0.97, from its arrow              |
-| A dialog or a command palette enters, and exits                  | 140 ms, with a scale from 0.97, as its backdrop fades       |
-| A sheet slides in                                                | 280 ms, `cubic-bezier(0.32, 0.72, 0, 1)`                    |
-| A toast slides in, and a stack of toasts expands and closes      | 200 ms, on the easing curve of a sheet                      |
-| A toast exits                                                    | 140 ms                                                      |
-| A status screen enters                                           | 200 ms, as it fades in                                      |
-| A sheet slides out                                               | 200 ms                                                      |
-| A progress bar fills to its new value                            | 200 ms, `ease-out`                                          |
-| A spinner turns                                                  | 800 ms a turn, at a linear speed, in an infinite loop       |
-| The line over a data table moves while its next rows load        | 1.1 s from side to side, in an infinite loop, after 200 ms  |
-| A skeleton pulses                                                | 2 s a pulse, to half its fill and back, in an infinite loop |
+| What                                                             | Duration                                                      |
+| ---------------------------------------------------------------- | ------------------------------------------------------------- |
+| A color changes                                                  | 150 ms                                                        |
+| The thumb of a switch slides                                     | 150 ms                                                        |
+| A control scales down while it is pressed                        | 120 ms, to a scale of 0.97                                    |
+| The thumb of a slider grows while it is held                     | 120 ms, to a scale of 1.2, `ease-out`                         |
+| The arrow of a file upload rises while files are over it         | 150 ms, `ease-out`                                            |
+| An item of an accordion opens and closes                         | 200 ms, `ease-out`, by its height, as its content fades       |
+| The arrow of an accordion turns                                  | 150 ms, `ease-out`                                            |
+| A sidebar collapses and expands                                  | 200 ms, `ease-out`, by its width, as its words fade in 100 ms |
+| A submenu of a sidebar opens and closes, and its arrow turns     | As an item of an accordion                                    |
+| A menu, and the list of a select or a combobox, enters and exits | 140 ms, with a scale from 0.97, from its trigger              |
+| A tooltip enters, and exits                                      | 140 ms, with a scale from 0.97, from its arrow                |
+| A popover enters, and exits                                      | 140 ms, with a scale from 0.97, from its arrow                |
+| A dialog or a command palette enters, and exits                  | 140 ms, with a scale from 0.97, as its backdrop fades         |
+| A sheet slides in                                                | 280 ms, `cubic-bezier(0.32, 0.72, 0, 1)`                      |
+| A toast slides in, and a stack of toasts expands and closes      | 200 ms, on the easing curve of a sheet                        |
+| A toast exits                                                    | 140 ms                                                        |
+| A status screen enters                                           | 200 ms, as it fades in                                        |
+| A sheet slides out                                               | 200 ms                                                        |
+| A progress bar fills to its new value                            | 200 ms, `ease-out`                                            |
+| A spinner turns                                                  | 800 ms a turn, at a linear speed, in an infinite loop         |
+| The line over a data table moves while its next rows load        | 1.1 s from side to side, in an infinite loop, after 200 ms    |
+| A skeleton pulses                                                | 2 s a pulse, to half its fill and back, in an infinite loop   |
 
 <MotionSamples />
 
@@ -35,14 +37,17 @@ running layout again.
 An animation changes only a transform (`transform`, `scale`,
 `translate`, `rotate`) or `opacity`, which the browser renders without
 running layout again. A color may change over its 150 ms. Nothing else
-is animated: no size, no position, no shadow, with one exception below.
+is animated: no size, no position, no shadow, with two exceptions below.
 With `prefers-reduced-motion` each animation and each transition ends at
 once, and still ends: whatever waits for it carries on.
 
-The exception is the height of an [accordion](../components/accordion.md)
-item as it opens and closes. The content below it has to move, and no
-transform makes room in a page. The check of the keyframes names the two
-that may set a height (`motion-checks.ts`), and lets no other.
+The first is the height of what opens in place: an item of an
+[accordion](../components/accordion.md), and a submenu of a
+[sidebar](../components/sidebar.md). The second is the width of a sidebar
+as it collapses and expands. What stands below or beside them has to
+move, and no transform makes room in a page. The checks name the two
+keyframes that may set a height, and the one recipe whose transition may
+name a width (`motion-checks.ts`), and let no other.
 
 What follows a finger has no transition: the thumb of a
 [slider](../components/slider.md) is where the finger is.

@@ -70,6 +70,21 @@ describe(wrongTransitions, () => {
   );
 });
 
+describe("wrongTransitions of a sidebar", () => {
+  const css = `.a { transition: width 200ms ease-out, height 200ms, opacity 100ms; }`;
+
+  it("allows its width, and no other size", () => {
+    expect(wrongTransitions(css, "sidebarRecipe")).toStrictEqual(["height"]);
+  });
+
+  it("allows no other recipe a width", () => {
+    expect(wrongTransitions(css, "sheetRecipe")).toStrictEqual([
+      "width",
+      "height",
+    ]);
+  });
+});
+
 describe(wrongKeyframes, () => {
   it("allows keyframes that set a transform and an opacity, at any step", () => {
     const css = `
