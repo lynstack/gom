@@ -585,7 +585,7 @@ every component, and what is not.
 - **Not modal.** A popover never blocks the page behind it: use a
   [Dialog](dialog.md).
 - **Not responsive by itself.** It does not become a
-  [Sheet](sheet.md) on a phone: your app chooses which to render.
+  [Sheet](sheet.md) on a phone: a [Panel](panel.md) does.
 - **One popover in another.** A third one, inside the second, is not
   supported: <kbd>Tab</kbd> passes over its box.
 - **At most 384 px wide.** Content that needs more is for a

@@ -318,6 +318,10 @@
       "types": "./dist/pagination/pagination.entry.d.ts",
       "default": "./dist/pagination/pagination.entry.js"
     },
+    "./panel": {
+      "types": "./dist/panel/panel.entry.d.ts",
+      "default": "./dist/panel/panel.entry.js"
+    },
     "./password-field": {
       "types": "./dist/password-field/password-field.entry.d.ts",
       "default": "./dist/password-field/password-field.entry.js"

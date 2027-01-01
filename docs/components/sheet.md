@@ -347,7 +347,8 @@ every component, and what is not.
 - **One width.** There is no `size`: the sheet is as wide as the
   viewport, up to 640 px.
 - **Not responsive by itself.** It does not become a dialog or a
-  popover on a wide viewport: your app chooses which to render.
+  popover on a wide viewport. Next to a button, a [Panel](panel.md) is a
+  sheet or a popover, by the viewport.
 - **Dialog's limitations.** One at a time, controlled only, always a
   close button: see [Dialog](dialog.md#limitations).
 

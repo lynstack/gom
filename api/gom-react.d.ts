@@ -2046,6 +2046,73 @@ export { Pagination, type PaginationProps };
 type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
 export type { DataAttributes };
 
+// @lynstack/gom-react/panel
+import { Panel, PanelBaseProps, PanelProps } from "./panel.js";
+export { Panel, type PanelBaseProps, type PanelProps };
+
+// ./panel
+import { ReactElement, ReactNode, Ref } from "react";
+import { DataAttributes } from "../shared/data-attributes.js";
+import { PopoverOpenProps } from "../popover/popover-props.js";
+import { PopoverSize } from "@lynstack/gom-core/popover";
+interface PanelBaseProps extends DataAttributes {
+  readonly trigger: Readonly<ReactElement>;
+  readonly title: ReactNode;
+  readonly description?: ReactNode | undefined;
+  readonly closeLabel: string;
+  readonly align?: "end" | "start" | undefined;
+  readonly side?: "bottom" | "top" | undefined;
+  readonly size?: PopoverSize | undefined;
+  readonly open?: boolean | undefined;
+  readonly onOpenChange?: ((open: boolean) => void) | undefined;
+  readonly onEscapeKeyDown?: ((event: KeyboardEvent) => void) | undefined;
+  readonly initialFocus?: (() => HTMLElement | null) | undefined;
+  readonly children: ReactNode;
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLDivElement> | undefined;
+}
+type PanelProps = PanelBaseProps & PopoverOpenProps;
+declare function Panel(props: PanelProps): ReactNode;
+export { Panel, type PanelBaseProps, type PanelProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// ./../popover/popover-props
+import { PopoverPadding, PopoverSize } from "@lynstack/gom-core/popover";
+import { ReactElement, ReactNode, Ref } from "react";
+import { DataAttributes } from "../shared/data-attributes.js";
+interface PopoverBaseProps extends DataAttributes {
+  readonly trigger: Readonly<ReactElement>;
+  readonly title?: ReactNode | undefined;
+  readonly label?: string | undefined;
+  readonly description?: ReactNode | undefined;
+  readonly align?: "end" | "start" | undefined;
+  readonly side?: "bottom" | "top" | undefined;
+  readonly size?: PopoverSize | undefined;
+  readonly padding?: PopoverPadding | undefined;
+  readonly arrow?: boolean | undefined;
+  readonly open?: boolean | undefined;
+  readonly onOpenChange?: ((open: boolean) => void) | undefined;
+  readonly onEscapeKeyDown?: ((event: KeyboardEvent) => void) | undefined;
+  readonly initialFocus?: (() => HTMLElement | null) | undefined;
+  readonly children: ReactNode;
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLDivElement> | undefined;
+}
+type PopoverOpenProps = {
+  readonly open: boolean;
+  readonly onOpenChange: (open: boolean) => void;
+} | {
+  readonly open?: undefined;
+  readonly onOpenChange?: ((open: boolean) => void) | undefined;
+};
+type PopoverProps = PopoverBaseProps & PopoverOpenProps;
+export type { PopoverBaseProps, PopoverOpenProps, PopoverProps };
+
 // @lynstack/gom-react/password-field
 import { PasswordField, PasswordFieldProps } from "./password-field.js";
 import { passwordFieldRecipe } from "@lynstack/gom-core/password-field";

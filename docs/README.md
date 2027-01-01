@@ -76,6 +76,7 @@ tokens and measurements).
 [Dialog](components/dialog.md) ·
 [Sheet](components/sheet.md) ·
 [Popover](components/popover.md) ·
+[Panel](components/panel.md) ·
 [Menu](components/menu.md) ·
 [CommandPalette](components/command-palette.md) ·
 [Tooltip](components/tooltip.md) ·

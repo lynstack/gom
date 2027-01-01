@@ -1005,7 +1005,8 @@ every component, and what is not.
   list opens under the trigger, and above it when there is no room.
 - **Submenus one level deep.** A submenu inside a submenu is not tested.
 - **Not responsive by itself.** It does not become a [Sheet](sheet.md)
-  on a phone: your app chooses which to render.
+  on a phone. For content of your own, and not a list of actions, a
+  [Panel](panel.md) does.
 - **A disabled trigger opens nothing.** A trigger that is `disabled`,
   or in the loading state (`busy`), does not open the menu.
 - **No `id` on an item.** The items take `ref` and `data-*`, and no `id`.

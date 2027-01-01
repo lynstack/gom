@@ -136,6 +136,7 @@ compares Gốm with shadcn/ui and with using Ark UI directly.
 [Dialog](docs/components/dialog.md) ·
 [Sheet](docs/components/sheet.md) ·
 [Popover](docs/components/popover.md) ·
+[Panel](docs/components/panel.md) ·
 [Menu](docs/components/menu.md) ·
 [CommandPalette](docs/components/command-palette.md) ·
 [Tooltip](docs/components/tooltip.md) ·

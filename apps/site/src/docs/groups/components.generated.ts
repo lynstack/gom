@@ -19,6 +19,7 @@ import IconButton from "@docs/components/icon-button.md";
 import Kbd from "@docs/components/kbd.md";
 import Menu from "@docs/components/menu.md";
 import Pagination from "@docs/components/pagination.md";
+import Panel from "@docs/components/panel.md";
 import PasswordField from "@docs/components/password-field.md";
 import Popover from "@docs/components/popover.md";
 import ProgressBar from "@docs/components/progress-bar.md";
@@ -94,6 +95,7 @@ const COMPONENT_GROUPS: readonly DocGroup[] = [
       { Content: Dialog, slug: "components/dialog" },
       { Content: Sheet, slug: "components/sheet" },
       { Content: Popover, slug: "components/popover" },
+      { Content: Panel, slug: "components/panel" },
       { Content: Menu, slug: "components/menu" },
       { Content: CommandPalette, slug: "components/command-palette" },
       { Content: Tooltip, slug: "components/tooltip" },

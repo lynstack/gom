@@ -58,6 +58,7 @@ const COMPONENT_GROUPS: readonly ComponentGroup[] = [
       "dialog",
       "sheet",
       "popover",
+      "panel",
       "menu",
       "command-palette",
       "tooltip",

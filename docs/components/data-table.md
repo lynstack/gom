@@ -1017,6 +1017,8 @@ state. No screen reader was tried.
 - Every column of a table has one header. There is no header over two.
 - Past about 10,000 rows, `queryRows` takes long enough to be felt on a
   slow phone. Let a server answer.
+- A single row cannot be made unselectable: with a selection, every row
+  has its checkbox.
 - There is no right-to-left support.
 
 </Guide>

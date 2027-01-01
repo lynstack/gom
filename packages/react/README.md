@@ -129,6 +129,7 @@ is no root entry.
 | `@lynstack/gom-react/kbd`                | `Kbd`, `KbdGroup`, `kbdGroupRecipe`, `kbdRecipe`                                                                                                                |
 | `@lynstack/gom-react/menu`               | `ContextMenu`, `Menu`, `MenuCheckboxItem`, `MenuGroup`, `MenuItem`, `MenuLinkItem`, `MenuRadioGroup`, `MenuRadioItem`, `menuRecipe`, `MenuSeparator`, `MenuSub` |
 | `@lynstack/gom-react/pagination`         | `Pagination`, `paginationRecipe`                                                                                                                                |
+| `@lynstack/gom-react/panel`              | `Panel`                                                                                                                                                         |
 | `@lynstack/gom-react/password-field`     | `PasswordField`, `passwordFieldRecipe`                                                                                                                          |
 | `@lynstack/gom-react/popover`            | `Popover`, `popoverRecipe`                                                                                                                                      |
 | `@lynstack/gom-react/progress-bar`       | `ProgressBar`, `progressBarRecipe`                                                                                                                              |

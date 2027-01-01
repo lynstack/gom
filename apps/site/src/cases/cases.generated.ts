@@ -83,6 +83,10 @@ const DRAWERS: Readonly<Record<string, Drawer>> = {
     const { cases } = await import("@cases/pagination/pagination.cases.tsx");
     return drawerOf(cases);
   }),
+  panel: dynamic(async () => {
+    const { cases } = await import("@cases/panel/panel.cases.tsx");
+    return drawerOf(cases);
+  }),
   "password-field": dynamic(async () => {
     const { cases } =
       await import("@cases/password-field/password-field.cases.tsx");
