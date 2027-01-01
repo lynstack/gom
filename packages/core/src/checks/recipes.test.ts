@@ -70,6 +70,17 @@ describe("the recipes", () => {
     expect(unmeasuredTints(classes.join(" "), tokens)).toStrictEqual([]);
   });
 
+  it("cast no shadow of Tailwind's own, which is the same at every height", () => {
+    const stock = /(?:^|:)shadow(?:-(?:2xs|xs|sm|md|lg|xl|2xl))?$/u;
+    const classes = Object.values(RECIPES).flatMap((recipe: ClassRecipe) =>
+      classesOfRecipe(recipe).flatMap((name: string) => name.split(/\s+/u)),
+    );
+
+    expect(classes.filter((name: string) => stock.test(name))).toStrictEqual(
+      [],
+    );
+  });
+
   it.each(Object.entries(RECIPES))(
     "%s changes over time only a transform, an opacity or a color",
     (_name: string, recipe: ClassRecipe) => {

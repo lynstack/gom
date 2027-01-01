@@ -399,6 +399,9 @@ it sets these for your whole app, your own elements included:
   | `rounded-3xl` | 24 px    | 20 px    |
   | `rounded-4xl` | 32 px    | 24 px    |
 
+- **Shadows.** `shadow-raised`, `shadow-float` and `shadow-modal`, one for
+  each height over the page ([Elevation](../foundations/elevation.md)).
+  Tailwind's own, such as `shadow-lg`, stay as they are.
 - **Colors.** Each [color token](../foundations/color.md) is a Tailwind
   color, under shadcn/ui's names: `bg-card`, `text-muted-foreground`,
   `border-input`. The theme gives each its value, on `:root` and on
@@ -415,8 +418,8 @@ it sets these for your whole app, your own elements included:
   bar with a higher `z-index`, set both on `:root`, and keep
   `--z-toast` above `--z-overlay`.
 
-It sets nothing else: Tailwind's base styles, spacing, breakpoints, type
-sizes and shadows are as Tailwind has them. And it reads no file of your
+It sets nothing else: Tailwind's base styles, spacing, breakpoints and
+type sizes are as Tailwind has them. And it reads no file of your
 app: its `@source` names the library's own built modules.
 
 Tailwind's `prefix()` is not supported. With a prefix, as in

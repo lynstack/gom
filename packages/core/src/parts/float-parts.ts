@@ -12,7 +12,7 @@
  * an edge and a shadow, and a corner of 12 px.
  */
 const BOX =
-  "rounded-xl border border-border bg-popover text-sm text-popover-foreground shadow-lg";
+  "rounded-xl border border-border bg-popover text-sm text-popover-foreground shadow-float";
 
 /**
  * A box that floats beside the button that opened it. It grows from

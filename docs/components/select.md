@@ -985,7 +985,7 @@ the rest is the same. The trigger is the box of a [TextField](text-field.md#size
 | Error              | `destructive`                                                 |
 
 The list is an overlay, so it has a shadow, a menu's
-([Design principles](../foundations/design-principles.md)). Each pair
+([Elevation](../foundations/elevation.md)). Each pair
 is one that the themes are measured at already: the trigger's are a
 text field's, and the list's a menu's. An icon is the app's own, and so
 is its contrast.

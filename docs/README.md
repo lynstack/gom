@@ -35,6 +35,7 @@ The design language, each value stated once.
 | [Color](foundations/color.md)                         | The color tokens, their contrast, the themes and the color scheme |
 | [Typography](foundations/typography.md)               | The font, and the size of each kind of text                       |
 | [Size and shape](foundations/size-and-shape.md)       | The heights of a control, and the corners                         |
+| [Elevation](foundations/elevation.md)                 | What sits over what: the surfaces, and the shadow of each height  |
 | [Motion](foundations/motion.md)                       | Durations, what may animate, and the layer of the overlays        |
 | [States](foundations/states.md)                       | The designed states, loading and disabled, and the focus ring     |
 | [Language](foundations/language.md)                   | Text as props, and Vietnamese text                                |

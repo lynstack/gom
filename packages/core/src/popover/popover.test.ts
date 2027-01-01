@@ -33,7 +33,7 @@ describe("the recipe of a popover", () => {
         "text-popover-foreground",
         "border",
         "border-border",
-        "shadow-lg",
+        "shadow-float",
         "rounded-xl",
       ]),
     );

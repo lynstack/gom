@@ -687,8 +687,8 @@ is, or the prop changes: which of the two is not decided.
 | Arrow       | `popover`, with a border in `border` on its two outer sides   |
 | Description | `muted-foreground`                                            |
 
-A popover is an overlay, so it has a shadow, a dialog's
-([Design principles](../foundations/design-principles.md)). Each pair
+A popover is an overlay, so it has a shadow, `shadow-float`
+([Elevation](../foundations/elevation.md)). Each pair
 is one that the themes are already measured at.
 
 ### States

@@ -172,7 +172,7 @@ describe("the recipe of a segmented control", () => {
     expect(only(muted.item, outline.item)).toStrictEqual([
       "has-checked:bg-card",
       "has-checked:text-foreground",
-      "has-checked:shadow-sm",
+      "has-checked:shadow-raised",
       "has-checked:outline-border",
     ]);
     expect({

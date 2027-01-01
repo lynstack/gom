@@ -973,8 +973,8 @@ value it reports to the app (`menu-radio-group.tsx`).
 | Label            | `muted-foreground`                                            |
 | Separator        | `border`                                                      |
 
-A menu is an overlay, so it has a shadow, a dialog's
-([Design principles](../foundations/design-principles.md)). Each pair
+A menu is an overlay, so it has a shadow, `shadow-float`
+([Elevation](../foundations/elevation.md)). Each pair
 is one that the themes are already measured at.
 
 ### States

@@ -165,7 +165,7 @@ describe("the recipe of a select", () => {
         "text-popover-foreground",
         "border",
         "border-border",
-        "shadow-lg",
+        "shadow-float",
         "rounded-xl",
         "p-1",
         "text-sm",

@@ -7,7 +7,7 @@ import { LAYER } from "./layer.ts";
 
 /** A surface that floats. It takes the focus when it opens, and the window that appears is the sign of it. */
 const SURFACE =
-  "flex w-full flex-col border-border bg-popover text-sm text-popover-foreground shadow-lg outline-none";
+  "flex w-full flex-col border-border bg-popover text-sm text-popover-foreground shadow-modal outline-none";
 
 /** What dims the page behind a window, and fades with it. */
 const BACKDROP: string = [

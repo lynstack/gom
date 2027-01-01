@@ -52,7 +52,7 @@ describe("the recipe of a dialog", () => {
         "text-popover-foreground",
         "border",
         "border-border",
-        "shadow-lg",
+        "shadow-modal",
         "w-full",
         "max-h-full",
         "rounded-3xl",

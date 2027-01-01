@@ -851,8 +851,8 @@ Tested in a browser:
 | Close                      | A ghost button's: `muted-foreground`, and `accent` on hover    |
 | Clear all                  | An outline button's, with the shadow of an overlay             |
 
-A toast is an overlay, so it has a shadow, a dialog's
-([Design principles](../foundations/design-principles.md)). The box is
+A toast is an overlay, so it has a shadow, `shadow-float`
+([Elevation](../foundations/elevation.md)). The box is
 the same in every variant, on `popover`: the status icon and the text
 tell them apart, and no variant fills the box or colors its border. No
 token is new.

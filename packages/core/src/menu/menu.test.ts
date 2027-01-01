@@ -39,7 +39,7 @@ describe("the recipe of a menu", () => {
         "text-popover-foreground",
         "border",
         "border-border",
-        "shadow-lg",
+        "shadow-float",
         "rounded-xl",
         "p-1",
       ]),

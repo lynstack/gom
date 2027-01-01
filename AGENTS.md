@@ -43,6 +43,7 @@ pnpm docs:check --update             # Writes each page's examples, props and im
 | The API as an agent in an app meets it                        | [For the agents that use it](docs/development.md#for-the-agents-that-use-it)                                                       |
 | A color, a theme, a contrast                                  | [Color](docs/foundations/color.md)                                                                                                 |
 | A typeface, a size of text, a height, a corner                | [Typography](docs/foundations/typography.md), [Size and shape](docs/foundations/size-and-shape.md)                                 |
+| A shadow, what sits over what                                 | [Elevation](docs/foundations/elevation.md)                                                                                         |
 | A duration, what may move, the layer of what floats           | [Motion](docs/foundations/motion.md)                                                                                               |
 | A state, the focus ring                                       | [States](docs/foundations/states.md)                                                                                               |
 | A word, Vietnamese text                                       | [Language](docs/foundations/language.md)                                                                                           |

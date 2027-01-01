@@ -736,8 +736,8 @@ hand and not by its codemod: it stays inside this component.
 | Description  | `muted-foreground`                                                         |
 | Close button | As a `ghost` [Button](button.md): `muted-foreground`, hovering to `accent` |
 
-A dialog is an overlay, so it has a shadow
-([Design principles](../foundations/design-principles.md)). Each pair
+A dialog is an overlay, so it has a shadow, `shadow-modal`
+([Elevation](../foundations/elevation.md)). Each pair
 is one that the themes are already measured at.
 
 ### States

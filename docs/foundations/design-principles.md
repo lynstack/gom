@@ -9,7 +9,8 @@ lists what every component must meet.
   components.
 - **Quiet by default.** Borders, fills, corners and shadows each have a
   role, and are used for the one element that needs it. A surface gets a
-  border; only an overlay gets a shadow.
+  border; only an overlay gets a shadow
+  ([Elevation](elevation.md)).
 - **Touch and keyboard first.** A control is large enough to tap, shows
   where focus is, and does everything without a pointer.
 - **Vietnamese is a first language.** Every component is rendered and

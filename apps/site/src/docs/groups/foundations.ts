@@ -2,6 +2,7 @@ import Checklist from "@docs/foundations/checklist.md";
 import Color from "@docs/foundations/color.md";
 import DesignPrinciples from "@docs/foundations/design-principles.md";
 import type { DocGroup } from "@/docs/doc-page.ts";
+import Elevation from "@docs/foundations/elevation.md";
 import Language from "@docs/foundations/language.md";
 import Motion from "@docs/foundations/motion.md";
 import SizeAndShape from "@docs/foundations/size-and-shape.md";
@@ -16,6 +17,7 @@ const FOUNDATIONS: DocGroup = {
     { Content: Color, slug: "foundations/color" },
     { Content: Typography, slug: "foundations/typography" },
     { Content: SizeAndShape, slug: "foundations/size-and-shape" },
+    { Content: Elevation, slug: "foundations/elevation" },
     { Content: Motion, slug: "foundations/motion" },
     { Content: States, slug: "foundations/states" },
     { Content: Language, slug: "foundations/language" },

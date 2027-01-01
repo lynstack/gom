@@ -121,7 +121,7 @@ const segmentedControlRecipe: SegmentedControlRecipe = sva({
     // draws.
     variant: {
       muted: {
-        item: "has-checked:bg-card has-checked:text-foreground has-checked:shadow-sm has-checked:outline-border",
+        item: "has-checked:bg-card has-checked:text-foreground has-checked:shadow-raised has-checked:outline-border",
         list: "border-transparent bg-muted",
       },
       outline: {

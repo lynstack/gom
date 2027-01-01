@@ -98,7 +98,7 @@ const dataTableRecipe: SlotRecipe<DataTablePart, DataTableRecipeProps> = sva({
     search:
       "me-auto max-w-80 min-w-55 flex-1 @max-[40rem]/table:max-w-none @max-[40rem]/table:basis-full",
     selection:
-      "sticky bottom-3 z-5 mx-3 mb-3 flex min-w-0 items-center gap-1.5 rounded-xl border border-border bg-popover px-2 py-1.75 text-sm text-popover-foreground shadow-lg @max-[21rem]/table:flex-wrap",
+      "sticky bottom-3 z-5 mx-3 mb-3 flex min-w-0 items-center gap-1.5 rounded-xl border border-border bg-popover px-2 py-1.75 text-sm text-popover-foreground shadow-float @max-[21rem]/table:flex-wrap",
     selectionActions:
       "ms-auto flex gap-1 @max-[21rem]/table:basis-full @max-[21rem]/table:justify-end",
     selectionPage: "hidden @max-[40rem]/table:inline-flex",

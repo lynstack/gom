@@ -119,7 +119,7 @@ describe("what the stylesheet sets for the whole app, as Installation states it"
   it("switches the dark variant to the class, and says which scheme the browser draws in", () => {
     expect(rules).toContain("@custom-variant dark (&:where(.dark, .dark *));");
     expect(rules.replaceAll(/\s+/gu, " ")).toContain(
-      ":root { color-scheme: light; --radius: 0.625rem; --z-overlay: 50; --z-toast: 60; } .dark { color-scheme: dark; }",
+      ":root { color-scheme: light; --radius: 0.625rem; --shadow-near: color-mix(in oklab, var(--foreground) 8%, transparent); --shadow-far: color-mix(in oklab, var(--foreground) 12%, transparent); --z-overlay: 50; --z-toast: 60; } .dark { color-scheme: dark; --shadow-near: oklch(0 0 0 / 30%); --shadow-far: oklch(0 0 0 / 40%); }",
     );
     expect(installation).toContain(
       "`@custom-variant dark (&:where(.dark, .dark *))`",
@@ -130,6 +130,24 @@ describe("what the stylesheet sets for the whole app, as Installation states it"
   it("sets the layer of the overlays and that of the toasts, as the page gives them", () => {
     expect(installation).toContain("`--z-overlay` (50)");
     expect(installation).toContain("`--z-toast` (60)");
+  });
+
+  it("has one shadow for each height, as the page names them: straight down, with a blur of twice its fall, over a thin one at the edge", () => {
+    const shadows: unknown[] = [];
+    for (const { groups } of rules.matchAll(
+      /--shadow-(?<name>\w+): 0 1px 2px var\(--shadow-near\), 0 (?<fall>\d+)px (?<blur>\d+)px var\(--shadow-far\);/gu,
+    )) {
+      shadows.push({ ...groups });
+    }
+
+    expect(shadows).toStrictEqual([
+      { blur: "8", fall: "4", name: "raised" },
+      { blur: "24", fall: "12", name: "float" },
+      { blur: "48", fall: "24", name: "modal" },
+    ]);
+    expect(installation).toContain(
+      "`shadow-raised`, `shadow-float` and `shadow-modal`",
+    );
   });
 
   it("colors the page in the base layer, and starts the typeface with Be Vietnam Pro", () => {
