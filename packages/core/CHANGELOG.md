@@ -1,5 +1,36 @@
 # @lynstack/gom-core
 
+## 0.4.0
+
+### Minor Changes
+
+- 59912e0: A new component, `Accordion`, for rows that open and close what is under them: common questions, groups of settings. The browser's find in page opens what is closed.
+- 80ec05e: A new component, `Combobox`, for one choice of a long list that the user searches by typing, with `MultiCombobox` for several: options with descriptions, keywords, icons and groups, options from a server, and options that the user creates. Search ignores diacritics.
+- b873e36: A new component, `CommandPalette`: a window with an input, where the user types a few letters of a command or of a page and runs it with Enter. Items in groups, with icons, keywords, descriptions and shortcuts, links, and items from a server.
+- 5ba933f: `TextField`, `Select`, `Combobox`, `MultiCombobox` and `SegmentedControl` take `size="compact"`, 36 px tall, for a toolbar or a row of filters beside a button of that size.
+
+  **Breaking**: `size` on a `TextField` is now this height, and no longer the native attribute, which a `PasswordField` does not take any more either: give the field a width with `className`.
+
+- 87a79f7: Controls are rounder: `--radius` is 12 px, from 10 px, so a button and a text field 40 px tall have a corner of 12 px, and a menu and a toast one of 14 px. Cards, dialogs and sheets keep theirs. `rounded-sm`, `rounded-md`, `rounded-lg` and `rounded-xl` change in your app's own classes too: they are 8, 10, 12 and 14 px.
+
+  An app that sets `--radius` itself keeps its base, and each corner is another share of it: `rounded-sm` is four sixths, `rounded-md` five, `rounded-xl` seven, and `rounded-2xl` to `rounded-4xl` eight, ten and twelve.
+
+- 4d0271b: In dark mode, what floats is lighter than the page and its cards, in `jade` and in `violet`: `popover` was the color of a card, so a menu over one had only its border to show where it ended. `secondary`, `muted`, `accent`, `border`, `input` and `muted-foreground` are lighter with it, so that each still shows on it. Light mode is unchanged.
+- 0a0301b: A new component, `DataTable`, for rows that come from a server or from your app. The user searches, sorts, filters and pages through them, selects them on every page or all that match, and hides, pins and resizes the columns. In a narrow container it becomes a list. `queryRows` answers its query from an array.
+- 8525344: A new component, `FileUpload`, for files that the user picks or drops, with a `FileUploadItem` for each and a `FileUploadButton` for a button alone. `takeDroppedFiles` takes files dropped anywhere on a page. A new icon, `UploadIcon`.
+- e35f011: A new component, `Pagination`, for the pages of a long list, as buttons or as links with an address each. In a narrow container the number of the current page stands in for the pages.
+- 09643cd: A new component, `SearchField`, for a text that searches or filters what stands beside it: a magnifying glass, a fill with no border, and a spinner while the results are on their way.
+- 7075cbc: What floats casts a shadow for its height: `shadow-float` under a menu, a popover, a list and a toast, and `shadow-modal`, which falls further, under a dialog, a sheet and a command palette. In dark mode the shadow is dark enough to be seen. Your app can use the same classes, and `shadow-raised`, and color them with `--shadow-near` and `--shadow-far`.
+- c32c0a1: A new component, `Slider`, for a number that the user picks from a range by feel: a speed, a volume.
+- e35f011: A new component, `Table`, a styled HTML table for rows and columns of data, plain or in a card. A table wider than its container scrolls in itself, and its header stays in sight in a card with a greatest height.
+- e8245e5: Add a theme, `teal`: a clear teal on blue slate, in light and dark mode. Import `@lynstack/gom-react/themes/teal.css` in place of the theme your app has. It is the one that the docs and the site show first. `jade` and `violet` stay, and no app changes by itself.
+
+### Patch Changes
+
+- ef47b0e: Fixed: when the content of a `Dialog`, a `Sheet` or a `Popover` started or stopped scrolling, the browser could report "ResizeObserver loop completed with undelivered notifications" as an error of the page. `scrollsUnreached` of the core also tells an element that scrolls sideways.
+- a980099: A `Select` that a click opens no longer draws the focus ring on its selected option. The ring appears once a key is pressed, and from the start when a key opens the list.
+- 91da82c: The button that Chrome and Safari draw in a `TextField` of `type="search"`, to empty it, is gray, in place of the browser's blue.
+
 ## 0.3.0
 
 ### Minor Changes

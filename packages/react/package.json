@@ -1,6 +1,6 @@
 {
   "name": "@lynstack/gom-react",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "The React components of Gốm, the design system of the lynstack apps: Ark UI's parts wearing the core's recipes.",
   "keywords": [
     "ark-ui",
