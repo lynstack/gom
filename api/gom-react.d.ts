@@ -2098,11 +2098,18 @@ declare function TextField(props: TextFieldProps): ReactNode;
 export { TextField, type TextFieldProps, type TextFieldType };
 
 // @lynstack/gom-react/popover
-import { Popover, PopoverBaseProps, PopoverOpenProps, PopoverProps } from "./popover.js";
+import { Popover } from "./popover.js";
+import { PopoverBaseProps, PopoverOpenProps, PopoverProps } from "./popover-props.js";
 import { PopoverPadding, PopoverSize, popoverRecipe } from "@lynstack/gom-core/popover";
 export { Popover, type PopoverBaseProps, type PopoverOpenProps, type PopoverPadding, type PopoverProps, type PopoverSize, popoverRecipe };
 
 // ./popover
+import { PopoverProps } from "./popover-props.js";
+import { ReactNode } from "react";
+declare function Popover(props: PopoverProps): ReactNode;
+export { Popover };
+
+// ./popover-props
 import { PopoverPadding, PopoverSize } from "@lynstack/gom-core/popover";
 import { ReactElement, ReactNode, Ref } from "react";
 import { DataAttributes } from "../shared/data-attributes.js";
@@ -2133,8 +2140,7 @@ type PopoverOpenProps = {
   readonly onOpenChange?: ((open: boolean) => void) | undefined;
 };
 type PopoverProps = PopoverBaseProps & PopoverOpenProps;
-declare function Popover(props: PopoverProps): ReactNode;
-export { Popover, type PopoverBaseProps, type PopoverOpenProps, type PopoverProps };
+export type { PopoverBaseProps, PopoverOpenProps, PopoverProps };
 
 // ./../shared/data-attributes
 type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
@@ -2351,7 +2357,8 @@ type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | strin
 export type { DataAttributes };
 
 // @lynstack/gom-react/sheet
-import { Sheet, SheetProps } from "./sheet.js";
+import { Sheet } from "./sheet.js";
+import { SheetProps } from "./sheet-props.js";
 import { SheetBody } from "./sheet-body.js";
 import { SheetFooter } from "./sheet-footer.js";
 import { SheetPartProps } from "./sheet-part-props.js";
@@ -2359,6 +2366,12 @@ import { sheetRecipe } from "@lynstack/gom-core/sheet";
 export { Sheet, SheetBody, SheetFooter, type SheetPartProps, type SheetProps, sheetRecipe };
 
 // ./sheet
+import { ReactNode } from "react";
+import { SheetProps } from "./sheet-props.js";
+declare function Sheet(props: SheetProps): ReactNode;
+export { Sheet };
+
+// ./sheet-props
 import { ReactNode, Ref } from "react";
 import { DataAttributes } from "../shared/data-attributes.js";
 interface SheetProps extends DataAttributes {
@@ -2377,8 +2390,7 @@ interface SheetProps extends DataAttributes {
   readonly id?: string | undefined;
   readonly ref?: Ref<HTMLDivElement> | undefined;
 }
-declare function Sheet(props: SheetProps): ReactNode;
-export { Sheet, type SheetProps };
+export type { SheetProps };
 
 // ./sheet-body
 import { ReactNode } from "react";

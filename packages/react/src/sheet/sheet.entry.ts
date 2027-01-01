@@ -4,7 +4,7 @@
  * module has no `"use client"`, which would make the recipe client-only.
  */
 export { Sheet } from "./sheet.tsx";
-export type { SheetProps } from "./sheet.tsx";
+export type { SheetProps } from "./sheet-props.ts";
 export { SheetBody } from "./sheet-body.tsx";
 export { SheetFooter } from "./sheet-footer.tsx";
 export type { SheetPartProps } from "./sheet-part-props.ts";

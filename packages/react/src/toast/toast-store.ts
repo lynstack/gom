@@ -4,6 +4,7 @@ import { createToaster } from "@ark-ui/react/toast";
 
 import type { ToastOptions, ToasterPlacement } from "./toast-options.ts";
 import { draw, forget, timeOfDrawn } from "./toast-drawn.ts";
+import { isWideScreen } from "#src/shared/wide-screen.ts";
 import { warnInDevelopment } from "#src/shared/dev-warning.ts";
 
 /** The toasts as Ark UI holds them, with the time of each. */
@@ -23,9 +24,6 @@ const GAP_PX = 8;
 
 /** How long a toast takes to leave, in ms: it is in the page until then. */
 const LEAVES_MS = 140;
-
-/** A screen at whose bottom the toasts stand, at the end: a narrower one has them at the top. */
-const WIDE = "(min-width: 40rem)";
 
 /** Finds the place the toasts stand in, which a `Toaster` draws and marks. */
 const PLACE = "[data-gom-toaster]";
@@ -77,7 +75,7 @@ function placeFor(
   if (placement === "bottom") {
     return "bottom";
   }
-  return matchMedia(WIDE).matches ? "bottom-end" : "top";
+  return isWideScreen() ? "bottom-end" : "top";
 }
 
 /**

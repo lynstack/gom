@@ -9,6 +9,6 @@ export type {
   PopoverBaseProps,
   PopoverOpenProps,
   PopoverProps,
-} from "./popover.tsx";
+} from "./popover-props.ts";
 export { popoverRecipe } from "@lynstack/gom-core/popover";
 export type { PopoverPadding, PopoverSize } from "@lynstack/gom-core/popover";
