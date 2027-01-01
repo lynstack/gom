@@ -95,8 +95,9 @@ const dataTableRecipe: SlotRecipe<DataTablePart, DataTableRecipeProps> = sva({
       "absolute inset-y-0 w-2.5 cursor-col-resize touch-none select-none after:absolute after:inset-y-3 after:w-px after:bg-input after:opacity-0 after:[transition:opacity_150ms] group-hover/header:after:opacity-100 hover:after:inset-y-0 hover:after:w-0.5 hover:after:bg-primary data-dragged:after:inset-y-0 data-dragged:after:w-0.5 data-dragged:after:bg-primary data-dragged:after:opacity-100 data-[side=end]:end-0 data-[side=end]:after:end-0 data-[side=start]:start-0 data-[side=start]:after:start-0 @max-[40rem]/table:hidden pointer-coarse:w-5 pointer-coarse:after:opacity-100",
     root: "group/table @container/table flex w-full min-w-0 flex-col rounded-2xl border border-border bg-card text-card-foreground",
     row: ROW,
+    // Alone on its line in a list, it may be as narrow as the table.
     search:
-      "me-auto max-w-80 min-w-55 flex-1 @max-[40rem]/table:max-w-none @max-[40rem]/table:basis-full",
+      "me-auto max-w-80 min-w-55 flex-1 @max-[40rem]/table:max-w-none @max-[40rem]/table:min-w-0 @max-[40rem]/table:basis-full",
     selection:
       "sticky bottom-3 z-5 mx-3 mb-3 flex min-w-0 items-center gap-1.5 rounded-xl border border-border bg-popover px-2 py-1.75 text-sm text-popover-foreground shadow-float @max-[21rem]/table:flex-wrap",
     selectionActions:

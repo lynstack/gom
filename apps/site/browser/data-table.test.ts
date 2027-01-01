@@ -602,6 +602,31 @@ test.describe("the columns", () => {
 });
 
 test.describe("in a narrow container", () => {
+  test("of 200 px, the search is as wide as the toolbar leaves it, and nothing runs past the table", async ({
+    page,
+  }: Fixtures) => {
+    await openCase(page, "orders");
+    const table = part(page, "root").first();
+    await table.evaluate((node: Element) => {
+      node.setAttribute("style", "width: 200px");
+    });
+
+    await expect(table).toHaveCSS("width", "200px");
+
+    const room = await part(page, "toolbar").evaluate((node: Element) => {
+      const search = node.querySelector("[data-part='search']");
+      const box = node.getBoundingClientRect();
+      const held = search?.getBoundingClientRect();
+      return {
+        end: box.right - (held?.right ?? 0),
+        start: (held?.left ?? 0) - box.left,
+      };
+    });
+
+    expect(room).toStrictEqual({ end: 16, start: 16 });
+    expect(await overflowOf(table)).toBe(0);
+  });
+
   test("a list keeps the roles of a table, and says the name of a detail before it", async ({
     page,
   }: Fixtures) => {
