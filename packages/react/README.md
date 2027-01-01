@@ -118,6 +118,7 @@ is no root entry.
 | `@lynstack/gom-react/button`             | `Button`, `buttonRecipe`                                                                                                                                        |
 | `@lynstack/gom-react/card`               | `Card`, `cardRecipe`                                                                                                                                            |
 | `@lynstack/gom-react/checkbox`           | `Checkbox`, `CheckboxGroup`, `checkboxGroupRecipe`, `checkboxRecipe`                                                                                            |
+| `@lynstack/gom-react/color`              | `alphaOf`, `contrast`, `inSrgbGamut`, `isColor`, `over`, `sameColor`                                                                                            |
 | `@lynstack/gom-react/combobox`           | `Combobox`, `comboboxRecipe`, `MultiCombobox`                                                                                                                   |
 | `@lynstack/gom-react/command-palette`    | `CommandPalette`, `commandPaletteRecipe`                                                                                                                        |
 | `@lynstack/gom-react/data-table`         | `changeQuery`, `DataTable`, `dataTableRecipe`, `NOTHING_SELECTED`, `queryRows`, `selectedRows`                                                                  |
