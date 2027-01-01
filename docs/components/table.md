@@ -658,7 +658,7 @@ footer at 600.
 |         | `plain`            | `card`                            |
 | ------- | ------------------ | --------------------------------- |
 | Surface | None               | `card`, with a border in `border` |
-| Header  | `muted-foreground` | `muted-foreground` on `muted`     |
+| Header  | `muted-foreground` | `muted-foreground` on `muted/50`  |
 | Lines   | `border`           | `border`                          |
 
 ### States

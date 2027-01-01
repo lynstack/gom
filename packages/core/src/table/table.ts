@@ -131,7 +131,7 @@ const tableRecipe: SlotRecipe<TablePart, TableRecipeProps> = sva({
     },
     ofRow: {
       false: {
-        head: "py-2.5 font-medium group-data-[size=sm]/table:py-2 group-data-[variant=card]/table:sticky group-data-[variant=card]/table:top-0 group-data-[variant=card]/table:z-1 group-data-[variant=card]/table:bg-muted",
+        head: "py-2.5 font-medium group-data-[size=sm]/table:py-2 group-data-[variant=card]/table:sticky group-data-[variant=card]/table:top-0 group-data-[variant=card]/table:z-1 group-data-[variant=card]/table:bg-card group-data-[variant=card]/table:bg-[image:linear-gradient(color-mix(in_oklab,var(--color-muted)_50%,transparent)_0_100%)]",
       },
       true: { head: `${IN_A_ROW} font-medium in-[tfoot]:font-semibold` },
     },

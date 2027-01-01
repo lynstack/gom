@@ -60,7 +60,7 @@ for (const [theme, scheme] of PAGES) {
     expect(await violationsOf(page)).toStrictEqual([]);
   });
 
-  test(`${theme} ${scheme}: in a card it is on card with a corner of 16 px, its header on muted`, async ({
+  test(`${theme} ${scheme}: in a card it is on card with a corner of 16 px, its header on card under a tint of muted`, async ({
     page,
   }: Fixtures) => {
     await open(page, addressOf(theme, scheme, "table/card"));
@@ -72,7 +72,11 @@ for (const [theme, scheme] of PAGES) {
     await expect(rootOf(page)).toHaveCSS("border-top-left-radius", "16px");
     await expect(columnOf(page, "Khoản")).toHaveCSS(
       "background-color",
-      await colorOf(page, "muted"),
+      await colorOf(page, "card"),
+    );
+    await expect(columnOf(page, "Khoản")).toHaveCSS(
+      "background-image",
+      /^linear-gradient/u,
     );
     expect(await violationsOf(page)).toStrictEqual([]);
   });
