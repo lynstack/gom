@@ -15,10 +15,11 @@ interface FileDropOptions extends FileHandlers, FileRules {
   readonly onDraggingChange?: ((dragging: boolean) => void) | undefined;
   /**
    * Whether it takes files also where something inside the element has
-   * called `preventDefault()` on the drag, as a code editor does to keep
-   * a dropped file from being read as text. By default that says that
-   * the files are taken already. Another place that takes dropped files,
-   * and a file input, keep theirs either way.
+   * called `preventDefault()` on the drag, as a code editor does. By
+   * default that says that the files are taken already. With `true`, keep
+   * what prevented it from using the files too: an editor may insert
+   * their text. A `FileUpload`, another element given to
+   * `takeDroppedFiles` and a file input keep theirs either way.
    *
    * @default false
    */

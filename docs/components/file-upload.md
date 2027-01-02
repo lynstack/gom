@@ -431,8 +431,10 @@ a keyboard, so give the user a `FileUploadButton` too.
 
 A FileUpload inside the element takes the files dropped on it, and the
 element takes the rest. It also leaves files to anything inside it that
-calls `preventDefault()` on their drag. A code editor often does, and
-takes none: pass `takePrevented` to take the files dropped on it too.
+calls `preventDefault()` on their drag, as a code editor does. To take the
+files dropped on the editor too, pass `takePrevented`, and keep the editor
+from reading them itself: CodeMirror, for one, inserts the text of a
+dropped file unless your own `drop` handler stops it.
 
 <Example name="file-upload/drop-anywhere">
 
