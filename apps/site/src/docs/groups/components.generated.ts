@@ -7,6 +7,7 @@ import Avatar from "@docs/components/avatar.md";
 import AvatarGroup from "@docs/components/avatar-group.md";
 import Badge from "@docs/components/badge.md";
 import Banner from "@docs/components/banner.md";
+import Breadcrumb from "@docs/components/breadcrumb.md";
 import Button from "@docs/components/button.md";
 import Card from "@docs/components/card.md";
 import Checkbox from "@docs/components/checkbox.md";
@@ -123,6 +124,7 @@ const COMPONENT_GROUPS: readonly DocGroup[] = [
   {
     name: "Navigation",
     pages: [
+      { Content: Breadcrumb, slug: "components/breadcrumb" },
       { Content: Pagination, slug: "components/pagination" },
       { Content: Sidebar, slug: "components/sidebar" },
       { Content: Tabs, slug: "components/tabs" },

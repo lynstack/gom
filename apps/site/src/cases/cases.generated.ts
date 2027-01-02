@@ -34,6 +34,10 @@ const DRAWERS: Readonly<Record<string, Drawer>> = {
     const { cases } = await import("@cases/banner/banner.cases.tsx");
     return drawerOf(cases);
   }),
+  breadcrumb: dynamic(async () => {
+    const { cases } = await import("@cases/breadcrumb/breadcrumb.cases.tsx");
+    return drawerOf(cases);
+  }),
   button: dynamic(async () => {
     const { cases } = await import("@cases/button/button.cases.tsx");
     return drawerOf(cases);

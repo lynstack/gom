@@ -116,6 +116,7 @@ components and re-exports the stylesheet, the themes and the recipes of
 | [Table](../components/table.md)                         | Rows and columns of data, as a styled HTML table                       |
 | [DataTable](../components/data-table.md)                | Rows from a server or an app, to search, sort, filter and select       |
 | [VirtualDataTable](../components/virtual-data-table.md) | The same with no pages, for thousands of rows                          |
+| [Breadcrumb](../components/breadcrumb.md)               | The pages above the current one, each a link                           |
 | [Pagination](../components/pagination.md)               | The pages of a long list                                               |
 | [Sidebar](../components/sidebar.md)                     | The main navigation of an app, which is a sheet on a phone             |
 | [Tabs](../components/tabs.md)                           | Several views in one place, one shown at a time                        |

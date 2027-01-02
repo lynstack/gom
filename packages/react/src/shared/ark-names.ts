@@ -13,6 +13,15 @@ import {
   TOAST_NAMES,
 } from "./feedback-ark-names.ts";
 import {
+  BREADCRUMB_NAMES,
+  COPY_BUTTON_NAMES,
+  PAGINATION_NAMES,
+  SIDEBAR_NAMES,
+  SPLIT_BUTTON_NAMES,
+  TABS_NAMES,
+  TOOLBAR_NAMES,
+} from "./button-ark-names.ts";
+import {
   CHECKBOX_GROUP_NAMES,
   CHECKBOX_NAMES,
   COMBOBOX_NAMES,
@@ -23,14 +32,6 @@ import {
   SLIDER_NAMES,
   SWITCH_NAMES,
 } from "./control-ark-names.ts";
-import {
-  COPY_BUTTON_NAMES,
-  PAGINATION_NAMES,
-  SIDEBAR_NAMES,
-  SPLIT_BUTTON_NAMES,
-  TABS_NAMES,
-  TOOLBAR_NAMES,
-} from "./button-ark-names.ts";
 import {
   FIELD_NAMES,
   NUMBER_FIELD_NAMES,
@@ -75,6 +76,7 @@ const ARK_NAMES: Readonly<Record<string, Names>> = {
   avatarGroupRecipe: AVATAR_GROUP_NAMES,
   avatarRecipe: AVATAR_NAMES,
   bannerRecipe: BANNER_NAMES,
+  breadcrumbRecipe: BREADCRUMB_NAMES,
   checkboxGroupRecipe: CHECKBOX_GROUP_NAMES,
   checkboxRecipe: CHECKBOX_NAMES,
   comboboxRecipe: COMBOBOX_NAMES,

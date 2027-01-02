@@ -152,6 +152,7 @@ compares Gốm with shadcn/ui and with using Ark UI directly.
 [Kbd](docs/components/kbd.md) ·
 [QrCode](docs/components/qr-code.md) ·
 [Table](docs/components/table.md) ·
+[Breadcrumb](docs/components/breadcrumb.md) ·
 [Pagination](docs/components/pagination.md) ·
 [Sidebar](docs/components/sidebar.md) ·
 [Tabs](docs/components/tabs.md)

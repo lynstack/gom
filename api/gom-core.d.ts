@@ -79,6 +79,18 @@ interface BannerRecipeProps {
 declare const bannerRecipe: SlotRecipe<BannerPart, BannerRecipeProps>;
 export { type BannerLayout, type BannerPart, type BannerRecipeProps, type BannerVariant, bannerRecipe };
 
+// @lynstack/gom-core/breadcrumb
+import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
+type BreadcrumbPart = "root" | "list" | "item" | "separator" | "link" | "current";
+type BreadcrumbPlace = "current" | "narrow" | "parent" | "wide";
+interface BreadcrumbRecipeProps {
+  readonly place?: BreadcrumbPlace | undefined;
+  readonly lead?: boolean | undefined;
+  readonly classNames?: SlotClasses<BreadcrumbPart> | undefined;
+}
+declare const breadcrumbRecipe: SlotRecipe<BreadcrumbPart, BreadcrumbRecipeProps>;
+export { type BreadcrumbPart, type BreadcrumbPlace, type BreadcrumbRecipeProps, breadcrumbRecipe };
+
 // @lynstack/gom-core/button
 import { Recipe } from "@lynstack/class-recipe";
 type ButtonVariant = "primary" | "secondary" | "outline" | "ghost" | "destructive" | "destructive-ghost" | "destructive-outline" | "link" | "active" | "success" | "warning";

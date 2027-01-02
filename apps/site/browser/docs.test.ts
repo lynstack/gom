@@ -765,6 +765,7 @@ test.describe("the components in the navigation", () => {
       "Toolbar",
     ]);
     await expect(groups.last().getByRole("link")).toHaveText([
+      "Breadcrumb",
       "Pagination",
       "Sidebar",
       "Tabs",

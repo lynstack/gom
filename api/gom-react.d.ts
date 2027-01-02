@@ -190,6 +190,41 @@ export { Banner, type BannerBaseProps, type BannerCloseProps, type BannerProps }
 type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
 export type { DataAttributes };
 
+// @lynstack/gom-react/breadcrumb
+import { BreadcrumbItem } from "./breadcrumb-path.js";
+import { Breadcrumb, BreadcrumbProps } from "./breadcrumb.js";
+import { breadcrumbRecipe } from "@lynstack/gom-core/breadcrumb";
+export { Breadcrumb, type BreadcrumbItem, type BreadcrumbProps, breadcrumbRecipe };
+
+// ./breadcrumb-path
+import "@lynstack/gom-core/breadcrumb";
+interface BreadcrumbItem {
+  readonly label: string;
+  readonly href: string;
+}
+export type { BreadcrumbItem };
+
+// ./breadcrumb
+import { BreadcrumbItem } from "./breadcrumb-path.js";
+import { ReactNode, Ref } from "react";
+import { DataAttributes } from "../shared/data-attributes.js";
+interface BreadcrumbProps extends DataAttributes {
+  readonly label: string;
+  readonly items: readonly BreadcrumbItem[];
+  readonly currentLabel?: string | undefined;
+  readonly moreLabel: string;
+  readonly onFollow?: ((href: string) => void) | undefined;
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLElement> | undefined;
+}
+declare function Breadcrumb(props: BreadcrumbProps): ReactNode;
+export { Breadcrumb, type BreadcrumbItem, type BreadcrumbProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
 // @lynstack/gom-react/button
 import { Button, ButtonProps } from "./button.js";
 import { ButtonSize, ButtonVariant, buttonRecipe } from "@lynstack/gom-core/button";

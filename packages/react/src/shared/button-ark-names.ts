@@ -8,6 +8,15 @@ import { toastAnatomy } from "@ark-ui/react/toast";
 import { toggleGroupAnatomy } from "@ark-ui/react/toggle-group";
 
 /**
+ * A breadcrumb is built on no part of Ark UI, which has none. Its items
+ * and what stands between them take the names of its Menu.
+ */
+const BREADCRUMB_NAMES: Names = {
+  ark: menuAnatomy.keys(),
+  own: ["root", "list", "link", "current"],
+};
+
+/**
  * A copy button is built on no part of Ark UI, and takes the name of
  * what its Clipboard shows before and after a press.
  */
@@ -75,6 +84,7 @@ const SIDEBAR_NAMES: Names = {
 const TABS_NAMES: Names = { ark: tabsAnatomy.keys(), own: [] };
 
 export {
+  BREADCRUMB_NAMES,
   COPY_BUTTON_NAMES,
   PAGINATION_NAMES,
   SIDEBAR_NAMES,

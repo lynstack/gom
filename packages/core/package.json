@@ -50,6 +50,10 @@
       "types": "./dist/banner/banner.d.ts",
       "default": "./dist/banner/banner.js"
     },
+    "./breadcrumb": {
+      "types": "./dist/breadcrumb/breadcrumb.d.ts",
+      "default": "./dist/breadcrumb/breadcrumb.js"
+    },
     "./button": {
       "types": "./dist/button/button.d.ts",
       "default": "./dist/button/button.js"

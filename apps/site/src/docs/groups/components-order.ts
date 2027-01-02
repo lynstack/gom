@@ -83,7 +83,7 @@ const COMPONENT_GROUPS: readonly ComponentGroup[] = [
     name: "Data display",
   },
   {
-    components: ["pagination", "sidebar", "tabs"],
+    components: ["breadcrumb", "pagination", "sidebar", "tabs"],
     name: "Navigation",
   },
 ];

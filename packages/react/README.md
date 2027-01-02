@@ -115,6 +115,7 @@ is no root entry.
 | `@lynstack/gom-react/avatar-group`       | `AvatarGroup`, `avatarGroupRecipe`                                                                                                                              |
 | `@lynstack/gom-react/badge`              | `Badge`, `badgeRecipe`                                                                                                                                          |
 | `@lynstack/gom-react/banner`             | `Banner`, `bannerRecipe`                                                                                                                                        |
+| `@lynstack/gom-react/breadcrumb`         | `Breadcrumb`, `breadcrumbRecipe`                                                                                                                                |
 | `@lynstack/gom-react/button`             | `Button`, `buttonRecipe`                                                                                                                                        |
 | `@lynstack/gom-react/card`               | `Card`, `cardRecipe`                                                                                                                                            |
 | `@lynstack/gom-react/checkbox`           | `Checkbox`, `CheckboxGroup`, `checkboxGroupRecipe`, `checkboxRecipe`                                                                                            |

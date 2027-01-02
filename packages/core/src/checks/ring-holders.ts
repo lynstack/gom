@@ -10,6 +10,7 @@ import type { Holders } from "./ring-checks.ts";
 const RING_HOLDERS: Readonly<Record<string, Holders>> = {
   accordionRecipe: { itemTrigger: ["item", "root"] },
   bannerRecipe: { closeTrigger: ["root"] },
+  breadcrumbRecipe: { link: ["item", "list", "root"] },
   checkboxRecipe: { control: ["root"] },
   comboboxRecipe: {
     chipDeleteTrigger: ["chip", "control"],

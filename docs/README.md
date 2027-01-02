@@ -92,6 +92,7 @@ tokens and measurements).
 [Kbd](components/kbd.md) ·
 [QrCode](components/qr-code.md) ·
 [Table](components/table.md) ·
+[Breadcrumb](components/breadcrumb.md) ·
 [Pagination](components/pagination.md) ·
 [Sidebar](components/sidebar.md) ·
 [Tabs](components/tabs.md)
