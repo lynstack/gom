@@ -730,7 +730,7 @@ test.describe("what a screen reader is told", () => {
     // Safari on a Mac gives a button that the pointer presses none.
     await save.press("Enter");
 
-    await expect(page.getByText("Not saved")).toBeVisible();
+    await expect(page.getByText("Not saved", { exact: true })).toBeVisible();
     await expect(partOf(page, "root")).not.toHaveAttribute("role");
     await expect(page.locator("body > [data-gom-announcer]")).toHaveCount(2);
 
