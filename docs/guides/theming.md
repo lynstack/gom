@@ -75,14 +75,17 @@ it.
 
 When your app reads the color from a setting or from a user, measure it
 in code, with `@lynstack/gom-react/color`. It reads six-digit hex and
-`oklch()`, and throws for any other form, which `isColor` tells first:
+`oklch()`. `contrast` throws for any other form, and for a color with an
+alpha under 1, so check both first:
 
 ```ts
-import { contrast, isColor } from "@lynstack/gom-react/color";
+import { alphaOf, contrast, isColor } from "@lynstack/gom-react/color";
 
-/** Whether `color` reads as text on `surface`. */
+/** Whether `color` reads as text on `surface`, an opaque color of your theme. */
 export function readsOn(color: string, surface: string): boolean {
-  return isColor(color) && contrast(color, surface) >= 4.5;
+  return (
+    isColor(color) && alphaOf(color) === 1 && contrast(color, surface) >= 4.5
+  );
 }
 ```
 
