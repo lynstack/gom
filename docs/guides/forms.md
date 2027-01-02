@@ -73,6 +73,7 @@ export function Handle() {
 Both also take the native `onChange`, `onBlur` and `ref`, which is what
 a form library asks for.
 
+[NumberField](../components/number-field.md),
 [SearchField](../components/search-field.md),
 [Checkbox](../components/checkbox.md), `CheckboxGroup`,
 [RadioGroup](../components/radio-group.md),
@@ -96,6 +97,7 @@ on does. A disabled control submits nothing.
 | Control            | Submits under `name`                                                                                                       |
 | ------------------ | -------------------------------------------------------------------------------------------------------------------------- |
 | `TextField`        | Its text                                                                                                                   |
+| `NumberField`      | Its number as a program writes it, `1500000` or `1.5`, in any language. An empty text while there is no valid number       |
 | `PasswordField`    | Its text, shown or hidden                                                                                                  |
 | `SearchField`      | Its text                                                                                                                   |
 | `Textarea`         | Its text                                                                                                                   |

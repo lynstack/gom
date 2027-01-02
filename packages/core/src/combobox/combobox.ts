@@ -1,10 +1,11 @@
 import {
   COLUMN,
   CORNERS,
+  HELD_ACTIONS,
+  HELD_INPUT,
   HIDDEN_LABEL,
-  LINE,
+  HOLDING_BOX,
   LINE_PADDING,
-  SURFACE,
   WORDS,
 } from "#src/parts/field-parts.ts";
 import {
@@ -140,9 +141,7 @@ const ROW =
  */
 const comboboxRecipe: SlotRecipe<ComboboxPart, ComboboxRecipeProps> = sva({
   base: {
-    // The buttons are 3 px inside the edge, and on a coarse pointer they
-    // reach over it, so that 44 px of button make a box of 44 px.
-    actions: "flex shrink-0 p-0.75 pointer-coarse:-m-px pointer-coarse:p-0",
+    actions: HELD_ACTIONS,
     // 28 px tall, and 36 px on a coarse pointer, where its button takes
     // a press 5 px above and under it. Its label is cut at its line,
     // whose 24 px hold the upper mark of Ễ.
@@ -156,12 +155,12 @@ const comboboxRecipe: SlotRecipe<ComboboxPart, ComboboxRecipeProps> = sva({
     clearIcon: "size-4",
     clearTrigger: ACTION,
     content: OPTIONS,
-    control: `${SURFACE} flex items-start has-[input:focus-visible]:outline-2 has-[input:focus-visible]:-outline-offset-1 has-[input:focus-visible]:outline-ring has-aria-invalid:border-destructive`,
+    control: `${HOLDING_BOX} items-start`,
     empty: `${ROW} font-normal text-muted-foreground`,
     errorText: WORDS.errorText,
     helperText: WORDS.helperText,
     indicator: "size-4 shrink-0",
-    input: `${LINE} bg-transparent outline-none placeholder:text-muted-foreground`,
+    input: HELD_INPUT,
     inputArea: "flex min-w-0 flex-auto items-center",
     item: `${ITEM} ${ITEM_FOCUSED}`,
     // A label too long for the list wraps, and breaks a word with no

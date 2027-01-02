@@ -8,6 +8,11 @@ function classesOf(part: TextFieldPart): readonly string[] {
   return textFieldRecipe()[part].split(" ");
 }
 
+/** The classes of `classes` that set the padding above and under. */
+function paddingOf(classes: string): readonly string[] {
+  return classes.split(" ").filter((name: string) => /(?:^|:)py-/u.test(name));
+}
+
 describe("the recipe of a text field", () => {
   it("gives classes to each part, and to nothing else", () => {
     expect(Object.keys(textFieldRecipe())).toStrictEqual([
@@ -15,7 +20,12 @@ describe("the recipe of a text field", () => {
       "text",
       "label",
       "helperText",
+      "control",
+      "icon",
+      "prefix",
       "input",
+      "suffix",
+      "actions",
       "errorText",
     ]);
   });
@@ -117,8 +127,12 @@ describe("the recipe of a text field", () => {
     );
   });
 
-  it("dims the whole field when its input is disabled", () => {
+  it("dims the whole field when its input is disabled, and not for a button beside it that is", () => {
+    const affixed = textFieldRecipe({ affixed: true }).root.split(" ");
+
     expect(classesOf("root")).toContain("has-disabled:opacity-50");
+    expect(affixed).toContain("has-[input:disabled]:opacity-50");
+    expect(affixed).not.toContain("has-disabled:opacity-50");
   });
 
   it("hides its label from the eye alone, and leaves no gap where it was", () => {
@@ -164,5 +178,62 @@ describe("the recipe of a text field", () => {
 
   it("is 40 px tall when nothing is said", () => {
     expect(textFieldRecipe()).toStrictEqual(textFieldRecipe({ size: "md" }));
+  });
+
+  it("affixed, moves the edge, the ground and the corner from the input to the box, which shows the input's focus and its error", () => {
+    const plain = textFieldRecipe();
+    const affixed = textFieldRecipe({ affixed: true });
+    const box = affixed.control.split(" ");
+    const input = affixed.input.split(" ");
+
+    expect(box).toStrictEqual(
+      expect.arrayContaining([
+        "border",
+        "border-input",
+        "bg-card",
+        "rounded-lg",
+        "has-[input:focus-visible]:outline-2",
+        "has-aria-invalid:border-destructive",
+      ]),
+    );
+    expect(input).not.toContain("border");
+    expect(input).not.toContain("bg-card");
+    expect(input).toContain("outline-none");
+    expect({
+      ...affixed,
+      control: plain.control,
+      input: plain.input,
+      root: plain.root,
+    }).toStrictEqual(plain);
+  });
+
+  it.each(["compact", "md"] as const)(
+    "affixed and %s, is as tall as the field that is not: the same padding above and under the same line",
+    (size: "compact" | "md") => {
+      const plain = textFieldRecipe({ size }).input;
+      const affixed = textFieldRecipe({ affixed: true, size });
+
+      expect(paddingOf(affixed.input)).toStrictEqual(paddingOf(plain));
+      expect(affixed.control.split(" ")).toStrictEqual(
+        expect.arrayContaining(
+          plain
+            .split(" ")
+            .filter((name: string) => /(?:text-.+\/|^rounded)/u.test(name)),
+        ),
+      );
+    },
+  );
+
+  it("keeps 8 px after an icon, 6 px after a prefix, and none after one that what is typed goes on from", () => {
+    expect(classesOf("icon")).toContain("pe-2");
+    expect(classesOf("prefix")).toContain("not-data-joined:pe-1.5");
+  });
+
+  it("lets a press on what is only read through to the box", () => {
+    for (const part of ["icon", "prefix", "suffix"] as const) {
+      expect(classesOf(part)).toContain("pointer-events-none");
+    }
+
+    expect(classesOf("actions")).not.toContain("pointer-events-none");
   });
 });

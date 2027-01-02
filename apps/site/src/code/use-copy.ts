@@ -2,28 +2,11 @@
 
 import { useEffect, useState, useTransition } from "react";
 import { announce } from "@lynstack/gom-react/announce";
+import { copyText } from "@lynstack/gom-react/clipboard";
 import { toast } from "@lynstack/gom-react/toast";
 
 /** How long a button says that it copied, in ms. */
 const SAID_FOR = 2000;
-
-/** The type that a browser's clipboard takes plain text under. */
-const PLAIN = "text/plain";
-
-/**
- * Writes `text` to the clipboard. Text that is still on its way is
- * handed over as it is, within the press that asked for it: a browser
- * refuses what is written after a wait.
- */
-async function write(text: Promise<string> | string): Promise<void> {
-  if (typeof text === "string" || typeof ClipboardItem !== "function") {
-    await navigator.clipboard.writeText(await text);
-    return;
-  }
-  const arriving = (async (): Promise<Blob> =>
-    new Blob([await text], { type: PLAIN }))();
-  await navigator.clipboard.write([new ClipboardItem({ [PLAIN]: arriving })]);
-}
 
 /** What a button that copies holds: whether it has just copied, and what copies. */
 interface Copy {
@@ -56,11 +39,10 @@ function useCopy(said: string): Copy {
 
   function copy(text: Promise<string> | string): void {
     startCopying(async () => {
-      try {
-        await write(text);
+      if (await copyText(text)) {
         setCopied(true);
         announce(said);
-      } catch {
+      } else {
         toast({
           description:
             "The browser did not let the site write to the clipboard.",

@@ -62,6 +62,10 @@
       "types": "./dist/checkbox/checkbox.d.ts",
       "default": "./dist/checkbox/checkbox.js"
     },
+    "./clipboard": {
+      "types": "./dist/clipboard/clipboard.d.ts",
+      "default": "./dist/clipboard/clipboard.js"
+    },
     "./color": {
       "types": "./dist/color/color.d.ts",
       "default": "./dist/color/color.js"
@@ -73,6 +77,10 @@
     "./command-palette": {
       "types": "./dist/command-palette/command-palette.d.ts",
       "default": "./dist/command-palette/command-palette.js"
+    },
+    "./copy-button": {
+      "types": "./dist/copy-button/copy-button.d.ts",
+      "default": "./dist/copy-button/copy-button.js"
     },
     "./data-table": {
       "types": "./dist/data-table/data-table.d.ts",
@@ -105,6 +113,10 @@
     "./menu": {
       "types": "./dist/menu/menu.d.ts",
       "default": "./dist/menu/menu.js"
+    },
+    "./number-field": {
+      "types": "./dist/number-field/number-field.d.ts",
+      "default": "./dist/number-field/number-field.js"
     },
     "./pagination": {
       "types": "./dist/pagination/pagination.d.ts",

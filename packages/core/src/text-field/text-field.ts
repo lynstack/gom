@@ -1,6 +1,10 @@
 import {
+  BESIDE,
+  CORNERS,
   HIDDEN_LABEL,
+  HOLDING_ROOT,
   LINE_BOX,
+  LINE_PADDING,
   SIZES,
   WORDS,
 } from "#src/parts/field-parts.ts";
@@ -12,10 +16,22 @@ import { sva } from "@lynstack/class-recipe";
  * A part of a text field, under the name Ark UI gives it where it has
  * one. `root` is the column; `text` holds the `label` and `helperText`,
  * the description; `input` is the native input; `errorText`, the error
- * message, is under it.
+ * message, is under it. In a field that is `affixed`, `control` is the
+ * box, which holds the `icon`, the `prefix`, the `input`, the `suffix`
+ * and the `actions`, its buttons, in this order.
  */
 type TextFieldPart =
-  "root" | "text" | "label" | "helperText" | "input" | "errorText";
+  | "root"
+  | "text"
+  | "label"
+  | "helperText"
+  | "control"
+  | "icon"
+  | "prefix"
+  | "input"
+  | "suffix"
+  | "actions"
+  | "errorText";
 
 /** The height of the input of a text field: 36 or 40 px. On touch screens (`pointer: coarse`) both are 44 px tall. */
 type TextFieldSize = FieldSize;
@@ -37,6 +53,14 @@ interface TextFieldRecipeProps {
    */
   readonly labelHidden?: boolean | undefined;
   /**
+   * Whether the input stands in a box, `control`, with what is beside
+   * it: an icon, a prefix, a suffix or buttons. The box then has the edge
+   * and the background, which the input has when it stands alone.
+   *
+   * @default false
+   */
+  readonly affixed?: boolean | undefined;
+  /**
    * Classes added to a part, for what the recipe does not set: on
    * `root`, margin, width, grid placement.
    */
@@ -49,26 +73,61 @@ interface TextFieldRecipeProps {
  * They style the input from its own state, so the recipe has no variant
  * for that: the input is styled as focused when it has focus, as invalid
  * when it has `aria-invalid="true"`, and as disabled when it has the
- * `disabled` attribute.
+ * `disabled` attribute. A `prefix` with `data-joined` touches what is
+ * typed.
  */
 const textFieldRecipe: SlotRecipe<TextFieldPart, TextFieldRecipeProps> = sva({
   base: {
+    actions: BESIDE.actions,
+    control: BESIDE.control,
     errorText: WORDS.errorText,
     helperText: WORDS.helperText,
-    input: `${LINE_BOX} px-3`,
-    root: WORDS.root,
+    icon: BESIDE.icon,
+    prefix: BESIDE.prefix,
+    suffix: BESIDE.suffix,
   },
-  defaultVariants: { labelHidden: false, size: "md" },
-  slots: ["root", "text", "label", "helperText", "input", "errorText"],
+  compoundVariants: [
+    {
+      classNames: { input: SIZES.compact },
+      variants: { affixed: false, size: "compact" },
+    },
+    {
+      classNames: { input: SIZES.md },
+      variants: { affixed: false, size: "md" },
+    },
+    {
+      classNames: { control: CORNERS.compact, input: LINE_PADDING.compact },
+      variants: { affixed: true, size: "compact" },
+    },
+    {
+      classNames: { control: CORNERS.md, input: LINE_PADDING.md },
+      variants: { affixed: true, size: "md" },
+    },
+  ],
+  defaultVariants: { affixed: false, labelHidden: false, size: "md" },
+  slots: [
+    "root",
+    "text",
+    "label",
+    "helperText",
+    "control",
+    "icon",
+    "prefix",
+    "input",
+    "suffix",
+    "actions",
+    "errorText",
+  ],
   variants: {
+    affixed: {
+      false: { input: `${LINE_BOX} px-3`, root: WORDS.root },
+      true: { input: BESIDE.input, root: HOLDING_ROOT },
+    },
     labelHidden: {
       false: { label: WORDS.label, text: WORDS.text },
       true: HIDDEN_LABEL,
     },
-    size: {
-      compact: { input: SIZES.compact },
-      md: { input: SIZES.md },
-    },
+    size: { compact: {}, md: {} },
   },
 });
 

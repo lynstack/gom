@@ -26,7 +26,7 @@ interface Fixtures {
 }
 
 /** How many icons the set has. */
-const COUNT = 54;
+const COUNT = 55;
 
 /** The page of the icons. */
 const PAGE = "guides/icons";
@@ -104,7 +104,7 @@ test("the icons stand under the heading of what each is for, and the page does n
   await open(page, docOf("jade", PAGE));
 
   await expect(setOf(page).getByRole("heading", { level: 3 })).toHaveText([
-    /^Actions\s*14$/u,
+    /^Actions\s*15$/u,
     /^Menus and navigation\s*6$/u,
     /^Status\s*8$/u,
     /^Text editing\s*16$/u,

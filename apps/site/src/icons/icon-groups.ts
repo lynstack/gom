@@ -8,6 +8,7 @@ const ICON_GROUPS = [
   {
     icons: [
       "plus",
+      "minus",
       "check",
       "x",
       "search",
@@ -94,11 +95,12 @@ const ALSO_CALLED: ReadonlyMap<string, string> = new Map<IconName, string>([
   ["lock", "secure password"],
   ["mail", "message"],
   ["menu", "hamburger"],
+  ["minus", "subtract less decrease"],
   ["monitor", "desktop"],
   ["moon", "night theme"],
   ["more", "ellipsis overflow options"],
   ["panel", "layout drawer"],
-  ["plus", "create"],
+  ["plus", "create more increase"],
   ["refresh", "reload sync"],
   ["renew", "repeat loop recurring"],
   ["search", "find"],

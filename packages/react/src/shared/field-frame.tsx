@@ -1,3 +1,4 @@
+import type { DataAttributes } from "./data-attributes.ts";
 import { FieldWords } from "./field-words.tsx";
 import type { FieldWordsClasses } from "./field-words.tsx";
 import type { ReactNode } from "react";
@@ -11,6 +12,13 @@ interface FieldFrameClasses extends FieldWordsClasses {
 /** What a FieldFrame takes: the words, and the control they are about. */
 interface FieldFrameProps {
   readonly classNames: FieldFrameClasses;
+  /** What the app writes on the column for its own use. */
+  readonly data?: DataAttributes | undefined;
+  /**
+   * Whether the control is disabled. The column then says so too, for
+   * what is dimmed with the control: a description, a prefix.
+   */
+  readonly disabled?: boolean | undefined;
   /** The id of the control, which the label points at. */
   readonly id: string;
   readonly label: ReactNode;
@@ -28,9 +36,14 @@ interface FieldFrameProps {
  * under it, each with the id that the control is described by.
  */
 function FieldFrame(props: FieldFrameProps): ReactNode {
-  const { children, classNames, description, error, id, label } = props;
+  const { children, classNames, data, description, error, id, label } = props;
   return (
-    <div className={classNames.root} data-part="root">
+    <div
+      {...data}
+      aria-disabled={props.disabled === true ? true : undefined}
+      className={classNames.root}
+      data-part="root"
+    >
       <FieldWords
         classNames={classNames}
         description={description}

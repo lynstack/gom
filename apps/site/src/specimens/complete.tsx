@@ -1,6 +1,8 @@
 import { Avatar } from "@lynstack/gom-react/avatar";
 import { CompleteCheckbox } from "@/specimens/complete-checkbox.tsx";
+import { CompleteNumberField } from "@/specimens/complete-number-field.tsx";
 import { CompleteRadioGroup } from "@/specimens/complete-radio-group.tsx";
+import { CompleteTextField } from "@/specimens/complete-text-field.tsx";
 import { Drawn } from "@/cases/drawn.tsx";
 import type { ReactNode } from "react";
 import { SpecimenPagination } from "@/specimens/specimen-pagination.tsx";
@@ -48,10 +50,12 @@ const COMPLETE: Readonly<Record<string, () => ReactNode>> = {
   checkbox: () => <CompleteCheckbox />,
   "data-table": () => <CompleteTable />,
   "file-upload": files,
+  "number-field": () => <CompleteNumberField />,
   pagination: () => <SpecimenPagination />,
   // Alone, with no words over it where its first number stands.
   "qr-code": () => <Drawn component="qr-code" name="alone" />,
   "radio-group": () => <CompleteRadioGroup />,
+  "text-field": () => <CompleteTextField />,
 };
 
 /** The component `name` with each of its parts in sight, or nothing when its example shows them. */

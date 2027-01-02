@@ -55,6 +55,10 @@ const DRAWERS: Readonly<Record<string, Drawer>> = {
       await import("@cases/command-palette/command-palette.cases.tsx");
     return drawerOf(cases);
   }),
+  "copy-button": dynamic(async () => {
+    const { cases } = await import("@cases/copy-button/copy-button.cases.tsx");
+    return drawerOf(cases);
+  }),
   "data-table": dynamic(async () => {
     const { cases } = await import("@cases/data-table/data-table.cases.tsx");
     return drawerOf(cases);
@@ -77,6 +81,11 @@ const DRAWERS: Readonly<Record<string, Drawer>> = {
   }),
   menu: dynamic(async () => {
     const { cases } = await import("@cases/menu/menu.cases.tsx");
+    return drawerOf(cases);
+  }),
+  "number-field": dynamic(async () => {
+    const { cases } =
+      await import("@cases/number-field/number-field.cases.tsx");
     return drawerOf(cases);
   }),
   pagination: dynamic(async () => {

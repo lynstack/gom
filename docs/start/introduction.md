@@ -76,10 +76,12 @@ components and re-exports the stylesheet, the themes and the recipes of
 | ------------------------------------------------------- | ---------------------------------------------------------------------- |
 | [Button](../components/button.md)                       | An action, in eleven variants and five sizes, with a loading state     |
 | [IconButton](../components/icon-button.md)              | A button that shows an icon alone, with its name in a tooltip          |
+| [CopyButton](../components/copy-button.md)              | A button that copies a text, and says on itself that it did            |
 | [SplitButton](../components/split-button.md)            | A main action joined to a button that opens the other ways to do it    |
 | [ToggleButton](../components/toggle-button.md)          | A button that stays pressed: bold, a grid, a filter                    |
 | [Toolbar](../components/toolbar.md)                     | A row of tools that is one Tab stop, moved through with the arrow keys |
 | [TextField](../components/text-field.md)                | A one-line input with its label, description and error                 |
+| [NumberField](../components/number-field.md)            | A number as your language writes it: an amount, a weight, a count      |
 | [PasswordField](../components/password-field.md)        | A field that hides a secret, with a button that shows it               |
 | [SearchField](../components/search-field.md)            | A field that searches or filters a list, with a magnifying glass       |
 | [Textarea](../components/textarea.md)                   | A multi-line input with its label, description and error               |

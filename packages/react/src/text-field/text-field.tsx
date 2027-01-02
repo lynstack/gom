@@ -1,6 +1,7 @@
 "use client";
 
-import type { ComponentProps, ReactNode, Ref } from "react";
+import { BesideInput, affixIds } from "#src/shared/beside-input.tsx";
+import type { ComponentProps, ReactElement, ReactNode, Ref } from "react";
 import { describedBy, joinedIds, useControlId } from "#src/shared/field-ids.ts";
 import { FieldFrame } from "#src/shared/field-frame.tsx";
 import type { TextFieldSize } from "@lynstack/gom-core/text-field";
@@ -27,6 +28,7 @@ interface TextFieldProps extends Omit<
   | "children"
   | "className"
   | "defaultValue"
+  | "prefix"
   | "size"
   | "type"
   | "value"
@@ -57,6 +59,30 @@ interface TextFieldProps extends Omit<
    * when it appears: move focus to the input for it to be read.
    */
   readonly error?: ReactNode | undefined;
+  /**
+   * An icon at the start of the input, 16 px whatever its own size. It is
+   * decorative: the label says what the field is for.
+   */
+  readonly icon?: Readonly<ReactElement> | undefined;
+  /**
+   * Text that stands before what is typed and is not part of the value,
+   * such as `"https://"` or `"@"`. A screen reader reads it after the
+   * label, through `aria-describedby`. It is not the native `prefix`
+   * attribute.
+   */
+  readonly prefix?: string | undefined;
+  /**
+   * Text that stands at the end of the input and is not part of the
+   * value, such as `"kg"` or `".example.com"`. A screen reader reads it
+   * after the label, through `aria-describedby`.
+   */
+  readonly suffix?: string | undefined;
+  /**
+   * Buttons at the end of the input, for what acts on its value: one, or
+   * two at most. Use a ghost IconButton or CopyButton, of size `sm`, or
+   * of `xs` in a `compact` field. Tab reaches them after the input.
+   */
+  readonly actions?: ReactNode | undefined;
   /**
    * The ids of other elements that describe the input, separated by
    * spaces, for words that stand elsewhere on the page. A screen reader
@@ -115,7 +141,8 @@ interface TextFieldProps extends Omit<
   /**
    * The id of the input. The label points at it, and the ids of the
    * description and of the error derive from it, with the suffixes
-   * `-description` and `-error`. Without it, React generates one
+   * `-description` and `-error`, and those of `prefix` and
+   * `suffix`, with theirs. Without it, React generates one
    * (`useId`).
    */
   readonly id?: string | undefined;
@@ -127,56 +154,73 @@ interface TextFieldProps extends Omit<
   readonly "aria-labelledby"?: never;
 }
 
+/** The props that put something in the box of the input. */
+const BESIDE = ["actions", "icon", "prefix", "suffix"];
+
+/**
+ * Whether the field is given something to stand beside its input, which
+ * then has a box around it. It is asked of the props that are written,
+ * whatever they hold: a button that shows once there is text would else
+ * put the input in another place of the page, which takes its focus.
+ */
+function isAffixed(props: object): boolean {
+  return BESIDE.some((name: string) => name in props);
+}
+
 /**
  * A single-line text input with its label and description above it and
  * its error message under it. It is as wide as its container, and as
- * tall as a Button of the same size. Every native `<input>` attribute goes
- * to the input, `data-*` attributes included.
+ * tall as a Button of the same size. An icon, text or buttons may stand
+ * in it, beside what is typed. Every native `<input>` attribute goes to
+ * the input, `data-*` attributes included.
  */
 function TextField(props: TextFieldProps): ReactNode {
-  const {
-    "aria-describedby": others,
-    className,
-    description,
-    error,
-    id: given,
-    label,
-    labelHidden = false,
-    onChange,
-    onValueChange,
-    size,
-    type = "text",
-    ...rest
-  } = props;
+  const { actions, icon, prefix, suffix, ...field } = props;
+  const { className, id: given, labelHidden, size, ...others } = field;
+  const { description, error, label, ...input } = others;
+  const { onChange, onValueChange, type = "text", ...rest } = input;
   const id = useControlId(given);
-  const invalid = Boolean(error);
+  const affixed = isAffixed(props);
+  const beside = { actions, icon, prefix, suffix };
   const classNames = textFieldRecipe({
+    affixed,
     classNames: { root: className },
     labelHidden,
     size,
   });
+  const typed = (
+    <input
+      {...rest}
+      aria-describedby={joinedIds(
+        affixIds(id, beside),
+        describedBy(id, description, error),
+        rest["aria-describedby"],
+      )}
+      aria-invalid={Boolean(error) || undefined}
+      className={classNames.input}
+      data-part="input"
+      id={id}
+      onChange={tellChange(onChange, onValueChange)}
+      type={type}
+    />
+  );
 
   return (
     <FieldFrame
       classNames={classNames}
       description={description}
+      disabled={rest.disabled}
       error={error}
       id={id}
       label={label}
     >
-      <input
-        {...rest}
-        aria-describedby={joinedIds(
-          describedBy(id, description, error),
-          others,
-        )}
-        aria-invalid={invalid ? true : undefined}
-        className={classNames.input}
-        data-part="input"
-        id={id}
-        onChange={tellChange(onChange, onValueChange)}
-        type={type}
-      />
+      {affixed ? (
+        <BesideInput beside={beside} classNames={classNames} id={id}>
+          {typed}
+        </BesideInput>
+      ) : (
+        typed
+      )}
     </FieldFrame>
   );
 }

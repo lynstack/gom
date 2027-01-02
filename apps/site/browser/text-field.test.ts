@@ -664,3 +664,109 @@ test.describe("in a form that the browser holds", () => {
     await expect(email).toHaveValue("");
   });
 });
+
+/** The heights of what stands in the box of the field on the page, and of the box itself, in px. */
+async function heightsIn(page: Page): Promise<readonly number[]> {
+  const box = page.locator("[data-part='control']");
+  const heights = await Promise.all(
+    [box, box.getByRole("button")].map(async (part: Readonly<Locator>) => {
+      const height = await part.evaluate(
+        (node: Element) => node.getBoundingClientRect().height,
+      );
+      return height;
+    }),
+  );
+  return heights;
+}
+
+test.describe("with something beside its text", () => {
+  for (const [theme, scheme] of PAGES) {
+    test(`${theme} ${scheme}: its box has the edge, the ring and the error, and a prefix is in muted-foreground`, async ({
+      page,
+    }: Fixtures) => {
+      await open(page, addressOf(theme, scheme, "text-field/affixed-invalid"));
+      const box = page.locator("[data-part='control']");
+
+      await expect(page.getByRole("textbox")).toHaveAccessibleDescription(
+        "ĐỖ@ .vn Địa chỉ này đã có người dùng.",
+      );
+      await expect(box).toHaveCSS(
+        "border-top-color",
+        await colorOf(page, "destructive"),
+      );
+      await expect(page.getByText("ĐỖ@")).toHaveCSS(
+        "color",
+        await colorOf(page, "muted-foreground"),
+      );
+      await pressTab(page);
+      await expect(page.getByRole("textbox")).toBeFocused();
+      await expect(box).toHaveCSS("outline-width", "2px");
+      await expect(box).toHaveCSS("outline-color", await colorOf(page, "ring"));
+    });
+  }
+
+  for (const [name, heights] of [
+    ["affixed", [40, 32]],
+    ["affixed-compact", [36, 28]],
+  ] as const) {
+    test(`${name}: it and its button are ${heights.join(" and ")} px tall`, async ({
+      page,
+    }: Fixtures) => {
+      await open(page, addressOf("jade", "light", `text-field/${name}`));
+
+      expect(await heightsIn(page)).toEqual(heights);
+    });
+
+    test(`${name}: it and its button are 44 px tall on a coarse pointer @coarse`, async ({
+      page,
+    }: Fixtures) => {
+      await open(page, addressOf("jade", "light", `text-field/${name}`));
+
+      expect(await heightsIn(page)).toEqual([44, 44]);
+    });
+  }
+
+  test("a finger on the edge of its box gives its input the focus @coarse", async ({
+    page,
+  }: Fixtures) => {
+    await open(page, addressOf("jade", "light", "text-field/affixed"));
+
+    const edge = await page
+      .locator("[data-part='control']")
+      .evaluate((node: Element) => {
+        const { left, top } = node.getBoundingClientRect();
+        // Half a pixel in from the top: on the edge, outside the input.
+        return { across: left + 100, down: top + 0.5 };
+      });
+    await page.touchscreen.tap(edge.across, edge.down);
+
+    await expect(page.getByRole("textbox")).toBeFocused();
+  });
+
+  test("a press on the icon or on the prefix gives its input the focus, and Tab then goes to its button", async ({
+    page,
+  }: Fixtures) => {
+    await open(page, addressOf("jade", "light", "text-field/affixed"));
+    const input = page.getByRole("textbox");
+
+    await page.getByText("ĐỖ@").click({ force: true });
+    await expect(input).toBeFocused();
+    await pressTab(page);
+
+    await expect(page.getByRole("button")).toBeFocused();
+  });
+
+  test("the marks over the letters of a prefix are whole", async ({
+    page,
+  }: Fixtures) => {
+    await open(page, addressOf("jade", "light", "text-field/affixed-compact"));
+    const { ink, made, room, tall } = await measure(
+      page,
+      "Địa chỉ, ô nhỏ",
+      "ẤỄỖỰ",
+    );
+
+    expect(room).toBeGreaterThanOrEqual(ink);
+    expect(tall).toBe(made);
+  });
+});

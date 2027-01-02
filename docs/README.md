@@ -52,10 +52,12 @@ tokens and measurements).
 
 [Button](components/button.md) ·
 [IconButton](components/icon-button.md) ·
+[CopyButton](components/copy-button.md) ·
 [SplitButton](components/split-button.md) ·
 [ToggleButton](components/toggle-button.md) ·
 [Toolbar](components/toolbar.md) ·
 [TextField](components/text-field.md) ·
+[NumberField](components/number-field.md) ·
 [PasswordField](components/password-field.md) ·
 [SearchField](components/search-field.md) ·
 [Textarea](components/textarea.md) ·

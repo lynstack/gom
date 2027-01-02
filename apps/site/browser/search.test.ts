@@ -69,6 +69,7 @@ test.describe("the search", () => {
     ).toHaveText([
       "Button",
       "IconButton",
+      "CopyButton",
       "SplitButton",
       "ToggleButton",
       "Toolbar",

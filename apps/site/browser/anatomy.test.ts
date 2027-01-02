@@ -75,8 +75,10 @@ async function classesByPart(
 
 /** Each component with parts: how many it has, and how many the eye sees. */
 const COMPONENTS: readonly (readonly [string, number, number])[] = [
+  ["copy-button", 2, 2],
   ["tabs", 5, 5],
-  ["text-field", 6, 6],
+  ["text-field", 11, 11],
+  ["number-field", 13, 13],
   ["password-field", 9, 9],
   ["search-field", 4, 4],
   ["textarea", 6, 6],

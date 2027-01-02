@@ -31,6 +31,7 @@ import { LockIcon } from "@lynstack/gom-react/icons/lock";
 import { MailIcon } from "@lynstack/gom-react/icons/mail";
 import { MarkdownIcon } from "@lynstack/gom-react/icons/markdown";
 import { MenuIcon } from "@lynstack/gom-react/icons/menu";
+import { MinusIcon } from "@lynstack/gom-react/icons/minus";
 import { MonitorIcon } from "@lynstack/gom-react/icons/monitor";
 import { MoonIcon } from "@lynstack/gom-react/icons/moon";
 import { MoreIcon } from "@lynstack/gom-react/icons/more";
@@ -89,6 +90,7 @@ const ICONS: readonly (readonly [string, (props: IconProps) => ReactNode])[] = [
   ["mail", MailIcon],
   ["markdown", MarkdownIcon],
   ["menu", MenuIcon],
+  ["minus", MinusIcon],
   ["monitor", MonitorIcon],
   ["moon", MoonIcon],
   ["more", MoreIcon],

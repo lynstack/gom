@@ -62,6 +62,10 @@
       "types": "./dist/checkbox/checkbox.entry.d.ts",
       "default": "./dist/checkbox/checkbox.entry.js"
     },
+    "./clipboard": {
+      "types": "./dist/clipboard/clipboard.entry.d.ts",
+      "default": "./dist/clipboard/clipboard.entry.js"
+    },
     "./color": {
       "types": "./dist/color/color.entry.d.ts",
       "default": "./dist/color/color.entry.js"
@@ -73,6 +77,10 @@
     "./command-palette": {
       "types": "./dist/command-palette/command-palette.entry.d.ts",
       "default": "./dist/command-palette/command-palette.entry.js"
+    },
+    "./copy-button": {
+      "types": "./dist/copy-button/copy-button.entry.d.ts",
+      "default": "./dist/copy-button/copy-button.entry.js"
     },
     "./data-table": {
       "types": "./dist/data-table/data-table.entry.d.ts",
@@ -214,6 +222,10 @@
       "types": "./dist/icons/menu.d.ts",
       "default": "./dist/icons/menu.js"
     },
+    "./icons/minus": {
+      "types": "./dist/icons/minus.d.ts",
+      "default": "./dist/icons/minus.js"
+    },
     "./icons/monitor": {
       "types": "./dist/icons/monitor.d.ts",
       "default": "./dist/icons/monitor.js"
@@ -317,6 +329,10 @@
     "./menu": {
       "types": "./dist/menu/menu.entry.d.ts",
       "default": "./dist/menu/menu.entry.js"
+    },
+    "./number-field": {
+      "types": "./dist/number-field/number-field.entry.d.ts",
+      "default": "./dist/number-field/number-field.entry.js"
     },
     "./pagination": {
       "types": "./dist/pagination/pagination.entry.d.ts",

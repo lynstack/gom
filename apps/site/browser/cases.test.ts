@@ -140,8 +140,8 @@ async function walkEveryCase(
  * the label that holds it, of a radio button its line or its card, the
  * label that holds it too, of a file input the area, the label that
  * holds it, and of a field its input, whatever is typed in it. Of a
- * combobox it is the box around its input, which hands on a press beside
- * it. A button whose `::after` reaches past it takes a press there too. A
+ * combobox, and of a field with something beside its text, it is the box
+ * around its input, which hands on a press beside it. A button whose `::after` reaches past it takes a press there too. A
  * file input that is `hidden` is pressed by a button, which is read as
  * one. Playwright gives a file input the role of a button.
  */
@@ -157,10 +157,11 @@ async function smallIn(page: Page, cases: string): Promise<readonly string[]> {
     .or(frames.locator("input[type='file']:not([hidden], label *)"))
     .or(
       frames.locator(
-        "input:not([type='checkbox'], [type='radio'], [type='file'], [type='hidden'], [role='combobox'])",
+        "input:not([type='checkbox'], [type='radio'], [type='file'], [type='hidden'], [role='combobox'], [data-part='control'][role='presentation'] > *)",
       ),
     )
     .or(frames.locator("[data-part='control']:has(input[role='combobox'])"))
+    .or(frames.locator("[data-part='control'][role='presentation']"))
     .evaluateAll((controls: readonly Element[]) =>
       controls
         .map((control: Element) => {

@@ -19,6 +19,7 @@ const COMPONENT_GROUPS: readonly ComponentGroup[] = [
     components: [
       "button",
       "icon-button",
+      "copy-button",
       "split-button",
       "toggle-button",
       "toolbar",
@@ -28,6 +29,7 @@ const COMPONENT_GROUPS: readonly ComponentGroup[] = [
   {
     components: [
       "text-field",
+      "number-field",
       "password-field",
       "search-field",
       "textarea",
@@ -80,7 +82,10 @@ const COMPONENT_GROUPS: readonly ComponentGroup[] = [
     ],
     name: "Data display",
   },
-  { components: ["pagination", "sidebar", "tabs"], name: "Navigation" },
+  {
+    components: ["pagination", "sidebar", "tabs"],
+    name: "Navigation",
+  },
 ];
 
 /** Every component, in the order of the groups: what a list of them all follows. */

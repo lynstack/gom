@@ -5,9 +5,17 @@ import { TextField } from "@lynstack/gom-react/text-field";
 import type { TextFieldType } from "@lynstack/gom-react/text-field";
 import { useState } from "react";
 
+import {
+  affixed,
+  affixedCompact,
+  affixedDisabled,
+  affixedInvalid,
+  affixes,
+  besideAButton,
+  withActions,
+} from "./text-field-affixed.cases.tsx";
 import { caseOf, exampleOf } from "#src/shared/cases.ts";
 import type { Cases } from "#src/shared/cases.ts";
-import { TextFieldBesideAButton } from "./examples/beside-a-button.tsx";
 import { TextFieldCompact } from "./examples/compact.tsx";
 import { TextFieldInAForm } from "./examples/in-a-form.tsx";
 import { TextFieldInvalid } from "./examples/invalid.tsx";
@@ -90,7 +98,6 @@ const cases: Cases = [
       />
     </div>,
   ),
-  exampleOf("beside-a-button", <TextFieldBesideAButton />),
   exampleOf("compact", <TextFieldCompact />),
   exampleOf("label-hidden", <TextFieldLabelHidden />),
   caseOf(
@@ -139,6 +146,13 @@ const cases: Cases = [
       />
     </div>,
   ),
+  exampleOf("affixes", affixes),
+  exampleOf("with-actions", withActions),
+  exampleOf("beside-a-button", besideAButton),
+  caseOf("affixed", affixed),
+  caseOf("affixed-invalid", affixedInvalid),
+  caseOf("affixed-disabled", affixedDisabled),
+  caseOf("affixed-compact", affixedCompact),
 ];
 
 export { cases };

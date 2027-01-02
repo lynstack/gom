@@ -1,9 +1,20 @@
 import type { Names } from "./control-ark-names.ts";
 import { accordionAnatomy } from "@ark-ui/react/accordion";
+import { clipboardAnatomy } from "@ark-ui/react/clipboard";
 import { menuAnatomy } from "@ark-ui/react/menu";
 import { paginationAnatomy } from "@ark-ui/react/pagination";
+import { tabsAnatomy } from "@ark-ui/react/tabs";
 import { toastAnatomy } from "@ark-ui/react/toast";
 import { toggleGroupAnatomy } from "@ark-ui/react/toggle-group";
+
+/**
+ * A copy button is built on no part of Ark UI, and takes the name of
+ * what its Clipboard shows before and after a press.
+ */
+const COPY_BUTTON_NAMES: Names = {
+  ark: clipboardAnatomy.keys(),
+  own: ["content"],
+};
 
 /**
  * A pagination is built on no part of Ark UI, and takes the names of its
@@ -60,4 +71,14 @@ const SIDEBAR_NAMES: Names = {
   ],
 };
 
-export { PAGINATION_NAMES, SIDEBAR_NAMES, SPLIT_BUTTON_NAMES, TOOLBAR_NAMES };
+/** The tabs of a view, a row of buttons: every part has the name of Ark UI's. */
+const TABS_NAMES: Names = { ark: tabsAnatomy.keys(), own: [] };
+
+export {
+  COPY_BUTTON_NAMES,
+  PAGINATION_NAMES,
+  SIDEBAR_NAMES,
+  SPLIT_BUTTON_NAMES,
+  TABS_NAMES,
+  TOOLBAR_NAMES,
+};

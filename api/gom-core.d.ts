@@ -121,6 +121,10 @@ interface CheckboxRecipeProps {
 declare const checkboxRecipe: SlotRecipe<CheckboxPart, CheckboxRecipeProps>;
 export { type CheckboxGroupPart, type CheckboxGroupRecipeProps, type CheckboxPart, type CheckboxRecipeProps, checkboxGroupRecipe, checkboxRecipe };
 
+// @lynstack/gom-core/clipboard
+declare function copyText(text: Promise<string> | string): Promise<boolean>;
+export { copyText };
+
 // @lynstack/gom-core/color
 declare function inSrgbGamut(color: string): boolean;
 declare function alphaOf(color: string): number;
@@ -157,6 +161,19 @@ interface CommandPaletteRecipeProps {
 type CommandPaletteRecipe = SlotRecipe<CommandPalettePart, CommandPaletteRecipeProps>;
 declare const commandPaletteRecipe: CommandPaletteRecipe;
 export { type CommandPalettePart, type CommandPaletteRecipeProps, commandPaletteRecipe };
+
+// @lynstack/gom-core/copy-button
+import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
+type CopyButtonPart = "content" | "indicator";
+type CopyButtonSize = "xs" | "sm" | "compact" | "md" | "lg";
+interface CopyButtonRecipeProps {
+  readonly size?: CopyButtonSize | undefined;
+  readonly labelHidden?: boolean | undefined;
+  readonly classNames?: SlotClasses<CopyButtonPart> | undefined;
+}
+type CopyButtonRecipe = SlotRecipe<CopyButtonPart, CopyButtonRecipeProps>;
+declare const copyButtonRecipe: CopyButtonRecipe;
+export { type CopyButtonPart, type CopyButtonRecipeProps, type CopyButtonSize, copyButtonRecipe };
 
 // @lynstack/gom-core/data-table
 import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
@@ -431,6 +448,54 @@ interface MenuRecipeProps {
 declare const menuRecipe: SlotRecipe<MenuPart, MenuRecipeProps>;
 export { type MenuItemVariant, type MenuPart, type MenuRecipeProps, menuRecipe };
 
+// @lynstack/gom-core/number-field
+import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
+import { FieldSize } from "../field-parts-65c55e24.js";
+type NumberProblem = "decimals" | "max" | "min" | "not-a-number";
+interface NumberRules {
+  readonly locale: string;
+  readonly maxDecimals: number;
+  readonly min?: number | undefined;
+  readonly max?: number | undefined;
+  readonly affixes?: readonly (string | undefined)[] | undefined;
+}
+interface NumberRead {
+  readonly problem?: NumberProblem | undefined;
+  readonly value?: number | undefined;
+}
+declare function readNumber(text: string, rules: NumberRules): NumberRead;
+declare function writeNumber(value: number | undefined, rules: Pick<NumberRules, "locale" | "maxDecimals">): string;
+declare function plainNumber(value: number | undefined): string;
+interface StepRules extends Pick<NumberRules, "max" | "maxDecimals" | "min"> {
+  readonly step: number;
+}
+declare function stepNumber(value: number | undefined, by: number, rules: StepRules): number;
+declare function isAtEnd(value: number | undefined, by: number, rules: Pick<StepRules, "max" | "min">): boolean;
+interface RepeatingPress {
+  readonly click: (event: {
+    readonly detail: number;
+  }) => void;
+  readonly start: (event: {
+    readonly button: number;
+  }) => void;
+  readonly stop: () => void;
+}
+declare function repeatPress(act: () => boolean): RepeatingPress;
+type NumberFieldPart = "root" | "text" | "label" | "helperText" | "control" | "icon" | "prefix" | "input" | "suffix" | "actions" | "decrementTrigger" | "incrementTrigger" | "errorText";
+type NumberFieldSize = FieldSize;
+interface NumberFieldRecipeProps {
+  readonly size?: NumberFieldSize | undefined;
+  readonly labelHidden?: boolean | undefined;
+  readonly classNames?: SlotClasses<NumberFieldPart> | undefined;
+}
+type NumberFieldRecipe = SlotRecipe<NumberFieldPart, NumberFieldRecipeProps>;
+declare const numberFieldRecipe: NumberFieldRecipe;
+export { type NumberFieldPart, type NumberFieldRecipeProps, type NumberFieldSize, type NumberProblem, type NumberRead, type NumberRules, type RepeatingPress, type StepRules, isAtEnd, numberFieldRecipe, plainNumber, readNumber, repeatPress, stepNumber, writeNumber };
+
+// ./../field-parts-65c55e24
+type FieldSize = "compact" | "md";
+export type { FieldSize };
+
 // @lynstack/gom-core/pagination
 import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
 type PageSlot = number | "gap-before" | "gap-after";
@@ -698,11 +763,12 @@ export { type TabsOrientation, type TabsPart, type TabsRecipeProps, tabsRecipe }
 // @lynstack/gom-core/text-field
 import { SlotClasses, SlotRecipe } from "@lynstack/class-recipe";
 import { FieldSize } from "../field-parts-65c55e24.js";
-type TextFieldPart = "root" | "text" | "label" | "helperText" | "input" | "errorText";
+type TextFieldPart = "root" | "text" | "label" | "helperText" | "control" | "icon" | "prefix" | "input" | "suffix" | "actions" | "errorText";
 type TextFieldSize = FieldSize;
 interface TextFieldRecipeProps {
   readonly size?: TextFieldSize | undefined;
   readonly labelHidden?: boolean | undefined;
+  readonly affixed?: boolean | undefined;
   readonly classNames?: SlotClasses<TextFieldPart> | undefined;
 }
 declare const textFieldRecipe: SlotRecipe<TextFieldPart, TextFieldRecipeProps>;

@@ -287,6 +287,10 @@ export type { CheckboxOption };
 type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
 export type { DataAttributes };
 
+// @lynstack/gom-react/clipboard
+import { copyText } from "@lynstack/gom-core/clipboard";
+export { copyText };
+
 // @lynstack/gom-react/color
 import { alphaOf, contrast, inSrgbGamut, isColor, over, sameColor } from "@lynstack/gom-core/color";
 export { alphaOf, contrast, inSrgbGamut, isColor, over, sameColor };
@@ -441,6 +445,44 @@ interface CommandPaletteItemGroup {
   readonly items: readonly CommandPaletteItem[];
 }
 export type { CommandPaletteItem, CommandPaletteItemAction, CommandPaletteItemBase, CommandPaletteItemGroup };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
+// @lynstack/gom-react/copy-button
+import { CopyButton, CopyButtonProps } from "./copy-button.js";
+import { CopyButtonSize, copyButtonRecipe } from "@lynstack/gom-core/copy-button";
+export { CopyButton, type CopyButtonProps, type CopyButtonSize, copyButtonRecipe };
+
+// ./copy-button
+import { ReactElement, ReactNode, Ref } from "react";
+import { ButtonVariant } from "@lynstack/gom-core/button";
+import { CopyButtonSize } from "@lynstack/gom-core/copy-button";
+import { DataAttributes } from "../shared/data-attributes.js";
+import { IconButtonVariant } from "@lynstack/gom-core/icon-button";
+interface CopyButtonBaseProps extends DataAttributes {
+  readonly value: string | (() => Promise<string> | string);
+  readonly label: string;
+  readonly copiedLabel: string;
+  readonly failedLabel: string;
+  readonly icon?: Readonly<ReactElement> | undefined;
+  readonly size?: CopyButtonSize | undefined;
+  readonly disabled?: boolean | undefined;
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLButtonElement> | undefined;
+}
+type CopyButtonLabelProps = {
+  readonly labelHidden?: false | undefined;
+  readonly variant?: ButtonVariant | undefined;
+} | {
+  readonly labelHidden: true;
+  readonly variant?: IconButtonVariant | undefined;
+};
+type CopyButtonProps = CopyButtonBaseProps & CopyButtonLabelProps;
+declare function CopyButton(props: CopyButtonProps): ReactNode;
+export { CopyButton, type CopyButtonProps };
 
 // ./../shared/data-attributes
 type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
@@ -1344,6 +1386,26 @@ export type { IconProps };
 type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
 export type { DataAttributes };
 
+// @lynstack/gom-react/icons/minus
+import { IconProps } from "../shared/icon-frame.js";
+import { ReactNode } from "react";
+declare function MinusIcon(props: IconProps): ReactNode;
+export { type IconProps, MinusIcon };
+
+// ./../shared/icon-frame
+import { Ref } from "react";
+import { DataAttributes } from "./data-attributes.js";
+interface IconProps extends DataAttributes {
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<SVGSVGElement> | undefined;
+}
+export type { IconProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
 // @lynstack/gom-react/icons/monitor
 import { IconProps } from "../shared/icon-frame.js";
 import { ReactNode } from "react";
@@ -2014,6 +2076,62 @@ export { MenuSub, type MenuSubProps };
 type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
 export type { DataAttributes };
 
+// @lynstack/gom-react/number-field
+import { NumberField } from "./number-field.js";
+import { NumberFieldProps } from "./number-field-props.js";
+import { NumberFieldSize, NumberProblem, numberFieldRecipe } from "@lynstack/gom-core/number-field";
+export { NumberField, type NumberFieldProps, type NumberFieldSize, type NumberProblem, numberFieldRecipe };
+
+// ./number-field
+import { NumberFieldProps } from "./number-field-props.js";
+import { ReactNode } from "react";
+declare function NumberField(props: NumberFieldProps): ReactNode;
+export { NumberField };
+
+// ./number-field-props
+import { NumberFieldSize, NumberProblem } from "@lynstack/gom-core/number-field";
+import { ReactElement, ReactNode, Ref } from "react";
+import { DataAttributes } from "../shared/data-attributes.js";
+interface NumberFieldBaseProps extends DataAttributes {
+  readonly label: ReactNode;
+  readonly labelHidden?: boolean | undefined;
+  readonly description?: ReactNode | undefined;
+  readonly error?: ReactNode | undefined;
+  readonly value: number | undefined;
+  readonly onValueChange: (value: number | undefined) => void;
+  readonly locale: string;
+  readonly invalidText: (problem: NumberProblem) => string;
+  readonly min?: number | undefined;
+  readonly max?: number | undefined;
+  readonly step?: number | undefined;
+  readonly maxDecimals?: number | undefined;
+  readonly icon?: Readonly<ReactElement> | undefined;
+  readonly prefix?: string | undefined;
+  readonly suffix?: string | undefined;
+  readonly placeholder?: string | undefined;
+  readonly name?: string | undefined;
+  readonly required?: boolean | undefined;
+  readonly disabled?: boolean | undefined;
+  readonly size?: NumberFieldSize | undefined;
+  readonly "aria-describedby"?: string | undefined;
+  readonly className?: string | undefined;
+  readonly id?: string | undefined;
+  readonly ref?: Ref<HTMLInputElement> | undefined;
+}
+type NumberFieldButtonProps = {
+  readonly decrementLabel: string;
+  readonly incrementLabel: string;
+} | {
+  readonly decrementLabel?: undefined;
+  readonly incrementLabel?: undefined;
+};
+type NumberFieldProps = NumberFieldBaseProps & NumberFieldButtonProps;
+export type { NumberFieldProps };
+
+// ./../shared/data-attributes
+type DataAttributes = Readonly<Record<`data-${string}`, boolean | number | string | undefined>>;
+export type { DataAttributes };
+
 // @lynstack/gom-react/pagination
 import { Pagination, PaginationProps } from "./pagination.js";
 import { PaginationSize, paginationRecipe } from "@lynstack/gom-core/pagination";
@@ -2125,7 +2243,7 @@ export { PasswordField, type PasswordFieldProps, passwordFieldRecipe };
 // ./password-field
 import { ReactNode } from "react";
 import { TextFieldProps } from "../text-field/text-field.js";
-interface PasswordFieldBaseProps extends Omit<TextFieldProps, "size" | "type"> {
+interface PasswordFieldBaseProps extends Omit<TextFieldProps, "actions" | "icon" | "prefix" | "size" | "suffix" | "type"> {
   readonly showLabel: string;
   readonly hideLabel: string;
   readonly visible?: boolean | undefined;
@@ -2143,14 +2261,18 @@ declare function PasswordField(props: PasswordFieldProps): ReactNode;
 export { PasswordField, type PasswordFieldProps };
 
 // ./../text-field/text-field
-import { ComponentProps, ReactNode, Ref } from "react";
+import { ComponentProps, ReactElement, ReactNode, Ref } from "react";
 import { TextFieldSize } from "@lynstack/gom-core/text-field";
 type TextFieldType = "text" | "email" | "search" | "tel" | "url" | "number" | "date" | "time";
-interface TextFieldProps extends Omit<ComponentProps<"input">, "aria-invalid" | "aria-label" | "aria-labelledby" | "children" | "className" | "defaultValue" | "size" | "type" | "value"> {
+interface TextFieldProps extends Omit<ComponentProps<"input">, "aria-invalid" | "aria-label" | "aria-labelledby" | "children" | "className" | "defaultValue" | "prefix" | "size" | "type" | "value"> {
   readonly label: ReactNode;
   readonly labelHidden?: boolean | undefined;
   readonly description?: ReactNode | undefined;
   readonly error?: ReactNode | undefined;
+  readonly icon?: Readonly<ReactElement> | undefined;
+  readonly prefix?: string | undefined;
+  readonly suffix?: string | undefined;
+  readonly actions?: ReactNode | undefined;
   readonly "aria-describedby"?: string | undefined;
   readonly value?: string | undefined;
   readonly defaultValue?: string | undefined;
@@ -2966,14 +3088,18 @@ import { TextFieldSize, textFieldRecipe } from "@lynstack/gom-core/text-field";
 export { TextField, type TextFieldProps, type TextFieldSize, type TextFieldType, textFieldRecipe };
 
 // ./text-field
-import { ComponentProps, ReactNode, Ref } from "react";
+import { ComponentProps, ReactElement, ReactNode, Ref } from "react";
 import { TextFieldSize } from "@lynstack/gom-core/text-field";
 type TextFieldType = "text" | "email" | "search" | "tel" | "url" | "number" | "date" | "time";
-interface TextFieldProps extends Omit<ComponentProps<"input">, "aria-invalid" | "aria-label" | "aria-labelledby" | "children" | "className" | "defaultValue" | "size" | "type" | "value"> {
+interface TextFieldProps extends Omit<ComponentProps<"input">, "aria-invalid" | "aria-label" | "aria-labelledby" | "children" | "className" | "defaultValue" | "prefix" | "size" | "type" | "value"> {
   readonly label: ReactNode;
   readonly labelHidden?: boolean | undefined;
   readonly description?: ReactNode | undefined;
   readonly error?: ReactNode | undefined;
+  readonly icon?: Readonly<ReactElement> | undefined;
+  readonly prefix?: string | undefined;
+  readonly suffix?: string | undefined;
+  readonly actions?: ReactNode | undefined;
   readonly "aria-describedby"?: string | undefined;
   readonly value?: string | undefined;
   readonly defaultValue?: string | undefined;

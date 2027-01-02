@@ -89,7 +89,7 @@ describe("the icons", () => {
         ]),
       ),
     );
-    expect(entries).toHaveLength(54);
+    expect(entries).toHaveLength(55);
   });
 
   it.each(names)(

@@ -64,6 +64,7 @@ own, or come from another package: [Other icons](#other-icons).
 | `MailIcon`          | `icons/mail`          | An envelope: an email.                                                        |
 | `MarkdownIcon`      | `icons/markdown`      | The mark of Markdown, an M beside an arrow down: text as it is typed.         |
 | `MenuIcon`          | `icons/menu`          | Three lines, the last one shorter: the menu of a page.                        |
+| `MinusIcon`         | `icons/minus`         | A minus: take one away, or make less.                                         |
 | `MonitorIcon`       | `icons/monitor`       | A screen on its foot: a computer, or the scheme of the system.                |
 | `MoonIcon`          | `icons/moon`          | A crescent: the dark scheme.                                                  |
 | `MoreIcon`          | `icons/more`          | Three dots in a row: more to do.                                              |

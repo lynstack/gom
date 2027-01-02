@@ -24,7 +24,7 @@ and may put a [Spinner](../components/spinner.md) where the icon was.
 ## Focus
 
 The focus ring is 2 px wide in `ring`, 2 px away from a control. On a
-text field and on a [combobox](../components/combobox.md) it sits on the field's border, as it does on the trigger of
+text field, on a [number field](../components/number-field.md) and on a [combobox](../components/combobox.md) it sits on the field's border, as it does on the trigger of
 a [select](../components/select.md) and on a
 [card](../components/card.md) that is the border of the text field it
 holds, and on a menu item, on an option of a select or a combobox, on an item of a command palette and on a tab inside

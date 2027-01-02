@@ -233,18 +233,44 @@ describe(TextField, () => {
     );
     const element = screen.getByRole("textbox", { name: "Tên đăng nhập" });
 
-    expect({
-      helperText: screen.getByText("Ít nhất 12 ký tự.").className,
-      errorText: screen.getByText("Mật khẩu quá ngắn.").className,
-      input: element.className,
-      label: screen.getByText("Tên đăng nhập").className,
-      root: container.firstElementChild?.className,
-      text: element.previousElementSibling?.className,
-    }).toStrictEqual({
-      ...textFieldRecipe({ classNames: { root: "max-w-80" } }),
-    });
+    expect(textFieldRecipe({ classNames: { root: "max-w-80" } })).toStrictEqual(
+      expect.objectContaining({
+        helperText: screen.getByText("Ít nhất 12 ký tự.").className,
+        errorText: screen.getByText("Mật khẩu quá ngắn.").className,
+        input: element.className,
+        label: screen.getByText("Tên đăng nhập").className,
+        root: container.firstElementChild?.className,
+        text: element.previousElementSibling?.className,
+      }),
+    );
+  });
 
-    expect(unnamedParts(textFieldRecipe())).toStrictEqual([]);
+  it("carries each part by its name, and those of a box only where something stands beside its input", () => {
+    const { rerender } = render(
+      <TextField description="Không dấu." error="Đã có." label="Tên" />,
+    );
+
+    expect(unnamedParts(textFieldRecipe())).toStrictEqual([
+      "control",
+      "icon",
+      "prefix",
+      "suffix",
+      "actions",
+    ]);
+
+    rerender(
+      <TextField
+        actions={<button type="button">Sao chép</button>}
+        description="Không dấu."
+        error="Đã có."
+        icon={<svg />}
+        label="Tên"
+        prefix="@"
+        suffix=".vidu.vn"
+      />,
+    );
+
+    expect(unnamedParts(textFieldRecipe({ affixed: true }))).toStrictEqual([]);
   });
 
   it("with its label hidden is still named by it, and wears the classes of a hidden label", () => {
@@ -554,6 +580,21 @@ describe(TextField, () => {
   });
 
   describe("when disabled", () => {
+    it("says so on its column too, for the words that are dimmed with it", () => {
+      const { container, rerender } = render(
+        <TextField disabled label="Địa chỉ" prefix="https://" />,
+      );
+
+      expect(container.firstElementChild).toHaveAttribute(
+        "aria-disabled",
+        "true",
+      );
+
+      rerender(<TextField label="Địa chỉ" prefix="https://" />);
+
+      expect(container.firstElementChild).not.toHaveAttribute("aria-disabled");
+    });
+
     it("takes no focus and no typing", async () => {
       expect.assertions(4);
 
@@ -576,6 +617,140 @@ describe(TextField, () => {
       expect(element).not.toHaveFocus();
       expect(element).toHaveValue("đã khóa");
       expect(onValueChange).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("with something beside its input", () => {
+    it("is described by its prefix and its suffix, before its description and its error, and is named by its label alone", () => {
+      render(
+        <TextField
+          description="Chỉ chữ thường."
+          error="Tên này đã có."
+          icon={<svg />}
+          label="Tên miền"
+          prefix="https://"
+          suffix=".vidu.vn"
+        />,
+      );
+
+      expect(
+        screen.getByRole("textbox", { name: "Tên miền" }),
+      ).toHaveAccessibleDescription(
+        "https:// .vidu.vn Chỉ chữ thường. Tên này đã có.",
+      );
+    });
+
+    it("hides its icon from a screen reader", () => {
+      render(
+        <TextField icon={<svg data-testid="la-thu" />} label="Thư điện tử" />,
+      );
+
+      expect(screen.getByTestId("la-thu").parentElement).toHaveAttribute(
+        "aria-hidden",
+        "true",
+      );
+      expect(
+        screen.getByRole("textbox", { name: "Thư điện tử" }),
+      ).not.toHaveAttribute("aria-describedby");
+    });
+
+    it("gives what is typed alone, without its prefix and its suffix", async () => {
+      expect.assertions(1);
+
+      const user = setupUser();
+      const onValueChange = vi.fn<OnValueChange>();
+      render(
+        <TextField
+          label="Tên miền"
+          onValueChange={onValueChange}
+          prefix="https://"
+          suffix=".vidu.vn"
+        />,
+      );
+
+      await user.type(screen.getByRole("textbox", { name: "Tên miền" }), "gom");
+
+      expect(onValueChange).toHaveBeenLastCalledWith("gom");
+    });
+
+    it.each([
+      ["https://", true],
+      ["@", true],
+      ["+84", false],
+      ["VND", false],
+    ] as const)(
+      "writes what is typed right after %s: %s",
+      (prefix: string, joined: boolean) => {
+        render(<TextField label="Giá trị" prefix={prefix} />);
+
+        expect("joined" in screen.getByText(prefix).dataset).toBe(joined);
+      },
+    );
+
+    it("leaves the focus where it is for a press of the right button on the box", async () => {
+      expect.assertions(1);
+
+      const user = setupUser();
+      render(<TextField label="Đường dẫn" prefix="https://" />);
+
+      await user.pointer({
+        keys: "[MouseRight]",
+        target: screen.getByRole("presentation"),
+      });
+
+      expect(screen.getByRole("textbox")).not.toHaveFocus();
+    });
+
+    it("gives its input the focus for a press on the box, and leaves it where it is for a press on a button", async () => {
+      expect.assertions(4);
+
+      const user = setupUser();
+      const pressed = vi.fn<() => void>();
+      render(
+        <TextField
+          actions={
+            <button onClick={pressed} type="button">
+              Sao chép
+            </button>
+          }
+          icon={<svg />}
+          label="Đường dẫn"
+        />,
+      );
+      const element = screen.getByRole("textbox", { name: "Đường dẫn" });
+
+      expect(element).not.toHaveFocus();
+
+      await user.click(screen.getByRole("presentation"));
+
+      expect(element).toHaveFocus();
+
+      await user.click(screen.getByRole("button", { name: "Sao chép" }));
+
+      expect(pressed).toHaveBeenCalledOnce();
+      expect(screen.getByRole("button", { name: "Sao chép" })).toHaveFocus();
+    });
+
+    it("keeps the focus in its input when a button comes once something is typed", async () => {
+      expect.assertions(3);
+
+      const user = setupUser();
+      const { rerender } = render(
+        <TextField actions={undefined} label="Mã giảm giá" />,
+      );
+      const element = screen.getByRole("textbox", { name: "Mã giảm giá" });
+
+      await user.type(element, "tết");
+      rerender(
+        <TextField
+          actions={<button type="button">Xóa</button>}
+          label="Mã giảm giá"
+        />,
+      );
+
+      expect(screen.getByRole("button", { name: "Xóa" })).toBeVisible();
+      expect(element).toHaveFocus();
+      expect(element).toHaveValue("tết");
     });
   });
 });

@@ -1,9 +1,9 @@
 # TextField
 
 A text field is a single-line text input with its label, an optional
-description and an error message. Use it for a name, an email address, a
-number or a date. A password has its own component,
-[PasswordField](password-field.md).
+description and an error message. Use it for a name, an email address or a
+date. A number has its own component, [NumberField](number-field.md), and
+so has a password, [PasswordField](password-field.md).
 
 <Import of="text-field">
 
@@ -49,10 +49,11 @@ export { TextFieldWithDescription };
 
 ## Anatomy
 
-A text field has six parts. You write none of them: you pass the text,
-and `TextField` renders each part.
+A text field has eleven parts. You write none of them: you pass the text,
+and `TextField` renders each part. With no icon, prefix, suffix or
+actions, the input has no `control` around it, and is the box itself.
 
-<Anatomy of="text-field" example="text-field/invalid">
+<Anatomy of="text-field" example="text-field/with-actions">
 
 | Part         | From          | Element | Description                                                                      |
 | ------------ | ------------- | ------- | -------------------------------------------------------------------------------- |
@@ -60,13 +61,22 @@ and `TextField` renders each part.
 | `text`       |               | `div`   | The label and the description, 2 px apart, above the input.                      |
 | `label`      | `label`       | `label` | The accessible name of the input. A click on it moves focus to the input.        |
 | `helperText` | `description` | `span`  | Help text, read before typing. The input is described by it.                     |
+| `control`    |               | `div`   | The box around the input and what stands beside it. It shows the focus.          |
+| `icon`       | `icon`        | `span`  | A decorative icon, at the start.                                                 |
+| `prefix`     | `prefix`      | `span`  | Text before the value. The input is described by it.                             |
 | `input`      | `value`       | `input` | The native input. It receives focus and keyboard input.                          |
+| `suffix`     | `suffix`      | `span`  | Text at the end. The input is described by it.                                   |
+| `actions`    | `actions`     | `div`   | Your buttons, at the end.                                                        |
 | `errorText`  | `error`       | `span`  | The error message, under the input. With one, the input is invalid.              |
 
 ```tsx
 <TextField
   label="…"
   description="…"
+  icon={…}
+  prefix="…"
+  suffix="…"
+  actions={…}
   value={…}
   onValueChange={…}
   error="…"
@@ -118,11 +128,16 @@ function EmailField() {
 ### When to use
 
 - For one line of free text: a name, an email address, a web address.
-- For a number, a date or a time, with the browser's native control
+- For a date or a time, with the browser's native control
   ([Input types](#input-types)).
+- For a code, a card number or a phone number, with
+  `inputMode="numeric"`.
 
 ### When not to use
 
+- For an amount, a weight or a count, use a
+  [NumberField](number-field.md), which writes and reads the number in
+  your language.
 - To search or filter a list, use a [SearchField](search-field.md).
 - For a password or another secret, use
   [PasswordField](password-field.md), which hides what is typed and has
@@ -210,10 +225,137 @@ such as `autoComplete` go to the input.
 - `date` and `time` are typed segment by segment, and open the browser's
   native picker. The value is the one a form submits, whatever format
   the user's locale displays: `2026-12-28`, `09:30`.
-- `number` is for a count or an amount: the browser renders its spin
-  buttons, and the arrow keys step the value up and down. For a code or
-  a card number, use `text` with `inputMode="numeric"`, which has no
-  spin buttons to change the value by mistake.
+- `number` is the browser's own number input. It writes no thousands
+  separator, and hides what it cannot read: for a count or an amount, use
+  a [NumberField](number-field.md). For a code or a card number, use
+  `text` with `inputMode="numeric"`, which has no spin buttons to change
+  the value by mistake.
+
+### Icon, prefix and suffix
+
+`icon`, `prefix` and `suffix` stand in the field, beside the text. None
+of them is part of the value, and a click on them moves focus to the
+input. A screen reader reads the prefix and the suffix after the label.
+The icon is decorative.
+
+<Example name="text-field/affixes">
+
+```tsx
+"use client";
+
+import { MailIcon } from "@lynstack/gom-react/icons/mail";
+import type { ReactNode } from "react";
+import { TextField } from "@lynstack/gom-react/text-field";
+import { useState } from "react";
+
+/** What may stand beside the text: an icon, a prefix and a suffix. None is part of the value. */
+function TextFieldAffixes(): ReactNode {
+  const [email, setEmail] = useState("");
+  const [site, setSite] = useState("example.com/shop");
+  const [shop, setShop] = useState("lam");
+  return (
+    <div className="grid w-full max-w-80 gap-4">
+      <TextField
+        icon={<MailIcon />}
+        label="Email"
+        onValueChange={setEmail}
+        placeholder="sam@example.com"
+        type="email"
+        value={email}
+      />
+      <TextField
+        label="Website"
+        onValueChange={setSite}
+        prefix="https://"
+        value={site}
+      />
+      <TextField
+        label="Shop address"
+        onValueChange={setShop}
+        suffix=".example.com"
+        value={shop}
+      />
+    </div>
+  );
+}
+
+export { TextFieldAffixes };
+```
+
+</Example>
+
+- Use a prefix or a suffix for what is always the same: `https://`, `@`,
+  `kg`. Your app adds it to the value where it needs it.
+- A user may paste a whole address after `https://`. Take the prefix out
+  in `onValueChange`.
+
+### Buttons in the field
+
+`actions` takes one button, or two, that act on the value: copy it, make
+another one, clear it. Use a ghost [IconButton](icon-button.md) or a
+[CopyButton](copy-button.md) with `labelHidden`, of size `sm`, or of `xs`
+in a `compact` field. <kbd>Tab</kbd> reaches them after the input. A
+button that submits stands [beside the field](#beside-a-button) instead.
+
+<Example name="text-field/with-actions">
+
+```tsx
+"use client";
+
+import { CopyButton } from "@lynstack/gom-react/copy-button";
+import { IconButton } from "@lynstack/gom-react/icon-button";
+import type { ReactNode } from "react";
+import { RefreshIcon } from "@lynstack/gom-react/icons/refresh";
+import { TextField } from "@lynstack/gom-react/text-field";
+import { useState } from "react";
+
+const CODES = ["SPRING-27", "LOTUS-27", "RIVER-27"] as const;
+
+/** Two buttons that act on the value, in the field itself: one makes another code, and one copies it. */
+function TextFieldWithActions(): ReactNode {
+  const [made, setMade] = useState(0);
+  const code = CODES[made % CODES.length] ?? "";
+  const buttons = (
+    <>
+      <IconButton
+        label="Make another code"
+        onClick={() => {
+          setMade(made + 1);
+        }}
+        size="sm"
+      >
+        <RefreshIcon />
+      </IconButton>
+      <CopyButton
+        copiedLabel="Copied"
+        failedLabel="Could not copy"
+        label="Copy discount code"
+        labelHidden
+        size="sm"
+        value={code}
+      />
+    </>
+  );
+  return (
+    <div className="grid w-full max-w-80 gap-4">
+      <TextField
+        actions={buttons}
+        label="Discount code"
+        readOnly
+        value={code}
+      />
+    </div>
+  );
+}
+
+export { TextFieldWithActions };
+```
+
+</Example>
+
+Pass `actions` from the start, even while there is no button to show:
+`actions={hasText ? <IconButton … /> : undefined}`. The input then keeps
+focus when the button comes.
 
 ### Beside a button
 
@@ -473,6 +615,10 @@ does not run react-hook-form itself.
 | `labelHidden`   | `boolean`                                                                         | `false`  | Hides the label visually. It is still the accessible name of the input. Use it only where visible text already names the field: a heading above it, the header of its column, the button beside it. Pass that same text as `label`.                                                |
 | `description`   | `ReactNode`                                                                       | —        | Help text, shown under the label. A screen reader reads it after the label, through `aria-describedby`.                                                                                                                                                                            |
 | `error`         | `ReactNode`                                                                       | —        | The error message, shown under the input and read after the description. Any truthy value sets `aria-invalid="true"`; `undefined`, `null`, `false` and `""` do not. It is not announced when it appears: move focus to the input for it to be read.                                |
+| `icon`          | `Readonly<ReactElement>`                                                          | —        | An icon at the start of the input, 16 px whatever its own size. It is decorative: the label says what the field is for.                                                                                                                                                            |
+| `prefix`        | `string`                                                                          | —        | Text that stands before what is typed and is not part of the value, such as `"https://"` or `"@"`. A screen reader reads it after the label, through `aria-describedby`. It is not the native `prefix` attribute.                                                                  |
+| `suffix`        | `string`                                                                          | —        | Text that stands at the end of the input and is not part of the value, such as `"kg"` or `".example.com"`. A screen reader reads it after the label, through `aria-describedby`.                                                                                                   |
+| `actions`       | `ReactNode`                                                                       | —        | Buttons at the end of the input, for what acts on its value: one, or two at most. Use a ghost IconButton or CopyButton, of size `sm`, or of `xs` in a `compact` field. Tab reaches them after the input.                                                                           |
 | `value`         | `string`                                                                          | —        | The value of a controlled text field: the input shows this, and you update it in `onValueChange`. Without it the text field is uncontrolled: the input keeps its own value, which a form reads under the field's `name`. Do not switch between the two while the field is mounted. |
 | `defaultValue`  | `string`                                                                          | —        | The initial value of an uncontrolled text field, which a form reset restores. Without it the field starts empty. Do not pass it together with `value`.                                                                                                                             |
 | `onValueChange` | `(value: string) => void`                                                         | —        | Called with the new value after each change, after `onChange`. For a controlled text field, set `value` here.                                                                                                                                                                      |
@@ -481,7 +627,7 @@ does not run react-hook-form itself.
 | `size`          | `"compact" \| "md"`                                                               | `"md"`   | The height of the input: 36 or 40 px. `compact`, 36 px, is for a toolbar or a row of filters, beside a Button of the same size. On touch screens (`pointer: coarse`) both are 44 px tall.                                                                                          |
 | `disabled`      | `boolean`                                                                         | `false`  | The native `disabled` attribute. The input cannot be focused or typed in, and a form submits nothing for it.                                                                                                                                                                       |
 | `className`     | `string`                                                                          | —        | Classes for layout only, on the root element: margin, width, grid placement.                                                                                                                                                                                                       |
-| `id`            | `string`                                                                          | —        | The id of the input. The label points at it, and the ids of the description and of the error derive from it, with the suffixes `-description` and `-error`. Without it, React generates one (`useId`).                                                                             |
+| `id`            | `string`                                                                          | —        | The id of the input. The label points at it, and the ids of the description and of the error derive from it, with the suffixes `-description` and `-error`, and those of `prefix` and `suffix`, with theirs. Without it, React generates one (`useId`).                            |
 | `ref`           | `Ref<HTMLInputElement>`                                                           | —        | A ref to the `<input>`, to move focus to it or to read it.                                                                                                                                                                                                                         |
 
 </Props>
@@ -493,11 +639,13 @@ goes to the input: `name`, `placeholder`, `autoComplete`, `inputMode`,
 
 It does not accept what it sets itself: `aria-invalid`; the native
 `size`, whose name is the height's; `aria-label`
-and `aria-labelledby`, because its label names it; and `children`.
+and `aria-labelledby`, because its label names it; `children`; and the
+RDFa attribute `prefix`, whose name is that of the text before the value.
 
 `textFieldRecipe`, exported beside the component, takes `size`,
-`labelHidden` and `classNames`, and returns the class names of each
-part. The classes style the input from its own state (focused, invalid,
+`labelHidden`, `affixed` and `classNames`, and returns the class names of each
+part. `affixed` is for an input with something beside it, in a `control`. The
+classes style the input from its own state (focused, invalid,
 disabled), so a field looks right before any JavaScript runs. If you
 need your own markup, put the classes of each part on your own elements.
 
@@ -519,7 +667,7 @@ Accessibility (a11y) of the text field:
 - **Role and name.** It is a native `<input>` with a `<label>`. The APG
   has no pattern for a text input: the native element is the pattern.
   The accessible name is the label alone. A screen reader reads the
-  description after it, then the error, then what your app names in
+  prefix and the suffix after it, then the description, the error, and what your app names in
   `aria-describedby`.
 - **Errors.** An input with an `error` has `aria-invalid="true"`. An
   error that appears is not announced: a live region would interrupt
@@ -554,8 +702,10 @@ every component, and what is not.
 
 ### Limitations
 
-- Nothing renders inside the input: no leading icon, no prefix or
-  suffix, no clear button. A [SearchField](search-field.md) has an icon.
+- `prefix` and `suffix` are text. An icon stands at the start only, and
+  buttons at the end only.
+- There is no built-in button that clears the field: put your own in
+  `actions`.
 - There are two sizes, 36 and 40 px. `size` is the library's: the native
   `size` attribute of an input is not accepted, so give it a width with
   `className`.
@@ -605,6 +755,7 @@ One column, in reading order.
 | Label       | Always there, a `<label>` of the input: a click on it moves focus to the input                           |
 | Description | Help text, under the label. Optional, and always visible: a touch screen has no tooltip                  |
 | Input       | A native `<input>`. It receives focus and keyboard input                                                 |
+| Box         | Only with an icon, a prefix, a suffix or actions: it holds them and the input, and shows the focus       |
 | Error       | The error message, under the input. Rendered only when the app passes one, and then the field is invalid |
 
 The label and the description are above the input, where the on-screen
@@ -634,6 +785,13 @@ rest is the same.
 | Between the label and the description | 2 px                                                 |
 | Between the text and the input        | 6 px, above it and under it                          |
 
+- With something beside the input, the box has the border and the height,
+  and the input fills what is left of it. An icon is 16 px and a prefix or
+  a suffix has the size of the text, in `muted-foreground`. Buttons are
+  32 px in `md` and 28 px in `compact`, 3 px from the border, and 44 px on
+  touch screens.
+- A prefix that ends in a mark, such as `https://` or `@`, touches the
+  value. Any other stands 8 px before it.
 - The field is as wide as its container. An app places it with
   `className`, which [adds only layout](../conventions.md#classes).
 - On touch screens (`pointer: coarse`) the input is 44 px tall and its
@@ -681,13 +839,13 @@ is not the only signal.
 
 Of the [states](../foundations/states.md), those that apply:
 
-| State    | What the user sees                                                                | Behavior                                                                       |
-| -------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| At rest  | Empty with its placeholder, or filled                                             |                                                                                |
-| Hovered  | The text cursor, and nothing else                                                 | A text field is not clicked: it is typed in                                    |
-| Focused  | The [focus ring](../foundations/states.md#focus) on the input's border, in `ring` | On keyboard and on pointer focus: an input that accepts typing always shows it |
-| Invalid  | The border in `destructive`, over 150 ms, and the error under the input           | `aria-invalid="true"`, and the error is read after the description             |
-| Disabled | The whole field dimmed to half                                                    | The native `disabled`: it cannot be focused or typed in                        |
+| State    | What the user sees                                                                | Behavior                                                                                |
+| -------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| At rest  | Empty with its placeholder, or filled                                             |                                                                                         |
+| Hovered  | The text cursor, and nothing else                                                 | A text field is not clicked: it is typed in                                             |
+| Focused  | The [focus ring](../foundations/states.md#focus) on the input's border, in `ring` | On keyboard and on pointer focus: an input that accepts typing always shows it          |
+| Invalid  | The border in `destructive`, over 150 ms, and the error under the input           | `aria-invalid="true"`, and the error is read after the description                      |
+| Disabled | The whole field dimmed to half                                                    | The native `disabled`: it cannot be focused or typed in. The column has `aria-disabled` |
 
 - The focus ring is 2 px wide, 1 px over the border and 1 px outside it.
 - A focused field that is invalid shows the ring, in `ring`, and keeps
@@ -719,7 +877,11 @@ in [Vietnamese](../foundations/language.md#vietnamese):
   `text-field/compact`, a row of filters 36 px tall,
   `text-field/label-hidden`, a text field with no visible label beside
   the button that names it, and `text-field/placeholder-as-label`, what
-  not to do;
+  not to do, `text-field/affixes`, with an icon, a prefix and a suffix,
+  and `text-field/with-actions`, with two buttons;
+- `text-field/affixed`, `text-field/affixed-invalid`,
+  `text-field/affixed-disabled` and `text-field/affixed-compact`, each
+  with all that may stand beside the text;
 - `text-field/label-hidden-described`, with a hidden label, a
   description and an error;
 - `text-field/empty`, with a placeholder, and `text-field/filled`, which

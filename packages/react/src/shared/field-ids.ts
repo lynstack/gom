@@ -31,6 +31,16 @@ function errorId(id: string): string {
   return `${id}-error`;
 }
 
+/** The id of the prefix of the control `id`, which stands before what is typed. */
+function prefixId(id: string): string {
+  return `${id}-prefix`;
+}
+
+/** The id of the suffix of the control `id`, which stands after what is typed. */
+function suffixId(id: string): string {
+  return `${id}-suffix`;
+}
+
 /**
  * The ids of what describes the control `id`, in the order they are
  * read: its description, then its error. Nothing when it has neither,
@@ -68,5 +78,7 @@ export {
   errorId,
   joinedIds,
   labelId,
+  prefixId,
+  suffixId,
   useControlId,
 };

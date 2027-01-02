@@ -12,12 +12,14 @@ import Card from "@docs/components/card.md";
 import Checkbox from "@docs/components/checkbox.md";
 import Combobox from "@docs/components/combobox.md";
 import CommandPalette from "@docs/components/command-palette.md";
+import CopyButton from "@docs/components/copy-button.md";
 import DataTable from "@docs/components/data-table.md";
 import Dialog from "@docs/components/dialog.md";
 import FileUpload from "@docs/components/file-upload.md";
 import IconButton from "@docs/components/icon-button.md";
 import Kbd from "@docs/components/kbd.md";
 import Menu from "@docs/components/menu.md";
+import NumberField from "@docs/components/number-field.md";
 import Pagination from "@docs/components/pagination.md";
 import Panel from "@docs/components/panel.md";
 import PasswordField from "@docs/components/password-field.md";
@@ -56,6 +58,7 @@ const COMPONENT_GROUPS: readonly DocGroup[] = [
     pages: [
       { Content: Button, slug: "components/button" },
       { Content: IconButton, slug: "components/icon-button" },
+      { Content: CopyButton, slug: "components/copy-button" },
       { Content: SplitButton, slug: "components/split-button" },
       { Content: ToggleButton, slug: "components/toggle-button" },
       { Content: Toolbar, slug: "components/toolbar" },
@@ -65,6 +68,7 @@ const COMPONENT_GROUPS: readonly DocGroup[] = [
     name: "Forms",
     pages: [
       { Content: TextField, slug: "components/text-field" },
+      { Content: NumberField, slug: "components/number-field" },
       { Content: PasswordField, slug: "components/password-field" },
       { Content: SearchField, slug: "components/search-field" },
       { Content: Textarea, slug: "components/textarea" },

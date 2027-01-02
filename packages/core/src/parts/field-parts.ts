@@ -106,17 +106,78 @@ const LINE =
 const LINE_BOX: string = [BOX, LINE].join(" ");
 
 /**
+ * The box that takes typing, where it holds the input and what stands
+ * beside it: a row with the surface of a field, which is styled as
+ * focused and as invalid from its input.
+ */
+const HOLDING_BOX: string = [
+  SURFACE,
+  "flex has-[input:focus-visible]:outline-2 has-[input:focus-visible]:-outline-offset-1 has-[input:focus-visible]:outline-ring has-aria-invalid:border-destructive",
+].join(" ");
+
+/** The input in such a box, whose ground, edge and focus ring are the box's. */
+const HELD_INPUT: string = [
+  LINE,
+  "bg-transparent outline-none placeholder:text-muted-foreground",
+].join(" ");
+
+/**
+ * The buttons at the end of such a box. They are 3 px inside its edge,
+ * and on a coarse pointer they reach over it, so that 44 px of button
+ * make a box of 44 px.
+ */
+const HELD_ACTIONS =
+  "flex shrink-0 p-0.75 pointer-coarse:-m-px pointer-coarse:p-0";
+
+/** What stands beside the input and is only read: a press on it is the box's, which gives the input the focus. */
+const READ = "pointer-events-none shrink-0 text-muted-foreground select-none";
+
+/**
+ * The parts of such a box where it holds one line, for a text field and
+ * a number field: an icon and a prefix before the input, a suffix and
+ * buttons after it. The input has the 12 px at the side where nothing
+ * stands beside it, and what does keeps its own distance: 8 px after an
+ * icon, 6 px after a prefix, and none after one that is `data-joined`,
+ * whose end is the mark that what is typed goes on from. The ground that
+ * a browser gives an input it has filled in follows the corners of the
+ * box.
+ */
+const BESIDE: Readonly<
+  Record<"actions" | "control" | "icon" | "input" | "prefix" | "suffix", string>
+> = {
+  actions: `${HELD_ACTIONS} items-center gap-0.5`,
+  control: `${HOLDING_BOX} cursor-text items-center`,
+  icon: `${READ} flex ps-3 pe-2 *:size-4`,
+  input: `${HELD_INPUT} w-full min-w-0 flex-auto rounded-[inherit] first:ps-3 last:pe-3 not-last:pe-1.5`,
+  prefix: `${READ} max-w-1/2 truncate not-data-joined:pe-1.5 first:ps-3`,
+  suffix: `${READ} max-w-1/2 truncate last:pe-3 not-last:pe-1.5`,
+};
+
+/**
+ * The column of a field that may hold buttons: it dims as a whole when
+ * its input is disabled, and not for a button that is.
+ */
+const HOLDING_ROOT: string = [COLUMN, "has-[input:disabled]:opacity-50"].join(
+  " ",
+);
+
+/**
  * Half as opaque inside a group that is disabled as a whole, for the
  * words of the group: a `<fieldset>` dims nothing by itself.
  */
 const DIMMED = "in-disabled:opacity-50";
 
 export {
+  BESIDE,
   BOX,
   COLUMN,
   CORNERS,
   DIMMED,
+  HELD_ACTIONS,
+  HELD_INPUT,
   HIDDEN_LABEL,
+  HOLDING_BOX,
+  HOLDING_ROOT,
   INPUT,
   LINE,
   LINE_BOX,

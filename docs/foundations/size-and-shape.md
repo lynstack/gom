@@ -19,13 +19,15 @@ its height.
 
 - What the user types in or chooses from has `compact` and `md`: a
   [TextField](../components/text-field.md), a
+  [NumberField](../components/number-field.md), a
   [SearchField](../components/search-field.md), a
   [Select](../components/select.md) and a
   [Combobox](../components/combobox.md).
 - A [SegmentedControl](../components/segmented-control.md) and a
   [SplitButton](../components/split-button.md) have `sm` too.
 - A [Button](../components/button.md), an
-  [IconButton](../components/icon-button.md) and a
+  [IconButton](../components/icon-button.md), a
+  [CopyButton](../components/copy-button.md) and a
   [ToggleButton](../components/toggle-button.md) also have `xs`, for an
   action in a row of a list, in a chip or in the line under a text field.
 

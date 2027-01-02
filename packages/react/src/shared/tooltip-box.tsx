@@ -46,6 +46,12 @@ interface TooltipBoxProps {
    * focus when that changes.
    */
   readonly disabled?: boolean | undefined;
+  /**
+   * Shows the box whatever the pointer and the keyboard do, for words
+   * that answer a press. Left out, the box shows while the pointer rests
+   * on the control or the keyboard has moved to it.
+   */
+  readonly open?: true | undefined;
   /** What the app writes on the box for its own use. */
   readonly data?: DataAttributes | undefined;
 }
@@ -185,6 +191,7 @@ function TooltipBox(props: TooltipBoxProps): ReactNode {
       interactive
       lazyMount
       onOpenChange={placed.handleOpenChange}
+      open={props.open}
       openDelay={RESTS}
       positioning={{ ...PLACE, flip: fallbacksOf(placement), placement }}
       unmountOnExit
