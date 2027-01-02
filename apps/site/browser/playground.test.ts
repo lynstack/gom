@@ -3,45 +3,21 @@
  * under the first example, the controls that its props give, and the
  * JSX of what the controls set.
  */
-import type { Locator, Page } from "@playwright/test";
-import { colorOf, open, overflowOf, test } from "./site.ts";
 import {
+  COMPONENTS,
   copiedOn,
   docOf,
   letReadTheClipboard,
   violationsWithin,
 } from "./pages.ts";
+import type { Locator, Page } from "@playwright/test";
+import { colorOf, open, overflowOf, test } from "./site.ts";
 import { expect } from "@playwright/test";
 
 /** What Playwright hands a test. */
 interface Fixtures {
   readonly page: Page;
 }
-
-/** The components whose page has a playground. */
-const WITH_PLAYGROUND = [
-  "avatar",
-  "badge",
-  "banner",
-  "button",
-  "card",
-  "checkbox",
-  "dialog",
-  "icon-button",
-  "popover",
-  "radio-group",
-  "segmented-control",
-  "select",
-  "sheet",
-  "skeleton",
-  "spinner",
-  "switch",
-  "tabs",
-  "text-field",
-  "textarea",
-  "toggle-button",
-  "tooltip",
-];
 
 /** What a test reads of a playground. */
 interface Playground {
@@ -189,15 +165,57 @@ test.describe("the playground of a component", () => {
     expect(await copiedOn(page)).toBe(written);
   });
 
-  test("is not on the page of a component that has none", async ({
+  test("sets a number, and keeps the last one while its control is empty", async ({
     page,
   }: Fixtures) => {
-    await open(page, docOf("jade", "components/status-screen"));
+    await open(page, docOf("jade", "components/progress-bar"));
+    const { code, controls, preview } = playgroundOf(page);
+    const value = controls.getByRole("textbox", { name: "value" });
+    const bar = preview.getByRole("progressbar");
 
-    await expect(page.locator("figure[data-playground]")).toHaveCount(0);
+    await value.fill("80");
+
+    await expect(bar).toHaveAttribute("value", "80");
+    await expect(code).toContainText("value={80}");
+
+    await value.fill("");
+
+    await expect(value).toHaveValue("");
+    await expect(bar).toHaveAttribute("value", "80");
+
+    await value.fill("7");
+
+    await expect(bar).toHaveAttribute("value", "7");
   });
 
-  for (const name of WITH_PLAYGROUND) {
+  test("offers the props that a component inherits: a combobox has those of its field", async ({
+    page,
+  }: Fixtures) => {
+    await open(page, docOf("jade", "components/combobox"));
+    const { controls, preview } = playgroundOf(page);
+
+    await controls.getByRole("textbox", { name: "label" }).first().fill("Ga");
+
+    await expect(preview.getByRole("combobox", { name: "Ga" })).toBeVisible();
+  });
+
+  test("writes the call of what is no component: a toast, with the options that are set", async ({
+    page,
+  }: Fixtures) => {
+    await open(page, docOf("jade", "components/toast"));
+    const { code, controls, preview } = playgroundOf(page);
+
+    await controls.getByRole("textbox", { name: "title" }).fill("Đã lưu");
+    await controls.getByText("neutral", { exact: true }).click();
+
+    await expect(code).toHaveText('toast({\n  title: "Đã lưu",\n});');
+
+    await preview.getByRole("button").click();
+
+    await expect(page.getByRole("group", { name: "Đã lưu" })).toBeVisible();
+  });
+
+  for (const name of COMPONENTS) {
     test(`of ${name} renders its component with its controls, and fails no rule of axe`, async ({
       page,
     }: Fixtures) => {
@@ -210,7 +228,9 @@ test.describe("the playground of a component", () => {
       await expect(
         controls.locator("input, [role=radiogroup]").first(),
       ).toBeVisible();
-      await expect(code).toHaveText(/^<[A-Z][A-Za-z]+[\s\S]*>$/u);
+      await expect(code).toHaveText(
+        /^(?:<[A-Z][A-Za-z]+[\s\S]*>|toast\([\s\S]*\);)$/u,
+      );
       expect(
         await violationsWithin(page, "figure[data-playground]"),
       ).toStrictEqual([]);

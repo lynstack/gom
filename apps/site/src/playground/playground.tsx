@@ -1,6 +1,6 @@
 "use client";
 
-import type { Change, Control, Values } from "@/playground/control.ts";
+import type { Change, Control, Value, Values } from "@/playground/control.ts";
 import type { ReactElement, ReactNode } from "react";
 import { ControlField } from "@/playground/control-field.tsx";
 import { PlaygroundCode } from "@/playground/playground-code.tsx";
@@ -26,7 +26,7 @@ interface PlaygroundFrameProps<Shown extends Values> extends Written {
 }
 
 /** The kinds of control, in the order their fields stand in. */
-const KINDS: readonly Control["kind"][] = ["text", "choice", "flag"];
+const KINDS: readonly Control["kind"][] = ["text", "number", "choice", "flag"];
 
 /**
  * A playground of one component: the component, rendered live with the
@@ -47,7 +47,7 @@ function Playground<Shown extends Values>(
     offered.filter((control: Control) => control.kind === kind),
   );
 
-  function change(name: string, value: boolean | string): void {
+  function change(name: string, value: Value): void {
     const next = { ...shown, [name]: value };
     if (fits(next, props.opens, offered)) {
       setShown(next);

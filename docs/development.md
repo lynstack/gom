@@ -384,7 +384,7 @@ is what a person reads, and what the browser tests drive.
 - **A showcase as well as a manual.** The first page puts the
   components to work in panels that a reader uses and re-themes, the
   overview shows each component as a card (`/teal/components`), the page
-  of a component has a playground whose controls are read from the
+  of every component has a playground whose controls are read from the
   component's own props, and a page of the foundations draws what it
   states: a color from the theme's file, a contrast by the core's own
   math and pairs, a state from the recipe's classes.
@@ -452,6 +452,16 @@ something that can be checked.
    is a picture too: an example that shows what its rule is about only
    once it is pressed, or on a wide screen, is drawn open in
    `apps/site/src/specimens/stills.tsx`.
+
+   The pages are written alike, so that a reader finds the same thing in
+   the same place on each. Usage starts with the shortest code that
+   works, then says what to know of it. A heading under Examples draws
+   one, where it says something to see that no other example of the page
+   shows. Where a page has the props of several things, each stands under
+   "Props of" and its name. Every prop that an app can give has a row: a
+   rule that ties two props together, `type Props = Base & Rule`, names
+   only those that `Base` declares, which `pnpm docs:check` keeps.
+
 2. **Drawing.** The maintainer approves a drawing of it, in each theme
    and scheme: plain HTML and CSS, made to be looked at once. It is not
    kept in the repository: once the component is built, its cases on the
@@ -462,7 +472,8 @@ something that can be checked.
 5. **Tests**: behavior, accessibility and keyboard.
 6. **Site**: its place in the navigation, a line of
    `components-order.ts`, then `pnpm registry --update`, which writes
-   its cases and its page into the site.
+   its cases and its page into the site, and its playground, which the
+   page of every component has: a browser test fails for one without.
 7. **Baseline**: its cases on the site, compared with the approved
    drawing side by side, part by part, before the drawing is thrown
    away.

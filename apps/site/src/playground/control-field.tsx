@@ -1,6 +1,7 @@
 "use client";
 
-import type { Change, Control } from "@/playground/control.ts";
+import type { Change, Control, Value } from "@/playground/control.ts";
+import { NumberControl } from "@/playground/number-control.tsx";
 import { RadioGroup } from "@lynstack/gom-react/radio-group";
 import type { ReactNode } from "react";
 import { SegmentedControl } from "@lynstack/gom-react/segmented-control";
@@ -14,7 +15,7 @@ const FEW = 4;
 interface ControlFieldProps {
   readonly change: Change;
   readonly control: Control;
-  readonly value: boolean | string;
+  readonly value: Value;
 }
 
 /** A choice of a few words: all in one row when they are few and short, else as radio buttons that wrap. */
@@ -51,7 +52,8 @@ function choiceOf(props: ControlFieldProps, value: string): ReactNode {
 /**
  * One control of a playground, under the name of the prop it sets: a
  * segmented control or a radio group for a choice, a switch for a prop
- * that is on or off, and a text field for text.
+ * that is on or off, a number field for a number, and a text field for
+ * text.
  */
 function ControlField(props: ControlFieldProps): ReactNode {
   const { change, control, value } = props;
@@ -64,6 +66,17 @@ function ControlField(props: ControlFieldProps): ReactNode {
         onCheckedChange={(checked: boolean) => {
           change(control.name, checked);
         }}
+      />
+    );
+  }
+  if (typeof value === "number") {
+    return (
+      <NumberControl
+        label={control.name}
+        onValueChange={(next: number) => {
+          change(control.name, next);
+        }}
+        value={value}
       />
     );
   }

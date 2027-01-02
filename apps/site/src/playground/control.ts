@@ -5,10 +5,10 @@
  */
 interface Control {
   /**
-   * What sets it: one of a few words, a prop that is on or off, or
-   * text.
+   * What sets it: one of a few words, a prop that is on or off, a
+   * number, or text.
    */
-  readonly kind: "choice" | "flag" | "text";
+  readonly kind: "choice" | "flag" | "number" | "text";
   readonly name: string;
   /** The words that a choice may be, in the order its type writes them: none for another kind. */
   readonly options: readonly string[];
@@ -21,11 +21,14 @@ interface PlaygroundProps {
   readonly controls: readonly Control[];
 }
 
+/** The value of a prop that a control sets. */
+type Value = boolean | number | string;
+
 /** The value of each prop that a playground sets, by the prop's name. */
-type Values = Readonly<Record<string, boolean | string>>;
+type Values = Readonly<Record<string, Value>>;
 
 /** Sets the prop `name` of a playground to `value`. */
-type Change = (name: string, value: boolean | string) => void;
+type Change = (name: string, value: Value) => void;
 
 /**
  * Whether `values` gives each prop of `like` a value of its kind, and
@@ -49,4 +52,4 @@ function fits<Shown extends Values>(
 }
 
 export { fits };
-export type { Change, Control, PlaygroundProps, Values };
+export type { Change, Control, PlaygroundProps, Value, Values };

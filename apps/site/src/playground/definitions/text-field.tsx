@@ -15,7 +15,9 @@ type Shown = Readonly<{
   error: string;
   label: string;
   labelHidden: boolean;
+  prefix: string;
   size: TextFieldSize;
+  suffix: string;
 }>;
 
 const OPENS: Shown = {
@@ -24,22 +26,25 @@ const OPENS: Shown = {
   error: "",
   label: "Voice name",
   labelHidden: false,
+  prefix: "",
   size: "md",
+  suffix: "",
 };
 
 function preview(props: PreviewProps<Shown>): ReactNode {
-  const { description, disabled, error, label, labelHidden, size } =
-    props.shown;
+  const { shown } = props;
   return (
     <TextField
       className="w-full max-w-xs"
       defaultValue="Sam’s voice"
-      description={wordsOf(description)}
-      disabled={disabled}
-      error={wordsOf(error)}
-      label={label}
-      labelHidden={labelHidden}
-      size={size}
+      description={wordsOf(shown.description)}
+      disabled={shown.disabled}
+      error={wordsOf(shown.error)}
+      label={shown.label}
+      labelHidden={shown.labelHidden}
+      prefix={wordsOf(shown.prefix)}
+      size={shown.size}
+      suffix={wordsOf(shown.suffix)}
     />
   );
 }

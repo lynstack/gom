@@ -3,11 +3,10 @@
  * heading of its group, with a field that filters them while a reader
  * types.
  */
+import { COMPONENTS, saidOn } from "./pages.ts";
 import type { Locator, Page } from "@playwright/test";
 import { PAGES, open, overflowOf, test, violationsOf } from "./site.ts";
 import { expect } from "@playwright/test";
-import { readdirSync } from "node:fs";
-import { saidOn } from "./pages.ts";
 
 /** What Playwright hands a test. */
 interface Fixtures {
@@ -23,11 +22,6 @@ const GROUPS = [
   "Data display",
   "Navigation",
 ];
-
-/** How many components there are: each has a page of docs of its own. */
-const COMPONENTS = readdirSync(
-  new URL("../../../docs/components", import.meta.url),
-).filter((file: string) => file.endsWith(".md")).length;
 
 /** The cards that are in sight: the links of their names, in their order. */
 function cardsOn(page: Page): Locator {
@@ -140,7 +134,7 @@ test.describe("the filter of the overview", () => {
     const main = page.getByRole("main");
 
     await expect(main.locator("[data-count]")).toHaveText(
-      `${COMPONENTS} components`,
+      `${COMPONENTS.length} components`,
     );
 
     await filterOf(page).fill("button");
@@ -183,7 +177,7 @@ test.describe("the filter of the overview", () => {
 
     await page.getByRole("button", { name: "Clear the filter" }).click();
 
-    await expect(cardsOn(page)).toHaveCount(COMPONENTS);
+    await expect(cardsOn(page)).toHaveCount(COMPONENTS.length);
     await expect(filterOf(page)).toHaveValue("");
   });
 

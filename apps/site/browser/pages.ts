@@ -8,6 +8,14 @@ import { AxeBuilder } from "@axe-core/playwright";
 import { engineOf } from "./engines.ts";
 import { expect } from "@playwright/test";
 import { hasAppeared } from "./site.ts";
+import { readdirSync } from "node:fs";
+
+/** The name of each component: each has a page of docs of its own. */
+const COMPONENTS: readonly string[] = readdirSync(
+  new URL("../../../docs/components", import.meta.url),
+)
+  .filter((file: string) => file.endsWith(".md"))
+  .map((file: string) => file.slice(0, -".md".length));
 
 /** Where the public reads the site: what its own links to itself start with. */
 const SITE = "https://lynstack.github.io/gom";
@@ -227,6 +235,7 @@ async function shownAsItLeaves(
 }
 
 export {
+  COMPONENTS,
   SITE,
   copiedOn,
   docAddresses,

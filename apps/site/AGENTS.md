@@ -154,14 +154,17 @@ The root `AGENTS.md` applies too, and
 
 ## Adding a playground
 
-The page of a component shows its playground once `playgrounds.ts`
-names it. Write `src/playground/definitions/<name>.tsx`: the values it
+The page of every component has one, and `playground.test.ts` fails for a
+component without. The page shows it once `playgrounds.ts` names it.
+Write `src/playground/definitions/<name>.tsx`: the values it
 opens with, which also say which props it offers a control for, and a
 function that renders the component with them. A control is derived
-from the component's own props where the prop is a union of words, a
-boolean or text; what cannot be derived, children that are no text, a
+from the component's own props, those it inherits among them, where the
+prop is a union of words, a boolean, a number or text; what cannot be derived, children that are no text, a
 callback, a prop of another type, is written by hand, with the code
-that the playground shows for it (`fixed`, `inside`).
+that the playground shows for it (`fixed`, `inside`). What an app calls,
+as `toast`, and does not render is `called`, and its options are named in
+`controls.ts` (`OPTIONS`).
 
 ## Adding a page
 

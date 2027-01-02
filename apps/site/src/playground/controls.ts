@@ -1,6 +1,7 @@
-import { interfaceBody, propsIn, unionsIn } from "@scripts/docs/props.ts";
+import { declaredIn, everyPropOf } from "@scripts/docs/every-prop.ts";
 import { readFileSync, readdirSync } from "node:fs";
 import type { Control } from "@/playground/control.ts";
+import type { Declared } from "@scripts/docs/every-prop.ts";
 import type { Prop } from "@scripts/docs/props.ts";
 import path from "node:path";
 
@@ -21,27 +22,37 @@ const DECLARES = /^(?!.*(?:\.test|\.cases|examples\/)).*\.tsx?$/u;
 /** A type that is a union of words: `"sm" | "md"`. */
 const WORDS = /^"[^"]*"(?: \| "[^"]*")*$/u;
 
-/** The types that a playground sets as text. */
-const TEXT: ReadonlySet<string> = new Set(["ReactNode", "string"]);
+/** The kind of control that sets a prop of each type that is no union of words. */
+const KIND_OF: Readonly<Record<string, Control["kind"]>> = {
+  ReactNode: "text",
+  boolean: "flag",
+  number: "number",
+  string: "text",
+};
 
-let read: readonly string[] | undefined;
+/** What a playground sets that is no `<Name>Props`: a toast is shown by a function, whose options they are. */
+const OPTIONS: Readonly<Record<string, string>> = { toast: "ToastOptions" };
 
-/** The source of each module that declares props or the type of a variant, read once for the whole build. */
-function modules(): readonly string[] {
-  read ??= FOLDERS.flatMap((folder: string) =>
-    readdirSync(folder, { encoding: "utf8", recursive: true })
-      .filter((file: string) => DECLARES.test(file))
-      .map((file: string) => readFileSync(path.join(folder, file), "utf8")),
+let read: Declared | undefined;
+
+/** What the modules that declare props or the type of a variant declare, read once for the whole build. */
+function declared(): Declared {
+  read ??= declaredIn(
+    FOLDERS.flatMap((folder: string) =>
+      readdirSync(folder, { encoding: "utf8", recursive: true })
+        .filter((file: string) => DECLARES.test(file))
+        .map((file: string) => readFileSync(path.join(folder, file), "utf8")),
+    ),
   );
   return read;
 }
 
-/** The name of the props of the component `name`: `TextFieldProps` for `text-field`. */
+/** The name of the props of the component `name`, `TextFieldProps` for `text-field`, or of the options that stand for them. */
 function propsNameOf(name: string): string {
   const words = name
     .split("-")
     .map((word: string) => `${word.charAt(0).toUpperCase()}${word.slice(1)}`);
-  return `${words.join("")}Props`;
+  return OPTIONS[name] ?? `${words.join("")}Props`;
 }
 
 /** The control that sets `prop`, or none for a prop of a type that no control sets. */
@@ -55,31 +66,21 @@ function controlOf(prop: Prop): readonly Control[] {
       .map((word: string) => word.replaceAll('"', ""));
     return [{ kind: "choice", name, options, whenLeftOut }];
   }
-  if (type === "boolean") {
-    return [{ kind: "flag", name, options: [], whenLeftOut }];
-  }
-  return TEXT.has(type)
-    ? [{ kind: "text", name, options: [], whenLeftOut }]
-    : [];
+  const kind = KIND_OF[type];
+  return kind === undefined ? [] : [{ kind, name, options: [], whenLeftOut }];
 }
 
 /**
  * The controls that the props of the component `name`, `text-field`,
  * give its playground, in the order its source declares them: one for
- * each prop that is a union of words, a boolean or text. They are read
- * as the table of its props is, by the same parser, when the site is
- * built.
+ * each prop that is a union of words, a boolean, a number or text. They
+ * are read as the table of its props is, by the same parser, when the
+ * site is built.
  */
 function controlsOf(name: string): readonly Control[] {
-  const props = propsNameOf(name);
-  const sources = modules();
-  const declaring = sources.find(
-    (source: string) => interfaceBody(source, props) !== undefined,
+  return (everyPropOf(propsNameOf(name), declared()) ?? []).flatMap(
+    (prop: Prop) => controlOf(prop),
   );
-  return propsIn(
-    interfaceBody(declaring ?? "", props) ?? "",
-    unionsIn(sources.join("\n")),
-  ).flatMap((prop: Prop) => controlOf(prop));
 }
 
 export { controlsOf };
