@@ -41,6 +41,9 @@ const FROM_CORNER = 18;
 /** The room a number beside the whole keeps to the edge of the stage, in px: half its width, and a little more. */
 const INSIDE = 16;
 
+/** The least room between the edge and the middle of a number beside it, in px: half the number, which then touches it. */
+const TOUCHING = 12;
+
 /** Half of a measure. */
 const HALF = 0.5;
 
@@ -146,13 +149,33 @@ function asksOf(
   });
 }
 
-/** `asked`, with the numbers of each side moved apart along it until no two touch. */
+/**
+ * Each of `wanted`, which go up, moved on until no two numbers touch,
+ * then back as far as it takes for the last to end at `most`.
+ */
+function apart(wanted: readonly number[], most: number): readonly number[] {
+  let before = Number.NEGATIVE_INFINITY;
+  const on = wanted.map((along: number) => {
+    before = Math.max(along, before + APART);
+    return before;
+  });
+  let after = most + APART;
+  return on
+    .toReversed()
+    .map((along: number) => {
+      after = Math.min(along, after - APART);
+      return after;
+    })
+    .toReversed();
+}
+
+/** `asked`, with the numbers of each side moved apart along it until no two touch, and none far past the end of `edge`. */
 function settled(
   asked: readonly (Asked | undefined)[],
+  edge: Box,
 ): readonly (Asked | undefined)[] {
   const moved = [...asked];
   for (const side of SIDES) {
-    let before = Number.NEGATIVE_INFINITY;
     const here = asked
       .flatMap((one: Asked | undefined, at: number) =>
         one?.side === side ? [{ ...one, at }] : [],
@@ -161,9 +184,12 @@ function settled(
         (one: Readonly<Asked>, other: Readonly<Asked>) =>
           one.along - other.along,
       );
-    for (const { at, ...one } of here) {
-      before = Math.max(one.along, before + APART);
-      moved[at] = { ...one, along: before };
+    const places = apart(
+      here.map((one: Readonly<Asked>) => one.along),
+      acrossThe(side) ? edge.right : edge.bottom + AWAY,
+    );
+    for (const [order, { at, ...one }] of here.entries()) {
+      moved[at] = { ...one, along: places[order] ?? one.along };
     }
   }
   return moved;
@@ -208,13 +234,13 @@ function placesOf(
   rooted: boolean,
 ): readonly (Place | undefined)[] {
   const edge = grown(whole, AROUND);
-  const beside = within(edge.left - INSIDE, FROM_CORNER, AWAY);
+  const beside = within(edge.left - INSIDE, TOUCHING, AWAY);
   const corner: Asked = {
     along: edge.left + FROM_CORNER,
     box: { ...edge, bottom: edge.top },
     side: "top",
   };
-  return settled(asksOf(whole, boxes, rooted ? corner : undefined)).map(
+  return settled(asksOf(whole, boxes, rooted ? corner : undefined), edge).map(
     (asked: Asked | undefined) =>
       asked === undefined
         ? undefined

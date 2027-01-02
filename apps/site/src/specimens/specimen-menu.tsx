@@ -24,12 +24,15 @@ function choicesOf(parts: Parts): ReactElement {
   );
 }
 
-/** An item that says which keys do the same. */
+/** An item that says which keys do the same, here on a touch screen too. */
 function actionOf(parts: Parts): ReactElement {
   return (
     <div className={parts.item}>
       Duplicate
-      <span className={parts.shortcut} data-part="shortcut">
+      <span
+        className={`${parts.shortcut} pointer-coarse:flex!`}
+        data-part="shortcut"
+      >
         <Kbd>D</Kbd>
       </span>
     </div>

@@ -11,11 +11,14 @@ const RIM = 12;
 const LIGHT_AROUND = 2;
 const LIGHT_LEAST = 8;
 
-/** What the marks take: where each part is, which one is lit, and what to tell when a number is pointed at. */
+/** What the marks take: where each part is, which one is lit and which is held, and what to tell when a number is pointed at or pressed. */
 interface AnatomyMarksProps {
   readonly marks: Marks;
+  /** The number of the part that a press holds lit, or 0 for none. */
+  readonly held: number;
   /** The number of the part that is lit, from 1, or 0 for none. */
   readonly lit: number;
+  readonly onHold: (part: number) => void;
   readonly onShow: (part: number) => void;
 }
 
@@ -73,19 +76,23 @@ function leaderOf(place: Place, at: number, lit: boolean): ReactElement {
   );
 }
 
-/** The number of a part, which lights the part while it is pointed at. */
-function pinOf(
-  one: Numbered,
-  lit: number,
-  onShow: (part: number) => void,
-): ReactElement {
+/**
+ * The number of a part, which lights the part while it is pointed at, and
+ * holds it lit once pressed, as a finger does. The list has a button for
+ * each part, which the keyboard and a screen reader use in its place.
+ */
+function pinOf(one: Numbered, props: AnatomyMarksProps): ReactElement {
+  const { held, lit, onHold, onShow } = props;
   return (
     <span
       aria-hidden="true"
-      className="absolute flex size-6 -translate-1/2 cursor-default items-center justify-center rounded-full border border-input bg-card font-mono text-[0.6875rem]/none font-semibold [transition:background-color_150ms,color_150ms,border-color_150ms] data-lit:border-primary data-lit:bg-primary data-lit:text-primary-foreground"
+      className="absolute flex size-6 -translate-1/2 cursor-pointer items-center justify-center rounded-full border border-input bg-card font-mono text-[0.6875rem]/none font-semibold [transition:background-color_150ms,color_150ms,border-color_150ms] data-lit:border-primary data-lit:bg-primary data-lit:text-primary-foreground"
       data-anatomy="pin"
       data-lit={one.at === lit ? "" : undefined}
       key={one.at}
+      onClick={() => {
+        onHold(held === one.at ? 0 : one.at);
+      }}
       onPointerEnter={() => {
         onShow(one.at);
       }}
@@ -105,7 +112,7 @@ function pinOf(
  * the part that is lit. A number that is pointed at lights its part.
  */
 function AnatomyMarks(props: AnatomyMarksProps): ReactNode {
-  const { lit, marks, onShow } = props;
+  const { lit, marks } = props;
   const places = marks.places.flatMap((place: Place | undefined, at: number) =>
     place === undefined ? [] : [{ at: at + 1, place }],
   );
@@ -134,7 +141,7 @@ function AnatomyMarks(props: AnatomyMarksProps): ReactNode {
           leaderOf(one.place, one.at, one.at === lit),
         )}
       </svg>
-      {places.map((one: Numbered) => pinOf(one, lit, onShow))}
+      {places.map((one: Numbered) => pinOf(one, props))}
     </>
   );
 }

@@ -96,10 +96,10 @@ function SpecimenPopover(props: {
   const { children = fieldOf(), words = SHARE } = props;
   const parts = popoverRecipe();
   return (
-    <div className="flex flex-col items-start gap-2.5" inert>
+    <div className="flex max-w-full min-w-0 flex-col items-start gap-2.5" inert>
       <Button variant={words.variant}>{words.button}</Button>
-      <div className={parts.positioner} data-part="positioner">
-        <div className={parts.content} data-part="content">
+      <div className={`${parts.positioner} max-w-full`} data-part="positioner">
+        <div className={`${parts.content} max-w-full!`} data-part="content">
           {arrowOf(parts)}
           {headingOf(parts, words)}
           {bodyOf(parts, children)}

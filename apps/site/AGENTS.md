@@ -68,8 +68,10 @@ The root `AGENTS.md` applies too, and
   `definitions/`, named in `playgrounds.ts`.
 - `src/foundations` draws the pictures of the pages of the foundations,
   each a tag that a page writes (`foundation-tags.tsx`).
-- `src/cases` draws a case; `src/anatomy` and `src/specimens` draw a
-  component's anatomy, and a component that floats standing still.
+- `src/cases` draws a case; `src/anatomy` draws a component's anatomy,
+  and `src/specimens` what the example of a component hides at rest or
+  on a phone, for its anatomy and for the rules of its use. Both are
+  pictures: the playground and the examples are what answers.
   `src/lazy` holds back what loads its own code until it is about to be
   seen (`on-sight.tsx`).
 - `browser` holds the browser tests: a file for each component, and

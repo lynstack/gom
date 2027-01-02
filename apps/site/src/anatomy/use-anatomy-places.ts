@@ -19,26 +19,53 @@ interface Marks {
 /** The least a part measures one way or the other to have a place, in px: one hidden from the eye, which measures less both ways, has none. */
 const SEEN = 2;
 
-/**
- * What may move a part of the component on the stage: a press or a key
- * on it, and the end of what slides or appears late. The page answers
- * after the event, so the parts are measured a frame later.
- */
-const MOVES = ["animationend", "click", "keyup", "input", "transitionend"];
+/** What may move a part of the component on the stage, which takes no press: the end of what slides or appears late. */
+const MOVES = ["animationend", "transitionend"];
+
+/** The parents of `element` under `specimen` that cut what is wider or taller than they are. */
+function cutting(element: Element, specimen: Element): readonly Element[] {
+  const parents: Element[] = [];
+  let parent = element.parentElement;
+  while (parent !== null && parent !== specimen) {
+    parents.push(parent);
+    parent = parent.parentElement;
+  }
+  return parents.filter(
+    (one: Element) => getComputedStyle(one).overflowX !== "visible",
+  );
+}
+
+/** What of `element` its parents under `specimen` leave in sight, on the page: a table cuts the columns that it scrolls to. */
+function inSight(element: Element, specimen: Element): Box {
+  const boxes = [element, ...cutting(element, specimen)].map((one: Element) =>
+    one.getBoundingClientRect(),
+  );
+  return {
+    bottom: Math.min(...boxes.map((box: DOMRect) => box.bottom)),
+    left: Math.max(...boxes.map((box: DOMRect) => box.left)),
+    right: Math.min(...boxes.map((box: DOMRect) => box.right)),
+    top: Math.max(...boxes.map((box: DOMRect) => box.top)),
+  };
+}
 
 /** The box of `element` on the stage whose own box is `stage`, or nothing when the eye does not see it. */
 function boxOn(
   element: Element | null | undefined,
+  specimen: Element,
   stage: DOMRect,
 ): Box | undefined {
-  const box = element?.getBoundingClientRect();
-  return box === undefined || (box.width < SEEN && box.height < SEEN)
+  if (element === null || element === undefined) {
+    return undefined;
+  }
+  const { bottom, left, right, top } = inSight(element, specimen);
+  const [wide, tall] = [right - left, bottom - top];
+  return wide < 0 || tall < 0 || (wide < SEEN && tall < SEEN)
     ? undefined
     : {
-        bottom: box.bottom - stage.top,
-        left: box.left - stage.left,
-        right: box.right - stage.left,
-        top: box.top - stage.top,
+        bottom: bottom - stage.top,
+        left: left - stage.left,
+        right: right - stage.left,
+        top: top - stage.top,
       };
 }
 
@@ -48,33 +75,78 @@ function partOn(specimen: Element, part: string): Element | undefined {
     ...specimen.querySelectorAll(`[data-part="${nameOnPage(part)}"]`),
   ].find(
     (element: Element) =>
-      boxOn(element, new DOMRect()) !== undefined &&
+      boxOn(element, specimen, new DOMRect()) !== undefined &&
       getComputedStyle(element).opacity !== "0",
   );
 }
 
-/** The marks of the component drawn on `stage`, whose parts are `parts`, or nothing before it is drawn. */
-function marksOn(stage: Element, parts: readonly string[]): Marks | undefined {
-  const specimen = stage.querySelector("[data-specimen]");
-  const within = stage.getBoundingClientRect();
-  const root = specimen?.querySelector('[data-part="root"]');
-  const rooted = parts[0] === "root" && root !== null && root !== undefined;
-  const whole = boxOn(rooted ? root : specimen?.firstElementChild, within);
-  if (specimen === null || whole === undefined) {
-    return undefined;
-  }
-  const boxes = parts.map((part: string) =>
-    boxOn(partOn(specimen, part), within),
+/** Whether `one` stands beside `other`, and touches it nowhere. */
+function beside(one: Box, other: Box): boolean {
+  return (
+    one.left > other.right ||
+    one.right < other.left ||
+    one.top > other.bottom ||
+    one.bottom < other.top
   );
+}
+
+/** The box that holds `box` and each of `others` that stands beside it, as the popover of a sidebar does. */
+function around(box: Box, others: readonly (Box | undefined)[]): Box {
+  const all = [
+    box,
+    ...others.filter((one) => one !== undefined && beside(one, box)),
+  ].filter((one) => one !== undefined);
   return {
-    edge: rooted ? grown(whole, AROUND) : undefined,
-    places: placesOf(whole, boxes, rooted),
+    bottom: Math.max(...all.map((one: Box) => one.bottom)),
+    left: Math.min(...all.map((one: Box) => one.left)),
+    right: Math.max(...all.map((one: Box) => one.right)),
+    top: Math.min(...all.map((one: Box) => one.top)),
   };
 }
 
+/** What of `box` is within `edge`, or all of a part that stands beside it: the rail of a slider has an end that is out of sight. */
+function kept(box: Box | undefined, edge: Box): Box | undefined {
+  return box === undefined || beside(box, edge)
+    ? box
+    : {
+        bottom: Math.min(box.bottom, edge.bottom),
+        left: Math.max(box.left, edge.left),
+        right: Math.min(box.right, edge.right),
+        top: Math.max(box.top, edge.top),
+      };
+}
+
+/** The marks of a component whose root is at `root`, and whose parts are at `boxes`. */
+function markedRoot(root: Box, boxes: readonly (Box | undefined)[]): Marks {
+  const edge = grown(root, AROUND);
+  const inside = boxes.map((box: Box | undefined) => kept(box, edge));
+  return { edge, places: placesOf(around(root, inside), inside, true) };
+}
+
+/** The marks of the component that `specimen` holds, whose parts are `parts`, on the stage whose own box is `within`, or nothing before it is drawn. */
+function marksOn(
+  specimen: Element,
+  within: DOMRect,
+  parts: readonly string[],
+): Marks | undefined {
+  const root = specimen.querySelector('[data-part="root"]');
+  const rooted = parts[0] === "root" && root !== null;
+  const main = rooted ? root : specimen.firstElementChild;
+  const whole = boxOn(main, specimen, within);
+  if (whole === undefined) {
+    return undefined;
+  }
+  const boxes = parts.map((part: string) =>
+    boxOn(partOn(specimen, part), specimen, within),
+  );
+  return rooted
+    ? markedRoot(whole, boxes)
+    : { edge: undefined, places: placesOf(whole, boxes, false) };
+}
+
 /**
- * Calls `measure` a frame after a person uses what `specimen` draws, and
- * gives back what stops it.
+ * Calls `measure` a frame after something that `specimen` draws has
+ * moved, and gives back what stops it.
  */
 function heard(specimen: Element | undefined, measure: () => void): () => void {
   function soon(): void {
@@ -99,8 +171,8 @@ interface Measured {
 
 /**
  * A stage for a component whose parts are `parts`, and its marks,
- * measured again whenever the stage changes its size, a person uses the
- * component, or a font arrives.
+ * measured again whenever the stage changes its size, a part of the
+ * component has moved, or a font arrives.
  */
 function useAnatomyPlaces(parts: readonly string[]): Measured {
   const stage = useRef<HTMLDivElement>(null);
@@ -110,7 +182,10 @@ function useAnatomyPlaces(parts: readonly string[]): Measured {
     const element = stage.current;
     const specimen = element?.querySelector("[data-specimen]") ?? undefined;
     function measure(): void {
-      const next = element === null ? undefined : marksOn(element, parts);
+      const next =
+        element === null || specimen === undefined
+          ? undefined
+          : marksOn(specimen, element.getBoundingClientRect(), parts);
       setMarks((before: Marks | undefined) =>
         JSON.stringify(before) === JSON.stringify(next) ? before : next,
       );

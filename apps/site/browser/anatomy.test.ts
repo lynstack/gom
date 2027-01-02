@@ -39,6 +39,25 @@ async function drawnStage(page: Page): Promise<Locator> {
   return stage;
 }
 
+/** How many numbers and ends of a leader lie outside the stage. */
+async function outOf(stage: Readonly<Locator>): Promise<number> {
+  const out = await stage.evaluate((node: Element) => {
+    const within = node.getBoundingClientRect();
+    return [...node.querySelectorAll("[data-anatomy='pin'], circle")].filter(
+      (mark: Element) => {
+        const box = mark.getBoundingClientRect();
+        return (
+          box.left < within.left ||
+          box.right > within.right ||
+          box.top < within.top ||
+          box.bottom > within.bottom
+        );
+      },
+    ).length;
+  });
+  return out;
+}
+
 /** The classes of the first element under `root` that carries each part by name, by that name. */
 async function classesByPart(
   root: Readonly<Locator>,
@@ -69,13 +88,13 @@ const COMPONENTS: readonly (readonly [string, number, number])[] = [
   ["popover", 8, 8],
   ["banner", 9, 9],
   ["toast", 11, 11],
-  ["checkbox", 8, 5],
-  ["radio-group", 13, 11],
+  ["checkbox", 8, 7],
+  ["radio-group", 13, 12],
   ["segmented-control", 7, 6],
   ["select", 15, 15],
   ["combobox", 30, 28],
   ["command-palette", 20, 19],
-  ["avatar", 4, 3],
+  ["avatar", 4, 4],
   ["avatar-group", 4, 3],
   ["status-screen", 6, 6],
   ["progress-bar", 3, 2],
@@ -83,11 +102,14 @@ const COMPONENTS: readonly (readonly [string, number, number])[] = [
   ["slider", 11, 10],
   ["accordion", 10, 10],
   ["file-upload", 24, 23],
-  ["pagination", 9, 7],
-  ["sidebar", 23, 19],
+  ["pagination", 9, 9],
+  ["sidebar", 23, 23],
   ["table", 9, 9],
-  ["data-table", 42, 19],
+  ["data-table", 42, 30],
 ];
+
+/** How many parts a phone leaves no room for: of a table, the column that takes the width left over. */
+const NO_ROOM: ReadonlyMap<string, number> = new Map([["data-table", 1]]);
 
 for (const [name, parts, seen] of COMPONENTS) {
   test(`${name}: each part that is seen has a number inside the stage, and a leader that ends on the stage`, async ({
@@ -101,22 +123,20 @@ for (const [name, parts, seen] of COMPONENTS) {
     ).toHaveCount(parts);
     await expect(stage.locator("[data-anatomy='pin']")).toHaveCount(seen);
 
-    const out = await stage.evaluate((node: Element) => {
-      const within = node.getBoundingClientRect();
-      return [...node.querySelectorAll("[data-anatomy='pin'], circle")].filter(
-        (mark: Element) => {
-          const box = mark.getBoundingClientRect();
-          return (
-            box.left < within.left ||
-            box.right > within.right ||
-            box.top < within.top ||
-            box.bottom > within.bottom
-          );
-        },
-      ).length;
-    });
+    expect(await outOf(stage)).toBe(0);
+  });
 
-    expect(out).toBe(0);
+  test(`${name}: on a phone each part that is seen has a number too, inside the stage @coarse`, async ({
+    page,
+  }: Fixtures) => {
+    await open(page, pageOf(name));
+    const stage = stageOf(page);
+
+    await expect(stage.locator("[data-anatomy='pin']")).toHaveCount(
+      seen - (NO_ROOM.get(name) ?? 0),
+    );
+
+    expect(await outOf(stage)).toBe(0);
   });
 }
 
@@ -240,33 +260,86 @@ test.describe("the leader of a part", () => {
   });
 });
 
-test.describe("the component on the stage", () => {
-  test("is the component itself: a tab that is picked moves the numbers to where the parts now are", async ({
-    page,
-  }: Fixtures) => {
-    await open(page, pageOf("tabs"));
-    const stage = await drawnStage(page);
-    const line = stage.locator("svg g").nth(3).locator("circle");
-    const before = await line.getAttribute("cx");
-
-    await stage.getByRole("tab", { name: "Notifications" }).click();
-
-    await expect(line).not.toHaveAttribute("cx", before ?? "");
-  });
-
-  test("a switch that is turned moves the number of its thumb with it, though the stage stays as large", async ({
+test.describe("a part that the stage does not draw", () => {
+  test("says so in the list, and one that it numbers does not", async ({
     page,
   }: Fixtures) => {
     await open(page, pageOf("switch"));
+    await drawnStage(page);
+
+    await expect(rowOf(page, "hiddenInput")).toContainText(
+      "Not numbered in the picture.",
+    );
+    await expect(rowOf(page, "thumb")).not.toContainText(
+      "Not numbered in the picture.",
+    );
+  });
+});
+
+test.describe("a number on the stage", () => {
+  test("pressed, holds its part lit and says what it is under the stage, until it is pressed again @coarse", async ({
+    page,
+  }: Fixtures) => {
+    await open(page, pageOf("sidebar"));
     const stage = await drawnStage(page);
-    const thumb = stage.locator("svg g").last().locator("circle");
-    const before = await thumb.getAttribute("cx");
+    const caption = page.locator("[data-anatomy='caption']");
+    const before = await caption.boundingBox();
+    const pin = stage
+      .locator("[data-anatomy='pin']")
+      .filter({ hasText: /^8$/u });
 
-    await stage.getByText("Remember this device").click();
+    await expect(caption).toContainText("23 parts");
 
-    await expect(stage.getByRole("switch")).toBeChecked();
+    await pin.click();
+    await page.mouse.move(0, 0);
 
-    await expect(thumb).not.toHaveAttribute("cx", before ?? "");
+    await expect(stage.locator("[data-anatomy='light']")).toHaveCount(1);
+    await expect(caption).toContainText("itemGroup");
+    await expect(rowOf(page, "itemGroup")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+
+    const after = await caption.boundingBox();
+
+    expect(after?.height).toBe(before?.height);
+
+    await pin.click();
+    await page.mouse.move(0, 0);
+
+    await expect(stage.locator("[data-anatomy='light']")).toHaveCount(0);
+    await expect(caption).toContainText("23 parts");
+  });
+});
+
+test.describe("the component on the stage", () => {
+  for (const name of ["tabs", "switch", "data-table", "sidebar"]) {
+    test(`is a picture: nothing in ${name} takes the focus`, async ({
+      page,
+    }: Fixtures) => {
+      await open(page, pageOf(name));
+      const stage = await drawnStage(page);
+
+      // What stands before the first part of the list would be the last control of the stage.
+      await page
+        .getByRole("list", { name: "Parts" })
+        .getByRole("button")
+        .first()
+        .focus();
+      await page.keyboard.press("Shift+Tab");
+
+      await expect(stage.locator(":focus")).toHaveCount(0);
+    });
+  }
+
+  test("does not change when it is pressed", async ({ page }: Fixtures) => {
+    await open(page, pageOf("switch"));
+    const stage = await drawnStage(page);
+    const input = stage.locator("[data-part='hidden-input']");
+
+    await stage.getByText("Remember this device").click({ force: true });
+
+    await expect(input).not.toBeChecked();
   });
 });
 

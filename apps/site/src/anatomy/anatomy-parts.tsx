@@ -2,9 +2,12 @@
 
 import type { DrawnPart, Run } from "@/anatomy/anatomy-lights.ts";
 import type { ReactElement, ReactNode } from "react";
+import type { Marks } from "@/anatomy/use-anatomy-places.ts";
 
-/** What the list takes: the parts, which one is lit and which is held, and what to tell of each. */
+/** What the list takes: the parts, where each is on the stage, which one is lit and which is held, and what to tell of each. */
 interface AnatomyPartsProps {
+  /** Nothing before the stage is measured. */
+  readonly marks: Marks | undefined;
   readonly parts: readonly DrawnPart[];
   /** The number of the part that is lit, from 1, or 0 for none. */
   readonly lit: number;
@@ -27,8 +30,8 @@ function saysOf(runs: readonly Run[]): readonly ReactNode[] {
   );
 }
 
-/** The words of a part: its name, what an app writes for it, its element, and what it is. */
-function wordsOf(part: DrawnPart): ReactElement {
+/** The words of a part: its name, what an app writes for it, its element, what it is, and that the stage does not draw it where it is `absent`. */
+function wordsOf(part: DrawnPart, absent: boolean): ReactElement {
   return (
     <span className="grid min-w-0 flex-1 gap-0.5">
       <span className="flex flex-wrap items-baseline gap-x-2 font-mono text-xs/6">
@@ -38,6 +41,7 @@ function wordsOf(part: DrawnPart): ReactElement {
       </span>
       <span className="text-[0.8125rem]/5 text-muted-foreground">
         {saysOf(part.runs)}
+        {absent && <em className="block">Not numbered in the picture.</em>}
       </span>
     </span>
   );
@@ -46,11 +50,13 @@ function wordsOf(part: DrawnPart): ReactElement {
 /**
  * The parts of a component, each with its number: one that is pointed
  * at, or that the keyboard moves to, is lit on the stage, and a press
- * holds it lit.
+ * holds it lit. A part that the stage does not draw, since it shows in
+ * another state or is hidden from the eye, says so.
  */
 function AnatomyParts(props: AnatomyPartsProps): ReactNode {
-  const { held, lit, onHold, onShow, parts } = props;
+  const { held, lit, marks, onHold, onShow, parts } = props;
   function rowOf(part: DrawnPart, at: number): ReactElement {
+    const absent = marks !== undefined && marks.places[at - 1] === undefined;
     return (
       <li className="border-border not-first:border-t" key={part.name}>
         <button
@@ -76,11 +82,12 @@ function AnatomyParts(props: AnatomyPartsProps): ReactNode {
         >
           <span
             aria-hidden="true"
-            className="flex size-6 shrink-0 items-center justify-center rounded-full border border-input bg-card font-mono text-[0.6875rem]/none font-semibold [transition:background-color_150ms,color_150ms,border-color_150ms] in-data-lit:border-primary in-data-lit:bg-primary in-data-lit:text-primary-foreground"
+            className="flex size-6 shrink-0 items-center justify-center rounded-full border border-input bg-card font-mono text-[0.6875rem]/none font-semibold [transition:background-color_150ms,color_150ms,border-color_150ms] data-absent:border-dashed data-absent:text-muted-foreground in-data-lit:border-primary in-data-lit:bg-primary in-data-lit:text-primary-foreground"
+            data-absent={absent ? "" : undefined}
           >
             {at}
           </span>
-          {wordsOf(part)}
+          {wordsOf(part, absent)}
         </button>
       </li>
     );

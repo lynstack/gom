@@ -650,8 +650,16 @@ test.describe("the keys of a component", () => {
   });
 });
 
+/** Components whose example hides what its rule is about at rest or on a phone: what the card of each of the two rules shows of it. */
+const SEEN: readonly (readonly [string, string, string])[] = [
+  ["dialog", "Keep it private", "OK"],
+  ["panel", "Scroll with the voice", "Duplicate"],
+  ["sidebar", "Inbox", "Copy the link"],
+  ["split-button", "Send by email", "Sign out"],
+];
+
 test.describe("the rules of a component", () => {
-  test("stand side by side: what to do and what not to, each drawn live over a sentence that starts with which it is", async ({
+  test("stand side by side: what to do and what not to, each a picture over a sentence that starts with which it is", async ({
     page,
   }: Fixtures) => {
     await open(page, docOf("jade", "components/button"));
@@ -659,10 +667,10 @@ test.describe("the rules of a component", () => {
 
     await expect(rules.locator("strong")).toHaveText(["Do", "Don't"]);
     await expect(
-      rules.nth(0).getByRole("button", { name: "Cancel" }),
+      rules.nth(0).getByText("Cancel", { exact: true }),
     ).toBeVisible();
     await expect(
-      rules.nth(1).getByRole("button", { name: "Export" }),
+      rules.nth(1).getByText("Export", { exact: true }),
     ).toBeVisible();
     await expect(rules.nth(0).locator("strong")).toHaveCSS(
       "color",
@@ -695,16 +703,22 @@ test.describe("the rules of a component", () => {
     expect(second[1]).toBe(first[1]);
   });
 
-  test("of a component that floats draw it standing still, so that the rule is seen without a press", async ({
-    page,
-  }: Fixtures) => {
-    await open(page, docOf("jade", "components/dialog"));
-    const rules = page.locator("figure[data-kind]");
+  for (const [name, first, second] of SEEN) {
+    test(`of ${name} show what each is about without a press, on a phone too, and are pictures @coarse`, async ({
+      page,
+    }: Fixtures) => {
+      await open(page, docOf("jade", `components/${name}`));
+      const rules = page.locator("figure[data-kind]");
 
-    await expect(rules.nth(0).getByText("Keep it private")).toBeVisible();
-    await expect(rules.nth(1).getByText("OK", { exact: true })).toBeVisible();
-    await expect(rules.locator("[inert]")).toHaveCount(2);
-  });
+      await expect(
+        rules.nth(0).getByText(first, { exact: true }),
+      ).toBeVisible();
+      await expect(
+        rules.nth(1).getByText(second, { exact: true }),
+      ).toBeVisible();
+      await expect(rules.locator("> div[inert]")).toHaveCount(2);
+    });
+  }
 
   test("stand one over the other on a phone @coarse", async ({
     page,

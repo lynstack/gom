@@ -1,14 +1,14 @@
-import { Button } from "@lynstack/gom-react/button";
+import { actionsColumn, pagesColumn } from "@/specimens/sidebar-columns.tsx";
 import type { DialogWords } from "@/specimens/specimen-dialog.tsx";
 import { LIST_STILLS } from "@/specimens/list-stills.tsx";
 import type { MenuLine } from "@/specimens/specimen-menu-list.tsx";
+import { POPOVER_STILLS } from "@/specimens/popover-stills.tsx";
 import type { ReactNode } from "react";
-import { ReadingSwitches } from "@/specimens/reading-switches.tsx";
 import type { SheetWords } from "@/specimens/specimen-sheet.tsx";
 import { SpecimenDialog } from "@/specimens/specimen-dialog.tsx";
 import { SpecimenMenuList } from "@/specimens/specimen-menu-list.tsx";
-import { SpecimenPopover } from "@/specimens/specimen-popover.tsx";
 import { SpecimenSheet } from "@/specimens/specimen-sheet.tsx";
+import { SpecimenSplitButton } from "@/specimens/specimen-split-button.tsx";
 import { SpecimenToast } from "@/specimens/specimen-toast.tsx";
 import { SpecimenTooltip } from "@/specimens/specimen-tooltip.tsx";
 
@@ -53,52 +53,33 @@ const THINGS_TO_DO: readonly MenuLine[] = [
   { says: "Delete the voice", variant: "destructive" },
 ];
 
-/** A few controls that apply at once, as a popover should hold. */
-function controls(): ReactNode {
-  return (
-    <SpecimenPopover
-      words={{ button: "Reading", title: "Reading", variant: "outline" }}
-    >
-      <ReadingSwitches />
-    </SpecimenPopover>
-  );
-}
-
-/** A question that must be answered, as a popover should not ask. */
-function question(): ReactNode {
-  return (
-    <SpecimenPopover
-      words={{
-        button: "Delete the voice",
-        description:
-          "Lan’s voice and everything read in it will be deleted forever.",
-        title: "Delete this voice?",
-        variant: "destructive",
-      }}
-    >
-      <div className="flex justify-end gap-2">
-        <Button>Cancel</Button>
-        <Button variant="destructive">Delete forever</Button>
-      </div>
-    </SpecimenPopover>
-  );
-}
-
 /**
  * The examples that float, each drawn standing still as its example
- * shows it once open, by the example's address. The card of a rule draws
- * these, so that the rule is seen without a press.
+ * shows it once open, and those of a sidebar, which a phone hides behind
+ * a button, by the example's address. The card of a rule draws these, so
+ * that the rule is seen without a press, on any screen.
  */
 const STILLS: Readonly<Record<string, () => ReactNode>> = {
   ...LIST_STILLS,
+  ...POPOVER_STILLS,
   "dialog/question": () => <SpecimenDialog frame={FRAME} words={NAMED} />,
   "dialog/vague-actions": () => <SpecimenDialog frame={FRAME} words={VAGUE} />,
   "menu/actions": () => <SpecimenMenuList lines={THINGS_TO_DO} />,
   "menu/one-item": () => <SpecimenMenuList lines={[{ says: "Rename" }]} />,
-  "popover/controls": controls,
-  "popover/must-answer": question,
   "sheet/list": () => <SpecimenSheet frame={TALL} words={SHORT} />,
   "sheet/long-form": () => <SpecimenSheet frame={TALL} words={LONG} />,
+  "sidebar/actions": () => actionsColumn(),
+  "sidebar/app": () => pagesColumn(false),
+  "split-button/share": () => (
+    <SpecimenSplitButton
+      lines={[{ says: "Show a QR code" }, { says: "Send by email" }]}
+    />
+  ),
+  "split-button/unrelated": () => (
+    <SpecimenSplitButton
+      lines={[{ says: "Rename the page" }, { says: "Sign out" }]}
+    />
+  ),
   "toast/must-read": () => (
     <SpecimenToast
       words={{

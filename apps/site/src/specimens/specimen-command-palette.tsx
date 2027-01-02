@@ -95,7 +95,10 @@ function itemOf(parts: Parts, item: ItemWords, active: boolean): ReactElement {
         )}
       </span>
       {item.shortcut !== undefined && (
-        <span className={parts.itemShortcut} data-part="item-shortcut">
+        <span
+          className={`${parts.itemShortcut} pointer-coarse:flex!`}
+          data-part="item-shortcut"
+        >
           <Kbd>{item.shortcut}</Kbd>
         </span>
       )}

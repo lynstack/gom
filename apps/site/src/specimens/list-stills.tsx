@@ -84,4 +84,11 @@ const LIST_STILLS: Readonly<Record<string, () => ReactNode>> = {
   "select/with-description": () => <SpecimenSelect words={MANY} />,
 };
 
-export { LIST_STILLS };
+/** The components that open a list, each standing still for its anatomy, by the component's name. */
+const LIST_SPECIMENS: Readonly<Record<string, () => ReactNode>> = {
+  combobox: () => <SpecimenCombobox />,
+  "command-palette": () => <SpecimenCommandPalette />,
+  select: () => <SpecimenSelect />,
+};
+
+export { LIST_SPECIMENS, LIST_STILLS };

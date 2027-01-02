@@ -137,7 +137,8 @@ opens only what they want to change.
 
 <Dont example="accordion/hides-an-error">
 
-**Don't** hide what the user must know. Use a [Banner](banner.md).
+**Don't** hide what the user must know. Nobody sees here that a payment
+failed. Use a [Banner](banner.md).
 
 </Dont>
 
