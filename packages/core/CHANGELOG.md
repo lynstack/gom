@@ -1,5 +1,11 @@
 # @lynstack/gom-core
 
+## 0.6.0
+
+### Minor Changes
+
+- ec9b567: `takeDroppedFiles` takes `takePrevented`, for an element with a code editor in it. The editor prevents the default of a drop, and the element then left the file alone. Keep the editor from reading the file itself, or it may also insert its text. A `FileUpload` inside the element, and a file input, keep their files as before.
+
 ## 0.5.0
 
 ### Minor Changes

@@ -1,5 +1,18 @@
 # @lynstack/gom-react
 
+## 0.6.0
+
+### Minor Changes
+
+- be11cae: Add `@lynstack/gom-react/color`, the color math of the core: `contrast`, `over`, `isColor`, `inSrgbGamut`, `alphaOf` and `sameColor`. An app that lets its users or its settings choose a color checks it there, with no dependency on `@lynstack/gom-core` of its own.
+- ec9b567: `takeDroppedFiles` takes `takePrevented`, for an element with a code editor in it. The editor prevents the default of a drop, and the element then left the file alone. Keep the editor from reading the file itself, or it may also insert its text. A `FileUpload` inside the element, and a file input, keep their files as before.
+
+### Patch Changes
+
+- 58183d0: Fixed: the button of a `Panel` said `aria-expanded="false"` while the panel was open as a sheet, under 640 px. It says `true` in both kinds.
+- Updated dependencies [ec9b567]
+  - @lynstack/gom-core@0.6.0
+
 ## 0.5.0
 
 ### Minor Changes
