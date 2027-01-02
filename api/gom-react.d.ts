@@ -501,7 +501,9 @@ interface CopyButtonBaseProps extends DataAttributes {
   readonly label: string;
   readonly copiedLabel: string;
   readonly failedLabel: string;
+  readonly labelHidden?: boolean | undefined;
   readonly icon?: Readonly<ReactElement> | undefined;
+  readonly variant?: ButtonVariant | undefined;
   readonly size?: CopyButtonSize | undefined;
   readonly disabled?: boolean | undefined;
   readonly className?: string | undefined;
@@ -510,7 +512,6 @@ interface CopyButtonBaseProps extends DataAttributes {
 }
 type CopyButtonLabelProps = {
   readonly labelHidden?: false | undefined;
-  readonly variant?: ButtonVariant | undefined;
 } | {
   readonly labelHidden: true;
   readonly variant?: IconButtonVariant | undefined;
@@ -2147,6 +2148,8 @@ interface NumberFieldBaseProps extends DataAttributes {
   readonly name?: string | undefined;
   readonly required?: boolean | undefined;
   readonly disabled?: boolean | undefined;
+  readonly decrementLabel?: string | undefined;
+  readonly incrementLabel?: string | undefined;
   readonly size?: NumberFieldSize | undefined;
   readonly "aria-describedby"?: string | undefined;
   readonly className?: string | undefined;

@@ -478,6 +478,11 @@ no built-in text, and formats no number.
 
 ### Cases
 
+Each [case](../development.md#what-checks-a-components-styles) is
+rendered in every theme and both color schemes. The examples of this
+page have their text in English, and every other case in
+[Vietnamese](../foundations/language.md#vietnamese):
+
 - the examples of this page: `slider/speed`, `slider/with-description`,
   `slider/with-presets`, `slider/disabled`, and `slider/exact-number`,
   what not to do;

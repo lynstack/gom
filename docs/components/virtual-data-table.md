@@ -79,6 +79,38 @@ export { VirtualDataTableALog };
 
 ## Usage
 
+```tsx
+"use client";
+
+import { COLUMNS, FIRST } from "./events.ts";
+import { VirtualDataTable } from "@lynstack/gom-react/virtual-data-table";
+import { WORDS } from "./words.ts";
+import { useLog } from "./use-log.ts";
+import { useState } from "react";
+
+function Log() {
+  const [query, setQuery] = useState(FIRST);
+  // Your own hook, which loads the rows of a query a few at a time.
+  const { loadMore, more, rowCount, rows } = useLog(query);
+  return (
+    <VirtualDataTable
+      columns={COLUMNS}
+      empty="No event matches."
+      label="Log"
+      more={more}
+      onMore={loadMore}
+      onQueryChange={setQuery}
+      query={query}
+      rowCount={rowCount}
+      rowId={(event) => event.id}
+      rowName={(event) => event.action}
+      rows={rows}
+      words={WORDS}
+    />
+  );
+}
+```
+
 It takes the columns, the query, the selection and the layout of a
 [DataTable](data-table.md#usage). What differs:
 
@@ -385,6 +417,8 @@ keys scroll it.
 
 ## Accessibility
 
+Accessibility (a11y) of the virtual data table:
+
 - **All the rows are counted.** Only some are in the page, so
   `aria-rowcount` says how many there are, and `aria-rowindex` which one
   each is. Where `rowCount` is not known, a screen reader is told so.
@@ -427,6 +461,11 @@ alone loads TanStack Virtual, which an app with pages need not.
 - **The first rows are rendered on a server too**, as many as fit in 560 px.
 
 ### Cases
+
+Each [case](../development.md#what-checks-a-components-styles) is
+rendered in every theme and both color schemes. The examples of this
+page have their text in English, and every other case in
+[Vietnamese](../foundations/language.md#vietnamese):
 
 - the examples of this page: `virtual-data-table/a-log` and
   `virtual-data-table/held`;

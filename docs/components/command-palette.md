@@ -542,6 +542,76 @@ The palette shows `items` in your order while nothing is typed. To put
 recent commands first, keep their `value`s, and pass them as the first
 group. An item may stand once only, so leave it out of its own group.
 
+<Example name="command-palette/recent">
+
+```tsx
+"use client";
+
+import { Button } from "@lynstack/gom-react/button";
+import { CommandPalette } from "@lynstack/gom-react/command-palette";
+import type { CommandPaletteItem } from "@lynstack/gom-react/command-palette";
+import type { ReactNode } from "react";
+import { useState } from "react";
+
+/** The commands of the app, by their `value`. */
+const LABELS: Readonly<Record<string, string>> = {
+  create: "Create a project",
+  dark: "Switch to dark mode",
+  import: "Import a file",
+  invite: "Invite a person",
+};
+
+/** The last two commands stay first. */
+const KEPT = 2;
+
+/** The commands that were run last come first, in a group of their own, and are left out of the other. */
+function CommandPaletteRecent(): ReactNode {
+  const [open, setOpen] = useState(false);
+  const [recent, setRecent] = useState<readonly string[]>(["invite"]);
+
+  function itemOf(value: string): CommandPaletteItem {
+    return {
+      label: LABELS[value] ?? value,
+      onSelect: (): void => {
+        const others = recent.filter((one) => one !== value);
+        setRecent([value, ...others].slice(0, KEPT));
+      },
+      value,
+    };
+  }
+
+  const rest = Object.keys(LABELS).filter((value) => !recent.includes(value));
+  return (
+    <>
+      <Button
+        onClick={() => {
+          setOpen(true);
+        }}
+      >
+        Run a command
+      </Button>
+      <CommandPalette
+        closeLabel="Close"
+        emptyText="No command found"
+        items={[
+          { items: recent.map((value) => itemOf(value)), label: "Recent" },
+          { items: rest.map((value) => itemOf(value)), label: "Commands" },
+        ]}
+        label="Run a command"
+        onOpenChange={setOpen}
+        open={open}
+        placeholder="Type a command"
+        resultsText={(count: number) => `${count} commands found`}
+      />
+    </>
+  );
+}
+
+export { CommandPaletteRecent };
+```
+
+</Example>
+
 ## Props
 
 <Props of="CommandPaletteProps">
@@ -764,6 +834,10 @@ button that opens the palette, and the contract test clicks it
 have their text in English, and the other cases in
 [Vietnamese](../foundations/language.md#vietnamese):
 
+- the examples of this page: `command-palette/commands`,
+  `command-palette/links`, `command-palette/opens-a-dialog`,
+  `command-palette/from-a-server`, `command-palette/recent`, and
+  `command-palette/vague-labels`, what not to do;
 - `command-palette/everything`, with all that an item may have;
 - `command-palette/long-list`, thirty items in no group, which scroll;
 - `command-palette/loading` and `command-palette/loading-more`;

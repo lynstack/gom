@@ -163,7 +163,8 @@ in a [Button](button.md).
 The `variant` prop says what the action is for, as it does on a
 [Button](button.md#variants). There is no `link` variant, because an
 icon does not read as text, and no `destructive-ghost` or
-`destructive-outline` variant.
+`destructive-outline` variant. The example at the top of this page shows
+each.
 
 ### Sizes
 

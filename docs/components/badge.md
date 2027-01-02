@@ -97,7 +97,8 @@ a count, a category.
 
 ### Variants
 
-The `variant` prop sets the meaning of the badge.
+The `variant` prop sets the meaning of the badge. The example
+at the top of this page shows each.
 
 | Variant       | Use it for                                                   |
 | ------------- | ------------------------------------------------------------ |

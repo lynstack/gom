@@ -274,6 +274,11 @@ rendered anew, and the sheet returns focus to it.
 
 ### Cases
 
+Each [case](../development.md#what-checks-a-components-styles) is
+rendered in every theme and both color schemes. The examples of this
+page have their text in English, and every other case in
+[Vietnamese](../foundations/language.md#vietnamese):
+
 - the examples of this page: `panel/reading`, `panel/with-field`, and
   `panel/actions`, what not to do;
 - `panel/open-at-first`, open from the start, with Vietnamese diacritics

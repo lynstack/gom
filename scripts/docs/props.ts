@@ -4,6 +4,8 @@
  * as a table, so that a prop's doc is written once, where it is declared.
  */
 
+import { endOf, partsOf } from "./brackets.ts";
+
 /** One prop of a component. */
 interface Prop {
   readonly name: string;
@@ -15,36 +17,6 @@ interface Prop {
   readonly whenLeftOut?: string | undefined;
   /** Its type, on one line, without the `undefined` of a prop that may be left out. */
   readonly type: string;
-}
-
-const OPENS = new Set(["(", "{", "[", "<"]);
-const CLOSES = new Set([")", "}", "]"]);
-
-/** Where the part of `text` that starts at `from` ends: at the first `end` outside brackets. */
-function endOf(text: string, from: number, end: string): number {
-  let depth = 0;
-  for (let at = from; at < text.length; at += 1) {
-    const char = text.charAt(at);
-    // The `>` of an arrow closes no bracket.
-    const closes = CLOSES.has(char) || (char === ">" && text[at - 1] !== "=");
-    if (char === end && depth === 0) {
-      return at;
-    }
-    depth += Number(OPENS.has(char)) - Number(closes);
-  }
-  return text.length;
-}
-
-/** The parts of `text` that each `separator` outside brackets ends, and the rest. */
-function partsOf(text: string, separator: string): readonly string[] {
-  const parts: string[] = [];
-  let from = 0;
-  while (from <= text.length) {
-    const to = endOf(text, from, separator);
-    parts.push(text.slice(from, to));
-    from = to + 1;
-  }
-  return parts;
 }
 
 /**
@@ -89,13 +61,38 @@ function withoutTypeParameters(written: string): string {
     : written;
 }
 
+/** A type that an interface extends. */
+interface Extended {
+  /** The names of the props that the interface does not take of it. */
+  readonly leftOut: readonly string[];
+  readonly name: string;
+}
+
 /**
- * The name of each type that `interface name` of `source` extends, or
- * that the interface which `type name` adds a rule to does, without what
- * the type is given: `Omit<Base, "a">` is `Omit`. None when it declares
- * neither, or extends nothing.
+ * What an interface extends, as `written`: `Omit<Base, "a" | "b">` is
+ * `Base` without `a` and `b`, and `Base<Value>` is `Base`.
  */
-function extendedBy(source: string, name: string): readonly string[] {
+function extendedOf(written: string): Extended {
+  const { left, name, omitted } =
+    /^\s*Omit<\s*(?<omitted>\w+)(?:<[^>]*>)?\s*,(?<left>[^>]*)>|^\s*(?<name>\w+)/u.exec(
+      written,
+    )?.groups ?? {};
+  return {
+    leftOut: (left ?? "")
+      .split("|")
+      .map((one: string) => one.replaceAll(/[\s"]/gu, ""))
+      .filter((one: string) => one !== ""),
+    name: omitted ?? name ?? "",
+  };
+}
+
+/**
+ * Each type that `interface name` of `source` extends, or that the
+ * interface which `type name` adds a rule to does, with the props that
+ * it leaves out of it. None when it declares neither, or extends
+ * nothing.
+ */
+function extendedBy(source: string, name: string): readonly Extended[] {
   const declared = new RegExp(
     String.raw`\binterface ${name}\b(?<heritage>[^{]*)\{`,
     "u",
@@ -108,8 +105,8 @@ function extendedBy(source: string, name: string): readonly string[] {
     declared.groups?.["heritage"] ?? "",
   ).replace(/^\s*extends\b/u, "");
   return partsOf(heritage, ",")
-    .map((one: string) => /^\s*(?<name>\w+)/u.exec(one)?.groups?.["name"] ?? "")
-    .filter((one: string) => one !== "");
+    .map((one: string) => extendedOf(one))
+    .filter((one: Extended) => one.name !== "");
 }
 
 /**
@@ -265,4 +262,4 @@ function tableOf(props: readonly Prop[]): string {
 }
 
 export { extendedBy, interfaceBody, patternProp, propsIn, tableOf, unionsIn };
-export type { Prop };
+export type { Extended, Prop };

@@ -181,6 +181,38 @@ You write two components: `FileUpload` for the area, and a
 
 ## Usage
 
+```tsx
+"use client";
+
+import { FileUpload } from "@lynstack/gom-react/file-upload";
+import type { RejectedFile } from "@lynstack/gom-react/file-upload";
+import { useState } from "react";
+
+function ReportUpload({
+  upload,
+}: {
+  upload: (files: readonly File[]) => void;
+}) {
+  const [error, setError] = useState<string>();
+  return (
+    <FileUpload
+      accept=".pdf"
+      action="Choose a file"
+      dropText="or drop it here"
+      error={error}
+      label="Report"
+      onFilesReject={([first]: readonly RejectedFile[]) => {
+        setError(`${first?.file.name} is not a PDF.`);
+      }}
+      onFilesSelect={(files) => {
+        setError(undefined);
+        upload(files);
+      }}
+    />
+  );
+}
+```
+
 - `onFilesSelect` receives the files that `accept`, `maxSize` and
   `multiple` allow, whether the user picked them or dropped them. Start
   the upload there.
@@ -710,6 +742,11 @@ Every word is a prop, the reasons for a rejected file among them. The
 component ships no built-in text, and formats no size.
 
 ### Cases
+
+Each [case](../development.md#what-checks-a-components-styles) is
+rendered in every theme and both color schemes. The examples of this
+page have their text in English, and every other case in
+[Vietnamese](../foundations/language.md#vietnamese):
 
 - the examples of this page: `file-upload/attachments`,
   `file-upload/files`, `file-upload/one-file`, `file-upload/button`,

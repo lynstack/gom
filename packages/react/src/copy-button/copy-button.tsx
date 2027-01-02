@@ -37,10 +37,25 @@ interface CopyButtonBaseProps extends DataAttributes {
    */
   readonly failedLabel: string;
   /**
+   * Hides the label visually: the button shows its icon alone, and its
+   * label in a tooltip on hover and on keyboard focus. What came of a
+   * press then shows in that tooltip, also after a touch.
+   *
+   * @default false
+   */
+  readonly labelHidden?: boolean | undefined;
+  /**
    * The icon of the button while it waits for a press, sized by the
    * button. A CopyIcon when left out.
    */
   readonly icon?: Readonly<ReactElement> | undefined;
+  /**
+   * The look: that of a Button, `secondary` when left out, or with
+   * `labelHidden` that of an IconButton, which has no `link` and no
+   * `destructive-ghost` or `destructive-outline`, and is `ghost` when
+   * left out.
+   */
+  readonly variant?: ButtonVariant | undefined;
   /**
    * The size: that of a Button, or of an IconButton with `labelHidden`.
    *
@@ -64,22 +79,7 @@ interface CopyButtonBaseProps extends DataAttributes {
 
 /** The two ways a CopyButton shows its label, each with the variants of the button it then is. */
 type CopyButtonLabelProps =
-  | {
-      /**
-       * Hides the label visually: the button shows its icon alone, and
-       * its label in a tooltip on hover and on keyboard focus. What came
-       * of a press then shows in that tooltip, also after a touch.
-       *
-       * @default false
-       */
-      readonly labelHidden?: false | undefined;
-      /**
-       * The look of the button: that of a Button, `secondary` when left
-       * out, or of an IconButton with `labelHidden`, `ghost` when left
-       * out.
-       */
-      readonly variant?: ButtonVariant | undefined;
-    }
+  | { readonly labelHidden?: false | undefined }
   | {
       readonly labelHidden: true;
       readonly variant?: IconButtonVariant | undefined;

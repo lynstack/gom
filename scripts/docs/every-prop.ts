@@ -2,6 +2,7 @@
  * Every prop that a caller may give a component: those that its props
  * declare, and those of what they extend, wherever it is declared.
  */
+import type { Extended, Prop } from "./props.ts";
 import {
   extendedBy,
   interfaceBody,
@@ -10,7 +11,6 @@ import {
   tableOf,
   unionsIn,
 } from "./props.ts";
-import type { Prop } from "./props.ts";
 
 /** Where the types are declared, and how one of them is shown. */
 interface Declared {
@@ -45,11 +45,18 @@ function patternsOf(type: string, declared: Declared): readonly Prop[] {
     .slice(0, 1);
 }
 
+/** The props of `type` that an interface which extends it takes. */
+function takenOf(type: Extended, declared: Declared): readonly Prop[] {
+  return (everyPropOf(type.name, declared) ?? []).filter(
+    (prop: Prop) => !type.leftOut.includes(prop.name),
+  );
+}
+
 /**
  * Every prop that a caller may give `name`, an interface or a type that
  * adds a rule to one: its own first, then those of each interface it
- * extends, then the attributes it holds under a prefix. A prop that both
- * declare is its own. What it takes of a type that no source declares,
+ * extends, without those it leaves out, then the attributes it holds
+ * under a prefix. A prop that both declare is its own. What it takes of a type that no source declares,
  * as the attributes of a native element, is not among them. Nothing when
  * no source declares it.
  */
@@ -67,8 +74,8 @@ function everyPropOf(
   return eachOnce(
     [
       propsIn(interfaceBody(source, name) ?? "", declared.unions),
-      extended.flatMap((type: string) => everyPropOf(type, declared) ?? []),
-      extended.flatMap((type: string) => patternsOf(type, declared)),
+      extended.flatMap((type: Extended) => takenOf(type, declared)),
+      extended.flatMap((type: Extended) => patternsOf(type.name, declared)),
     ].flat(),
   );
 }
@@ -85,3 +92,4 @@ function propsTableOf(name: string, declared: Declared): string | undefined {
 }
 
 export { declaredIn, everyPropOf, propsTableOf };
+export type { Declared };

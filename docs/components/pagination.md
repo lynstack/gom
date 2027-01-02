@@ -90,6 +90,28 @@ them all.
 
 ## Usage
 
+```tsx
+"use client";
+
+import { Pagination } from "@lynstack/gom-react/pagination";
+import { useState } from "react";
+
+function InvoicePages({ pageCount }: { pageCount: number }) {
+  const [page, setPage] = useState(1);
+  return (
+    <Pagination
+      label="Pages of invoices"
+      nextLabel="Next page"
+      onPageChange={setPage}
+      page={page}
+      pageCount={pageCount}
+      pageLabel={(one) => `Page ${one}`}
+      previousLabel="Previous page"
+    />
+  );
+}
+```
+
 - Your app keeps `page`, the first being 1, and renders the items of
   that page. Set `page` from `onPageChange`.
 - Give `pageHref` when a page has an address. Each control is then a
@@ -305,6 +327,8 @@ and `classNames`, and returns the class names of each part.
 
 ## Accessibility
 
+Accessibility (a11y) of the pagination:
+
 - **Role and name.** It is a `<nav>` named by `label`, with the pages in
   a list. Each page is named by `pageLabel`, and the current one has
   `aria-current="page"`.
@@ -401,6 +425,11 @@ Every name is a prop. The component writes numbers, and a slash between
 the page and the total.
 
 ### Cases
+
+Each [case](../development.md#what-checks-a-components-styles) is
+rendered in every theme and both color schemes. The examples of this
+page have their text in English, and every other case in
+[Vietnamese](../foundations/language.md#vietnamese):
 
 - the examples of this page: `pagination/a-list`, `pagination/sizes`,
   `pagination/links`, `pagination/narrow`, and `pagination/for-steps`,

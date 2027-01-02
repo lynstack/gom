@@ -272,6 +272,39 @@ write eight components, and they render the rest.
 
 ## Usage
 
+```tsx
+"use client";
+
+import {
+  Sidebar,
+  SidebarBody,
+  SidebarGroup,
+  SidebarLink,
+} from "@lynstack/gom-react/sidebar";
+import { InboxIcon } from "@lynstack/gom-react/icons/inbox";
+import { useState } from "react";
+
+function AppSidebar() {
+  const [open, setOpen] = useState(false);
+  return (
+    <Sidebar
+      closeLabel="Close"
+      label="Studio"
+      onOpenChange={setOpen}
+      open={open}
+    >
+      <SidebarBody>
+        <SidebarGroup>
+          <SidebarLink current href="/inbox" icon={<InboxIcon />}>
+            Inbox
+          </SidebarLink>
+        </SidebarGroup>
+      </SidebarBody>
+    </Sidebar>
+  );
+}
+```
+
 - Put it beside the page in a row (`flex`). It is as tall as that row. In
   a page that scrolls, give it `className="sticky top-0 h-dvh"`.
 - `label` is the name of the navigation, and the title of the sheet.
@@ -476,7 +509,7 @@ Keep a link to what matters most in the page.
 
 ## Props
 
-### Sidebar
+### Props of Sidebar
 
 <Props of="SidebarProps">
 
@@ -498,7 +531,7 @@ Keep a link to what matters most in the page.
 
 </Props>
 
-### SidebarHeader
+### Props of SidebarHeader
 
 <Props of="SidebarHeaderProps">
 
@@ -513,7 +546,7 @@ Keep a link to what matters most in the page.
 
 </Props>
 
-### SidebarGroup
+### Props of SidebarGroup
 
 <Props of="SidebarGroupProps">
 
@@ -528,7 +561,7 @@ Keep a link to what matters most in the page.
 
 </Props>
 
-### SidebarLink
+### Props of SidebarLink
 
 <Props of="SidebarLinkProps">
 
@@ -547,7 +580,7 @@ Keep a link to what matters most in the page.
 
 </Props>
 
-### SidebarButton
+### Props of SidebarButton
 
 <Props of="SidebarButtonProps">
 
@@ -564,7 +597,7 @@ Keep a link to what matters most in the page.
 
 </Props>
 
-### SidebarSubmenu
+### Props of SidebarSubmenu
 
 <Props of="SidebarSubmenuProps">
 
@@ -583,7 +616,7 @@ Keep a link to what matters most in the page.
 
 </Props>
 
-### SidebarBody and SidebarFooter
+### Props of SidebarBody and SidebarFooter
 
 <Props of="SidebarPartProps">
 
@@ -612,6 +645,8 @@ The
 leaves them optional.
 
 ## Accessibility
+
+Accessibility (a11y) of the sidebar:
 
 - **Role and name.** It is a `<nav>` named by `label`. Each group is a
   list, named by the `label` of the group when it has one.
@@ -726,6 +761,11 @@ current page is in `Highlight`.
 Every word is the app's. The component ships no built-in text.
 
 ### Cases
+
+Each [case](../development.md#what-checks-a-components-styles) is
+rendered in every theme and both color schemes. The examples of this
+page have their text in English, and every other case in
+[Vietnamese](../foundations/language.md#vietnamese):
 
 - the examples of this page: `sidebar/app`, `sidebar/own-button`, and
   `sidebar/actions`, what not to do;

@@ -243,6 +243,55 @@ header. A drag that starts on a body that scrolls can scroll the body
 instead of moving the sheet: the user drags such a sheet down by its
 handle or its header.
 
+<Example name="sheet/long-list">
+
+```tsx
+"use client";
+
+import { Sheet, SheetBody } from "@lynstack/gom-react/sheet";
+import { Button } from "@lynstack/gom-react/button";
+import type { ReactNode } from "react";
+import { useState } from "react";
+
+/** How many changes the history has: more than a screen holds. */
+const CHANGES = 30;
+
+/** Each change, the newest first. */
+function changes(): ReactNode {
+  return Array.from({ length: CHANGES }, (_none: unknown, at: number) => (
+    <p key={at}>Version {CHANGES - at}</p>
+  ));
+}
+
+/** A list taller than the sheet may be: the body scrolls, and the title stays in sight. */
+function SheetLongList(): ReactNode {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button
+        onClick={() => {
+          setOpen(true);
+        }}
+      >
+        Show the history
+      </Button>
+      <Sheet
+        closeLabel="Close"
+        onOpenChange={setOpen}
+        open={open}
+        title="History"
+      >
+        <SheetBody className="grid gap-3">{changes()}</SheetBody>
+      </Sheet>
+    </>
+  );
+}
+
+export { SheetLongList };
+```
+
+</Example>
+
 This is tested with Vietnamese diacritics (stacked tone marks), under a
 title long enough to wrap.
 
@@ -438,11 +487,12 @@ A sheet's states are a dialog's, except for how it moves:
 
 Each [case](../development.md#what-checks-a-components-styles) renders a
 button that opens the sheet, as a dialog's do. Each is rendered in every
-theme and both color schemes. The first two are the examples of this
+theme and both color schemes. The first three are the examples of this
 page, in English. The others are in
 [Vietnamese](../foundations/language.md#vietnamese):
 
 - `sheet/list`, a list and one full-width action;
+- `sheet/long-list`, a list taller than a sheet may be, which scrolls;
 - `sheet/long-form`, a form too long for a sheet, what not to do;
 - `sheet/long-body`, taller than 85% of the viewport, whose body
   scrolls, with Vietnamese diacritics (stacked tone marks) in a title

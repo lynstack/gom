@@ -172,6 +172,8 @@ of a key and of a group.
 
 ## Accessibility
 
+Accessibility (a11y) of the key:
+
 - **Role and name.** A key is a `<kbd>`, and a group a `<span>`. Neither
   has a role or a name of its own: a screen reader reads the text of
   each key where it stands.

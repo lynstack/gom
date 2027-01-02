@@ -72,6 +72,18 @@ An avatar group has four parts. You write one component, `<AvatarGroup>`.
 
 ## Usage
 
+```tsx
+import { AvatarGroup } from "@lynstack/gom-react/avatar-group";
+
+<AvatarGroup
+  avatars={[
+    { id: "linh", identity: 2, initials: "LN" },
+    { id: "duc", identity: 1, initials: "DT" },
+  ]}
+  label="Linh and Duc"
+/>;
+```
+
 - `avatars` are the people, in the order of your app. Each has an `id`,
   and the `initials`, `src` and `identity` of an
   [Avatar](avatar.md#usage).
@@ -282,7 +294,7 @@ export { AvatarGroupSizes };
 
 </Props>
 
-### GroupedAvatar
+### Props of an avatar
 
 <Props of="GroupedAvatar">
 
@@ -305,6 +317,8 @@ In a [Button](button.md), the button receives focus
 ([With the names](#with-the-names)).
 
 ## Accessibility
+
+Accessibility (a11y) of the avatar group:
 
 - **Name.** A screen reader reads `label` as text where the group stands.
   The avatars and the number are hidden from it. In a button, `label` is
@@ -382,6 +396,11 @@ An avatar has its own [colors](avatar.md#identities). The number is in
 component, as "+4".
 
 ### Cases
+
+Each [case](../development.md#what-checks-a-components-styles) is
+rendered in every theme and both color schemes. The examples of this
+page have their text in English, and every other case in
+[Vietnamese](../foundations/language.md#vietnamese):
 
 - the examples of this page: `avatar-group/on-a-project`,
   `avatar-group/sizes`, `avatar-group/some-of-many`,

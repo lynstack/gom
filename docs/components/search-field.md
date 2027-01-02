@@ -341,6 +341,8 @@ export { SearchFieldFromAServer };
 
 ## Accessibility
 
+Accessibility (a11y) of the search field:
+
 - **Role and name.** It is a native `<input type="search">`, a search
   box, named by `label`. Put it in a `<search>` element when it searches
   the whole page or the site.
@@ -422,6 +424,11 @@ The label and the placeholder are props. The component ships no built-in
 text.
 
 ### Cases
+
+Each [case](../development.md#what-checks-a-components-styles) is
+rendered in every theme and both color schemes. The examples of this
+page have their text in English, and every other case in
+[Vietnamese](../foundations/language.md#vietnamese):
 
 - the examples of this page: `search-field/filters-a-list`,
   `search-field/in-a-toolbar`, `search-field/from-a-server`,

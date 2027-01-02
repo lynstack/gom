@@ -177,7 +177,8 @@ pushes the page down and stays there: use a [Toast](toast.md).
 ### Variants
 
 The `variant` prop sets the meaning of the message. The names are the
-same as a [Badge](badge.md)'s.
+same as a [Badge](badge.md)'s. The example
+at the top of this page shows each.
 
 | Variant       | Use it for                                          | Icon                |
 | ------------- | --------------------------------------------------- | ------------------- |
@@ -275,27 +276,40 @@ in `actions`. They are 8 px apart, in the order you pass them. At the
 end of the line they take at most half of it, and buttons too long for
 that half wrap.
 
+<Example name="banner/with-actions">
+
 ```tsx
 import { Banner } from "@lynstack/gom-react/banner";
 import { Button } from "@lynstack/gom-react/button";
+import type { ReactNode } from "react";
 
-<Banner
-  actions={
-    <>
-      <Button size="sm" variant="outline">
-        Try again
-      </Button>
-      <Button size="sm" variant="outline">
-        Copy their text
-      </Button>
-    </>
-  }
-  title="3 notes are waiting"
-  variant="warning"
->
-  They could not be added to this page.
-</Banner>;
+/** A banner with two ways forward: the buttons are in a fragment, in the order they show. */
+function BannerWithActions(): ReactNode {
+  return (
+    <Banner
+      actions={
+        <>
+          <Button size="sm" variant="outline">
+            Try again
+          </Button>
+          <Button size="sm" variant="outline">
+            Copy their text
+          </Button>
+        </>
+      }
+      className="w-full max-w-xl"
+      title="3 notes are waiting"
+      variant="warning"
+    >
+      They could not be added to this page.
+    </Banner>
+  );
+}
+
+export { BannerWithActions };
 ```
+
+</Example>
 
 ### Dismissible
 
@@ -864,8 +878,9 @@ page are in English, and the others in
 [Vietnamese](../foundations/language.md#vietnamese):
 
 - the examples of this page: `banner/variants`, `banner/with-title`,
-  `banner/with-action`, `banner/closed`, `banner/strip`,
-  `banner/with-icon`, `banner/announced` and `banner/passing`;
+  `banner/with-action`, `banner/with-actions`, `banner/closed`,
+  `banner/strip`, `banner/with-icon`, `banner/announced`, and
+  `banner/passing`, what not to do;
 - one for each variant, with a title, an action and the close button:
   `banner/neutral` to `banner/destructive`;
 - one strip for each variant, the same: `banner/strip-neutral` to

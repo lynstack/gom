@@ -143,6 +143,44 @@ A read-only TextField shows the value, and its `actions` hold the
 button. Give the button `size="sm"` in a field of 40 px, and `size="xs"`
 in a `compact` one.
 
+<Example name="copy-button/in-a-field">
+
+```tsx
+import { CopyButton } from "@lynstack/gom-react/copy-button";
+import type { ReactNode } from "react";
+import { TextField } from "@lynstack/gom-react/text-field";
+
+const LINK = "https://example.com/orders/1024";
+
+/** A value to read and copy: a read-only text field, with the button in it. The button is 32 px, `sm`, in a field of 40 px. */
+function CopyButtonInAField(): ReactNode {
+  return (
+    <div className="grid w-full max-w-80 gap-4">
+      <TextField
+        actions={
+          <CopyButton
+            copiedLabel="Copied"
+            failedLabel="Could not copy"
+            label="Copy share link"
+            labelHidden
+            size="sm"
+            value={LINK}
+          />
+        }
+        description="Anyone with the link can see the order."
+        label="Share link"
+        readOnly
+        value={LINK}
+      />
+    </div>
+  );
+}
+
+export { CopyButtonInAField };
+```
+
+</Example>
+
 ### Sizes
 
 The five sizes are 28, 32, 36, 40 and 48 px. On touch screens
@@ -289,19 +327,21 @@ export { CopyButtonInAMenu };
 
 <Props of="CopyButtonProps">
 
-| Prop          | Type                                          | Default  | Description                                                                                                                                                                                                     |
-| ------------- | --------------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `value`       | `string \| (() => Promise<string> \| string)` | Required | The text to copy, or a function that gives it when the button is pressed. For text that has to be loaded first, return its promise: the button hands it to the browser within the press, which Safari asks for. |
-| `label`       | `string`                                      | Required | The accessible name, and the visible text unless `labelHidden`: what is copied, "Copy link". After a press the name still starts with it.                                                                       |
-| `copiedLabel` | `string`                                      | Required | What the button shows for 2 seconds once the text is copied, and says to a screen reader: "Copied".                                                                                                             |
-| `failedLabel` | `string`                                      | Required | What the button shows for 4 seconds when the text could not be copied, and says to a screen reader: "Could not copy". A browser refuses to copy on a page that is not served over HTTPS, for one.               |
-| `icon`        | `Readonly<ReactElement>`                      | —        | The icon of the button while it waits for a press, sized by the button. A CopyIcon when left out.                                                                                                               |
-| `size`        | `"xs" \| "sm" \| "compact" \| "md" \| "lg"`   | `"md"`   | The size: that of a Button, or of an IconButton with `labelHidden`.                                                                                                                                             |
-| `disabled`    | `boolean`                                     | `false`  | The native `disabled` attribute, for when there is nothing to copy yet. The button cannot be clicked or focused.                                                                                                |
-| `className`   | `string`                                      | —        | Classes for layout only, on the `<button>`: margin, grid placement.                                                                                                                                             |
-| `id`          | `string`                                      | —        | The `id` of the `<button>`.                                                                                                                                                                                     |
-| `ref`         | `Ref<HTMLButtonElement>`                      | —        | A ref to the `<button>`.                                                                                                                                                                                        |
-| `data-*`      | `boolean \| number \| string`                 | —        | Any `data-*` attribute, such as `data-testid`. It is set on the component's root element (for an overlay, the element that holds its content), and never replaces an attribute the component sets itself.       |
+| Prop          | Type                                                                                                                                                                | Default  | Description                                                                                                                                                                                                     |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `value`       | `string \| (() => Promise<string> \| string)`                                                                                                                       | Required | The text to copy, or a function that gives it when the button is pressed. For text that has to be loaded first, return its promise: the button hands it to the browser within the press, which Safari asks for. |
+| `label`       | `string`                                                                                                                                                            | Required | The accessible name, and the visible text unless `labelHidden`: what is copied, "Copy link". After a press the name still starts with it.                                                                       |
+| `copiedLabel` | `string`                                                                                                                                                            | Required | What the button shows for 2 seconds once the text is copied, and says to a screen reader: "Copied".                                                                                                             |
+| `failedLabel` | `string`                                                                                                                                                            | Required | What the button shows for 4 seconds when the text could not be copied, and says to a screen reader: "Could not copy". A browser refuses to copy on a page that is not served over HTTPS, for one.               |
+| `labelHidden` | `boolean`                                                                                                                                                           | `false`  | Hides the label visually: the button shows its icon alone, and its label in a tooltip on hover and on keyboard focus. What came of a press then shows in that tooltip, also after a touch.                      |
+| `icon`        | `Readonly<ReactElement>`                                                                                                                                            | —        | The icon of the button while it waits for a press, sized by the button. A CopyIcon when left out.                                                                                                               |
+| `variant`     | `"primary" \| "secondary" \| "outline" \| "ghost" \| "destructive" \| "destructive-ghost" \| "destructive-outline" \| "link" \| "active" \| "success" \| "warning"` | —        | The look: that of a Button, `secondary` when left out, or with `labelHidden` that of an IconButton, which has no `link` and no `destructive-ghost` or `destructive-outline`, and is `ghost` when left out.      |
+| `size`        | `"xs" \| "sm" \| "compact" \| "md" \| "lg"`                                                                                                                         | `"md"`   | The size: that of a Button, or of an IconButton with `labelHidden`.                                                                                                                                             |
+| `disabled`    | `boolean`                                                                                                                                                           | `false`  | The native `disabled` attribute, for when there is nothing to copy yet. The button cannot be clicked or focused.                                                                                                |
+| `className`   | `string`                                                                                                                                                            | —        | Classes for layout only, on the `<button>`: margin, grid placement.                                                                                                                                             |
+| `id`          | `string`                                                                                                                                                            | —        | The `id` of the `<button>`.                                                                                                                                                                                     |
+| `ref`         | `Ref<HTMLButtonElement>`                                                                                                                                            | —        | A ref to the `<button>`.                                                                                                                                                                                        |
+| `data-*`      | `boolean \| number \| string`                                                                                                                                       | —        | Any `data-*` attribute, such as `data-testid`. It is set on the component's root element (for an overlay, the element that holds its content), and never replaces an attribute the component sets itself.       |
 
 </Props>
 
@@ -319,6 +359,8 @@ stands in the button. The button itself wears `buttonRecipe`, or
 | <kbd>Escape</kbd>                  | Hides the tooltip of a button with `labelHidden`. Focus stays on it |
 
 ## Accessibility
+
+Accessibility (a11y) of the copy button:
 
 - **Role and name.** It is a native `<button>` named by `label`, before
   and after a press: a name that changes under the focus is read again by
@@ -397,6 +439,11 @@ label of the state. Of two presses, the last one is shown.
 The three labels are props. The component ships no built-in text.
 
 ### Cases
+
+Each [case](../development.md#what-checks-a-components-styles) is
+rendered in every theme and both color schemes. The examples of this
+page have their text in English, and every other case in
+[Vietnamese](../foundations/language.md#vietnamese):
 
 - the examples of this page: `copy-button/a-link`,
   `copy-button/in-a-field`, `copy-button/sizes`,

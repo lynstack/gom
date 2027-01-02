@@ -324,6 +324,40 @@ stays the same: to say that an action is in progress, say so beside the
 button, or with
 [`announce`](../foundations/states.md#announcing-a-change).
 
+<Example name="toggle-button/saving">
+
+```tsx
+"use client";
+
+import { FlagIcon } from "@lynstack/gom-react/icons/flag";
+import type { ReactNode } from "react";
+import { ToggleButton } from "@lynstack/gom-react/toggle-button";
+
+function press(): void {
+  // A button that is busy ignores a press.
+}
+
+/** A toggle button in the loading state: it is on, and the app is saving that. */
+function ToggleButtonSaving(): ReactNode {
+  return (
+    <div className="flex items-center gap-3">
+      <ToggleButton
+        busy
+        icon={<FlagIcon />}
+        label="Flagged"
+        onPressedChange={press}
+        pressed
+      />
+      <span className="text-sm text-muted-foreground">Saving…</span>
+    </div>
+  );
+}
+
+export { ToggleButtonSaving };
+```
+
+</Example>
+
 ### Keeping focus in the text
 
 A toggle button that formats the selected text must not take focus from
@@ -545,8 +579,8 @@ page have their text in English, and every other case in
 [Vietnamese](../foundations/language.md#vietnamese):
 
 - the examples of this page: `toggle-button/formats`,
-  `toggle-button/with-words`, `toggle-button/sizes` and
-  `toggle-button/setting`;
+  `toggle-button/with-words`, `toggle-button/sizes`,
+  `toggle-button/saving`, and `toggle-button/setting`, what not to do;
 - `toggle-button/off` and `toggle-button/on`, with only an icon, at
   `md`, and `toggle-button/xs` and `toggle-button/sm`;
 - `toggle-button/word-off` and `toggle-button/word-on`, with a visible

@@ -8,6 +8,8 @@
  * - what a file holds of the sources, the code of an example, the props
  *   of a component, the list of the components and the entries of a
  *   package, is what the sources say;
+ * - each prop that a rule ties to another is declared where the table of
+ *   the props reads it;
  * - every example is a case, so that it is drawn and tested, and every
  *   page of `docs` is a page of the site;
  * - the page of a component holds the line of its import, its guide and
@@ -31,6 +33,7 @@ import { exists, read } from "../shared/files.ts";
 import { brokenLinks } from "./links.ts";
 import { guideMentions } from "./guides.ts";
 import { markdownFiles } from "../shared/workspace.ts";
+import { propsUntold } from "./declared.ts";
 import { sourcedProblems } from "./sourced.ts";
 
 const { values: options } = parseArgs({
@@ -59,6 +62,7 @@ const problems = [
   ...pagesOffTheSite(markdown),
   ...pagesUnframed(markdown),
   ...anatomiesWrong(markdown),
+  ...propsUntold(),
   ...sourced.flat(),
 ];
 

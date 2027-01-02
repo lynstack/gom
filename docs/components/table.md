@@ -140,6 +140,32 @@ A table has nine parts, and you write a component for most of them.
 
 ## Usage
 
+```tsx
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@lynstack/gom-react/table";
+
+<Table label="Invoices">
+  <TableHeader>
+    <TableRow>
+      <TableHead>Client</TableHead>
+      <TableHead numeric>Amount</TableHead>
+    </TableRow>
+  </TableHeader>
+  <TableBody>
+    <TableRow>
+      <TableHead scope="row">Northwind</TableHead>
+      <TableCell numeric>$1,250.00</TableCell>
+    </TableRow>
+  </TableBody>
+</Table>;
+```
+
 - `label` names the table, and is required. Set `labelHidden` when a
   heading right above says the same.
 - Name each row: make the cell that says what the row is about a
@@ -471,7 +497,7 @@ export { TableEmpty };
 
 ## Props
 
-### Table
+### Props of Table
 
 <Props of="TableProps">
 
@@ -489,7 +515,7 @@ export { TableEmpty };
 
 </Props>
 
-### TableHeader
+### Props of TableHeader
 
 <Props of="TableHeaderProps">
 
@@ -500,7 +526,7 @@ export { TableEmpty };
 
 </Props>
 
-### TableBody
+### Props of TableBody
 
 <Props of="TableBodyProps">
 
@@ -511,7 +537,7 @@ export { TableEmpty };
 
 </Props>
 
-### TableFooter
+### Props of TableFooter
 
 <Props of="TableFooterProps">
 
@@ -522,7 +548,7 @@ export { TableEmpty };
 
 </Props>
 
-### TableRow
+### Props of TableRow
 
 <Props of="TableRowProps">
 
@@ -533,7 +559,7 @@ export { TableEmpty };
 
 </Props>
 
-### TableHead
+### Props of TableHead
 
 <Props of="TableHeadProps">
 
@@ -546,7 +572,7 @@ export { TableEmpty };
 
 </Props>
 
-### TableCell
+### Props of TableCell
 
 <Props of="TableCellProps">
 
@@ -674,6 +700,11 @@ The label and the cells are the app's. The component ships no built-in
 text.
 
 ### Cases
+
+Each [case](../development.md#what-checks-a-components-styles) is
+rendered in every theme and both color schemes. The examples of this
+page have their text in English, and every other case in
+[Vietnamese](../foundations/language.md#vietnamese):
 
 - the examples of this page: `table/invoices`, `table/totals`,
   `table/sticky-header`, `table/with-pages`, `table/loading`,

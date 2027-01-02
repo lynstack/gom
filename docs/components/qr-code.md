@@ -173,6 +173,8 @@ each part.
 
 ## Accessibility
 
+Accessibility (a11y) of the QR code:
+
 - **Role and name.** It is an image (`role="img"`), named by `label`.
 - **Not the only way.** A user who cannot scan needs the link in text:
   the component does not add it.

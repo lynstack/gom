@@ -12,12 +12,12 @@ import {
   twoActions,
 } from "./banner-shown.cases.tsx";
 import { caseOf, exampleOf } from "#src/shared/cases.ts";
+import { withAction, withActions } from "./banner-actions.cases.tsx";
 import { BannerAnnounced } from "./examples/announced.tsx";
 import { BannerClosed } from "./examples/closed.tsx";
 import { BannerPassing } from "./examples/passing.tsx";
 import { BannerStrip } from "./examples/strip.tsx";
 import { BannerVariants } from "./examples/variants.tsx";
-import { BannerWithAction } from "./examples/with-action.tsx";
 import { BannerWithIcon } from "./examples/with-icon.tsx";
 import { BannerWithTitle } from "./examples/with-title.tsx";
 import type { Cases } from "#src/shared/cases.ts";
@@ -25,7 +25,8 @@ import type { Cases } from "#src/shared/cases.ts";
 const cases: Cases = [
   exampleOf("variants", <BannerVariants />),
   exampleOf("with-title", <BannerWithTitle />),
-  exampleOf("with-action", <BannerWithAction />),
+  exampleOf("with-action", withAction),
+  exampleOf("with-actions", withActions),
   exampleOf("closed", <BannerClosed />),
   exampleOf("strip", <BannerStrip />),
   exampleOf("with-icon", <BannerWithIcon />),

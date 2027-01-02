@@ -105,6 +105,14 @@ interface NumberFieldBaseProps extends DataAttributes {
    */
   readonly disabled?: boolean | undefined;
   /**
+   * The accessible name of the button that makes the number smaller,
+   * "Decrease". With both names, two buttons show at the end of the
+   * input. They repeat while they are held.
+   */
+  readonly decrementLabel?: string | undefined;
+  /** The accessible name of the button that makes the number larger, "Increase". Needs `decrementLabel`, which needs it. */
+  readonly incrementLabel?: string | undefined;
+  /**
    * The height of the field: 36 or 40 px. `compact`, 36 px, is for a
    * toolbar or a row of filters, beside a Button of the same size.
    * On touch screens (`pointer: coarse`) both are 44 px tall.
@@ -131,18 +139,9 @@ interface NumberFieldBaseProps extends DataAttributes {
   readonly ref?: Ref<HTMLInputElement> | undefined;
 }
 
-/** The names of the two buttons of a NumberField, which shows both or neither. */
+/** The rule of the two buttons: a NumberField shows both, each with its name, or neither. */
 type NumberFieldButtonProps =
-  | {
-      /**
-       * The accessible name of the button that makes the number smaller,
-       * "Decrease". With both names, two buttons show at the end of the
-       * input. They repeat while they are held.
-       */
-      readonly decrementLabel: string;
-      /** The accessible name of the button that makes the number larger, "Increase". */
-      readonly incrementLabel: string;
-    }
+  | { readonly decrementLabel: string; readonly incrementLabel: string }
   | {
       readonly decrementLabel?: undefined;
       readonly incrementLabel?: undefined;

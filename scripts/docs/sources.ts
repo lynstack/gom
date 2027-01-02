@@ -5,9 +5,7 @@
  * each package.
  */
 import {
-  BINDING,
   COMPONENT_PAGES,
-  CORE,
   ICONS,
   entryFilesOf,
   exampleFileOf,
@@ -17,7 +15,6 @@ import {
 } from "../shared/layout.ts";
 import { catalogOf, guidesList, rules } from "./skill.ts";
 import { componentLinks, entriesTable, iconsTable } from "./lists.ts";
-import { declaredIn, propsTableOf } from "./every-prop.ts";
 import { exists, filesOf, read, readIfThere } from "../shared/files.ts";
 import { importLine, valuesOf } from "./components.ts";
 import { COMPONENT_ORDER } from "../../apps/site/src/docs/groups/components-order.ts";
@@ -26,15 +23,7 @@ import type { ListedIcon } from "./lists.ts";
 import type { Sources } from "./generated.ts";
 import { entriesOfPackage } from "./entries.ts";
 import { headingsIn } from "./markdown.ts";
-
-/** The source of each module of the binding and of the core, where a prop's type may be declared. */
-const declared = declaredIn(
-  [CORE, BINDING].flatMap((folder: string) =>
-    [...filesOf(folder, ".ts"), ...filesOf(folder, ".tsx")].map(
-      (file: string) => read(`${folder}/${file}`),
-    ),
-  ),
-);
+import { propsTable } from "./declared.ts";
 
 /** The module that hands on the component `name`: its entry, or its own file when it has none. */
 function entryOf(name: string): string | undefined {
@@ -93,7 +82,7 @@ function sourcesFor(file: string): Sources {
       const [component = "", module = ""] = name.split("/");
       return readIfThere(exampleModuleFileOf(component, module));
     },
-    props: (name: string): string | undefined => propsTableOf(name, declared),
+    props: propsTable,
     rules,
   };
 }

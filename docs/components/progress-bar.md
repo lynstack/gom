@@ -60,6 +60,12 @@ A progress bar has three parts, and you write none of them.
 
 ## Usage
 
+```tsx
+import { ProgressBar } from "@lynstack/gom-react/progress-bar";
+
+<ProgressBar label="Uploading report.pdf" value={62} />;
+```
+
 - Write what is in progress, and how far it is, beside the bar. The bar
   shows neither: its `label` is read by screen readers only.
 - `label` names the work, "Uploading report.pdf", so that two bars on a
@@ -281,6 +287,11 @@ full.
 text.
 
 ### Cases
+
+Each [case](../development.md#what-checks-a-components-styles) is
+rendered in every theme and both color schemes. The examples of this
+page have their text in English, and every other case in
+[Vietnamese](../foundations/language.md#vietnamese):
 
 - the examples of this page: `progress-bar/uploading`,
   `progress-bar/paused`, and `progress-bar/alone`, what not to do;

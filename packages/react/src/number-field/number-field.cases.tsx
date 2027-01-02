@@ -16,6 +16,7 @@ import { NumberFieldInAnOrder } from "./examples/in-an-order.tsx";
 import { NumberFieldLanguages } from "./examples/languages.tsx";
 import { NumberFieldPrice } from "./examples/price.tsx";
 import { NumberFieldQuantity } from "./examples/quantity.tsx";
+import { NumberFieldRefused } from "./examples/refused.tsx";
 
 /** The messages of these cases. */
 const MESSAGES: Readonly<Record<NumberProblem, string>> = {
@@ -55,6 +56,7 @@ const COLUMN = "grid w-full max-w-80 gap-4";
 const cases: Cases = [
   exampleOf("price", <NumberFieldPrice />),
   exampleOf("quantity", <NumberFieldQuantity />),
+  exampleOf("refused", <NumberFieldRefused />),
   exampleOf("languages", <NumberFieldLanguages />),
   exampleOf("in-an-order", <NumberFieldInAnOrder />),
   exampleOf("for-a-code", <NumberFieldForACode />),

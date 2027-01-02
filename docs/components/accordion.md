@@ -90,6 +90,19 @@ the rest.
 
 ## Usage
 
+```tsx
+import { Accordion, AccordionItem } from "@lynstack/gom-react/accordion";
+
+<Accordion defaultValue={["account"]} headingLevel={3}>
+  <AccordionItem title="Does the reader need an account?" value="account">
+    No. Anyone with the link can open it.
+  </AccordionItem>
+  <AccordionItem title="How long is a recording kept?" value="kept">
+    You choose, from one hour to thirty days.
+  </AccordionItem>
+</Accordion>;
+```
+
 - Each item has a `value`, its name among the items.
 - By default the accordion keeps which items are open: `defaultValue`
   opens some at first. To control them, pass `value` and
@@ -367,7 +380,7 @@ the accordion and render its content once its `value` is open.
 
 ## Props
 
-### Accordion
+### Props of Accordion
 
 <Props of="AccordionProps">
 
@@ -387,7 +400,7 @@ the accordion and render its content once its `value` is open.
 
 </Props>
 
-### AccordionItem
+### Props of AccordionItem
 
 <Props of="AccordionItemProps">
 
@@ -407,7 +420,7 @@ the accordion and render its content once its `value` is open.
 
 </Props>
 
-### AccordionSwitch
+### Props of AccordionSwitch
 
 <Props of="AccordionSwitchProps">
 
@@ -574,6 +587,11 @@ The title, the detail and the content are the app's. The component ships
 no built-in text.
 
 ### Cases
+
+Each [case](../development.md#what-checks-a-components-styles) is
+rendered in every theme and both color schemes. The examples of this
+page have their text in English, and every other case in
+[Vietnamese](../foundations/language.md#vietnamese):
 
 - the examples of this page: `accordion/questions`,
   `accordion/settings`, `accordion/workshop`, `accordion/single`, and

@@ -151,6 +151,38 @@ each part. Most are rendered only where they are needed.
 
 ## Usage
 
+```tsx
+"use client";
+
+import { COLUMNS, FIRST } from "./orders.ts";
+import { DataTable, queryRows } from "@lynstack/gom-react/data-table";
+import type { Order } from "./orders.ts";
+import { WORDS } from "./words.ts";
+import { useState } from "react";
+
+function Orders({ orders }: { orders: readonly Order[] }) {
+  const [query, setQuery] = useState(FIRST);
+  const { rowCount, rows } = queryRows(orders, COLUMNS, query);
+  return (
+    <DataTable
+      columns={COLUMNS}
+      empty="No order matches."
+      label="Orders"
+      onQueryChange={setQuery}
+      query={query}
+      rowCount={rowCount}
+      rowId={(order) => order.id}
+      rowName={(order) => order.customer}
+      rows={rows}
+      words={WORDS}
+    />
+  );
+}
+```
+
+The [query](#the-query), the columns and the [words](#words) are in
+modules of their own, which the examples of this page show in full.
+
 - **The query is the one thing your app keeps.** `query` is a plain
   object: `search`, `filters`, `sort`, `page`, `pageSize` and `cursor`.
   Each thing that the user does calls `onQueryChange` once, with the next
@@ -989,6 +1021,8 @@ and `classNames`, and returns the class names of each part.
 
 ## Accessibility
 
+Accessibility (a11y) of the data table:
+
 - **A native table**, named by `label`. The title of each row is its
   header. `aria-rowcount` and `aria-rowindex` say where the page stands in
   all the rows, and `aria-sort` which column sorts them.
@@ -1099,6 +1133,11 @@ The line over the rows appears after 200 ms and moves for as long as the
 answer is awaited. With reduced motion it is a still line.
 
 ### Cases
+
+Each [case](../development.md#what-checks-a-components-styles) is
+rendered in every theme and both color schemes. The examples of this
+page have their text in English, and every other case in
+[Vietnamese](../foundations/language.md#vietnamese):
 
 - the examples of this page: `data-table/a-shop`, `data-table/from-a-server`,
   `data-table/selecting`, `data-table/filters`, `data-table/arranging`,

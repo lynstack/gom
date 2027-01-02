@@ -199,6 +199,43 @@ and it is written as an amount.
 field. Pass both, or neither. A button that is held goes on, and one with
 no step left is disabled.
 
+<Example name="number-field/quantity">
+
+```tsx
+"use client";
+
+import { NumberField } from "@lynstack/gom-react/number-field";
+import type { ReactNode } from "react";
+import { useState } from "react";
+
+/** How many are left. */
+const LEFT = 12;
+
+/** A small count, with a button to make it smaller and one to make it larger, which stop at the ends. */
+function NumberFieldQuantity(): ReactNode {
+  const [quantity, setQuantity] = useState<number | undefined>(1);
+  return (
+    <NumberField
+      className="w-40"
+      decrementLabel="One less"
+      description={`${LEFT} left`}
+      incrementLabel="One more"
+      invalidText={() => `Enter 1 to ${LEFT}.`}
+      label="Quantity"
+      locale="en-US"
+      max={LEFT}
+      min={1}
+      onValueChange={setQuantity}
+      value={quantity}
+    />
+  );
+}
+
+export { NumberFieldQuantity };
+```
+
+</Example>
+
 ### In each language
 
 The same number in three languages. Each field reads its own separators.
@@ -320,36 +357,76 @@ number is not `undefined` before you send it.
 `invalidText`. Use it for what only your app knows, such as a price that
 the shop does not accept.
 
+<Example name="number-field/refused">
+
+```tsx
+"use client";
+
+import { NumberField } from "@lynstack/gom-react/number-field";
+import type { ReactNode } from "react";
+import { useState } from "react";
+
+/** The lowest offer that the shop accepts, and the offer at first. */
+const LOWEST = 40;
+const OFFER = 25;
+
+/** An offer that the shop refuses: a valid number, which only the app knows to be too low. */
+function NumberFieldRefused(): ReactNode {
+  const [offer, setOffer] = useState<number | undefined>(OFFER);
+  const isLow = offer !== undefined && offer < LOWEST;
+  return (
+    <div className="grid w-full max-w-80 gap-4">
+      <NumberField
+        error={isLow ? "The shop accepts offers from $40." : undefined}
+        invalidText={() => "Enter a price, such as 45."}
+        label="Your offer"
+        locale="en-US"
+        min={0}
+        onValueChange={setOffer}
+        prefix="$"
+        value={offer}
+      />
+    </div>
+  );
+}
+
+export { NumberFieldRefused };
+```
+
+</Example>
+
 ## Props
 
 <Props of="NumberFieldProps">
 
-| Prop            | Type                                   | Default  | Description                                                                                                                                                                                                                                                                                                                                                                        |
-| --------------- | -------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `label`         | `ReactNode`                            | Required | The label: the accessible name of the input, and the visible text above it. A click on it moves focus to the input.                                                                                                                                                                                                                                                                |
-| `labelHidden`   | `boolean`                              | `false`  | Hides the label visually. It is still the accessible name of the input. Use it only where visible text already names the field, and pass that same text as `label`.                                                                                                                                                                                                                |
-| `description`   | `ReactNode`                            | —        | Help text, shown under the label. A screen reader reads it after the label, through `aria-describedby`.                                                                                                                                                                                                                                                                            |
-| `error`         | `ReactNode`                            | —        | The error message of your app, shown under the input in the place of that of `invalidText`. Any truthy value sets `aria-invalid="true"`; `undefined`, `null`, `false` and `""` do not.                                                                                                                                                                                             |
-| `value`         | `number \| undefined`                  | Required | The number, or `undefined` while the field is empty or holds no valid number. The field is controlled: set it in `onValueChange`.                                                                                                                                                                                                                                                  |
-| `onValueChange` | `(value: number \| undefined) => void` | Required | Called with the new number when what is typed or stepped to changes it, and with `undefined` when the field is emptied or what it holds is not valid. A number is valid when it has no more decimals than `maxDecimals` and is from `min` to `max`. It is never rounded.                                                                                                           |
-| `locale`        | `string`                               | Required | The language that the number is written and read in, as a BCP 47 tag: `"vi-VN"` writes 1.500.000 and 1,5. It gives the marks of thousands, which the field writes when the user leaves it, and the decimal mark.                                                                                                                                                                   |
-| `invalidText`   | `(problem: NumberProblem) => string`   | Required | The message for what was typed when it is not valid, by the reason: `"not-a-number"`, `"decimals"` for more decimals than `maxDecimals`, `"min"` for less than `min` and `"max"` for more than `max`. It shows once the user leaves the field or presses Enter, is announced, and goes as soon as what is typed is valid. The text stays as it was typed, for the user to correct. |
-| `min`           | `number`                               | —        | The smallest valid number. Without it, there is none. With a `min` of 0 or more, a phone shows its number pad.                                                                                                                                                                                                                                                                     |
-| `max`           | `number`                               | —        | The largest valid number. Without it, there is none.                                                                                                                                                                                                                                                                                                                               |
-| `step`          | `number`                               | `1`      | How much ↑, ↓ and the two buttons change the number by, counted from `min`. Page Up and Page Down change it by ten steps. A number that is typed may stand between two steps.                                                                                                                                                                                                      |
-| `maxDecimals`   | `number`                               | `0`      | How many decimals a number may have. It must be enough for `step`.                                                                                                                                                                                                                                                                                                                 |
-| `icon`          | `Readonly<ReactElement>`               | —        | An icon at the start of the input, 16 px whatever its own size. It is decorative.                                                                                                                                                                                                                                                                                                  |
-| `prefix`        | `string`                               | —        | Text that stands before the number, such as `"$"`. A screen reader reads it after the label. It may be typed too, and is not part of the value.                                                                                                                                                                                                                                    |
-| `suffix`        | `string`                               | —        | Text that stands at the end of the input, such as `"kg"`. A screen reader reads it after the label. It may be typed too, and is not part of the value.                                                                                                                                                                                                                             |
-| `placeholder`   | `string`                               | —        | An example of what to type, shown while the field is empty. It is no label.                                                                                                                                                                                                                                                                                                        |
-| `name`          | `string`                               | —        | The name a form submits the number under, as `1500000` or `1.5`, whatever the language. It submits an empty text while `value` is `undefined`. Without a name, a form submits nothing for the field.                                                                                                                                                                               |
-| `required`      | `boolean`                              | `false`  | The native `required` attribute: a form is not submitted while the field is empty.                                                                                                                                                                                                                                                                                                 |
-| `disabled`      | `boolean`                              | `false`  | The native `disabled` attribute. The input cannot be focused or typed in, and a form submits nothing for it.                                                                                                                                                                                                                                                                       |
-| `size`          | `"compact" \| "md"`                    | `"md"`   | The height of the field: 36 or 40 px. `compact`, 36 px, is for a toolbar or a row of filters, beside a Button of the same size. On touch screens (`pointer: coarse`) both are 44 px tall.                                                                                                                                                                                          |
-| `className`     | `string`                               | —        | Classes for layout only, on the root element: margin, width, grid placement.                                                                                                                                                                                                                                                                                                       |
-| `id`            | `string`                               | —        | The id of the input. The ids of the prefix, the suffix, the description and the error derive from it, with the suffixes `-prefix`, `-suffix`, `-description` and `-error`. Without it, React generates one (`useId`).                                                                                                                                                              |
-| `ref`           | `Ref<HTMLInputElement>`                | —        | A ref to the `<input>`, to move focus to it.                                                                                                                                                                                                                                                                                                                                       |
-| `data-*`        | `boolean \| number \| string`          | —        | Any `data-*` attribute, such as `data-testid`. It is set on the component's root element (for an overlay, the element that holds its content), and never replaces an attribute the component sets itself.                                                                                                                                                                          |
+| Prop             | Type                                   | Default  | Description                                                                                                                                                                                                                                                                                                                                                                        |
+| ---------------- | -------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `label`          | `ReactNode`                            | Required | The label: the accessible name of the input, and the visible text above it. A click on it moves focus to the input.                                                                                                                                                                                                                                                                |
+| `labelHidden`    | `boolean`                              | `false`  | Hides the label visually. It is still the accessible name of the input. Use it only where visible text already names the field, and pass that same text as `label`.                                                                                                                                                                                                                |
+| `description`    | `ReactNode`                            | —        | Help text, shown under the label. A screen reader reads it after the label, through `aria-describedby`.                                                                                                                                                                                                                                                                            |
+| `error`          | `ReactNode`                            | —        | The error message of your app, shown under the input in the place of that of `invalidText`. Any truthy value sets `aria-invalid="true"`; `undefined`, `null`, `false` and `""` do not.                                                                                                                                                                                             |
+| `value`          | `number \| undefined`                  | Required | The number, or `undefined` while the field is empty or holds no valid number. The field is controlled: set it in `onValueChange`.                                                                                                                                                                                                                                                  |
+| `onValueChange`  | `(value: number \| undefined) => void` | Required | Called with the new number when what is typed or stepped to changes it, and with `undefined` when the field is emptied or what it holds is not valid. A number is valid when it has no more decimals than `maxDecimals` and is from `min` to `max`. It is never rounded.                                                                                                           |
+| `locale`         | `string`                               | Required | The language that the number is written and read in, as a BCP 47 tag: `"vi-VN"` writes 1.500.000 and 1,5. It gives the marks of thousands, which the field writes when the user leaves it, and the decimal mark.                                                                                                                                                                   |
+| `invalidText`    | `(problem: NumberProblem) => string`   | Required | The message for what was typed when it is not valid, by the reason: `"not-a-number"`, `"decimals"` for more decimals than `maxDecimals`, `"min"` for less than `min` and `"max"` for more than `max`. It shows once the user leaves the field or presses Enter, is announced, and goes as soon as what is typed is valid. The text stays as it was typed, for the user to correct. |
+| `min`            | `number`                               | —        | The smallest valid number. Without it, there is none. With a `min` of 0 or more, a phone shows its number pad.                                                                                                                                                                                                                                                                     |
+| `max`            | `number`                               | —        | The largest valid number. Without it, there is none.                                                                                                                                                                                                                                                                                                                               |
+| `step`           | `number`                               | `1`      | How much ↑, ↓ and the two buttons change the number by, counted from `min`. Page Up and Page Down change it by ten steps. A number that is typed may stand between two steps.                                                                                                                                                                                                      |
+| `maxDecimals`    | `number`                               | `0`      | How many decimals a number may have. It must be enough for `step`.                                                                                                                                                                                                                                                                                                                 |
+| `icon`           | `Readonly<ReactElement>`               | —        | An icon at the start of the input, 16 px whatever its own size. It is decorative.                                                                                                                                                                                                                                                                                                  |
+| `prefix`         | `string`                               | —        | Text that stands before the number, such as `"$"`. A screen reader reads it after the label. It may be typed too, and is not part of the value.                                                                                                                                                                                                                                    |
+| `suffix`         | `string`                               | —        | Text that stands at the end of the input, such as `"kg"`. A screen reader reads it after the label. It may be typed too, and is not part of the value.                                                                                                                                                                                                                             |
+| `placeholder`    | `string`                               | —        | An example of what to type, shown while the field is empty. It is no label.                                                                                                                                                                                                                                                                                                        |
+| `name`           | `string`                               | —        | The name a form submits the number under, as `1500000` or `1.5`, whatever the language. It submits an empty text while `value` is `undefined`. Without a name, a form submits nothing for the field.                                                                                                                                                                               |
+| `required`       | `boolean`                              | `false`  | The native `required` attribute: a form is not submitted while the field is empty.                                                                                                                                                                                                                                                                                                 |
+| `disabled`       | `boolean`                              | `false`  | The native `disabled` attribute. The input cannot be focused or typed in, and a form submits nothing for it.                                                                                                                                                                                                                                                                       |
+| `decrementLabel` | `string`                               | —        | The accessible name of the button that makes the number smaller, "Decrease". With both names, two buttons show at the end of the input. They repeat while they are held.                                                                                                                                                                                                           |
+| `incrementLabel` | `string`                               | —        | The accessible name of the button that makes the number larger, "Increase". Needs `decrementLabel`, which needs it.                                                                                                                                                                                                                                                                |
+| `size`           | `"compact" \| "md"`                    | `"md"`   | The height of the field: 36 or 40 px. `compact`, 36 px, is for a toolbar or a row of filters, beside a Button of the same size. On touch screens (`pointer: coarse`) both are 44 px tall.                                                                                                                                                                                          |
+| `className`      | `string`                               | —        | Classes for layout only, on the root element: margin, width, grid placement.                                                                                                                                                                                                                                                                                                       |
+| `id`             | `string`                               | —        | The id of the input. The ids of the prefix, the suffix, the description and the error derive from it, with the suffixes `-prefix`, `-suffix`, `-description` and `-error`. Without it, React generates one (`useId`).                                                                                                                                                              |
+| `ref`            | `Ref<HTMLInputElement>`                | —        | A ref to the `<input>`, to move focus to it.                                                                                                                                                                                                                                                                                                                                       |
+| `data-*`         | `boolean \| number \| string`          | —        | Any `data-*` attribute, such as `data-testid`. It is set on the component's root element (for an overlay, the element that holds its content), and never replaces an attribute the component sets itself.                                                                                                                                                                          |
 
 </Props>
 
@@ -373,6 +450,8 @@ otherwise, because the number pad of an iPhone has no minus sign.
 The wheel of a mouse never changes the number: scrolling a page would.
 
 ## Accessibility
+
+Accessibility (a11y) of the number field:
 
 - **Role and name.** It is a native `<input type="text">` with a
   `<label>`, and not a `spinbutton`: some screen readers of a phone do
@@ -475,8 +554,13 @@ the separators of `locale`.
 
 ### Cases
 
+Each [case](../development.md#what-checks-a-components-styles) is
+rendered in every theme and both color schemes. The examples of this
+page have their text in English, and every other case in
+[Vietnamese](../foundations/language.md#vietnamese):
+
 - the examples of this page: `number-field/price`,
-  `number-field/quantity`, `number-field/languages`,
+  `number-field/quantity`, `number-field/refused`, `number-field/languages`,
   `number-field/in-an-order`, and `number-field/for-a-code`, what not to
   do;
 - `number-field/empty`, `number-field/filled`, `number-field/invalid`,

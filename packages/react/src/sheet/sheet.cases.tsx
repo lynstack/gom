@@ -6,9 +6,11 @@ import { SheetKeptOpen } from "./examples/kept-open.tsx";
 import { SheetList } from "./examples/list.tsx";
 import { SheetLongBody } from "./examples/long-body.tsx";
 import { SheetLongForm } from "./examples/long-form.tsx";
+import { SheetLongList } from "./examples/long-list.tsx";
 
 const cases: Cases = [
   exampleOf("list", <SheetList />),
+  exampleOf("long-list", <SheetLongList />),
   caseOf("long-body", <SheetLongBody />),
   exampleOf("long-form", <SheetLongForm />),
   caseOf("kept-open", <SheetKeptOpen />),

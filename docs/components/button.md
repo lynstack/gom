@@ -116,7 +116,8 @@ which action is the main one.
 
 ### Variants
 
-The `variant` prop says what the action is for.
+The `variant` prop says what the action is for. The example
+at the top of this page shows each.
 
 | Variant               | Use for                                                                    |
 | --------------------- | -------------------------------------------------------------------------- |

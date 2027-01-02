@@ -81,6 +81,18 @@ text, and `PasswordField` renders each part.
 
 ## Usage
 
+```tsx
+import { PasswordField } from "@lynstack/gom-react/password-field";
+
+<PasswordField
+  autoComplete="current-password"
+  hideLabel="Hide password"
+  label="Password"
+  name="password"
+  showLabel="Show password"
+/>;
+```
+
 - Pass `autoComplete="current-password"` where the user signs in, and
   `"new-password"` where they choose a password: the browser and a
   password manager then fill in the right one, or suggest one.
@@ -184,12 +196,24 @@ export { PasswordFieldSuggested };
 
 <Props of="PasswordFieldProps">
 
-| Prop              | Type                         | Default  | Description                                                                                                                                                                                                                                               |
-| ----------------- | ---------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `showLabel`       | `string`                     | Required | The accessible name of the button in the field while the password is hidden: what it does, "Show password".                                                                                                                                               |
-| `hideLabel`       | `string`                     | Required | The accessible name of the button in the field while the password is shown: what it does, "Hide password".                                                                                                                                                |
-| `visible`         | `boolean`                    | —        | Whether the password is shown, for an app that holds it: one that shows a password it suggests, or hides it again on submit. Without it the field starts hidden, and its button shows and hides it. Pass it together with `onVisibleChange`, never alone. |
-| `onVisibleChange` | `(visible: boolean) => void` | —        | Called when the user presses the button in the field, with whether the password is to be shown. Set `visible` here.                                                                                                                                       |
+| Prop              | Type                                  | Default  | Description                                                                                                                                                                                                                                                                        |
+| ----------------- | ------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `showLabel`       | `string`                              | Required | The accessible name of the button in the field while the password is hidden: what it does, "Show password".                                                                                                                                                                        |
+| `hideLabel`       | `string`                              | Required | The accessible name of the button in the field while the password is shown: what it does, "Hide password".                                                                                                                                                                         |
+| `visible`         | `boolean`                             | —        | Whether the password is shown, for an app that holds it: one that shows a password it suggests, or hides it again on submit. Without it the field starts hidden, and its button shows and hides it. Pass it together with `onVisibleChange`, never alone.                          |
+| `onVisibleChange` | `(visible: boolean) => void`          | —        | Called when the user presses the button in the field, with whether the password is to be shown. Set `visible` here.                                                                                                                                                                |
+| `label`           | `ReactNode`                           | Required | The label: the accessible name of the input, and the visible text above it. A click on it moves focus to the input.                                                                                                                                                                |
+| `labelHidden`     | `boolean`                             | `false`  | Hides the label visually. It is still the accessible name of the input. Use it only where visible text already names the field: a heading above it, the header of its column, the button beside it. Pass that same text as `label`.                                                |
+| `description`     | `ReactNode`                           | —        | Help text, shown under the label. A screen reader reads it after the label, through `aria-describedby`.                                                                                                                                                                            |
+| `error`           | `ReactNode`                           | —        | The error message, shown under the input and read after the description. Any truthy value sets `aria-invalid="true"`; `undefined`, `null`, `false` and `""` do not. It is not announced when it appears: move focus to the input for it to be read.                                |
+| `value`           | `string`                              | —        | The value of a controlled text field: the input shows this, and you update it in `onValueChange`. Without it the text field is uncontrolled: the input keeps its own value, which a form reads under the field's `name`. Do not switch between the two while the field is mounted. |
+| `defaultValue`    | `string`                              | —        | The initial value of an uncontrolled text field, which a form reset restores. Without it the field starts empty. Do not pass it together with `value`.                                                                                                                             |
+| `onValueChange`   | `(value: string) => void`             | —        | Called with the new value after each change, after `onChange`. For a controlled text field, set `value` here.                                                                                                                                                                      |
+| `onChange`        | `ComponentProps<"input">["onChange"]` | —        | The native change event of the input, called before `onValueChange`. It is what a form library expects, such as `register` of react-hook-form.                                                                                                                                     |
+| `disabled`        | `boolean`                             | `false`  | The native `disabled` attribute. The input cannot be focused or typed in, and a form submits nothing for it.                                                                                                                                                                       |
+| `className`       | `string`                              | —        | Classes for layout only, on the root element: margin, width, grid placement.                                                                                                                                                                                                       |
+| `id`              | `string`                              | —        | The id of the input. The label points at it, and the ids of the description and of the error derive from it, with the suffixes `-description` and `-error`, and those of `prefix` and `suffix`, with theirs. Without it, React generates one (`useId`).                            |
+| `ref`             | `Ref<HTMLInputElement>`               | —        | A ref to the `<input>`, to move focus to it or to read it.                                                                                                                                                                                                                         |
 
 </Props>
 
@@ -318,6 +342,11 @@ The label, the names of the button, the description, the placeholder and
 the error are props. The component ships no built-in text.
 
 ### Cases
+
+Each [case](../development.md#what-checks-a-components-styles) is
+rendered in every theme and both color schemes. The examples of this
+page have their text in English, and every other case in
+[Vietnamese](../foundations/language.md#vietnamese):
 
 - the examples of this page: `password-field/sign-in`,
   `password-field/invalid`, `password-field/suggested`, whose app holds

@@ -31,7 +31,13 @@ interface Both<Value extends string = string>
 type BothRuled = Both & Rule;
 `;
 
-const declared = declaredIn([BASES, TAKING]);
+const LESS = `
+interface Less extends Omit<Both, "value" | "onPick"> {
+  readonly own: string;
+}
+`;
+
+const declared = declaredIn([BASES, TAKING, LESS]);
 
 test("the props of an interface are its own, then those of each interface it extends, from any source, each once, and its attributes under a prefix last", () => {
   const all = everyPropOf("Both", declared) ?? [];
@@ -52,6 +58,13 @@ test("a type that adds a rule to an interface has the props of that interface", 
   assert.deepEqual(
     everyPropOf("BothRuled", declared),
     everyPropOf("Both", declared),
+  );
+});
+
+test("an interface that leaves props out of another has the rest of them, after its own", () => {
+  assert.deepEqual(
+    everyPropOf("Less", declared)?.map((prop) => prop.name),
+    ["own", "label", "accept", "data-*"],
   );
 });
 

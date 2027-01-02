@@ -16,13 +16,18 @@ import {
   withIcons,
 } from "./combobox-states.cases.tsx";
 import { caseOf, exampleOf } from "#src/shared/cases.ts";
+import {
+  clearable,
+  inAForm,
+  invalid,
+  labelHidden,
+  saving,
+} from "./combobox-fields.cases.tsx";
 import type { Cases } from "#src/shared/cases.ts";
 import { ComboboxCreates } from "./examples/create.tsx";
 import { ComboboxFewOptions } from "./examples/few-options.tsx";
 import { ComboboxFromAServer } from "./examples/from-a-server.tsx";
 import { ComboboxGroups } from "./examples/groups.tsx";
-import { ComboboxInAForm } from "./examples/in-a-form.tsx";
-import { ComboboxInvalid } from "./examples/invalid.tsx";
 import { ComboboxSeveral } from "./examples/several.tsx";
 import { ComboboxWithDescription } from "./examples/with-description.tsx";
 
@@ -32,8 +37,11 @@ const cases: Cases = [
   exampleOf("groups", <ComboboxGroups />),
   exampleOf("create", <ComboboxCreates />),
   exampleOf("from-a-server", <ComboboxFromAServer />),
-  exampleOf("invalid", <ComboboxInvalid />),
-  exampleOf("in-a-form", <ComboboxInAForm />),
+  exampleOf("clearable", clearable),
+  exampleOf("invalid", invalid),
+  exampleOf("saving", saving),
+  exampleOf("label-hidden", labelHidden),
+  exampleOf("in-a-form", inAForm),
   exampleOf("few-options", <ComboboxFewOptions />),
   caseOf("none", none),
   caseOf("chosen", chosen),

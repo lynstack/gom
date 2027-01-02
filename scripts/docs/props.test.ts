@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
+import type { Extended, Prop } from "./props.ts";
 import {
   extendedBy,
   interfaceBody,
@@ -9,7 +10,6 @@ import {
   tableOf,
   unionsIn,
 } from "./props.ts";
-import type { Prop } from "./props.ts";
 
 const SOURCE = `
 type Size =
@@ -173,13 +173,36 @@ test("a doc that ends in @default gives what the prop is when left out, and says
   );
 });
 
+/** The name of each type that `name` of `source` extends. */
+function namesExtendedBy(source: string, name: string): readonly string[] {
+  return extendedBy(source, name).map((one: Extended) => one.name);
+}
+
 test("an interface extends each type it names, without what the type is given, and a type that adds a rule to it extends them too", () => {
-  assert.deepEqual(extendedBy(SOURCE, "ThingProps"), ["Omit"]);
-  assert.deepEqual(extendedBy(SOURCE, "Marked"), ["DataAttributes", "Record"]);
-  assert.deepEqual(extendedBy(SOURCE, "MarkedAndRuled"), [
-    "DataAttributes",
-    "Record",
+  assert.deepEqual(extendedBy(SOURCE, "Marked"), [
+    { leftOut: [], name: "DataAttributes" },
+    { leftOut: [], name: "Record" },
   ]);
+  assert.deepEqual(
+    extendedBy(SOURCE, "MarkedAndRuled"),
+    extendedBy(SOURCE, "Marked"),
+  );
+});
+
+test("an interface that leaves props out of a type extends that type, and says which", () => {
+  assert.deepEqual(extendedBy(SOURCE, "ThingProps"), [
+    { leftOut: ["children"], name: "ComponentProps" },
+  ]);
+  assert.deepEqual(
+    extendedBy(
+      'interface Less extends Omit<\n  Whole,\n  "a" | "b"\n>, Marked {\n}',
+      "Less",
+    ),
+    [
+      { leftOut: ["a", "b"], name: "Whole" },
+      { leftOut: [], name: "Marked" },
+    ],
+  );
 });
 
 test("a generic type that adds a rule to a generic interface has the props of that one, and extends what it extends", () => {
@@ -189,7 +212,7 @@ test("a generic type that adds a rule to a generic interface has the props of th
     ),
     ["value"],
   );
-  assert.deepEqual(extendedBy(SOURCE, "HeldAndRuled"), ["DataAttributes"]);
+  assert.deepEqual(namesExtendedBy(SOURCE, "HeldAndRuled"), ["DataAttributes"]);
 });
 
 test("an interface that extends nothing, and one that a source does not declare, extend no type", () => {
@@ -230,9 +253,9 @@ interface Alone<Value extends string> {
 `;
 
 test("a generic interface extends the types it names after those it takes, and none of those it takes", () => {
-  assert.deepEqual(extendedBy(GENERIC, "ChoiceProps"), ["DataAttributes"]);
-  assert.deepEqual(extendedBy(GENERIC, "PairProps"), [
-    "Omit",
+  assert.deepEqual(namesExtendedBy(GENERIC, "ChoiceProps"), ["DataAttributes"]);
+  assert.deepEqual(namesExtendedBy(GENERIC, "PairProps"), [
+    "Base",
     "DataAttributes",
   ]);
   assert.deepEqual(extendedBy(GENERIC, "Alone"), []);

@@ -289,14 +289,44 @@ clear button, or by emptying the input and leaving it. `onValueChange`
 is then called with `undefined`, and its type says so. On a
 `MultiCombobox` the button removes every value.
 
+<Example name="combobox/clearable">
+
 ```tsx
-<Combobox
-  clearLabel="Clear the city"
-  value={city}
-  onValueChange={setCity} // Takes `undefined` too: `useState<string>()`.
-  …
-/>
+"use client";
+
+import { Combobox } from "@lynstack/gom-react/combobox";
+import type { ReactNode } from "react";
+import { useState } from "react";
+
+/** A combobox that can go back to nothing selected, by the button that `clearLabel` names. `setCity` then receives `undefined`. */
+function ComboboxClearable(): ReactNode {
+  const [city, setCity] = useState<string | undefined>("hue");
+  return (
+    <div className="grid w-full max-w-80 gap-4">
+      <Combobox
+        clearLabel="Clear the city"
+        description="Leave it empty to see every trip."
+        emptyText="No city found"
+        label="City"
+        onValueChange={setCity}
+        options={[
+          { label: "Đà Nẵng", value: "da-nang" },
+          { label: "Hà Nội", value: "ha-noi" },
+          { label: "Hội An", value: "hoi-an" },
+          { label: "Huế", value: "hue" },
+        ]}
+        placeholder="Every city"
+        resultsText={(count: number) => `${count} cities found`}
+        value={city}
+      />
+    </div>
+  );
+}
+
+export { ComboboxClearable };
 ```
+
+</Example>
 
 ### Groups and descriptions
 
@@ -699,11 +729,88 @@ being saved. The input is read-only and keeps focus, the buttons ignore
 a click, and a spinner replaces the arrow. For a search in progress, use
 `loadingText`: the user can go on typing.
 
+<Example name="combobox/saving">
+
+```tsx
+"use client";
+
+import { Combobox } from "@lynstack/gom-react/combobox";
+import type { ReactNode } from "react";
+
+function select(): void {
+  // Nothing can be selected while the last choice is saved.
+}
+
+/** A combobox in the loading state: its selection is being saved, and the description says so. */
+function ComboboxSaving(): ReactNode {
+  return (
+    <div className="grid w-full max-w-80 gap-4">
+      <Combobox
+        busy
+        description="Saving…"
+        emptyText="No city found"
+        label="City"
+        onValueChange={select}
+        options={[
+          { label: "Hà Nội", value: "ha-noi" },
+          { label: "Huế", value: "hue" },
+        ]}
+        resultsText={(count: number) => `${count} cities found`}
+        value="hue"
+      />
+    </div>
+  );
+}
+
+export { ComboboxSaving };
+```
+
+</Example>
+
 ### Hidden label
 
 `labelHidden` hides the label visually. It is still the accessible name
 of the combobox. Hide it only where visible text already names it, and
 pass that same text as `label`.
+
+<Example name="combobox/label-hidden">
+
+```tsx
+"use client";
+
+import { Combobox } from "@lynstack/gom-react/combobox";
+import type { ReactNode } from "react";
+import { useState } from "react";
+
+/** A combobox whose label is hidden: the heading above it says "City", so the label has that same text for screen readers. */
+function ComboboxLabelHidden(): ReactNode {
+  const [city, setCity] = useState<string>();
+  return (
+    <div className="grid w-full max-w-80 gap-3">
+      <h3 className="text-lg/7 font-semibold">City</h3>
+      <Combobox
+        emptyText="No city found"
+        label="City"
+        labelHidden
+        onValueChange={setCity}
+        options={[
+          { label: "Đà Nẵng", value: "da-nang" },
+          { label: "Hà Nội", value: "ha-noi" },
+          { label: "Hội An", value: "hoi-an" },
+          { label: "Huế", value: "hue" },
+        ]}
+        placeholder="Search for a city"
+        resultsText={(count: number) => `${count} cities found`}
+        value={city}
+      />
+    </div>
+  );
+}
+
+export { ComboboxLabelHidden };
+```
+
+</Example>
 
 ## Props
 
@@ -1022,10 +1129,18 @@ the combobox closed, and the contract test opens it
 their text in English, and the other cases in
 [Vietnamese](../foundations/language.md#vietnamese):
 
+- the examples of this page: `combobox/with-description`,
+  `combobox/several`, `combobox/groups`, `combobox/create`,
+  `combobox/from-a-server`, `combobox/clearable`, `combobox/invalid`,
+  `combobox/saving`, `combobox/label-hidden`, `combobox/in-a-form`, and
+  `combobox/few-options`, what not to do;
 - `combobox/none` and `combobox/chosen`, which keep their own selection;
 - `combobox/chips`, `combobox/chips-none` and `combobox/chips-busy`, a
   `MultiCombobox` with two values, with none, and in the loading state;
 - `combobox/disabled`, of both components;
+- `combobox/compact`, 36 px tall: a `Combobox`, and a `MultiCombobox`
+  with a value and with none;
+- `combobox/with-icons`, whose options have an icon;
 - `combobox/loading` and `combobox/creates`;
 - `combobox/label-hidden-described`, with a hidden label, a description
   and an error;

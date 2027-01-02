@@ -265,6 +265,8 @@ In the menu, the keys are those of a [Menu](menu.md#keyboard-interactions).
 
 ## Accessibility
 
+Accessibility (a11y) of the breadcrumb:
+
 - **Role and name.** It is a `<nav>` named by `label`, with the pages in
   an ordered list, as the
   [APG Breadcrumb pattern](https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/)
@@ -356,6 +358,11 @@ focused. The focus ring is inside the link, where the row cannot cut it.
 Every name is a prop.
 
 ### Cases
+
+Each [case](../development.md#what-checks-a-components-styles) is
+rendered in every theme and both color schemes. The examples of this
+page have their text in English, and every other case in
+[Vietnamese](../foundations/language.md#vietnamese):
 
 - the examples of this page: `breadcrumb/deep`, `breadcrumb/a-page`,
   `breadcrumb/in-a-card`, `breadcrumb/over-a-title`, and

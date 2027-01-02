@@ -4,6 +4,7 @@ import { ToggleButton } from "@lynstack/gom-react/toggle-button";
 import { caseOf, exampleOf } from "#src/shared/cases.ts";
 import type { Cases } from "#src/shared/cases.ts";
 import { ToggleButtonFormats } from "./examples/formats.tsx";
+import { ToggleButtonSaving } from "./examples/saving.tsx";
 import { ToggleButtonSetting } from "./examples/setting.tsx";
 import { ToggleButtonSizes } from "./examples/sizes.tsx";
 import { ToggleButtonWithWords } from "./examples/with-words.tsx";
@@ -35,6 +36,7 @@ const cases: Cases = [
   exampleOf("formats", <ToggleButtonFormats />),
   exampleOf("with-words", <ToggleButtonWithWords />),
   exampleOf("sizes", <ToggleButtonSizes />),
+  exampleOf("saving", <ToggleButtonSaving />),
   caseOf(
     "off",
     <ToggleButton
