@@ -1,6 +1,6 @@
 "use client";
 
-import type { MouseEvent, ReactNode, Ref } from "react";
+import type { ReactNode, Ref } from "react";
 import { Menu as ArkMenu } from "@ark-ui/react/menu";
 import { menuRecipe } from "@lynstack/gom-core/menu";
 import { useId } from "react";
@@ -8,8 +8,8 @@ import { useId } from "react";
 import type { DataAttributes } from "#src/shared/data-attributes.ts";
 import { MenuShortcut } from "./menu-shortcut.tsx";
 import { PartRoot } from "#src/shared/part-root.tsx";
-import { asksTheBrowser } from "#src/shared/asks-the-browser.ts";
 import { dataAttributesOf } from "#src/shared/data-attributes.ts";
+import { followBy } from "#src/shared/follow.ts";
 
 /** The props of a MenuLinkItem: its label, and the page it leads to. */
 interface MenuLinkItemProps extends DataAttributes {
@@ -51,12 +51,7 @@ function MenuLinkItem(props: MenuLinkItemProps): ReactNode {
         as="a"
         href={href}
         // As the event comes down: that of a key does not bubble (`follow-link.ts`).
-        onClickCapture={(event: MouseEvent) => {
-          if (onFollow !== undefined && !asksTheBrowser(event)) {
-            event.preventDefault();
-            onFollow(href);
-          }
-        }}
+        onClickCapture={followBy(href, onFollow)}
         ref={props.ref}
       >
         {props.children}

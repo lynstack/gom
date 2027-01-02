@@ -11,6 +11,7 @@ import { RowFrame } from "./row-frame.tsx";
 import { RowInside } from "./row-inside.tsx";
 import { asksTheBrowser } from "#src/shared/asks-the-browser.ts";
 import { dataAttributesOf } from "#src/shared/data-attributes.ts";
+import { followBy } from "#src/shared/follow.ts";
 import { warnInDevelopment } from "#src/shared/dev-warning.ts";
 
 /** The props of a SidebarLink: the page it leads to, its name, its icon and its number. */
@@ -58,15 +59,12 @@ function pressOf(
   onFollowed: () => void,
 ): (event: MouseEvent) => void {
   const { href, onFollow } = props;
+  const follow = followBy(href, onFollow);
   return (event: MouseEvent): void => {
-    if (asksTheBrowser(event)) {
-      return;
+    follow(event);
+    if (!asksTheBrowser(event)) {
+      onFollowed();
     }
-    if (onFollow !== undefined) {
-      event.preventDefault();
-      onFollow(href);
-    }
-    onFollowed();
   };
 }
 
